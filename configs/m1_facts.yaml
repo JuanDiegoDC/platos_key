@@ -1,0 +1,6 @@
+# scripts/01_build_facts.py
+relations_yaml: configs/relations.yaml
+relations_dir: data/relations_repo/data/factual
+template_index: 0
+seed: 0
+out: results/m1_facts

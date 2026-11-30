@@ -1,0 +1,34 @@
+# LRE factual relations (Hernandez et al., ICLR 2024), github.com/evandez/relations, data/factual/.
+# Pinned commit of the data repository, recorded again in every facts run:
+source_commit: 1b9ec3cf2b8368e42bde7e80fcef384312a6ec07
+# Index into prompt_templates (0 = first template; it ends right before the answer).
+template_index: 0
+# Primary relations: at least 20 distinct answers, answers stable over time.
+primary:
+  - company_hq
+  - landmark_in_country
+  - person_native_language
+  - person_occupation
+  - product_by_company
+  - star_constellation
+  - person_university
+  - superhero_archnemesis
+  - superhero_person
+  - pokemon_evolutions
+  - country_capital_city
+  - country_largest_city
+  - country_currency
+  - food_from_country
+  - city_in_country
+  - person_band_lead_singer
+  - person_father
+  - person_mother
+excluded:
+  company_ceo: answers change over time
+  presidents_birth_year: numeric answers
+  presidents_election_year: numeric answers
+  landmark_on_continent: fewer than 20 distinct answers (5)
+  person_plays_instrument: fewer than 20 distinct answers (6)
+  person_plays_pro_sport: fewer than 20 distinct answers (5)
+  person_plays_position_in_sport: fewer than 20 distinct answers (14)
+  country_language: fewer than 20 distinct answers (14)

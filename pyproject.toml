@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pkt"
+version = "0.1.0"
+description = "Plato's Key, why geometry misses function: reimplementation and analysis"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "gpu: tests that need a GPU (deselect with -m 'not gpu')",
+    "hf: tests that download tokenizers or tiny models from the Hugging Face Hub",
+]
+addopts = "-ra"

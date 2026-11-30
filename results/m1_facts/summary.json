@@ -1,0 +1,122 @@
+{
+  "n_facts": 6565,
+  "n_subjects": 5576,
+  "n_relations": 18,
+  "split_counts": {
+    "test": 1316,
+    "train": 3957,
+    "val": 1292
+  },
+  "n_duplicate_subjects_dropped": 41,
+  "per_relation": {
+    "company_hq": {
+      "n_facts": 673,
+      "train": 393,
+      "val": 141,
+      "test": 139
+    },
+    "landmark_in_country": {
+      "n_facts": 835,
+      "train": 489,
+      "val": 192,
+      "test": 154
+    },
+    "person_native_language": {
+      "n_facts": 918,
+      "train": 580,
+      "val": 177,
+      "test": 161
+    },
+    "person_occupation": {
+      "n_facts": 821,
+      "train": 498,
+      "val": 141,
+      "test": 182
+    },
+    "product_by_company": {
+      "n_facts": 494,
+      "train": 298,
+      "val": 93,
+      "test": 103
+    },
+    "star_constellation": {
+      "n_facts": 362,
+      "train": 203,
+      "val": 82,
+      "test": 77
+    },
+    "person_university": {
+      "n_facts": 91,
+      "train": 64,
+      "val": 11,
+      "test": 16
+    },
+    "superhero_archnemesis": {
+      "n_facts": 96,
+      "train": 61,
+      "val": 23,
+      "test": 12
+    },
+    "superhero_person": {
+      "n_facts": 90,
+      "train": 55,
+      "val": 20,
+      "test": 15
+    },
+    "pokemon_evolutions": {
+      "n_facts": 44,
+      "train": 27,
+      "val": 8,
+      "test": 9
+    },
+    "country_capital_city": {
+      "n_facts": 24,
+      "train": 18,
+      "val": 2,
+      "test": 4
+    },
+    "country_largest_city": {
+      "n_facts": 24,
+      "train": 18,
+      "val": 1,
+      "test": 5
+    },
+    "country_currency": {
+      "n_facts": 30,
+      "train": 19,
+      "val": 2,
+      "test": 9
+    },
+    "food_from_country": {
+      "n_facts": 30,
+      "train": 23,
+      "val": 3,
+      "test": 4
+    },
+    "city_in_country": {
+      "n_facts": 27,
+      "train": 15,
+      "val": 6,
+      "test": 6
+    },
+    "person_band_lead_singer": {
+      "n_facts": 21,
+      "train": 14,
+      "val": 5,
+      "test": 2
+    },
+    "person_father": {
+      "n_facts": 991,
+      "train": 588,
+      "val": 195,
+      "test": 208
+    },
+    "person_mother": {
+      "n_facts": 994,
+      "train": 594,
+      "val": 190,
+      "test": 210
+    }
+  },
+  "data_commit": "1b9ec3cf2b8368e42bde7e80fcef384312a6ec07"
+}

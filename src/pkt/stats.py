@@ -14,3 +14,13 @@ def bootstrap_ci(successes, n_boot: int = 1000, seed: int = 0, alpha: float = 0.
     means = x[idx].mean(axis=1)
     lo, hi = np.quantile(means, [alpha / 2, 1 - alpha / 2])
     return {"mean": float(x.mean()), "lo": float(lo), "hi": float(hi), "n": int(x.size), "n_boot": int(n_boot)}
+
+
+def flip_share(outcomes_a, outcomes_b) -> dict:
+    """Share of per-fact outcomes that differ between two evaluations of the same facts (noise floor)."""
+    a = np.asarray(outcomes_a, dtype=bool).ravel()
+    b = np.asarray(outcomes_b, dtype=bool).ravel()
+    if a.shape != b.shape:
+        raise ValueError(f"outcome vectors differ in length: {a.shape} vs {b.shape}")
+    n_flip = int((a != b).sum())
+    return {"n": int(a.size), "n_flipped": n_flip, "flip_share": float(n_flip / a.size) if a.size else float("nan")}

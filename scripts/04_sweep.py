@@ -20,10 +20,12 @@ import torch
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 from pkt.data import cap_train  # noqa: E402
 from pkt.evaluate import depth_fraction, layer_grid, load_pair, make_pairing, run_swap, select_best_cell  # noqa: E402
-from pkt.maps import constant_map, fit_procrustes, fit_shuffled_procrustes, random_rotation_map  # noqa: E402
+from pkt.maps import (  # noqa: E402
+    constant_map, fit_procrustes, fit_procrustes_span_restricted, fit_shuffled_procrustes, random_rotation_map, save_map,
+)
 from pkt.models import load_model_and_tokenizer, pick_device  # noqa: E402
 from pkt.run import load_yaml, resolve_model, start_run  # noqa: E402
-from pkt.stats import bootstrap_ci  # noqa: E402
+from pkt.stats import bootstrap_ci, flip_share  # noqa: E402
 
 
 def main() -> None:
@@ -37,6 +39,8 @@ def main() -> None:
     ap.add_argument("--out-root", default=None)
     ap.add_argument("--max-cells", type=int, default=None, help="limit grid cells (smoke tests only)")
     ap.add_argument("--resume", action="store_true", help="reuse val_grid.parquet rows already computed")
+    ap.add_argument("--noise-batch-size", type=int, default=None,
+                    help="re-evaluate the test set at the selected layers with this batch size and report flipped outcomes")
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
     if args.donor == args.recipient:
@@ -49,7 +53,8 @@ def main() -> None:
     entry = resolve_model("configs/models.yaml", args.recipient)
     hf_id = args.hf_id or entry["hf_id"]
     out_dir = os.path.join(out_root, f"{args.donor}__to__{args.recipient}")
-    run_cfg = {**cfg, "donor": args.donor, "recipient": args.recipient, "recipient_hf_id": hf_id, "max_cells": args.max_cells}
+    run_cfg = {**cfg, "donor": args.donor, "recipient": args.recipient, "recipient_hf_id": hf_id, "max_cells": args.max_cells,
+               "noise_batch_size": args.noise_batch_size}
     run = start_run(out_dir, run_cfg, seed=seed, force=args.force or args.resume)
 
     # ---- data -----------------------------------------------------------------------------------
@@ -79,6 +84,7 @@ def main() -> None:
     dtype = torch.bfloat16 if device.type != "cpu" else torch.float32
     model, tok = load_model_and_tokenizer(hf_id, device=device, dtype=dtype, attn_implementation=entry.get("attn_implementation"))
     bs, mnt = int(cfg["batch_size"]), int(cfg["max_new_tokens"])
+    run.record_runtime(model, tok, batch_size=bs)
 
     # ---- validation sweep (resumable) ----------------------------------------------------------
     grid_path = run.path("val_grid.parquet")
@@ -130,6 +136,39 @@ def main() -> None:
     run.write_json("selected.json", selected)
     print(f"selected ℓA={lA_star} ℓB={lB_star}: val {selected['val_acc']:.3f}, test {transfer_ci['mean']:.3f} "
           f"[{transfer_ci['lo']:.3f}, {transfer_ci['hi']:.3f}] n={transfer_ci['n']}")
+    save_map(run.path("map_procrustes"), m_star, {"kind": "procrustes_full", "layer_A": lA_star, "layer_B": lB_star,
+                                                   "n_train": len(train), "donor": args.donor, "recipient": args.recipient})
+
+    # ---- exploratory: span-restricted Procrustes at the selected cell (DEVIATIONS.md 2026-11-30) -------------
+    m_span, span_info = fit_procrustes_span_restricted(pair.keys("A", train, lA_star), pair.keys("B", train, lB_star))
+    save_map(run.path("map_span_restricted"), m_span, {"kind": "procrustes_span_restricted", "layer_A": lA_star,
+                                                        "layer_B": lB_star, **span_info})
+    res_span = run_swap(model, tok, test, test_pairs, m_span.apply(keys_A_test), layer_B=lB_star, batch_size=bs, max_new_tokens=mnt)
+    exploratory = {
+        "span_restricted_procrustes": {
+            **span_info, "full_dim": min(pair.d_A, pair.d_B),
+            "test": bootstrap_ci(res_span["successes"], n_boot=n_boot, seed=seed),
+            "test_primary_full_rotation": transfer_ci,
+            "agreement_with_primary_per_fact": float((res_span["successes"] == res_test["successes"]).mean()),
+        }
+    }
+    run.write_json("exploratory.json", exploratory)
+    print(f"exploratory span-restricted (rank {span_info['rank']}/{min(pair.d_A, pair.d_B)}): "
+          f"test {exploratory['span_restricted_procrustes']['test']['mean']:.3f}")
+
+    # ---- noise floor: same test evaluation with a different batch size ------------------------------------------
+    noise = None
+    if args.noise_batch_size is not None:
+        if args.noise_batch_size == bs:
+            raise SystemExit("--noise-batch-size must differ from the configured batch_size")
+        res_alt = run_swap(model, tok, test, test_pairs, m_star.apply(keys_A_test), layer_B=lB_star,
+                           batch_size=args.noise_batch_size, max_new_tokens=mnt)
+        noise = {**flip_share(res_test["successes"], res_alt["successes"]), "batch_size_main": bs,
+                 "batch_size_alt": args.noise_batch_size, "acc_main": res_test["acc"], "acc_alt": res_alt["acc"]}
+        noise["flagged_over_2pct"] = bool(noise["flip_share"] > 0.02)
+        run.write_json("noise_floor.json", noise)
+        print(f"noise floor: {noise['n_flipped']}/{noise['n']} outcomes flip between batch sizes {bs} and "
+              f"{args.noise_batch_size} ({noise['flip_share']:.1%})" + ("  FLAG >2%" if noise["flagged_over_2pct"] else ""))
 
     # ---- self-swap reference: recipient's own key for s into its prompt for s', no map -------------
     self_val = {}
@@ -187,6 +226,11 @@ def main() -> None:
         "n_val_pairs": len(val_pairs), "n_test_pairs": len(test_pairs), "grid_A": grid_A, "grid_B": grid_B,
         "selected": selected, "self_swap_reference_test": self_ref, "best_control_acc": best_control,
         "gate1": gate, "sweep_seconds": round(sweep_seconds, 1), "device": str(device),
+        "exploratory_span_restricted_test_acc": exploratory["span_restricted_procrustes"]["test"]["mean"],
+        "span_restricted_rank": span_info["rank"],
+        "noise_floor": noise,
+        "flags": ([f"noise floor {noise['flip_share']:.1%} > 2%"] if noise and noise["flagged_over_2pct"] else [])
+                 + (["fewer than 1500 shared or 200 test facts"] if sum(sizes.values()) < 1500 or sizes["test"] < 200 else []),
     }
     run.finish(summary)
     print(f"gate 1 for this pair: {gate}")

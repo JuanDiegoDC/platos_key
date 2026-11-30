@@ -53,6 +53,7 @@ def main() -> None:
     dtype = torch.bfloat16 if device.type != "cpu" else torch.float32
     model, tok = load_model_and_tokenizer(hf_id, device=device, dtype=dtype, attn_implementation=entry.get("attn_implementation"))
     n_layers, d = len(get_decoder_blocks(model)), int(model.config.hidden_size)
+    run.record_runtime(model, tok, batch_size=int(cfg["batch_size"]))
     cache_dir = os.path.join(cache_root, args.model)
     os.makedirs(cache_dir, exist_ok=True)
 

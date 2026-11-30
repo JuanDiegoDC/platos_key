@@ -10,6 +10,7 @@ Every map has the form  ẑ_B = μ_B + s · W (z_A − μ_A)  with W of shape (d
 """
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 
 import numpy as np
@@ -50,6 +51,38 @@ def fit_procrustes(K_A: np.ndarray, K_B: np.ndarray) -> LinearMap:
     R = U @ Vt
     s = float(np.linalg.norm(Z_B) / np.linalg.norm(Z_A))
     return LinearMap(mu_A=mu_A, mu_B=mu_B, W=R, s=s)
+
+
+def fit_procrustes_span_restricted(K_A: np.ndarray, K_B: np.ndarray) -> tuple[LinearMap, dict]:
+    """Exploratory variant (DEVIATIONS.md, 2026-11-30): keep only singular directions of Z_Bᵀ Z_A above numpy's
+    default rank tolerance, tol = σ_max · max(d_A, d_B) · ε(float64). R_r = U_r V_rᵀ, so components of a key
+    outside the training span map to μ_B. The scale s is the same as in the full map. Returns (map, info) with
+    info = {rank, tolerance, n_train, n_singular_values}.
+    """
+    Z_A, Z_B, mu_A, mu_B = _centered(K_A, K_B)
+    M = Z_B.T @ Z_A
+    U, S, Vt = np.linalg.svd(M, full_matrices=False)
+    tol = float(S.max() * max(M.shape) * np.finfo(np.float64).eps)  # numpy.linalg.matrix_rank default
+    r = int((S > tol).sum())
+    R_r = U[:, :r] @ Vt[:r]
+    s = float(np.linalg.norm(Z_B) / np.linalg.norm(Z_A))
+    info = {"rank": r, "tolerance": tol, "n_train": int(Z_A.shape[0]), "n_singular_values": int(S.size)}
+    return LinearMap(mu_A=mu_A, mu_B=mu_B, W=R_r, s=s), info
+
+
+def save_map(path_prefix: str, m: LinearMap, meta: dict) -> None:
+    """Write <prefix>.npz (mu_A, mu_B, W, s in float64) and <prefix>.json (metadata)."""
+    np.savez(path_prefix + ".npz", mu_A=m.mu_A.astype(np.float64), mu_B=m.mu_B.astype(np.float64),
+             W=m.W.astype(np.float64), s=np.float64(m.s))
+    with open(path_prefix + ".json", "w", encoding="utf-8") as f:
+        json.dump({**meta, "shape_W": list(m.W.shape), "s": float(m.s)}, f, indent=2)
+
+
+def load_map(path_prefix: str) -> tuple[LinearMap, dict]:
+    z = np.load(path_prefix + ".npz")
+    with open(path_prefix + ".json", encoding="utf-8") as f:
+        meta = json.load(f)
+    return LinearMap(mu_A=z["mu_A"], mu_B=z["mu_B"], W=z["W"], s=float(z["s"])), meta
 
 
 def fit_ridge(K_A: np.ndarray, K_B: np.ndarray, lam: float, rescale: bool = True) -> LinearMap:

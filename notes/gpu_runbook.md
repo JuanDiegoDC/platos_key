@@ -1,6 +1,6 @@
 # GPU runbook: Milestone 1 (steps 02 → 03 → 04)
 
-Written 2026-11-30, before any GPU run. Time estimates are estimates, not measurements; every run records
+Written 2026-11-30 (revised the same day), before any GPU run. Time estimates are estimates, not measurements; every run records
 its own wall time in `results/<run>/meta.json` (`elapsed_seconds`) and `summary.json`. Replace them here with
 measured values after the first run.
 
@@ -43,42 +43,65 @@ export PYTHONHASHSEED=0
 export CUBLAS_WORKSPACE_CONFIG=:4096:8      # reduces run-to-run nondeterminism in cuBLAS
 ```
 
-Sanity checks before any run (all CPU/cheap):
+Sanity checks before any run:
 
 ```bash
 python -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0))"
-pytest -q -m "not realmodel and not gpu"                       # expect: all pass, Llama cases no longer skipped
-PKT_REAL_MODEL_TESTS=1 PKT_TEST_DEVICE=cuda pytest -q -s tests/test_real_models.py   # identity patch on all 3 real models, ~2 min
-python scripts/01_build_facts.py --force                      # must reproduce results/m1_facts/summary.json: 6565 facts, 5576 subjects
-git status                                                    # commit anything new before GPU runs so meta.json records a clean commit
+python -c "from huggingface_hub import whoami; print(whoami()['name'])"     # token saved via `huggingface-cli login`
+
+# 1. data and facts must reproduce the committed run (seed 0 over sorted subjects is deterministic)
+scripts/00_download_data.sh                                    # prints the LRE commit; must be 1b9ec3cf...
+sha256sum results/m1_facts/facts.parquet > /tmp/facts_before.sha
+python scripts/01_build_facts.py --force
+sha256sum -c /tmp/facts_before.sha                             # must print OK; if not, STOP and report
+git diff --stat results/m1_facts/                              # only meta.json may change (timestamp, host)
+
+# 2. unit tests, then real-model identity-patch checks on the GPU
+pytest -q -m "not realmodel and not gpu"                       # expect all pass; Llama and Gemma tokenizer cases included
+PKT_REAL_MODEL_TESTS=1 PKT_TEST_DEVICE=cuda pytest -q -s tests/test_real_models.py
+#   covers Qwen2.5-1.5B, Granite-3.1-2B, Llama-3.2-3B and Gemma-2-9B (eager attention), 3 prompts x 3 layers each:
+#   the model's own key patched at its own layer must leave the greedy output identical; keys must round-trip
+#   through float16 and match hidden_states; batched == single. ~5 minutes including Gemma's download (18 GB).
+git status                                                     # commit anything new so meta.json records a clean commit
 ```
 
-Step 01 is deterministic (seed 0 over sorted subjects), so re-running it on the GPU machine must give the same
-split assignment as the committed `results/m1_facts/split_assignment.json`; verify with
-`git diff --stat results/m1_facts/` (no changes expected besides `meta.json`).
+If the identity-patch check fails for any model, stop: keys and patches are not reading the same tensor on this
+hardware/software and no downstream number is valid.
 
-## 3. Runs
+## 3. Runs (in this order, inside tmux)
+
+```bash
+tmux new -s pkt            # reattach later with: tmux attach -t pkt
+source .venv/bin/activate
+```
 
 Model short names (`configs/models.yaml`): `qwen2.5-1.5b`, `granite-3.1-2b`, `llama-3.2-3b`.
 
-### Step 02: recall filter (one run per model)
+### Step 02: recall filter, three models
 
 ```bash
 for m in qwen2.5-1.5b granite-3.1-2b llama-3.2-3b; do
   python scripts/02_recall_filter.py --model $m --device cuda 2>&1 | tee results/log_02_$m.txt
 done
-cat results/m1_recall/pair_counts.md
 ```
 
 - Work: 6,565 prompts × 8 greedy tokens, batch 32 → 206 batches per model.
-- Estimated time: 1–3 minutes per model on an A100 (estimate), under 10 minutes for all three.
-- Output: `results/m1_recall/<model>/recall.parquet`, `summary.json`; after each model the pair report
-  `results/m1_recall/pair_counts.{json,md}` is rewritten over all finished models. Read the flags: any pair with
-  fewer than 1,500 shared facts or fewer than 200 test facts triggers the CLAUDE.md fallback discussion
-  (CounterFact facts, recorded in DEVIATIONS.md). Do not proceed to step 04 for a flagged pair without a decision.
+- Estimated time: 1–3 minutes per model on an A100 (estimate; record the measured `generation_seconds`).
+- Output: `results/m1_recall/<model>/recall.parquet`, `summary.json`, and `meta.json` with the runtime block
+  (batch size, dtype, attention implementation, padding side, device, GPU model).
 - Spot-check 20 random rows of each `recall.parquet` by eye (continuation vs object) before moving on.
 
-### Step 03: key extraction (one run per model)
+### Step 02b: pair counts
+
+```bash
+python scripts/02b_pair_counts.py && cat results/m1_recall/pair_counts.md
+```
+
+Read the flags. Any pair with fewer than 1,500 shared facts or fewer than 200 test facts triggers the
+CLAUDE.md fallback discussion (CounterFact facts, recorded in DEVIATIONS.md) — report before running step 04
+for that pair.
+
+### Step 03: key extraction, three models
 
 ```bash
 for m in qwen2.5-1.5b granite-3.1-2b llama-3.2-3b; do
@@ -87,42 +110,39 @@ done
 du -sh cache/keys/*
 ```
 
-- Work: one prefill (generate with 1 new token) per recalled fact, batch 16; only facts the model recalls.
+- Work: one prefill (generate with 1 new token) per recalled fact, batch 16, only facts the model recalls.
 - Estimated time: 1–2 minutes per model (estimate).
 - Output: `cache/keys/<model>/<relation>.npy` float16 `[n, n_layers, d]` + `<relation>.index.parquet`;
-  `results/m1_keys/<model>/summary.json` with shapes and `max_abs` per relation. If a run stops with
-  "exceeds float16 range", report it; do not clip.
-- Size: Qwen 28×1536, Granite 40×2048, Llama 28×3072 → roughly 0.09, 0.16, 0.17 MB per fact; under 1 GB per model.
-- Back up `cache/keys/` off the GPU machine (rsync) — it is gitignored and is the expensive artifact.
+  `results/m1_keys/<model>/summary.json` with shapes and `max_abs` per relation. "exceeds float16 range" is a
+  stop-and-report, not something to clip.
+- Back up `cache/keys/` off the machine (rsync); it is gitignored and is the expensive artifact.
 
-### Step 04: layer sweep, selection, test, self-swap, controls (one run per directed pair)
+### Step 04: one pair only — Qwen2.5-1.5B → Granite-3.1-2B
 
 ```bash
-PAIRS="qwen2.5-1.5b:granite-3.1-2b granite-3.1-2b:qwen2.5-1.5b qwen2.5-1.5b:llama-3.2-3b llama-3.2-3b:qwen2.5-1.5b granite-3.1-2b:llama-3.2-3b llama-3.2-3b:granite-3.1-2b"
-for p in $PAIRS; do
-  d=${p%%:*}; r=${p##*:}
-  python scripts/04_sweep.py --donor $d --recipient $r --device cuda --resume 2>&1 | tee -a results/log_04_${d}__to__${r}.txt
-done
+python scripts/04_sweep.py --donor qwen2.5-1.5b --recipient granite-3.1-2b --device cuda \
+  --noise-batch-size 48 --resume 2>&1 | tee -a results/log_04_qwen2.5-1.5b__to__granite-3.1-2b.txt
 ```
 
-- Grid per pair: Qwen 19 layers (0–18), Llama 19 layers (0–18), Granite 14 layers (0,2,…,26); 266–361 cells.
-- Work per cell: one patched generation over the validation pairs (≈ n_val, expected 300–600 after the recall
-  filter) with 8 new tokens, batch 64 → 5–10 batches per cell.
-- Estimated time: 0.3–0.6 s per batch on an A100 for a 1.5B–3B model → 2–6 s per cell → 10–35 minutes per
-  pair for the sweep; self-swap (14–19 cells) and controls (8 test evaluations) add a few minutes. Total for
-  six pairs: about 1.5–4 GPU-hours (estimate). This exceeds the 1 GPU-hour threshold in CLAUDE.md, so it needs
-  explicit approval before launching all six; start with one pair and read its `sweep_seconds` to calibrate.
-- `--resume` makes a killed run continue from `val_grid.parquet` (saved every 5 cells).
-- Output per pair in `results/m1_sweep/<donor>__to__<recipient>/`: `val_grid.parquet`, `selected.json`,
-  `test_outcomes.parquet`, `self_swap.json`, `controls.json`, `summary.json` (with the per-pair Gate 1 flags).
-- GPU test afterwards: `pytest -q -m gpu tests/test_controls.py` (random-rotation control < 3%, one pair).
+- Grid: Qwen 19 layers (0–18) × Granite 14 layers (0, 2, …, 26) = 266 cells; each cell is one patched
+  generation over the validation pairs (expected 300–600) with 8 new tokens, batch 64.
+- Estimated time: 2–6 s per cell → 10–30 minutes for the sweep; self-swap (14 layers), the exploratory
+  span-restricted map, the noise-floor re-evaluation and the 8 control evaluations add about 5 minutes.
+  Under 1 GPU-hour (estimate). Record `sweep_seconds` from `summary.json` before planning the other five pairs.
+- `--resume` continues from `val_grid.parquet` (saved every 5 cells) after a kill.
+- Output in `results/m1_sweep/qwen2.5-1.5b__to__granite-3.1-2b/`: `val_grid.parquet`, `selected.json`,
+  `test_outcomes.parquet`, `map_procrustes.{npz,json}` and `map_span_restricted.{npz,json}` (R, s, both means,
+  float64), `exploratory.json`, `noise_floor.json`, `self_swap.json`, `controls.json`, `summary.json` with the
+  Gate 1 flags and the run flags (noise floor above 2%, small pair).
+- Then the GPU test: `pytest -q -m gpu tests/test_controls.py` (random-rotation control < 3% on this pair).
+
+The remaining five directed pairs need a separate go-ahead (together they are 1–3 GPU-hours, estimate).
 
 ### After the runs
 
-- Copy `results/` (small JSON/parquet) and `cache/keys/` off the machine; commit `results/`.
+- Copy `results/` (small JSON/parquet; the `.npz` maps are gitignored) and `cache/keys/` off the machine; commit `results/`.
 - Fill the measured times into this file and into `notes/milestone_1.md`.
 - Step 05 (`05_report_m1.py`, CPU) produces the replication table and heatmaps from `results/m1_sweep/`.
-- Gate 1 decision is read from the six `summary.json` files; report the outcome either way.
 
 ## 4. Known pitfalls
 

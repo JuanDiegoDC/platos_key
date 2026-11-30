@@ -50,6 +50,7 @@ def main() -> None:
     t0 = time.time()
     model, tok = load_model_and_tokenizer(hf_id, device=device, dtype=dtype, attn_implementation=entry.get("attn_implementation"))
     print(f"loaded {hf_id} on {device} ({dtype}) in {time.time() - t0:.0f}s; {len(facts)} prompts")
+    run.record_runtime(model, tok, batch_size=int(cfg["batch_size"]))
 
     continuations: list[str] = []
     bs = int(cfg["batch_size"])

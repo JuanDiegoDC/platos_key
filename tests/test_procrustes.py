@@ -139,3 +139,54 @@ def test_apply_single_vector_and_batch_agree():
     batch = m.apply(X)
     for i in range(5):
         assert np.allclose(batch[i], m.apply(X[i]))
+
+
+# ---------------------------------------------------------------------------------------------
+# Span-restricted Procrustes (exploratory sensitivity analysis, see DEVIATIONS.md 2026-11-30)
+# ---------------------------------------------------------------------------------------------
+from pkt.maps import fit_procrustes_span_restricted, load_map, save_map  # noqa: E402
+
+
+def test_span_restricted_equals_full_when_full_rank():
+    rng = np.random.default_rng(0)
+    K_A = rng.standard_normal((500, 16))
+    K_B = 1.5 * K_A @ _orthogonal(16, 1).T + 0.3
+    full = fit_procrustes(K_A, K_B)
+    restricted, info = fit_procrustes_span_restricted(K_A, K_B)
+    assert info["rank"] == 16 and info["n_train"] == 500
+    assert info["tolerance"] > 0
+    assert np.allclose(restricted.W, full.W, atol=1e-8)
+    assert restricted.s == full.s
+
+
+def test_span_restricted_drops_directions_outside_training_span():
+    rng = np.random.default_rng(0)
+    n, d = 10, 40  # rank-deficient: at most n-1 = 9 centered directions
+    K_A = rng.standard_normal((n, d))
+    Q = _orthogonal(d, 3)
+    K_B = K_A @ Q.T
+    full = fit_procrustes(K_A, K_B)
+    restricted, info = fit_procrustes_span_restricted(K_A, K_B)
+    assert info["rank"] == n - 1
+    # W_r = U_r V_rᵀ has rank n-1 and W_r W_rᵀ is a projector, not the identity
+    assert np.linalg.matrix_rank(restricted.W) == n - 1
+    P = restricted.W @ restricted.W.T
+    assert np.allclose(P @ P, P, atol=1e-8) and not np.allclose(P, np.eye(d))
+    # a key orthogonal to the training span maps exactly to the recipient mean
+    Z_A = K_A - K_A.mean(0)
+    _, _, Vt = np.linalg.svd(Z_A, full_matrices=True)
+    z_perp = Vt[-1] * 5.0  # in the null space of Z_A
+    assert np.allclose(restricted.apply(K_A.mean(0) + z_perp), restricted.mu_B, atol=1e-8)
+    assert not np.allclose(full.apply(K_A.mean(0) + z_perp), full.mu_B, atol=1e-3)
+    # on the training facts both maps agree (the training keys lie in the span)
+    assert np.allclose(restricted.apply(K_A), full.apply(K_A), atol=1e-6)
+
+
+def test_save_and_load_map_roundtrip(tmp_path):
+    rng = np.random.default_rng(0)
+    m = LinearMap(mu_A=rng.standard_normal(4), mu_B=rng.standard_normal(3), W=rng.standard_normal((3, 4)), s=1.7)
+    save_map(str(tmp_path / "m"), m, {"kind": "test", "rank": 3})
+    m2, meta = load_map(str(tmp_path / "m"))
+    assert np.array_equal(m2.W, m.W) and np.array_equal(m2.mu_A, m.mu_A) and np.array_equal(m2.mu_B, m.mu_B)
+    assert m2.s == m.s and meta["kind"] == "test" and meta["rank"] == 3
+    assert m2.W.dtype == np.float64

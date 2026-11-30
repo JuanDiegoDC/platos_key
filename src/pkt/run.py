@@ -67,6 +67,32 @@ class Run:
         with open(self.path(name), "w", encoding="utf-8") as f:
             json.dump(obj, f, indent=2, ensure_ascii=False)
 
+    def update_meta(self, key: str, value) -> None:
+        meta_path = self.path("meta.json")
+        with open(meta_path, encoding="utf-8") as f:
+            meta = json.load(f)
+        meta[key] = value
+        with open(meta_path, "w", encoding="utf-8") as f:
+            json.dump(meta, f, indent=2)
+
+    def record_runtime(self, model, tokenizer, batch_size: int) -> dict:
+        """Record batch size, dtype, attention implementation, padding side, device and GPU model in meta.json."""
+        device = next(model.parameters()).device
+        info = {
+            "batch_size": int(batch_size),
+            "dtype": str(model.dtype),
+            "attn_implementation": getattr(model.config, "_attn_implementation", None),
+            "padding_side": tokenizer.padding_side,
+            "pad_token": tokenizer.pad_token,
+            "device": str(device),
+            "gpu_name": torch.cuda.get_device_name(device) if device.type == "cuda" else None,
+            "model_class": type(model).__name__,
+            "n_layers": len(model.model.layers),
+            "hidden_size": int(model.config.hidden_size),
+        }
+        self.update_meta("runtime", info)
+        return info
+
     def finish(self, summary: dict | None = None) -> None:
         elapsed = time.time() - self.t_start
         meta_path = self.path("meta.json")

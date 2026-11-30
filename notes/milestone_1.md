@@ -67,9 +67,26 @@ few validation/test facts individually; they only matter pooled across relations
 - **Procrustes rank deficiency.** With n_train below min(d_A, d_B) the rotation is not unique on the complement of
   the training span (SVD picks one). Milestone 1 pairs will likely be in this regime; reported as the post's method.
 
+## 2026-11-30, second pass (before any GPU run)
+
+- **Depth convention (kept).** depth(ℓ) = (ℓ + 1) / n_layers; see `paper/appendix_notes.md` for the paper's
+  statement of this and the other conventions.
+- **Gated models.** HF access granted; the Llama-3.2-3B tokenizer and the Gemma-2-9B tokenizer are now part of
+  the position tests (58 tricky-subject cases each; all pass). The real-model identity-patch check on
+  Llama-3.2-3B ran on CPU (see test results in the session report).
+- **Procrustes.** Primary = the post's full rotation, float64 on CPU. Each step-4 run saves the fitted map at the
+  selected layer pair (`map_procrustes.npz`: R, s, μ_A, μ_B) plus the exploratory span-restricted map
+  (`map_span_restricted.npz`, with rank and tolerance). DEVIATIONS.md records the exploratory analysis and the
+  Gate 1 "transfer > 0" clarification, both dated before any data exist.
+- **Run metadata.** Every model run records batch size, dtype, attention implementation, padding side, pad token,
+  device and GPU model in `meta.json` under `runtime`.
+- **Noise floor.** `04_sweep.py --noise-batch-size N` re-evaluates the test set at the selected layers with
+  batch size N and writes `noise_floor.json`; the run is flagged when more than 2% of per-fact outcomes flip.
+- `results/m1_facts` (700 KB) is committed; its `facts.parquet` sha256 is checked on the GPU machine after
+  re-running steps 00 and 01 (runbook).
+
 ## Known issues / open items
 
-- `meta-llama/Llama-3.2-3B` tokenizer tests skip until `HF_TOKEN` with granted access is set.
 - `toy/toy_platos_key.py` is described in CLAUDE.md as already written but is not in the repository.
 - The recall rule is a prefix rule as pre-registered (" Parisian" counts for "Paris"); noted for the paper.
 - Step 5 (`05_report_m1.py`), `metrics.py`, `probes.py` and Milestone 2 analyses are not written yet.
@@ -77,4 +94,4 @@ few validation/test facts individually; they only matter pooled across relations
 
 ## Run IDs
 
-- Step 1: `results/m1_facts` (seed 0, LRE commit 1b9ec3c).
+- Step 1: `results/m1_facts` (seed 0, LRE commit 1b9ec3c). facts.parquet sha256 = `ff40bd5cee4da033c9e6aceac697aeca4928e8bba7375f473970ad77328ec308`.

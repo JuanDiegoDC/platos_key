@@ -18,3 +18,14 @@ def test_bootstrap_ci_degenerate_and_empty():
     assert bootstrap_ci(np.ones(10, dtype=bool), n_boot=100, seed=0)["lo"] == 1.0
     with pytest.raises(ValueError):
         bootstrap_ci(np.zeros(0, dtype=bool), n_boot=100, seed=0)
+
+
+def test_flip_share():
+    from pkt.stats import flip_share
+
+    a = np.array([True, True, False, False])
+    b = np.array([True, False, False, True])
+    r = flip_share(a, b)
+    assert r["n_flipped"] == 2 and r["flip_share"] == 0.5 and r["n"] == 4
+    with pytest.raises(ValueError):
+        flip_share(a, b[:3])

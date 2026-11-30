@@ -19,6 +19,11 @@ def milestone1_model_ids() -> list[str]:
     return [m["hf_id"] for m in _models_yaml()["milestone_1"]]
 
 
+def position_test_model_ids() -> list[str]:
+    """Tokenizers checked by the position tests: Milestone 1 models plus Gemma-2-9B (BOS-adding, Milestone 2)."""
+    return milestone1_model_ids() + ["google/gemma-2-9b"]
+
+
 def hub_skip(exc: Exception, what: str) -> None:
     """Skip a Hub-dependent test with a message that says what to do, instead of failing opaquely."""
     msg = str(exc)
@@ -42,7 +47,7 @@ def tiny_model_and_tokenizer():
         hub_skip(exc, TINY_MODEL)
 
 
-@pytest.fixture(scope="session", params=milestone1_model_ids())
+@pytest.fixture(scope="session", params=position_test_model_ids())
 def m1_tokenizer(request):
     from pkt.models import load_tokenizer
 

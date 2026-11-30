@@ -133,7 +133,7 @@ def test_tokenizer_keeps_default_special_tokens(m1_tokenizer):
     """We never force BOS on or off: Llama adds one, Qwen does not. Positions are computed afterwards."""
     name, tok = m1_tokenizer
     ids = tok("The capital city of France is")["input_ids"]
-    if tok.bos_token_id is not None and "llama" in name.lower():
+    if tok.bos_token_id is not None and ("llama" in name.lower() or "gemma" in name.lower()):
         assert ids[0] == tok.bos_token_id
     if "qwen" in name.lower():
         assert ids[0] != tok.bos_token_id or tok.bos_token_id is None

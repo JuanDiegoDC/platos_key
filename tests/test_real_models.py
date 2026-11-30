@@ -1,7 +1,9 @@
-"""Identity-patch and key-extraction checks on the real Milestone 1 models (CPU/MPS, 3 prompts, 3 layers).
+"""Identity-patch and key-extraction checks on the real Milestone 1 models plus Gemma-2-9B (3 prompts, 3 layers).
 
-Slow and memory-hungry (downloads weights). Enabled with PKT_REAL_MODEL_TESTS=1. Gated models skip without
-a working HF_TOKEN.
+Slow and memory-hungry (downloads weights). Enabled with PKT_REAL_MODEL_TESTS=1; device from PKT_TEST_DEVICE
+(default: cuda if available, else cpu; MPS crashes in torch 2.15.0 on macOS 14.6). Gemma-2-9B (18 GB in bf16,
+attn_implementation="eager") runs only on CUDA unless PKT_REAL_MODEL_GEMMA_CPU=1. Gated models skip without
+a working Hub token.
 """
 from __future__ import annotations
 
@@ -27,23 +29,32 @@ PROMPTS = [
 ]
 
 
+REAL_MODELS = milestone1_model_ids() + ["google/gemma-2-9b"]
+ATTN = {"google/gemma-2-9b": "eager"}  # Gemma-2 must run with eager attention (CLAUDE.md)
+
+
 def _device() -> str:
     forced = os.environ.get("PKT_TEST_DEVICE")
     if forced:
         return forced
-    return "mps" if torch.backends.mps.is_available() else "cpu"
+    return "cuda" if torch.cuda.is_available() else "cpu"
 
 
-@pytest.fixture(scope="module", params=milestone1_model_ids())
+@pytest.fixture(scope="module", params=REAL_MODELS)
 def real_model(request):
+    device = _device()
+    if "gemma-2-9b" in request.param and device != "cuda" and not os.environ.get("PKT_REAL_MODEL_GEMMA_CPU"):
+        pytest.skip("Gemma-2-9B real-model check runs on CUDA (set PKT_REAL_MODEL_GEMMA_CPU=1 to force CPU)")
     try:
-        model, tok = load_model_and_tokenizer(request.param, device=_device(), dtype=torch.bfloat16)
+        model, tok = load_model_and_tokenizer(request.param, device=device, dtype=torch.bfloat16,
+                                              attn_implementation=ATTN.get(request.param))
     except Exception as exc:  # noqa: BLE001
         hub_skip(exc, request.param)
+    assert model.config._attn_implementation == ATTN.get(request.param, model.config._attn_implementation)
     yield request.param, model, tok
     del model
-    if torch.backends.mps.is_available():
-        torch.mps.empty_cache()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
 
 
 def _prompts_spans():

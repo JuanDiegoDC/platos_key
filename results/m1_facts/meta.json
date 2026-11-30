@@ -1,7 +1,7 @@
 {
   "git": {
-    "commit": null,
-    "dirty": null
+    "commit": "668a1229886eed7e1d7deb7d05022b0b1e8efeed",
+    "dirty": false
   },
   "packages": {
     "torch": "2.15.0",
@@ -22,9 +22,10 @@
   },
   "seed": 0,
   "argv": [
-    "scripts/01_build_facts.py"
+    "scripts/01_build_facts.py",
+    "--force"
   ],
-  "started_at": "2026-11-29T23:52:59-0500",
-  "elapsed_seconds": 1.0,
-  "finished_at": "2026-11-29T23:53:00-0500"
+  "started_at": "2026-11-29T23:54:52-0500",
+  "elapsed_seconds": 0.1,
+  "finished_at": "2026-11-29T23:54:52-0500"
 }

@@ -70,7 +70,7 @@ def greedy_generate(
         if handle is not None and handle.id in blocks[patch.layer]._forward_hooks:
             raise RuntimeError("patch hook still registered after generation")
         new_tokens = gen[:, input_ids.shape[1] :]
-        outputs.extend(tokenizer.batch_decode(new_tokens, skip_special_tokens=True))
+        outputs.extend(tokenizer.batch_decode(new_tokens, skip_special_tokens=True, clean_up_tokenization_spaces=False))
     return outputs
 
 

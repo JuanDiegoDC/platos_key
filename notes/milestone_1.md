@@ -1,6 +1,6 @@
-# Milestone 1 notes (in progress: steps 1–3 built, no GPU run yet)
+# Milestone 1 notes (in progress: steps 1–4 built, no GPU run yet)
 
-Date: 2026-11-29.
+Dates: 2026-11-29 (steps 1–3), 2026-11-30 (step 4, real-model checks).
 
 ## What was built
 
@@ -42,13 +42,38 @@ subject). 38 duplicate (relation, subject) samples dropped, mostly in `product_b
 `superhero_person` (10). Small relations (capital, largest city, currency, food, band singer) have very
 few validation/test facts individually; they only matter pooled across relations.
 
+## Step 4 (2026-11-30)
+
+- `pkt.maps`: Procrustes + scale, rescaled ridge (predictions rescaled to ‖Z_B‖_F, undoing shrinkage),
+  random semi-orthogonal (Haar via QR; Procrustes means and scale), shuffled-correspondence Procrustes,
+  constant μ_B map. `pkt.stats.bootstrap_ci` (percentile, 1,000 resamples).
+- `pkt.evaluate`: layer grid (every layer if ≤ 28 layers, else every second; depth fraction
+  (ℓ+1)/n_layers ≤ 0.70), seeded donor→recipient pairing within relation and split with o' ≠ o (donors without
+  a partner are skipped and counted), `PairData` (memory-mapped caches of both models, intersected on fact_id),
+  `run_swap` (one patched generation, success = continuation starts with the donor's answer), the step-2 pair
+  count report (per model, per unordered pair, per relation, per split; flags shared < 1,500 and test < 200).
+- `scripts/04_sweep.py`: validation sweep (resumable, saved every 5 cells), argmax selection (ties → lowest
+  layers), test accuracy with CI and per-fact outcomes, self-swap over ℓB (best-by-validation layer and the
+  selected ℓB both reported on test), four controls on test at the selected cell, per-pair Gate 1 flags
+  (10× criterion additionally requires transfer > 0 so 0 vs 0 does not pass).
+- **Depth definition.** depth(ℓ) = (ℓ+1)/n_layers, the fraction of blocks applied at block ℓ's output.
+- **Real-model checks (CPU, bfloat16, 3 prompts, 3 layers).** Qwen2.5-1.5B passed on the first try. Granite-3.1-2B
+  failed the identity patch: block outputs captured by a plain forward pass differ from those inside generate's
+  prefill in about half of the bfloat16 elements (a rounding step; the continuation diverged after 4 tokens).
+  `extract_keys` now captures inside `model.generate(max_new_tokens=1)`, the same path used for patching; the
+  check then passes at all layers for both models. Llama-3.2-3B is pending HF_TOKEN.
+- **MPS.** torch 2.15.0 on macOS 14.6 crashes (Objective-C exception in `linear`) for bf16 models; local
+  real-model tests run on CPU (`PKT_TEST_DEVICE=cpu`).
+- **Procrustes rank deficiency.** With n_train below min(d_A, d_B) the rotation is not unique on the complement of
+  the training span (SVD picks one). Milestone 1 pairs will likely be in this regime; reported as the post's method.
+
 ## Known issues / open items
 
 - `meta-llama/Llama-3.2-3B` tokenizer tests skip until `HF_TOKEN` with granted access is set.
 - `toy/toy_platos_key.py` is described in CLAUDE.md as already written but is not in the repository.
 - The recall rule is a prefix rule as pre-registered (" Parisian" counts for "Paris"); noted for the paper.
-- Steps 4 and 5 (`04_sweep.py`, `05_report_m1.py`), `maps.py`, `metrics.py`, `stats.py` and their tests
-  are not written yet.
+- Step 5 (`05_report_m1.py`), `metrics.py`, `probes.py` and Milestone 2 analyses are not written yet.
+- `test_controls.py` (GPU) needs the step-3 caches and CUDA; it has not run.
 
 ## Run IDs
 

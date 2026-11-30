@@ -8,6 +8,7 @@ Model forward passes: run on a GPU (ask before runs over ~1 GPU-hour).
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 import time
@@ -16,7 +17,7 @@ import pandas as pd
 import torch
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
-from pkt.evaluate import starts_with_answer  # noqa: E402
+from pkt.evaluate import format_pair_counts_md, pair_count_report, starts_with_answer  # noqa: E402
 from pkt.models import load_model_and_tokenizer, pick_device  # noqa: E402
 from pkt.patching import greedy_generate  # noqa: E402
 from pkt.run import load_yaml, resolve_model, start_run  # noqa: E402
@@ -82,6 +83,26 @@ def main() -> None:
     print(f"recalled {summary['n_recalled']}/{summary['n_facts']} ({summary['recall']:.1%}) -> {run.out_dir}")
     for r, c in per_relation.items():
         print(f"  {r:28s} {c['n_recalled']:5d}/{c['n']:5d}  {c['recall']:.1%}")
+    write_pair_counts(out_root, os.path.join(cfg["facts_run"], "facts.parquet"))
+
+
+def write_pair_counts(out_root: str, facts_path: str) -> dict:
+    """Count report over every model with a finished recall run under out_root: pair_counts.json / .md."""
+    facts = pd.read_parquet(facts_path)
+    recalls = {}
+    for name in sorted(os.listdir(out_root)):
+        path = os.path.join(out_root, name, "recall.parquet")
+        if os.path.isfile(path):
+            recalls[name] = pd.read_parquet(path)
+    report = pair_count_report(recalls, facts, min_shared=1500, min_test=200)
+    with open(os.path.join(out_root, "pair_counts.json"), "w", encoding="utf-8") as f:
+        json.dump(report, f, indent=2)
+    with open(os.path.join(out_root, "pair_counts.md"), "w", encoding="utf-8") as f:
+        f.write(format_pair_counts_md(report))
+    for p, r in report["pairs"].items():
+        flag = f"  FLAG: {' '.join(r['flags'])}" if r["flags"] else ""
+        print(f"  pair {p:40s} shared {r['n_shared']:5d}  test {r['per_split']['test']:4d}{flag}")
+    return report
 
 
 if __name__ == "__main__":

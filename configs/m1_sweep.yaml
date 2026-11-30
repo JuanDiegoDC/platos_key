@@ -1,0 +1,12 @@
+# scripts/04_sweep.py (one run per directed pair; pass --donor <short> --recipient <short>)
+facts_run: results/m1_facts
+cache_root: cache/keys
+out_root: results/m1_sweep
+max_new_tokens: 8
+batch_size: 64
+seed: 0
+train_cap: 5000
+n_random_seeds: 5        # random semi-orthogonal control
+n_boot: 1000             # bootstrap resamples for CIs
+max_depth: 0.70          # layer grid covers the first 70% of depth
+gate_depth_range: [0.15, 0.50]

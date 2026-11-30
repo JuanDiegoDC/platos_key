@@ -18,8 +18,11 @@ def extract_keys(
 ) -> tuple[torch.Tensor, torch.Tensor]:
     """Return (keys [n, n_layers, d] in the model's dtype on CPU, positions [n] in the unpadded sequence).
 
-    One forward pass per batch (no generation). Forward hooks on every decoder block read the block output at
-    each prompt's last subject token. Hooks are removed in a finally block.
+    Keys are read with forward hooks on every decoder block during the *prefill pass of model.generate*
+    (max_new_tokens=1), i.e. the same numerical path used when patching. A plain forward pass is not
+    bit-identical to generate's prefill for some models in bfloat16 (Granite-3.1-2B: about half the elements
+    differ by a rounding step, enough to change greedy continuations), which broke the self-patch identity
+    check. Hooks capture only the first (full-sequence) call and are removed in a finally block.
     """
     if len(prompts) != len(spans):
         raise ValueError("prompts and spans must have the same length")
@@ -31,22 +34,34 @@ def extract_keys(
         batch_prompts = list(prompts[start : start + batch_size])
         batch_spans = list(spans[start : start + batch_size])
         enc = encode_batch(tokenizer, batch_prompts, batch_spans)
+        seq_len = enc.input_ids.shape[1]
         rows = torch.arange(len(batch_prompts), device=device)
         positions = enc.positions.to(device)
         captured: dict[int, torch.Tensor] = {}
 
         def make_hook(layer: int):
             def hook(module, args, output):
+                if layer in captured:  # decode step after the prefill: nothing to read
+                    return None
                 h = block_output_to_tensor(output)
-                if h.shape[1] != enc.input_ids.shape[1]:
-                    raise RuntimeError(f"layer {layer}: expected full-sequence output, got shape {tuple(h.shape)}")
+                if h.shape[1] != seq_len:
+                    raise RuntimeError(f"layer {layer}: expected prefill output of length {seq_len}, got {tuple(h.shape)}")
                 captured[layer] = h[rows, positions].detach().to("cpu")
+                return None
 
             return hook
 
         handles = [block.register_forward_hook(make_hook(i)) for i, block in enumerate(blocks)]
         try:
-            model(input_ids=enc.input_ids.to(device), attention_mask=enc.attention_mask.to(device), use_cache=False)
+            model.generate(
+                input_ids=enc.input_ids.to(device),
+                attention_mask=enc.attention_mask.to(device),
+                max_new_tokens=1,
+                do_sample=False,
+                num_beams=1,
+                pad_token_id=tokenizer.pad_token_id,
+                use_cache=True,
+            )
         finally:
             for h in handles:
                 h.remove()

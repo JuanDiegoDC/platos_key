@@ -40,8 +40,9 @@ def test_shape_and_dtype(tiny_model_and_tokenizer):
 
 @pytest.mark.hf
 def test_hook_matches_output_hidden_states_except_last_layer(tiny_model_and_tokenizer):
-    """Block ℓ output == hidden_states[ℓ+1] for ℓ < L-1. The last entry of hidden_states is post-final-norm,
-    which is exactly why we do not use output_hidden_states for keys."""
+    """Block ℓ output == hidden_states[ℓ+1] for ℓ < L-1 (float32 tiny model; keys come from generate's prefill,
+    hidden_states from a plain forward). The last entry of hidden_states is post-final-norm, which is exactly why
+    we do not use output_hidden_states for keys."""
     model, tok = tiny_model_and_tokenizer
     prompts, spans = _prompts_spans()
     keys, _ = extract_keys(model, tok, prompts, spans, batch_size=len(prompts))
@@ -54,7 +55,7 @@ def test_hook_matches_output_hidden_states_except_last_layer(tiny_model_and_toke
     rows = torch.arange(len(prompts))
     for layer in range(n_layers - 1):
         ref = hs[layer + 1][rows, enc.positions]
-        assert torch.allclose(keys[:, layer], ref, atol=1e-5), layer
+        assert torch.allclose(keys[:, layer], ref, atol=1e-4), layer
     last_ref = hs[n_layers][rows, enc.positions]
     assert not torch.allclose(keys[:, n_layers - 1], last_ref, atol=1e-3), "last hidden_state should be post-norm"
 

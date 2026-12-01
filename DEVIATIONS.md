@@ -32,3 +32,69 @@ primary result depends on that arbitrary completion.
 
 **Affects.** Nothing pre-registered. The primary result, layer selection and Gate 1 use the full rotation.
 The variant is labelled exploratory and reported next to the primary number for every pair.
+
+## 2026-12-01 — Relation filter: at least 20 *effective* answers (replaces "at least 20 distinct answers")
+
+**What.** A relation is primary only if it has at least 20 effective answers, 1 / Σ_o p_o², where p_o is the
+share of the relation's records whose answer is o. It is computed on the full relation before any recall
+filtering: for LRE on every sample in the relation file (duplicate subjects included), for CounterFact on every
+record of that relation. When answers are evenly spread this equals the distinct count, so the rule then
+agrees with the old one.
+
+Under this rule six LRE relations leave the primary set (effective answers in brackets):
+`person_native_language` (2.30; 63.9% of samples are "French"), `person_occupation` (4.89),
+`product_by_company` (8.16), `star_constellation` (15.10), `country_currency` (15.52) and
+`city_in_country` (16.20). Their facts stay in the facts file with `primary = False`, so they can be reported
+as exploratory. They never enter layer selection, Gate 1 or any pre-registered analysis. Relations already
+excluded under the distinct-answer rule are also below 20 effective answers, so they stay out.
+`PairData` (step 04 and later) now loads primary facts only, unless it is explicitly told otherwise.
+
+**Why.** The rule exists because a wrong guess hits the donor's answer too often. A distinct count misses skew:
+`person_native_language` has 30 distinct answers, but a guess drawn from its answer distribution matches the
+donor's answer 43% of the time (Σ p_o² = 0.43).
+
+**When.** Decided after the step-02 recall counts of 2026-12-01 (run `results/m1_recall/`, which is kept as
+the record of where we started) and before any key, map, transfer or similarity result existed.
+
+**Affects.** The fact set for every analysis (Milestone 1 onward). No threshold, metric or outcome measure
+changes.
+
+## 2026-12-01 — Data: add CounterFact (fallback named in CLAUDE.md)
+
+**What.** Every Milestone 1 pair had fewer than 1,500 shared facts (842 to 1,177; `results/m1_recall/pair_counts.md`),
+so CounterFact (Meng et al., 2022) facts are added, as CLAUDE.md prescribes.
+
+- Source: the original ROME release, https://rome.baulab.info/data/dsets/counterfact.json, downloaded 2026-12-01,
+  21,919 records, sha256 `d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f` (checked by step 01).
+- Each record's `requested_rewrite.prompt` is the template (with `{}` for the subject), and
+  `requested_rewrite.target_true.str` is the answer. Templates vary between records of the same relation. The
+  recipient pairing stays "same relation, same split, different answer", so donor and recipient prompts may
+  use different templates of the same relation.
+- Relation rules are the same as for LRE: at least 20 effective answers (computed on all CounterFact records of
+  the relation), answers stable over time, and no numeric answers (CounterFact has none).
+  - Kept (effective answers): P138 named after (112.0), P276 location (87.8), P131 located in the
+    administrative territorial entity (79.0), P19 place of birth (66.1), P36 capital (46.1), P740 location of
+    formation (44.4), P159 headquarters location (39.9), P17 country (28.4), P27 country of citizenship (28.1),
+    P20 place of death (24.1).
+  - Dropped as unstable over time, despite at least 20 effective answers: P127 owned by (27.0). Also dropped:
+    P190 twin city (52.2). Twinnings are created and suspended over time, and the relation is one-to-many:
+    115 of its 233 subjects carry several different true answers (e.g. Moscow: Amsterdam, Cairo, Beirut,
+    Berlin, …), so "the donor's answer" is not well defined.
+  - Dropped for fewer than 20 effective answers: every other CounterFact relation (P176 17.7 and below),
+    including employer P108, position held P39, record label P264 and member of P463, which would also fail
+    the stability rule.
+- Duplicates. A CounterFact fact is dropped if its (subject, answer) pair, casefolded and stripped, equals any
+  LRE fact in the facts file. This removes most of P159 and P17, because LRE's `company_hq` and
+  `landmark_in_country` were built from those CounterFact relations. Within a CounterFact relation, a
+  repeated subject keeps its first record by `case_id`, the same rule as for LRE samples.
+- The recall filter, matching rule, splits by subject across both sources (one global assignment, seed 0;
+  this re-draws the LRE splits) and the 5,000 training-fact cap are unchanged.
+- New outputs go to `results/m1_facts_v2/` and `results/m1_recall_v2/`. The LRE-only runs in
+  `results/m1_facts/` and `results/m1_recall/` are kept unchanged as the record.
+
+**Why.** CLAUDE.md names CounterFact as the fallback when a pair has fewer than about 1,500 shared facts.
+
+**When.** Decided after the step-02 LRE recall counts and before any key, map, transfer or similarity result.
+
+**Affects.** The fact set for every analysis. Each pair's test-set chance hit rate (Σ p_o² over its test
+answers) is reported next to the controls.

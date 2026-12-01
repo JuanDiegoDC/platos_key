@@ -1,0 +1,263 @@
+{
+  "n_facts": 9032,
+  "n_facts_exploratory": 2652,
+  "per_model": {
+    "granite-3.1-2b": {
+      "n_recalled": 1625,
+      "recall": 0.1799,
+      "per_source": {
+        "counterfact": {
+          "n": 5119,
+          "recalled": 603
+        },
+        "lre": {
+          "n": 3913,
+          "recalled": 1022
+        }
+      },
+      "per_relation": {
+        "cf_capital": 72,
+        "cf_country": 4,
+        "cf_country_of_citizenship": 314,
+        "cf_headquarters_location": 47,
+        "cf_located_in_admin_entity": 35,
+        "cf_location": 51,
+        "cf_location_of_formation": 4,
+        "cf_named_after": 3,
+        "cf_place_of_birth": 40,
+        "cf_place_of_death": 33,
+        "company_hq": 262,
+        "country_capital_city": 22,
+        "country_largest_city": 23,
+        "food_from_country": 9,
+        "landmark_in_country": 468,
+        "person_band_lead_singer": 13,
+        "person_father": 98,
+        "person_mother": 48,
+        "person_university": 7,
+        "pokemon_evolutions": 21,
+        "superhero_archnemesis": 22,
+        "superhero_person": 29
+      },
+      "per_split": {
+        "test": 336,
+        "train": 950,
+        "val": 339
+      },
+      "n_recalled_exploratory": 415
+    },
+    "llama-3.2-3b": {
+      "n_recalled": 2415,
+      "recall": 0.2674,
+      "per_source": {
+        "counterfact": {
+          "n": 5119,
+          "recalled": 1011
+        },
+        "lre": {
+          "n": 3913,
+          "recalled": 1404
+        }
+      },
+      "per_relation": {
+        "cf_capital": 46,
+        "cf_country": 5,
+        "cf_country_of_citizenship": 609,
+        "cf_headquarters_location": 42,
+        "cf_located_in_admin_entity": 44,
+        "cf_location": 100,
+        "cf_location_of_formation": 16,
+        "cf_named_after": 7,
+        "cf_place_of_birth": 93,
+        "cf_place_of_death": 49,
+        "company_hq": 394,
+        "country_capital_city": 22,
+        "country_largest_city": 23,
+        "food_from_country": 17,
+        "landmark_in_country": 633,
+        "person_band_lead_singer": 5,
+        "person_father": 182,
+        "person_mother": 79,
+        "person_university": 10,
+        "pokemon_evolutions": 25,
+        "superhero_person": 14
+      },
+      "per_split": {
+        "test": 514,
+        "train": 1393,
+        "val": 508
+      },
+      "n_recalled_exploratory": 617
+    },
+    "qwen2.5-1.5b": {
+      "n_recalled": 1210,
+      "recall": 0.134,
+      "per_source": {
+        "counterfact": {
+          "n": 5119,
+          "recalled": 512
+        },
+        "lre": {
+          "n": 3913,
+          "recalled": 698
+        }
+      },
+      "per_relation": {
+        "cf_capital": 49,
+        "cf_country": 3,
+        "cf_country_of_citizenship": 313,
+        "cf_headquarters_location": 36,
+        "cf_located_in_admin_entity": 15,
+        "cf_location": 40,
+        "cf_named_after": 5,
+        "cf_place_of_birth": 18,
+        "cf_place_of_death": 33,
+        "company_hq": 209,
+        "country_capital_city": 16,
+        "country_largest_city": 17,
+        "food_from_country": 3,
+        "landmark_in_country": 417,
+        "person_band_lead_singer": 2,
+        "person_father": 14,
+        "person_mother": 6,
+        "person_university": 4,
+        "pokemon_evolutions": 4,
+        "superhero_archnemesis": 1,
+        "superhero_person": 5
+      },
+      "per_split": {
+        "test": 239,
+        "train": 709,
+        "val": 262
+      },
+      "n_recalled_exploratory": 452
+    }
+  },
+  "pairs": {
+    "granite-3.1-2b|llama-3.2-3b": {
+      "n_shared": 1280,
+      "per_split": {
+        "train": 747,
+        "val": 264,
+        "test": 269
+      },
+      "per_source": {
+        "counterfact": 469,
+        "lre": 811
+      },
+      "per_relation": {
+        "cf_capital": 37,
+        "cf_country": 4,
+        "cf_country_of_citizenship": 284,
+        "cf_headquarters_location": 33,
+        "cf_located_in_admin_entity": 15,
+        "cf_location": 36,
+        "cf_location_of_formation": 3,
+        "cf_named_after": 2,
+        "cf_place_of_birth": 29,
+        "cf_place_of_death": 26,
+        "company_hq": 227,
+        "country_capital_city": 22,
+        "country_largest_city": 22,
+        "food_from_country": 9,
+        "landmark_in_country": 428,
+        "person_band_lead_singer": 4,
+        "person_father": 56,
+        "person_mother": 12,
+        "person_university": 7,
+        "pokemon_evolutions": 15,
+        "superhero_person": 9
+      },
+      "test_chance_hit_rate": 0.017841102251212645,
+      "test_chance_hit_rate_within_relation": 0.09750018232973229,
+      "n_shared_exploratory": 364,
+      "flags": [
+        "shared<1500"
+      ]
+    },
+    "granite-3.1-2b|qwen2.5-1.5b": {
+      "n_shared": 904,
+      "per_split": {
+        "train": 525,
+        "val": 197,
+        "test": 182
+      },
+      "per_source": {
+        "counterfact": 346,
+        "lre": 558
+      },
+      "per_relation": {
+        "cf_capital": 44,
+        "cf_country": 3,
+        "cf_country_of_citizenship": 205,
+        "cf_headquarters_location": 29,
+        "cf_located_in_admin_entity": 7,
+        "cf_location": 28,
+        "cf_named_after": 2,
+        "cf_place_of_birth": 10,
+        "cf_place_of_death": 18,
+        "company_hq": 160,
+        "country_capital_city": 16,
+        "country_largest_city": 17,
+        "food_from_country": 1,
+        "landmark_in_country": 343,
+        "person_band_lead_singer": 1,
+        "person_father": 8,
+        "person_mother": 3,
+        "person_university": 2,
+        "pokemon_evolutions": 2,
+        "superhero_archnemesis": 1,
+        "superhero_person": 4
+      },
+      "test_chance_hit_rate": 0.023245984784446262,
+      "test_chance_hit_rate_within_relation": 0.11499942843226427,
+      "n_shared_exploratory": 281,
+      "flags": [
+        "shared<1500",
+        "test<200"
+      ]
+    },
+    "llama-3.2-3b|qwen2.5-1.5b": {
+      "n_shared": 1038,
+      "per_split": {
+        "train": 607,
+        "val": 221,
+        "test": 210
+      },
+      "per_source": {
+        "counterfact": 405,
+        "lre": 633
+      },
+      "per_relation": {
+        "cf_capital": 28,
+        "cf_country": 3,
+        "cf_country_of_citizenship": 272,
+        "cf_headquarters_location": 28,
+        "cf_located_in_admin_entity": 8,
+        "cf_location": 29,
+        "cf_named_after": 2,
+        "cf_place_of_birth": 13,
+        "cf_place_of_death": 22,
+        "company_hq": 193,
+        "country_capital_city": 16,
+        "country_largest_city": 17,
+        "food_from_country": 3,
+        "landmark_in_country": 384,
+        "person_band_lead_singer": 1,
+        "person_father": 10,
+        "person_mother": 2,
+        "person_university": 3,
+        "pokemon_evolutions": 3,
+        "superhero_person": 1
+      },
+      "test_chance_hit_rate": 0.02376417233560084,
+      "test_chance_hit_rate_within_relation": 0.1070267776965602,
+      "n_shared_exploratory": 403,
+      "flags": [
+        "shared<1500"
+      ]
+    }
+  },
+  "min_shared": 1500,
+  "min_test": 200
+}

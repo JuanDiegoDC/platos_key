@@ -1,0 +1,51 @@
+Loading weights:   0%|          | 0/362 [00:00<?, ?it/s]Loading weights: 100%|██████████| 362/362 [00:00<00:00, 10903.45it/s]
+loaded ibm-granite/granite-3.1-2b-base on cuda (torch.bfloat16) in 3s; 11684 prompts
+  32/11684  1s
+  672/11684  4s
+  1312/11684  8s
+  1952/11684  11s
+  2592/11684  15s
+  3232/11684  19s
+  3872/11684  22s
+  4512/11684  26s
+  5152/11684  29s
+  5792/11684  33s
+  6432/11684  36s
+  7072/11684  40s
+  7712/11684  44s
+  8352/11684  47s
+  8992/11684  51s
+  9632/11684  54s
+  10272/11684  58s
+  10912/11684  61s
+  11552/11684  65s
+recalled 2040/11684 (17.5%) -> results/m1_recall_v2/granite-3.1-2b
+  cf_capital                      72/  131  55.0%
+  cf_country                       4/   39  10.3%
+  cf_country_of_citizenship      314/  958  32.8%
+  cf_headquarters_location        47/   81  58.0%
+  cf_located_in_admin_entity      35/  712  4.9%
+  cf_location                     51/  575  8.9%
+  cf_location_of_formation         4/  756  0.5%
+  cf_named_after                   3/  272  1.1%
+  cf_place_of_birth               40/  779  5.1%
+  cf_place_of_death               33/  816  4.0%
+  city_in_country                  1/   27  3.7%
+  company_hq                     262/  673  38.9%
+  country_capital_city            22/   24  91.7%
+  country_currency                 5/   30  16.7%
+  country_largest_city            23/   24  95.8%
+  food_from_country                9/   30  30.0%
+  landmark_in_country            468/  835  56.0%
+  person_band_lead_singer         13/   21  61.9%
+  person_father                   98/  991  9.9%
+  person_mother                   48/  994  4.8%
+  person_native_language           0/  918  0.0%
+  person_occupation               32/  821  3.9%
+  person_university                7/   91  7.7%
+  pokemon_evolutions              21/   44  47.7%
+  product_by_company             261/  494  52.8%
+  star_constellation             116/  362  32.0%
+  superhero_archnemesis           22/   96  22.9%
+  superhero_person                29/   90  32.2%
+  pair granite-3.1-2b|qwen2.5-1.5b              shared   904  test  182  FLAG: shared<1500 test<200

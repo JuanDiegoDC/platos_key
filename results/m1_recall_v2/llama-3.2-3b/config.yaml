@@ -1,0 +1,10 @@
+models_yaml: configs/models.yaml
+facts_run: results/m1_facts_v2
+max_new_tokens: 8
+batch_size: 32
+seed: 0
+out_root: results/m1_recall_v2
+model: llama-3.2-3b
+hf_id: meta-llama/Llama-3.2-3B
+limit: null
+device: cuda

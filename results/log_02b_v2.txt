@@ -1,0 +1,3 @@
+  pair granite-3.1-2b|llama-3.2-3b              shared  1280  test  269  FLAG: shared<1500
+  pair granite-3.1-2b|qwen2.5-1.5b              shared   904  test  182  FLAG: shared<1500 test<200
+  pair llama-3.2-3b|qwen2.5-1.5b                shared  1038  test  210  FLAG: shared<1500

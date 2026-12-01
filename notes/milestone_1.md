@@ -94,4 +94,5 @@ few validation/test facts individually; they only matter pooled across relations
 
 ## Run IDs
 
-- Step 1: `results/m1_facts` (seed 0, LRE commit 1b9ec3c). facts.parquet sha256 = `ff40bd5cee4da033c9e6aceac697aeca4928e8bba7375f473970ad77328ec308`.
+- Step 1 (LRE only, superseded, kept as the record): `results/m1_facts` (seed 0, LRE commit 1b9ec3c). facts.parquet sha256 = `ff40bd5cee4da033c9e6aceac697aeca4928e8bba7375f473970ad77328ec308`.
+- Step 1 (LRE + CounterFact, effective-answers filter; DEVIATIONS.md 2026-12-01): `results/m1_facts_v2` (seed 0, LRE commit 1b9ec3c, CounterFact sha256 `d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f`). facts.parquet sha256 = `5e1c225fa3e5035e533d32587add553722593e6a28de0d7d97c8c176243a0087`. 11,684 facts (9,032 primary, 2,652 exploratory), 10,566 subjects; splits train 7,014 / val 2,331 / test 2,339 (all facts).

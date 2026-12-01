@@ -1,0 +1,53 @@
+Loading weights:   0%|          | 0/254 [00:00<?, ?it/s]Loading weights: 100%|██████████| 254/254 [00:00<00:00, 11536.91it/s]
+loaded meta-llama/Llama-3.2-3B on cuda (torch.bfloat16) in 4s; 11684 prompts
+  32/11684  1s
+  672/11684  3s
+  1312/11684  6s
+  1952/11684  9s
+  2592/11684  12s
+  3232/11684  14s
+  3872/11684  17s
+  4512/11684  20s
+  5152/11684  23s
+  5792/11684  25s
+  6432/11684  28s
+  7072/11684  31s
+  7712/11684  33s
+  8352/11684  36s
+  8992/11684  39s
+  9632/11684  42s
+  10272/11684  44s
+  10912/11684  47s
+  11552/11684  50s
+recalled 3032/11684 (25.9%) -> results/m1_recall_v2/llama-3.2-3b
+  cf_capital                      46/  131  35.1%
+  cf_country                       5/   39  12.8%
+  cf_country_of_citizenship      609/  958  63.6%
+  cf_headquarters_location        42/   81  51.8%
+  cf_located_in_admin_entity      44/  712  6.2%
+  cf_location                    100/  575  17.4%
+  cf_location_of_formation        16/  756  2.1%
+  cf_named_after                   7/  272  2.6%
+  cf_place_of_birth               93/  779  11.9%
+  cf_place_of_death               49/  816  6.0%
+  city_in_country                  6/   27  22.2%
+  company_hq                     394/  673  58.5%
+  country_capital_city            22/   24  91.7%
+  country_currency                 3/   30  10.0%
+  country_largest_city            23/   24  95.8%
+  food_from_country               17/   30  56.7%
+  landmark_in_country            633/  835  75.8%
+  person_band_lead_singer          5/   21  23.8%
+  person_father                  182/  991  18.4%
+  person_mother                   79/  994  8.0%
+  person_native_language           0/  918  0.0%
+  person_occupation               42/  821  5.1%
+  person_university               10/   91  11.0%
+  pokemon_evolutions              25/   44  56.8%
+  product_by_company             297/  494  60.1%
+  star_constellation             269/  362  74.3%
+  superhero_archnemesis            0/   96  0.0%
+  superhero_person                14/   90  15.6%
+  pair granite-3.1-2b|llama-3.2-3b              shared  1280  test  269  FLAG: shared<1500
+  pair granite-3.1-2b|qwen2.5-1.5b              shared   904  test  182  FLAG: shared<1500 test<200
+  pair llama-3.2-3b|qwen2.5-1.5b                shared  1038  test  210  FLAG: shared<1500

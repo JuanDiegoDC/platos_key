@@ -51,10 +51,14 @@ python -c "from huggingface_hub import whoami; print(whoami()['name'])"     # to
 
 # 1. data and facts must reproduce the committed run (seed 0 over sorted subjects is deterministic)
 scripts/00_download_data.sh                                    # prints the LRE commit; must be 1b9ec3cf...
-sha256sum results/m1_facts/facts.parquet > /tmp/facts_before.sha
+#    (since 2026-12-01 also fetches CounterFact and checks its sha256 d0170561...; DEVIATIONS.md 2026-12-01)
+sha256sum results/m1_facts_v2/facts.parquet > /tmp/facts_before.sha
 python scripts/01_build_facts.py --force
 sha256sum -c /tmp/facts_before.sha                             # must print OK; if not, STOP and report
-git diff --stat results/m1_facts/                              # only meta.json may change (timestamp, host)
+git diff --stat results/m1_facts_v2/                           # only meta.json may change (timestamp, host)
+# expected: results/m1_facts_v2/facts.parquet sha256 = 5e1c225fa3e5035e533d32587add553722593e6a28de0d7d97c8c176243a0087
+#           (11,684 facts: 9,032 primary, 2,652 exploratory; LRE + CounterFact). The LRE-only run
+#           results/m1_facts (sha256 ff40bd5c...) is kept as the record and no longer used downstream.
 
 # 2. unit tests, then real-model identity-patch checks on the GPU
 pytest -q -m "not realmodel and not gpu"                       # expect all pass; Llama and Gemma tokenizer cases included
@@ -85,16 +89,16 @@ for m in qwen2.5-1.5b granite-3.1-2b llama-3.2-3b; do
 done
 ```
 
-- Work: 6,565 prompts × 8 greedy tokens, batch 32 → 206 batches per model.
+- Work: 11,684 prompts × 8 greedy tokens, batch 32 → 366 batches per model (LRE-only run: 6,565 prompts).
 - Estimated time: 1–3 minutes per model on an A100 (estimate; record the measured `generation_seconds`).
-- Output: `results/m1_recall/<model>/recall.parquet`, `summary.json`, and `meta.json` with the runtime block
+- Output: `results/m1_recall_v2/<model>/recall.parquet` (the LRE-only run stays in `results/m1_recall/`), `summary.json`, and `meta.json` with the runtime block
   (batch size, dtype, attention implementation, padding side, device, GPU model).
 - Spot-check 20 random rows of each `recall.parquet` by eye (continuation vs object) before moving on.
 
 ### Step 02b: pair counts
 
 ```bash
-python scripts/02b_pair_counts.py && cat results/m1_recall/pair_counts.md
+python scripts/02b_pair_counts.py && cat results/m1_recall_v2/pair_counts.md
 ```
 
 Read the flags. Any pair with fewer than 1,500 shared facts or fewer than 200 test facts triggers the

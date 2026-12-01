@@ -1,0 +1,339 @@
+{
+  "n_facts": 11684,
+  "n_facts_primary": 9032,
+  "n_facts_exploratory": 2652,
+  "per_source": {
+    "counterfact": 5119,
+    "lre": 6565
+  },
+  "n_subjects": 10566,
+  "n_relations": 28,
+  "split_counts": {
+    "train": 7014,
+    "val": 2331,
+    "test": 2339
+  },
+  "n_duplicate_subjects_dropped": 87,
+  "n_counterfact_duplicates_of_lre_dropped": 1538,
+  "counterfact_effective_answers_all_relations": {
+    "P138": 112.0,
+    "P276": 87.78,
+    "P131": 79.04,
+    "P19": 66.08,
+    "P190": 52.16,
+    "P36": 46.11,
+    "P740": 44.4,
+    "P159": 39.88,
+    "P17": 28.38,
+    "P27": 28.08,
+    "P127": 26.97,
+    "P20": 24.05,
+    "P176": 17.71,
+    "P101": 17.08,
+    "P495": 16.48,
+    "P937": 14.31,
+    "P407": 10.45,
+    "P37": 9.69,
+    "P264": 8.0,
+    "P364": 7.26,
+    "P1412": 7.09,
+    "P178": 6.33,
+    "P106": 4.89,
+    "P641": 4.89,
+    "P449": 4.31,
+    "P413": 4.1,
+    "P1303": 3.26,
+    "P39": 3.06,
+    "P108": 2.69,
+    "P140": 2.52,
+    "P136": 2.52,
+    "P463": 2.31,
+    "P103": 2.3,
+    "P30": 1.77
+  },
+  "per_relation": {
+    "company_hq": {
+      "source": "lre",
+      "relation_id": null,
+      "primary": true,
+      "n_effective_answers": 35.02,
+      "n_facts": 673,
+      "train": 407,
+      "val": 126,
+      "test": 140
+    },
+    "landmark_in_country": {
+      "source": "lre",
+      "relation_id": null,
+      "primary": true,
+      "n_effective_answers": 27.35,
+      "n_facts": 835,
+      "train": 498,
+      "val": 170,
+      "test": 167
+    },
+    "person_university": {
+      "source": "lre",
+      "relation_id": null,
+      "primary": true,
+      "n_effective_answers": 52.75,
+      "n_facts": 91,
+      "train": 51,
+      "val": 22,
+      "test": 18
+    },
+    "superhero_archnemesis": {
+      "source": "lre",
+      "relation_id": null,
+      "primary": true,
+      "n_effective_answers": 80.84,
+      "n_facts": 96,
+      "train": 58,
+      "val": 19,
+      "test": 19
+    },
+    "superhero_person": {
+      "source": "lre",
+      "relation_id": null,
+      "primary": true,
+      "n_effective_answers": 100.0,
+      "n_facts": 90,
+      "train": 54,
+      "val": 16,
+      "test": 20
+    },
+    "pokemon_evolutions": {
+      "source": "lre",
+      "relation_id": null,
+      "primary": true,
+      "n_effective_answers": 44.0,
+      "n_facts": 44,
+      "train": 26,
+      "val": 8,
+      "test": 10
+    },
+    "country_capital_city": {
+      "source": "lre",
+      "relation_id": null,
+      "primary": true,
+      "n_effective_answers": 24.0,
+      "n_facts": 24,
+      "train": 15,
+      "val": 3,
+      "test": 6
+    },
+    "country_largest_city": {
+      "source": "lre",
+      "relation_id": null,
+      "primary": true,
+      "n_effective_answers": 24.0,
+      "n_facts": 24,
+      "train": 16,
+      "val": 4,
+      "test": 4
+    },
+    "food_from_country": {
+      "source": "lre",
+      "relation_id": null,
+      "primary": true,
+      "n_effective_answers": 23.68,
+      "n_facts": 30,
+      "train": 15,
+      "val": 6,
+      "test": 9
+    },
+    "person_band_lead_singer": {
+      "source": "lre",
+      "relation_id": null,
+      "primary": true,
+      "n_effective_answers": 21.0,
+      "n_facts": 21,
+      "train": 13,
+      "val": 3,
+      "test": 5
+    },
+    "person_father": {
+      "source": "lre",
+      "relation_id": null,
+      "primary": true,
+      "n_effective_answers": 938.0,
+      "n_facts": 991,
+      "train": 608,
+      "val": 196,
+      "test": 187
+    },
+    "person_mother": {
+      "source": "lre",
+      "relation_id": null,
+      "primary": true,
+      "n_effective_answers": 919.96,
+      "n_facts": 994,
+      "train": 604,
+      "val": 195,
+      "test": 195
+    },
+    "person_native_language": {
+      "source": "lre",
+      "relation_id": null,
+      "primary": false,
+      "n_effective_answers": 2.3,
+      "n_facts": 918,
+      "train": 556,
+      "val": 179,
+      "test": 183
+    },
+    "person_occupation": {
+      "source": "lre",
+      "relation_id": null,
+      "primary": false,
+      "n_effective_answers": 4.89,
+      "n_facts": 821,
+      "train": 475,
+      "val": 175,
+      "test": 171
+    },
+    "product_by_company": {
+      "source": "lre",
+      "relation_id": null,
+      "primary": false,
+      "n_effective_answers": 8.16,
+      "n_facts": 494,
+      "train": 303,
+      "val": 99,
+      "test": 92
+    },
+    "star_constellation": {
+      "source": "lre",
+      "relation_id": null,
+      "primary": false,
+      "n_effective_answers": 15.1,
+      "n_facts": 362,
+      "train": 220,
+      "val": 73,
+      "test": 69
+    },
+    "country_currency": {
+      "source": "lre",
+      "relation_id": null,
+      "primary": false,
+      "n_effective_answers": 15.52,
+      "n_facts": 30,
+      "train": 18,
+      "val": 5,
+      "test": 7
+    },
+    "city_in_country": {
+      "source": "lre",
+      "relation_id": null,
+      "primary": false,
+      "n_effective_answers": 16.2,
+      "n_facts": 27,
+      "train": 19,
+      "val": 3,
+      "test": 5
+    },
+    "cf_named_after": {
+      "source": "counterfact",
+      "relation_id": "P138",
+      "primary": true,
+      "n_effective_answers": 112.0,
+      "n_facts": 272,
+      "train": 159,
+      "val": 64,
+      "test": 49
+    },
+    "cf_location": {
+      "source": "counterfact",
+      "relation_id": "P276",
+      "primary": true,
+      "n_effective_answers": 87.78,
+      "n_facts": 575,
+      "train": 320,
+      "val": 125,
+      "test": 130
+    },
+    "cf_located_in_admin_entity": {
+      "source": "counterfact",
+      "relation_id": "P131",
+      "primary": true,
+      "n_effective_answers": 79.04,
+      "n_facts": 712,
+      "train": 434,
+      "val": 149,
+      "test": 129
+    },
+    "cf_place_of_birth": {
+      "source": "counterfact",
+      "relation_id": "P19",
+      "primary": true,
+      "n_effective_answers": 66.08,
+      "n_facts": 779,
+      "train": 467,
+      "val": 143,
+      "test": 169
+    },
+    "cf_capital": {
+      "source": "counterfact",
+      "relation_id": "P36",
+      "primary": true,
+      "n_effective_answers": 46.11,
+      "n_facts": 131,
+      "train": 79,
+      "val": 29,
+      "test": 23
+    },
+    "cf_location_of_formation": {
+      "source": "counterfact",
+      "relation_id": "P740",
+      "primary": true,
+      "n_effective_answers": 44.4,
+      "n_facts": 756,
+      "train": 461,
+      "val": 164,
+      "test": 131
+    },
+    "cf_headquarters_location": {
+      "source": "counterfact",
+      "relation_id": "P159",
+      "primary": true,
+      "n_effective_answers": 39.88,
+      "n_facts": 81,
+      "train": 50,
+      "val": 14,
+      "test": 17
+    },
+    "cf_country": {
+      "source": "counterfact",
+      "relation_id": "P17",
+      "primary": true,
+      "n_effective_answers": 28.38,
+      "n_facts": 39,
+      "train": 23,
+      "val": 6,
+      "test": 10
+    },
+    "cf_country_of_citizenship": {
+      "source": "counterfact",
+      "relation_id": "P27",
+      "primary": true,
+      "n_effective_answers": 28.08,
+      "n_facts": 958,
+      "train": 573,
+      "val": 191,
+      "test": 194
+    },
+    "cf_place_of_death": {
+      "source": "counterfact",
+      "relation_id": "P20",
+      "primary": true,
+      "n_effective_answers": 24.05,
+      "n_facts": 816,
+      "train": 492,
+      "val": 144,
+      "test": 180
+    }
+  },
+  "data_commit": "1b9ec3cf2b8368e42bde7e80fcef384312a6ec07",
+  "counterfact_url": "https://rome.baulab.info/data/dsets/counterfact.json",
+  "counterfact_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f"
+}

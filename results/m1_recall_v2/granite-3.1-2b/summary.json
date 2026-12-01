@@ -1,0 +1,152 @@
+{
+  "model": "granite-3.1-2b",
+  "hf_id": "ibm-granite/granite-3.1-2b-base",
+  "n_facts": 11684,
+  "n_recalled": 2040,
+  "recall": 0.1746,
+  "per_relation": {
+    "cf_capital": {
+      "n": 131,
+      "n_recalled": 72,
+      "recall": 0.5496
+    },
+    "cf_country": {
+      "n": 39,
+      "n_recalled": 4,
+      "recall": 0.1026
+    },
+    "cf_country_of_citizenship": {
+      "n": 958,
+      "n_recalled": 314,
+      "recall": 0.3278
+    },
+    "cf_headquarters_location": {
+      "n": 81,
+      "n_recalled": 47,
+      "recall": 0.5802
+    },
+    "cf_located_in_admin_entity": {
+      "n": 712,
+      "n_recalled": 35,
+      "recall": 0.0492
+    },
+    "cf_location": {
+      "n": 575,
+      "n_recalled": 51,
+      "recall": 0.0887
+    },
+    "cf_location_of_formation": {
+      "n": 756,
+      "n_recalled": 4,
+      "recall": 0.0053
+    },
+    "cf_named_after": {
+      "n": 272,
+      "n_recalled": 3,
+      "recall": 0.011
+    },
+    "cf_place_of_birth": {
+      "n": 779,
+      "n_recalled": 40,
+      "recall": 0.0513
+    },
+    "cf_place_of_death": {
+      "n": 816,
+      "n_recalled": 33,
+      "recall": 0.0404
+    },
+    "city_in_country": {
+      "n": 27,
+      "n_recalled": 1,
+      "recall": 0.037
+    },
+    "company_hq": {
+      "n": 673,
+      "n_recalled": 262,
+      "recall": 0.3893
+    },
+    "country_capital_city": {
+      "n": 24,
+      "n_recalled": 22,
+      "recall": 0.9167
+    },
+    "country_currency": {
+      "n": 30,
+      "n_recalled": 5,
+      "recall": 0.1667
+    },
+    "country_largest_city": {
+      "n": 24,
+      "n_recalled": 23,
+      "recall": 0.9583
+    },
+    "food_from_country": {
+      "n": 30,
+      "n_recalled": 9,
+      "recall": 0.3
+    },
+    "landmark_in_country": {
+      "n": 835,
+      "n_recalled": 468,
+      "recall": 0.5605
+    },
+    "person_band_lead_singer": {
+      "n": 21,
+      "n_recalled": 13,
+      "recall": 0.619
+    },
+    "person_father": {
+      "n": 991,
+      "n_recalled": 98,
+      "recall": 0.0989
+    },
+    "person_mother": {
+      "n": 994,
+      "n_recalled": 48,
+      "recall": 0.0483
+    },
+    "person_native_language": {
+      "n": 918,
+      "n_recalled": 0,
+      "recall": 0.0
+    },
+    "person_occupation": {
+      "n": 821,
+      "n_recalled": 32,
+      "recall": 0.039
+    },
+    "person_university": {
+      "n": 91,
+      "n_recalled": 7,
+      "recall": 0.0769
+    },
+    "pokemon_evolutions": {
+      "n": 44,
+      "n_recalled": 21,
+      "recall": 0.4773
+    },
+    "product_by_company": {
+      "n": 494,
+      "n_recalled": 261,
+      "recall": 0.5283
+    },
+    "star_constellation": {
+      "n": 362,
+      "n_recalled": 116,
+      "recall": 0.3204
+    },
+    "superhero_archnemesis": {
+      "n": 96,
+      "n_recalled": 22,
+      "recall": 0.2292
+    },
+    "superhero_person": {
+      "n": 90,
+      "n_recalled": 29,
+      "recall": 0.3222
+    }
+  },
+  "device": "cuda",
+  "dtype": "torch.bfloat16",
+  "generation_seconds": 66.0
+}

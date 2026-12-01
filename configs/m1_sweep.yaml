@@ -1,5 +1,5 @@
 # scripts/04_sweep.py (one run per directed pair; pass --donor <short> --recipient <short>)
-facts_run: results/m1_facts
+facts_run: results/m1_facts_v2
 cache_root: cache/keys
 out_root: results/m1_sweep
 max_new_tokens: 8

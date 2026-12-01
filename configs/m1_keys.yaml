@@ -1,7 +1,7 @@
 # scripts/03_extract_keys.py (one run per model; pass --model <short>)
 models_yaml: configs/models.yaml
-facts_run: results/m1_facts
-recall_root: results/m1_recall     # extract keys only for facts this model recalls
+facts_run: results/m1_facts_v2
+recall_root: results/m1_recall_v2     # extract keys only for facts this model recalls
 batch_size: 16
 seed: 0
 cache_root: cache/keys

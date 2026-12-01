@@ -89,6 +89,8 @@ def test_pair_count_report_flags_small_pairs():
             "subject": [f"s{i}" for i in range(n)],
             "object": ["o"] * n,
             "split": rng.choice(["train", "val", "test"], size=n, p=[0.6, 0.2, 0.2]),
+            "source": "lre",
+            "primary": True,
         }
     )
     ids = facts["fact_id"].tolist()
@@ -109,3 +111,62 @@ def test_pair_count_report_flags_small_pairs():
     assert ac["n_shared"] == 400
     assert "shared<1500" in ac["flags"] and "test<200" in ac["flags"]
     assert "A|B" in rep["pairs"] and "B|A" not in rep["pairs"]  # unordered: counts are symmetric
+
+
+def _mixed_facts() -> pd.DataFrame:
+    """Two primary relations (one per source) and one exploratory relation, all in the test split."""
+    rows = []
+    for i, o in enumerate(["X", "X", "Y", "Z"]):
+        rows.append({"fact_id": f"p1::a{i}", "relation": "p1", "subject": f"a{i}", "object": o, "split": "test",
+                     "source": "lre", "primary": True})
+    for i, o in enumerate(["U", "V"]):
+        rows.append({"fact_id": f"cf_p2::b{i}", "relation": "cf_p2", "subject": f"b{i}", "object": o, "split": "test",
+                     "source": "counterfact", "primary": True})
+    for i in range(3):
+        rows.append({"fact_id": f"x::c{i}", "relation": "x", "subject": f"c{i}", "object": "W", "split": "test",
+                     "source": "lre", "primary": False})
+    return pd.DataFrame(rows)
+
+
+def test_pair_count_report_counts_primary_only_and_reports_sources_and_chance():
+    facts = _mixed_facts()
+    everything = set(facts["fact_id"])
+    rep = pair_count_report({"A": _recall("A", everything, facts), "B": _recall("B", everything, facts)}, facts,
+                            min_shared=1, min_test=1)
+    assert rep["n_facts"] == 6 and rep["n_facts_exploratory"] == 3
+    pm = rep["per_model"]["A"]
+    assert pm["n_recalled"] == 6
+    assert pm["per_source"] == {"counterfact": {"n": 2, "recalled": 2}, "lre": {"n": 4, "recalled": 4}}
+    assert pm["n_recalled_exploratory"] == 3
+    ab = rep["pairs"]["A|B"]
+    assert ab["n_shared"] == 6 and ab["n_shared_exploratory"] == 3
+    assert ab["per_source"] == {"counterfact": 2, "lre": 4}
+    # pooled over the test answers X, X, Y, Z, U, V: (2/6)^2 + 4 * (1/6)^2
+    assert ab["test_chance_hit_rate"] == pytest.approx(4 / 36 + 4 / 36)
+    # within relation, weighted by facts: p1 has X,X,Y,Z -> 0.25+0.0625*2 = 0.375; cf_p2 has U,V -> 0.5
+    assert ab["test_chance_hit_rate_within_relation"] == pytest.approx((4 * 0.375 + 2 * 0.5) / 6)
+
+
+def test_pair_count_report_requires_primary_and_source_columns():
+    facts = _mixed_facts().drop(columns=["primary"])
+    with pytest.raises(KeyError):
+        pair_count_report({"A": _recall("A", set(), facts)}, facts)
+
+
+def test_pair_data_loads_primary_facts_only(tmp_path):
+    from pkt.evaluate import PairData
+
+    facts = _mixed_facts()
+    facts_path = tmp_path / "facts.parquet"
+    facts.to_parquet(facts_path, index=False)
+    for model, d in (("mA", 4), ("mB", 6)):
+        for rel, sub in facts.groupby("relation"):
+            out = tmp_path / "cache" / model
+            out.mkdir(parents=True, exist_ok=True)
+            np.save(out / f"{rel}.npy", np.zeros((len(sub), 3, d), dtype=np.float16))
+            sub[["fact_id"]].assign(row=range(len(sub))).to_parquet(out / f"{rel}.index.parquet", index=False)
+    pair = PairData(str(tmp_path / "cache"), "mA", "mB", str(facts_path))
+    assert set(pair.table["relation"]) == {"p1", "cf_p2"}
+    assert len(pair.table) == 6
+    pair_all = PairData(str(tmp_path / "cache"), "mA", "mB", str(facts_path), primary_only=False)
+    assert len(pair_all.table) == 9

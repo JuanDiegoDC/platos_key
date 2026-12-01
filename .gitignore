@@ -15,6 +15,7 @@ results/**/*.safetensors
 
 # third-party data (re-fetched by scripts/00_download_data.sh at a pinned commit)
 data/relations_repo/
+data/counterfact/
 
 # paper build
 paper/*.aux paper/*.log paper/*.out paper/*.bbl paper/*.blg paper/*.synctex.gz

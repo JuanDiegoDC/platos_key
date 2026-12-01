@@ -1,6 +1,7 @@
-# scripts/01_build_facts.py
+# scripts/01_build_facts.py: LRE (primary + exploratory) and CounterFact facts, one global subject split.
+# The LRE-only run of 2026-11-29 stays in results/m1_facts/ as the record (DEVIATIONS.md 2026-12-01).
 relations_yaml: configs/relations.yaml
 relations_dir: data/relations_repo/data/factual
 template_index: 0
 seed: 0
-out: results/m1_facts
+out: results/m1_facts_v2

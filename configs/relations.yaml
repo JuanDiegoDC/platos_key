@@ -1,28 +1,37 @@
-# LRE factual relations (Hernandez et al., ICLR 2024), github.com/evandez/relations, data/factual/.
+# Relations used for facts. Rules (CLAUDE.md, amended by DEVIATIONS.md 2026-12-01): at least 20 *effective*
+# answers (1 / sum_o p_o^2 over all records of the relation, before recall filtering), answers stable over
+# time, no numeric answers. scripts/01_build_facts.py re-computes effective answers and refuses to run if a
+# relation below is in the wrong class.
+min_effective_answers: 20
+
+# ---- LRE factual relations (Hernandez et al., ICLR 2024), github.com/evandez/relations, data/factual/ ----
 # Pinned commit of the data repository, recorded again in every facts run:
 source_commit: 1b9ec3cf2b8368e42bde7e80fcef384312a6ec07
 # Index into prompt_templates (0 = first template; it ends right before the answer).
 template_index: 0
-# Primary relations: at least 20 distinct answers, answers stable over time.
+# Primary: at least 20 effective answers, answers stable over time.
 primary:
   - company_hq
   - landmark_in_country
-  - person_native_language
-  - person_occupation
-  - product_by_company
-  - star_constellation
   - person_university
   - superhero_archnemesis
   - superhero_person
   - pokemon_evolutions
   - country_capital_city
   - country_largest_city
-  - country_currency
   - food_from_country
-  - city_in_country
   - person_band_lead_singer
   - person_father
   - person_mother
+# Exploratory: at least 20 distinct but fewer than 20 effective answers (DEVIATIONS.md 2026-12-01). Facts are
+# built with primary = False and are reported separately; they never enter a pre-registered analysis.
+exploratory:
+  person_native_language: 2.30 effective answers (63.9% "French")
+  person_occupation: 4.89 effective answers
+  product_by_company: 8.16 effective answers
+  star_constellation: 15.10 effective answers
+  country_currency: 15.52 effective answers
+  city_in_country: 16.20 effective answers
 excluded:
   company_ceo: answers change over time
   presidents_birth_year: numeric answers
@@ -32,3 +41,27 @@ excluded:
   person_plays_pro_sport: fewer than 20 distinct answers (5)
   person_plays_position_in_sport: fewer than 20 distinct answers (14)
   country_language: fewer than 20 distinct answers (14)
+
+# ---- CounterFact (Meng et al., 2022), fallback data (DEVIATIONS.md 2026-12-01) ----
+# Original ROME release. requested_rewrite.prompt is the template, target_true.str the answer.
+counterfact:
+  url: https://rome.baulab.info/data/dsets/counterfact.json
+  path: data/counterfact/counterfact.json
+  sha256: d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f
+  # Wikidata property -> relation name in this project. All have at least 20 effective answers.
+  relations:
+    P138: cf_named_after
+    P276: cf_location
+    P131: cf_located_in_admin_entity
+    P19: cf_place_of_birth
+    P36: cf_capital
+    P740: cf_location_of_formation
+    P159: cf_headquarters_location
+    P17: cf_country
+    P27: cf_country_of_citizenship
+    P20: cf_place_of_death
+  # At least 20 effective answers but dropped for stability.
+  dropped_unstable:
+    P127: owned by, answers change over time (27.0 effective answers)
+    P190: twin city, twinnings are created and suspended and the relation is one-to-many (52.2 effective answers)
+  # Every other CounterFact relation has fewer than 20 effective answers (P176 at 17.7 is the highest).

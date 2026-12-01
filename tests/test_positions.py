@@ -1,6 +1,7 @@
 """Last-subject-token index: pure-logic tests on synthetic offsets, then every Milestone 1 tokenizer."""
 from __future__ import annotations
 
+import os
 import unicodedata
 
 import pytest
@@ -137,3 +138,63 @@ def test_tokenizer_keeps_default_special_tokens(m1_tokenizer):
         assert ids[0] == tok.bos_token_id
     if "qwen" in name.lower():
         assert ids[0] != tok.bos_token_id or tok.bos_token_id is None
+
+
+# ---------------------------------------------------------------------------------------------
+# Real CounterFact prompts (templates vary per record; subject may open the prompt or sit before a comma)
+# ---------------------------------------------------------------------------------------------
+
+_CF_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "counterfact", "counterfact.json")
+
+
+def _counterfact_sample(n_per_relation: int = 40):
+    """A seeded sample of kept CounterFact facts per relation, plus every fact whose subject has non-ASCII
+    characters or ends in punctuation (the cases most likely to break offset mapping)."""
+    import numpy as np
+    import yaml
+
+    from pkt.data import build_counterfact_facts, load_counterfact
+
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    with open(os.path.join(root, "configs", "relations.yaml")) as f:
+        cfg = yaml.safe_load(f)
+    facts, _ = build_counterfact_facts(load_counterfact(_CF_PATH), cfg["counterfact"]["relations"], [])
+    rng = np.random.default_rng(0)
+    out = []
+    by_rel: dict[str, list] = {}
+    for f in facts:
+        by_rel.setdefault(f.relation, []).append(f)
+    for rel, fs in sorted(by_rel.items()):
+        idx = rng.choice(len(fs), size=min(n_per_relation, len(fs)), replace=False)
+        out.extend(fs[i] for i in sorted(idx))
+    tricky = [f for f in facts if (not f.subject.isascii()) or (not f.subject[-1].isalnum())]
+    seen = {f.fact_id for f in out}
+    out.extend(f for f in tricky if f.fact_id not in seen)
+    return out
+
+
+@pytest.mark.hf
+@pytest.mark.skipif(not os.path.isfile(_CF_PATH), reason="run scripts/00_download_data.sh first")
+def test_real_tokenizer_positions_on_counterfact_prompts(m1_tokenizer):
+    """Same criteria as the tricky-subject test, on real CounterFact prompts, single and left-padded batch."""
+    name, tok = m1_tokenizer
+    facts = _counterfact_sample()
+    assert len(facts) > 400
+    failures = []
+    for f in facts:
+        enc = tok(f.prompt, return_offsets_mapping=True)
+        pos = last_subject_token_index(enc["offset_mapping"], f.subj_start, f.subj_end)
+        ids = enc["input_ids"]
+        with_pos = _nfc(tok.decode(ids[: pos + 1], skip_special_tokens=True))
+        without_pos = _nfc(tok.decode(ids[:pos], skip_special_tokens=True))
+        if _nfc(f.subject) not in with_pos or without_pos.endswith(_nfc(f.subject)):
+            failures.append((f.prompt, pos, with_pos))
+    assert not failures, (name, len(failures), failures[:5])
+    # batched positions agree with single-prompt positions after left padding
+    batch = facts[:64]
+    enc_b = encode_batch(tok, [f.prompt for f in batch], [(f.subj_start, f.subj_end) for f in batch])
+    for i, f in enumerate(batch):
+        single = tok(f.prompt, return_offsets_mapping=True)
+        p = last_subject_token_index(single["offset_mapping"], f.subj_start, f.subj_end)
+        n_pad = enc_b.input_ids.shape[1] - len(single["input_ids"])
+        assert enc_b.positions[i].item() == p + n_pad, (name, f.prompt)

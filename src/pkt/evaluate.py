@@ -89,7 +89,9 @@ class PairData:
     Keys are memory-mapped float16 arrays from cache/keys/<model>/<relation>.npy and read as float64 per layer.
     """
 
-    def __init__(self, cache_root: str, donor: str, recipient: str, facts_path: str):
+    def __init__(self, cache_root: str, donor: str, recipient: str, facts_path: str, primary_only: bool = True):
+        """primary_only (default): drop facts of exploratory relations (DEVIATIONS.md 2026-12-01), so they
+        never enter maps, layer selection or Gate 1. Cached keys for them are ignored, not deleted."""
         import os
 
         import numpy as np
@@ -97,6 +99,10 @@ class PairData:
 
         self.donor, self.recipient = donor, recipient
         facts = pd.read_parquet(facts_path)
+        if primary_only:
+            if "primary" not in facts.columns:
+                raise KeyError(f"{facts_path} has no 'primary' column; rebuild facts with scripts/01_build_facts.py")
+            facts = facts[facts["primary"]]
         self._arrays: dict[tuple[str, str], np.ndarray] = {}
         frames = []
         for side, model in (("A", donor), ("B", recipient)):
@@ -116,6 +122,9 @@ class PairData:
                 rows.append(idx[["fact_id", "row"]].assign(relation=relation).rename(columns={"row": f"row_{side}"}))
             frames.append(pd.concat(rows, ignore_index=True))
         shared = frames[0].merge(frames[1], on=["fact_id", "relation"], how="inner")
+        if primary_only:
+            # keys cached for exploratory relations are expected; only primary facts must all be in facts.parquet
+            shared = shared[shared["relation"].isin(set(facts["relation"]))]
         self.table = shared.merge(facts, on=["fact_id", "relation"], how="inner").reset_index(drop=True)
         if len(self.table) != len(shared):
             raise ValueError("cached fact_ids missing from facts.parquet")
@@ -193,52 +202,101 @@ def run_swap(model, tokenizer, facts, pairs: list[tuple[int, int]], values, laye
 
 
 def pair_count_report(recalls: dict, facts, min_shared: int = 1500, min_test: int = 200) -> dict:
-    """Facts recalled by each model and by each unordered pair, per relation and per split, with flags."""
+    """Facts recalled by each model and by each unordered pair, per relation, source and split, with flags.
+
+    Counts, flags and chance rates use primary facts only; exploratory relations are counted separately.
+    `facts` must have the columns `primary` and `source` (facts built after DEVIATIONS.md 2026-12-01).
+    For each pair's shared test facts the report gives two chance hit rates:
+    - test_chance_hit_rate: sum of p_o^2 over the pooled test answers (the quantity shown next to controls);
+    - test_chance_hit_rate_within_relation: the same within each relation, weighted by its share of test
+      facts, which matches the pairing (donor and recipient always share a relation).
+    """
     import itertools
 
+    from pkt.data import chance_hit_rate
+
+    for col in ("primary", "source"):
+        if col not in facts.columns:
+            raise KeyError(f"facts has no {col!r} column; rebuild facts with scripts/01_build_facts.py")
+    primary = facts[facts["primary"]]
+    exploratory = facts[~facts["primary"]]
     per_model = {}
     recalled_sets = {}
     for model, df in recalls.items():
         ids = set(df.loc[df["recalled"], "fact_id"])
         recalled_sets[model] = ids
-        sub = facts[facts["fact_id"].isin(ids)]
+        sub = primary[primary["fact_id"].isin(ids)]
         per_model[model] = {
-            "n_recalled": len(ids),
-            "recall": round(len(ids) / len(facts), 4),
-            "per_relation": sub.groupby("relation").size().to_dict(),
-            "per_split": sub.groupby("split").size().to_dict(),
+            "n_recalled": len(sub),
+            "recall": round(len(sub) / len(primary), 4),
+            "per_source": {
+                src: {"n": int((primary["source"] == src).sum()), "recalled": int((sub["source"] == src).sum())}
+                for src in sorted(primary["source"].unique())
+            },
+            "per_relation": {k: int(v) for k, v in sub.groupby("relation").size().items()},
+            "per_split": {k: int(v) for k, v in sub.groupby("split").size().items()},
+            "n_recalled_exploratory": int(exploratory["fact_id"].isin(ids).sum()),
         }
     pairs = {}
     for a, b in itertools.combinations(sorted(recalls), 2):
         ids = recalled_sets[a] & recalled_sets[b]
-        sub = facts[facts["fact_id"].isin(ids)]
+        sub = primary[primary["fact_id"].isin(ids)]
         per_split = {s: int((sub["split"] == s).sum()) for s in ("train", "val", "test")}
+        test = sub[sub["split"] == "test"]
+        chance = chance_hit_rate(test["object"].tolist()) if len(test) else None
+        chance_within = (
+            float(sum(len(g) * chance_hit_rate(g["object"].tolist()) for _, g in test.groupby("relation")) / len(test))
+            if len(test) else None
+        )
         flags = []
-        if len(ids) < min_shared:
+        if len(sub) < min_shared:
             flags.append(f"shared<{min_shared}")
         if per_split["test"] < min_test:
             flags.append(f"test<{min_test}")
         pairs[f"{a}|{b}"] = {
-            "n_shared": len(ids),
+            "n_shared": len(sub),
             "per_split": per_split,
+            "per_source": {k: int(v) for k, v in sub.groupby("source").size().items()},
             "per_relation": {k: int(v) for k, v in sub.groupby("relation").size().items()},
+            "test_chance_hit_rate": chance,
+            "test_chance_hit_rate_within_relation": chance_within,
+            "n_shared_exploratory": int(exploratory["fact_id"].isin(ids).sum()),
             "flags": flags,
         }
-    return {"n_facts": len(facts), "per_model": per_model, "pairs": pairs, "min_shared": min_shared, "min_test": min_test}
+    return {"n_facts": len(primary), "n_facts_exploratory": len(exploratory), "per_model": per_model,
+            "pairs": pairs, "min_shared": min_shared, "min_test": min_test}
 
 
 def format_pair_counts_md(report: dict) -> str:
-    lines = ["# Recall counts", "", f"Total facts: {report['n_facts']}", "", "## Per model", "",
-             "| model | recalled | recall | train | val | test |", "|---|---|---|---|---|---|"]
+    """Markdown view of pair_count_report: primary facts in every table, exploratory counts in their own column."""
+    sources = sorted({src for r in report["per_model"].values() for src in r["per_source"]})
+    lines = ["# Recall counts", "",
+             f"Primary facts: {report['n_facts']}. Exploratory facts (relations below 20 effective answers, "
+             f"not used in any primary analysis): {report['n_facts_exploratory']}.", "", "## Per model (primary facts)", "",
+             "| model | recalled | recall | " + " | ".join(f"{s} recalled" for s in sources)
+             + " | train | val | test | exploratory recalled |",
+             "|---|---|---|" + "---|" * len(sources) + "---|---|---|---|"]
     for m, r in report["per_model"].items():
         ps = r["per_split"]
-        lines.append(f"| {m} | {r['n_recalled']} | {r['recall']:.1%} | {ps.get('train', 0)} | {ps.get('val', 0)} | {ps.get('test', 0)} |")
-    lines += ["", f"## Per pair (flags: shared < {report['min_shared']}, test < {report['min_test']})", "",
-              "| pair | shared | train | val | test | flags |", "|---|---|---|---|---|---|"]
+        src_cells = " | ".join(
+            f"{r['per_source'][s]['recalled']}/{r['per_source'][s]['n']} ({r['per_source'][s]['recalled'] / r['per_source'][s]['n']:.1%})"
+            for s in sources)
+        lines.append(f"| {m} | {r['n_recalled']} | {r['recall']:.1%} | {src_cells} | {ps.get('train', 0)} | "
+                     f"{ps.get('val', 0)} | {ps.get('test', 0)} | {r['n_recalled_exploratory']} |")
+    lines += ["", f"## Per pair, primary facts (flags: shared < {report['min_shared']}, test < {report['min_test']})", "",
+              "Chance = sum of p_o^2 over the pair's test answers (pooled; and within relation, weighted by "
+              "test facts, which matches the same-relation pairing).", "",
+              "| pair | shared | " + " | ".join(sources) + " | train | val | test | chance (pooled) | chance (within relation) "
+              "| exploratory shared | flags |",
+              "|---|---|" + "---|" * len(sources) + "---|---|---|---|---|---|---|"]
     for p, r in report["pairs"].items():
         ps = r["per_split"]
-        lines.append(f"| {p} | {r['n_shared']} | {ps['train']} | {ps['val']} | {ps['test']} | {' '.join(r['flags']) or '-'} |")
-    lines += ["", "## Per relation (shared facts per pair)", ""]
+        fmt = lambda x: "-" if x is None else f"{x:.4f}"  # noqa: E731
+        lines.append(f"| {p} | {r['n_shared']} | " + " | ".join(str(r["per_source"].get(s, 0)) for s in sources)
+                     + f" | {ps['train']} | {ps['val']} | {ps['test']} | {fmt(r['test_chance_hit_rate'])} | "
+                     f"{fmt(r['test_chance_hit_rate_within_relation'])} | {r['n_shared_exploratory']} | "
+                     f"{' '.join(r['flags']) or '-'} |")
+    lines += ["", "## Per relation (shared primary facts per pair)", ""]
     relations = sorted({rel for r in report["pairs"].values() for rel in r["per_relation"]})
     if relations:
         pair_names = list(report["pairs"])

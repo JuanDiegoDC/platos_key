@@ -42,11 +42,13 @@ def test_load_relation_has_expected_fields():
 
 
 @needs_data
-def test_build_facts_primary_relations():
+def test_build_facts_primary_and_exploratory_relations():
     with open(os.path.join(ROOT, "configs", "relations.yaml")) as f:
         cfg = yaml.safe_load(f)
-    facts, report = build_facts(REL_DIR, cfg["primary"], template_index=0)
-    assert len(facts) > 6000
+    facts_p, report = build_facts(REL_DIR, cfg["primary"], template_index=0)
+    facts_x, report_x = build_facts(REL_DIR, list(cfg["exploratory"]), template_index=0, primary=False)
+    facts = facts_p + facts_x
+    assert len(facts) == 6565  # the 18 relations of the LRE-only run, now split into 12 primary + 6 exploratory
     assert len(set(f.fact_id for f in facts)) == len(facts), "fact_ids must be unique"
     # every (relation, subject) appears once
     assert len({(f.relation, f.subject) for f in facts}) == len(facts)
@@ -54,6 +56,7 @@ def test_build_facts_primary_relations():
         assert f.prompt[f.subj_start : f.subj_end] == f.subject
     for name in cfg["primary"]:
         assert report[name]["n_distinct_answers"] >= 20, name
+        assert report[name]["n_effective_answers"] >= cfg["min_effective_answers"], name
     # excluded relations are not present
     assert not any(f.relation == "company_ceo" for f in facts)
 

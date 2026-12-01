@@ -1,0 +1,102 @@
+{
+  "model": "granite-3.1-2b",
+  "hf_id": "ibm-granite/granite-3.1-2b-base",
+  "n_facts": 6565,
+  "n_recalled": 1443,
+  "recall": 0.2198,
+  "per_relation": {
+    "city_in_country": {
+      "n": 27,
+      "n_recalled": 1,
+      "recall": 0.037
+    },
+    "company_hq": {
+      "n": 673,
+      "n_recalled": 262,
+      "recall": 0.3893
+    },
+    "country_capital_city": {
+      "n": 24,
+      "n_recalled": 22,
+      "recall": 0.9167
+    },
+    "country_currency": {
+      "n": 30,
+      "n_recalled": 5,
+      "recall": 0.1667
+    },
+    "country_largest_city": {
+      "n": 24,
+      "n_recalled": 23,
+      "recall": 0.9583
+    },
+    "food_from_country": {
+      "n": 30,
+      "n_recalled": 9,
+      "recall": 0.3
+    },
+    "landmark_in_country": {
+      "n": 835,
+      "n_recalled": 468,
+      "recall": 0.5605
+    },
+    "person_band_lead_singer": {
+      "n": 21,
+      "n_recalled": 12,
+      "recall": 0.5714
+    },
+    "person_father": {
+      "n": 991,
+      "n_recalled": 99,
+      "recall": 0.0999
+    },
+    "person_mother": {
+      "n": 994,
+      "n_recalled": 49,
+      "recall": 0.0493
+    },
+    "person_native_language": {
+      "n": 918,
+      "n_recalled": 0,
+      "recall": 0.0
+    },
+    "person_occupation": {
+      "n": 821,
+      "n_recalled": 33,
+      "recall": 0.0402
+    },
+    "person_university": {
+      "n": 91,
+      "n_recalled": 7,
+      "recall": 0.0769
+    },
+    "pokemon_evolutions": {
+      "n": 44,
+      "n_recalled": 21,
+      "recall": 0.4773
+    },
+    "product_by_company": {
+      "n": 494,
+      "n_recalled": 262,
+      "recall": 0.5304
+    },
+    "star_constellation": {
+      "n": 362,
+      "n_recalled": 118,
+      "recall": 0.326
+    },
+    "superhero_archnemesis": {
+      "n": 96,
+      "n_recalled": 23,
+      "recall": 0.2396
+    },
+    "superhero_person": {
+      "n": 90,
+      "n_recalled": 29,
+      "recall": 0.3222
+    }
+  },
+  "device": "cuda",
+  "dtype": "torch.bfloat16",
+  "generation_seconds": 36.0
+}

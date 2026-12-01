@@ -1,0 +1,35 @@
+Loading weights:   0%|          | 0/254 [00:00<?, ?it/s]Loading weights: 100%|██████████| 254/254 [00:00<00:00, 12425.68it/s]
+loaded meta-llama/Llama-3.2-3B on cuda (torch.bfloat16) in 4s; 6565 prompts
+  32/6565  1s
+  672/6565  3s
+  1312/6565  6s
+  1952/6565  9s
+  2592/6565  11s
+  3232/6565  14s
+  3872/6565  17s
+  4512/6565  19s
+  5152/6565  22s
+  5792/6565  25s
+  6432/6565  27s
+recalled 2015/6565 (30.7%) -> results/m1_recall/llama-3.2-3b
+  city_in_country                  5/   27  18.5%
+  company_hq                     394/  673  58.5%
+  country_capital_city            22/   24  91.7%
+  country_currency                 3/   30  10.0%
+  country_largest_city            23/   24  95.8%
+  food_from_country               17/   30  56.7%
+  landmark_in_country            633/  835  75.8%
+  person_band_lead_singer          5/   21  23.8%
+  person_father                  180/  991  18.2%
+  person_mother                   78/  994  7.8%
+  person_native_language           0/  918  0.0%
+  person_occupation               42/  821  5.1%
+  person_university               10/   91  11.0%
+  pokemon_evolutions              24/   44  54.5%
+  product_by_company             296/  494  59.9%
+  star_constellation             269/  362  74.3%
+  superhero_archnemesis            0/   96  0.0%
+  superhero_person                14/   90  15.6%
+  pair granite-3.1-2b|llama-3.2-3b              shared  1177  test  232  FLAG: shared<1500
+  pair granite-3.1-2b|qwen2.5-1.5b              shared   842  test  161  FLAG: shared<1500 test<200
+  pair llama-3.2-3b|qwen2.5-1.5b                shared  1036  test  205  FLAG: shared<1500

@@ -1,0 +1,33 @@
+Loading weights:   0%|          | 0/362 [00:00<?, ?it/s]Loading weights: 100%|██████████| 362/362 [00:00<00:00, 10463.36it/s]
+loaded ibm-granite/granite-3.1-2b-base on cuda (torch.bfloat16) in 3s; 6565 prompts
+  32/6565  1s
+  672/6565  4s
+  1312/6565  8s
+  1952/6565  11s
+  2592/6565  15s
+  3232/6565  18s
+  3872/6565  21s
+  4512/6565  25s
+  5152/6565  28s
+  5792/6565  32s
+  6432/6565  35s
+recalled 1443/6565 (22.0%) -> results/m1_recall/granite-3.1-2b
+  city_in_country                  1/   27  3.7%
+  company_hq                     262/  673  38.9%
+  country_capital_city            22/   24  91.7%
+  country_currency                 5/   30  16.7%
+  country_largest_city            23/   24  95.8%
+  food_from_country                9/   30  30.0%
+  landmark_in_country            468/  835  56.0%
+  person_band_lead_singer         12/   21  57.1%
+  person_father                   99/  991  10.0%
+  person_mother                   49/  994  4.9%
+  person_native_language           0/  918  0.0%
+  person_occupation               33/  821  4.0%
+  person_university                7/   91  7.7%
+  pokemon_evolutions              21/   44  47.7%
+  product_by_company             262/  494  53.0%
+  star_constellation             118/  362  32.6%
+  superhero_archnemesis           23/   96  24.0%
+  superhero_person                29/   90  32.2%
+  pair granite-3.1-2b|qwen2.5-1.5b              shared   842  test  161  FLAG: shared<1500 test<200

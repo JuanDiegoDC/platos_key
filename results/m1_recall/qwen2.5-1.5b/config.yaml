@@ -1,0 +1,10 @@
+models_yaml: configs/models.yaml
+facts_run: results/m1_facts
+max_new_tokens: 8
+batch_size: 32
+seed: 0
+out_root: results/m1_recall
+model: qwen2.5-1.5b
+hf_id: Qwen/Qwen2.5-1.5B
+limit: null
+device: cuda

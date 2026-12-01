@@ -1,0 +1,102 @@
+{
+  "model": "qwen2.5-1.5b",
+  "hf_id": "Qwen/Qwen2.5-1.5B",
+  "n_facts": 6565,
+  "n_recalled": 1151,
+  "recall": 0.1753,
+  "per_relation": {
+    "city_in_country": {
+      "n": 27,
+      "n_recalled": 0,
+      "recall": 0.0
+    },
+    "company_hq": {
+      "n": 673,
+      "n_recalled": 209,
+      "recall": 0.3105
+    },
+    "country_capital_city": {
+      "n": 24,
+      "n_recalled": 16,
+      "recall": 0.6667
+    },
+    "country_currency": {
+      "n": 30,
+      "n_recalled": 4,
+      "recall": 0.1333
+    },
+    "country_largest_city": {
+      "n": 24,
+      "n_recalled": 17,
+      "recall": 0.7083
+    },
+    "food_from_country": {
+      "n": 30,
+      "n_recalled": 3,
+      "recall": 0.1
+    },
+    "landmark_in_country": {
+      "n": 835,
+      "n_recalled": 417,
+      "recall": 0.4994
+    },
+    "person_band_lead_singer": {
+      "n": 21,
+      "n_recalled": 2,
+      "recall": 0.0952
+    },
+    "person_father": {
+      "n": 991,
+      "n_recalled": 14,
+      "recall": 0.0141
+    },
+    "person_mother": {
+      "n": 994,
+      "n_recalled": 6,
+      "recall": 0.006
+    },
+    "person_native_language": {
+      "n": 918,
+      "n_recalled": 0,
+      "recall": 0.0
+    },
+    "person_occupation": {
+      "n": 821,
+      "n_recalled": 32,
+      "recall": 0.039
+    },
+    "person_university": {
+      "n": 91,
+      "n_recalled": 4,
+      "recall": 0.044
+    },
+    "pokemon_evolutions": {
+      "n": 44,
+      "n_recalled": 4,
+      "recall": 0.0909
+    },
+    "product_by_company": {
+      "n": 494,
+      "n_recalled": 230,
+      "recall": 0.4656
+    },
+    "star_constellation": {
+      "n": 362,
+      "n_recalled": 187,
+      "recall": 0.5166
+    },
+    "superhero_archnemesis": {
+      "n": 96,
+      "n_recalled": 1,
+      "recall": 0.0104
+    },
+    "superhero_person": {
+      "n": 90,
+      "n_recalled": 5,
+      "recall": 0.0556
+    }
+  },
+  "device": "cuda",
+  "dtype": "torch.bfloat16",
+  "generation_seconds": 26.6
+}

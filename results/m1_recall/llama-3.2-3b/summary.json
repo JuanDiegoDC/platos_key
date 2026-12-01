@@ -1,0 +1,102 @@
+{
+  "model": "llama-3.2-3b",
+  "hf_id": "meta-llama/Llama-3.2-3B",
+  "n_facts": 6565,
+  "n_recalled": 2015,
+  "recall": 0.3069,
+  "per_relation": {
+    "city_in_country": {
+      "n": 27,
+      "n_recalled": 5,
+      "recall": 0.1852
+    },
+    "company_hq": {
+      "n": 673,
+      "n_recalled": 394,
+      "recall": 0.5854
+    },
+    "country_capital_city": {
+      "n": 24,
+      "n_recalled": 22,
+      "recall": 0.9167
+    },
+    "country_currency": {
+      "n": 30,
+      "n_recalled": 3,
+      "recall": 0.1
+    },
+    "country_largest_city": {
+      "n": 24,
+      "n_recalled": 23,
+      "recall": 0.9583
+    },
+    "food_from_country": {
+      "n": 30,
+      "n_recalled": 17,
+      "recall": 0.5667
+    },
+    "landmark_in_country": {
+      "n": 835,
+      "n_recalled": 633,
+      "recall": 0.7581
+    },
+    "person_band_lead_singer": {
+      "n": 21,
+      "n_recalled": 5,
+      "recall": 0.2381
+    },
+    "person_father": {
+      "n": 991,
+      "n_recalled": 180,
+      "recall": 0.1816
+    },
+    "person_mother": {
+      "n": 994,
+      "n_recalled": 78,
+      "recall": 0.0785
+    },
+    "person_native_language": {
+      "n": 918,
+      "n_recalled": 0,
+      "recall": 0.0
+    },
+    "person_occupation": {
+      "n": 821,
+      "n_recalled": 42,
+      "recall": 0.0512
+    },
+    "person_university": {
+      "n": 91,
+      "n_recalled": 10,
+      "recall": 0.1099
+    },
+    "pokemon_evolutions": {
+      "n": 44,
+      "n_recalled": 24,
+      "recall": 0.5455
+    },
+    "product_by_company": {
+      "n": 494,
+      "n_recalled": 296,
+      "recall": 0.5992
+    },
+    "star_constellation": {
+      "n": 362,
+      "n_recalled": 269,
+      "recall": 0.7431
+    },
+    "superhero_archnemesis": {
+      "n": 96,
+      "n_recalled": 0,
+      "recall": 0.0
+    },
+    "superhero_person": {
+      "n": 90,
+      "n_recalled": 14,
+      "recall": 0.1556
+    }
+  },
+  "device": "cuda",
+  "dtype": "torch.bfloat16",
+  "generation_seconds": 27.9
+}

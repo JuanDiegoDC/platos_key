@@ -1,0 +1,32 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 10238.14it/s]
+loaded Qwen/Qwen2.5-1.5B on cuda (torch.bfloat16) in 3s; 6565 prompts
+  32/6565  1s
+  672/6565  3s
+  1312/6565  6s
+  1952/6565  8s
+  2592/6565  11s
+  3232/6565  13s
+  3872/6565  16s
+  4512/6565  18s
+  5152/6565  21s
+  5792/6565  23s
+  6432/6565  26s
+recalled 1151/6565 (17.5%) -> results/m1_recall/qwen2.5-1.5b
+  city_in_country                  0/   27  0.0%
+  company_hq                     209/  673  31.1%
+  country_capital_city            16/   24  66.7%
+  country_currency                 4/   30  13.3%
+  country_largest_city            17/   24  70.8%
+  food_from_country                3/   30  10.0%
+  landmark_in_country            417/  835  49.9%
+  person_band_lead_singer          2/   21  9.5%
+  person_father                   14/  991  1.4%
+  person_mother                    6/  994  0.6%
+  person_native_language           0/  918  0.0%
+  person_occupation               32/  821  3.9%
+  person_university                4/   91  4.4%
+  pokemon_evolutions               4/   44  9.1%
+  product_by_company             230/  494  46.6%
+  star_constellation             187/  362  51.7%
+  superhero_archnemesis            1/   96  1.0%
+  superhero_person                 5/   90  5.6%

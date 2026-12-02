@@ -190,3 +190,28 @@ def test_save_and_load_map_roundtrip(tmp_path):
     assert np.array_equal(m2.W, m.W) and np.array_equal(m2.mu_A, m.mu_A) and np.array_equal(m2.mu_B, m.mu_B)
     assert m2.s == m.s and meta["kind"] == "test" and meta["rank"] == 3
     assert m2.W.dtype == np.float64
+
+
+def test_svd_falls_back_to_gesvd_loudly_when_gesdd_does_not_converge(monkeypatch, capsys):
+    """numpy's SVD (LAPACK gesdd) can fail to converge on rank-deficient Z_Bᵀ Z_A (seen once in step 04,
+    granite -> llama, ℓA=8, ℓB=9). The fit then uses LAPACK gesvd for the same SVD and says so on stderr."""
+    import pkt.maps as maps
+
+    rng = np.random.default_rng(0)
+    K_A = rng.normal(size=(30, 12))
+    K_B = rng.normal(size=(30, 16))
+    reference = maps.fit_procrustes(K_A, K_B)
+    reference_span, info_ref = maps.fit_procrustes_span_restricted(K_A, K_B)
+
+    def failing_svd(*args, **kwargs):
+        raise np.linalg.LinAlgError("SVD did not converge")
+
+    monkeypatch.setattr(maps.np.linalg, "svd", failing_svd)
+    m = maps.fit_procrustes(K_A, K_B)
+    assert "gesvd" in capsys.readouterr().err
+    np.testing.assert_allclose(m.W, reference.W, atol=1e-10)
+    assert m.s == pytest.approx(reference.s)
+    m_span, info = maps.fit_procrustes_span_restricted(K_A, K_B)
+    assert "gesvd" in capsys.readouterr().err
+    np.testing.assert_allclose(m_span.W, reference_span.W, atol=1e-10)
+    assert info["rank"] == info_ref["rank"]

@@ -13,7 +13,10 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 
+import sys
+
 import numpy as np
+import scipy.linalg
 
 
 @dataclass(frozen=True)
@@ -40,6 +43,20 @@ def _centered(K_A, K_B):
     return K_A - mu_A, K_B - mu_B, mu_A, mu_B
 
 
+def _svd(M: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Thin SVD of M. numpy uses LAPACK gesdd (divide and conquer), which can fail to converge on rank-deficient
+    matrices with many zero singular values. When it does, the same SVD is computed with LAPACK gesvd (QR iteration)
+    and a notice is printed to stderr so the run log records it. Both are the SVD of M; on the singular directions
+    with non-zero singular values U Vᵀ is the same, and on the null space the choice was already arbitrary.
+    """
+    try:
+        return np.linalg.svd(M, full_matrices=False)
+    except np.linalg.LinAlgError as e:
+        print(f"NOTICE: numpy SVD (gesdd) failed on a {M.shape} matrix ({e}); recomputing with LAPACK gesvd",
+              file=sys.stderr, flush=True)
+        return scipy.linalg.svd(M, full_matrices=False, lapack_driver="gesvd")
+
+
 def fit_procrustes(K_A: np.ndarray, K_B: np.ndarray) -> LinearMap:
     """Orthogonal Procrustes rotation plus one global scale. R is semi-orthogonal when d_A != d_B.
 
@@ -47,7 +64,7 @@ def fit_procrustes(K_A: np.ndarray, K_B: np.ndarray) -> LinearMap:
     orthogonal complement of the training span; the SVD returns one deterministic (platform-dependent) choice.
     """
     Z_A, Z_B, mu_A, mu_B = _centered(K_A, K_B)
-    U, _, Vt = np.linalg.svd(Z_B.T @ Z_A, full_matrices=False)
+    U, _, Vt = _svd(Z_B.T @ Z_A)
     R = U @ Vt
     s = float(np.linalg.norm(Z_B) / np.linalg.norm(Z_A))
     return LinearMap(mu_A=mu_A, mu_B=mu_B, W=R, s=s)
@@ -61,7 +78,7 @@ def fit_procrustes_span_restricted(K_A: np.ndarray, K_B: np.ndarray) -> tuple[Li
     """
     Z_A, Z_B, mu_A, mu_B = _centered(K_A, K_B)
     M = Z_B.T @ Z_A
-    U, S, Vt = np.linalg.svd(M, full_matrices=False)
+    U, S, Vt = _svd(M)
     tol = float(S.max() * max(M.shape) * np.finfo(np.float64).eps)  # numpy.linalg.matrix_rank default
     r = int((S > tol).sum())
     R_r = U[:, :r] @ Vt[:r]

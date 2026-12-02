@@ -18,6 +18,7 @@ import os
 import sys
 
 import matplotlib
+import matplotlib.ticker  # noqa: E402
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -141,6 +142,7 @@ def _figures(pair_dir: str, row: dict, out_dir: str) -> None:
     fig, ax = plt.subplots(figsize=(6, 3.5))
     ax.plot(lb, [100 * ss[str(l)] for l in lb], marker="o", label="self-swap (validation)")
     ax.plot(best.index, 100 * best.to_numpy(), marker="s", label="transfer, best ℓA (validation)")
+    ax.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True))
     ax.set_xlabel(f"recipient layer ℓB ({row['recipient']})")
     ax.set_ylabel("accuracy (%)")
     ax.set_title(row["pair"])

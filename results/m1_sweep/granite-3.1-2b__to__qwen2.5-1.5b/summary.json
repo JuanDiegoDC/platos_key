@@ -1,0 +1,90 @@
+{
+  "donor": "granite-3.1-2b",
+  "recipient": "qwen2.5-1.5b",
+  "shared_facts": {
+    "train": 525,
+    "val": 197,
+    "test": 182
+  },
+  "n_train_used": 525,
+  "n_val_pairs": 193,
+  "n_test_pairs": 178,
+  "grid_A": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26
+  ],
+  "grid_B": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "selected": {
+    "layer_A": 22,
+    "layer_B": 15,
+    "depth_A": 0.575,
+    "depth_B": 0.5714285714285714,
+    "val_acc": 0.19689119170984457,
+    "test": {
+      "mean": 0.17415730337078653,
+      "lo": 0.12345505617977529,
+      "hi": 0.2303370786516854,
+      "n": 178,
+      "n_boot": 1000
+    },
+    "scale": 61.55610184902214
+  },
+  "self_swap_reference_test": 0.42134831460674155,
+  "best_control_acc": 0.0056179775280898875,
+  "gate1": {
+    "transfer_ge_10x_best_control": true,
+    "transfer_ge_half_self_swap": false,
+    "layers_in_depth_range": false,
+    "pass": false
+  },
+  "sweep_seconds": 2135.3,
+  "device": "cuda",
+  "same_relation_chance_rate": 0.038843111160550135,
+  "exploratory_span_restricted_test_acc": 0.1853932584269663,
+  "span_restricted_rank": 524,
+  "noise_floor": {
+    "n": 178,
+    "n_flipped": 2,
+    "flip_share": 0.011235955056179775,
+    "batch_size_main": 64,
+    "batch_size_alt": 1,
+    "acc_main": 0.17415730337078653,
+    "acc_alt": 0.17415730337078653,
+    "flagged_over_2pct": false
+  },
+  "flags": [
+    "fewer than 1500 shared or 200 test facts"
+  ]
+}

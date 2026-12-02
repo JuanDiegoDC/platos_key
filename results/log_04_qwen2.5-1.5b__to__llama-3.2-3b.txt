@@ -1,0 +1,83 @@
+qwen2.5-1.5b -> llama-3.2-3b: shared facts {'train': 607, 'val': 221, 'test': 210}  d_A=1536 d_B=3072  layers A=28 B=28
+WARNING: fewer than 1,500 shared facts or 200 test facts for this pair (see CLAUDE.md fallback)
+train 607 (cap 5000), val pairs 215, test pairs 207, grid 19x19 = 361 cells
+Loading weights:   0%|          | 0/254 [00:00<?, ?it/s]Loading weights: 100%|██████████| 254/254 [00:00<00:00, 8253.50it/s]
+  cell 5/361 (ℓA=4, ℓB=0) val acc 0.042   43s elapsed
+  cell 10/361 (ℓA=9, ℓB=0) val acc 0.042   89s elapsed
+  cell 15/361 (ℓA=14, ℓB=0) val acc 0.047   133s elapsed
+  cell 20/361 (ℓA=0, ℓB=1) val acc 0.051   176s elapsed
+  cell 25/361 (ℓA=5, ℓB=1) val acc 0.102   220s elapsed
+  cell 30/361 (ℓA=10, ℓB=1) val acc 0.112   266s elapsed
+  cell 35/361 (ℓA=15, ℓB=1) val acc 0.116   308s elapsed
+  cell 40/361 (ℓA=1, ℓB=2) val acc 0.070   349s elapsed
+  cell 45/361 (ℓA=6, ℓB=2) val acc 0.088   390s elapsed
+  cell 50/361 (ℓA=11, ℓB=2) val acc 0.116   433s elapsed
+  cell 55/361 (ℓA=16, ℓB=2) val acc 0.102   477s elapsed
+  cell 60/361 (ℓA=2, ℓB=3) val acc 0.074   522s elapsed
+  cell 65/361 (ℓA=7, ℓB=3) val acc 0.167   569s elapsed
+  cell 70/361 (ℓA=12, ℓB=3) val acc 0.144   615s elapsed
+  cell 75/361 (ℓA=17, ℓB=3) val acc 0.153   662s elapsed
+  cell 80/361 (ℓA=3, ℓB=4) val acc 0.102   708s elapsed
+  cell 85/361 (ℓA=8, ℓB=4) val acc 0.209   756s elapsed
+  cell 90/361 (ℓA=13, ℓB=4) val acc 0.200   802s elapsed
+  cell 95/361 (ℓA=18, ℓB=4) val acc 0.195   848s elapsed
+  cell 100/361 (ℓA=4, ℓB=5) val acc 0.158   894s elapsed
+  cell 105/361 (ℓA=9, ℓB=5) val acc 0.256   941s elapsed
+  cell 110/361 (ℓA=14, ℓB=5) val acc 0.251   988s elapsed
+  cell 115/361 (ℓA=0, ℓB=6) val acc 0.079   1036s elapsed
+  cell 120/361 (ℓA=5, ℓB=6) val acc 0.209   1083s elapsed
+  cell 125/361 (ℓA=10, ℓB=6) val acc 0.344   1129s elapsed
+  cell 130/361 (ℓA=15, ℓB=6) val acc 0.353   1177s elapsed
+  cell 135/361 (ℓA=1, ℓB=7) val acc 0.079   1224s elapsed
+  cell 140/361 (ℓA=6, ℓB=7) val acc 0.233   1269s elapsed
+  cell 145/361 (ℓA=11, ℓB=7) val acc 0.358   1315s elapsed
+  cell 150/361 (ℓA=16, ℓB=7) val acc 0.353   1358s elapsed
+  cell 155/361 (ℓA=2, ℓB=8) val acc 0.102   1402s elapsed
+  cell 160/361 (ℓA=7, ℓB=8) val acc 0.330   1448s elapsed
+  cell 165/361 (ℓA=12, ℓB=8) val acc 0.386   1490s elapsed
+  cell 170/361 (ℓA=17, ℓB=8) val acc 0.363   1535s elapsed
+  cell 175/361 (ℓA=3, ℓB=9) val acc 0.153   1580s elapsed
+  cell 180/361 (ℓA=8, ℓB=9) val acc 0.377   1631s elapsed
+  cell 185/361 (ℓA=13, ℓB=9) val acc 0.386   1677s elapsed
+  cell 190/361 (ℓA=18, ℓB=9) val acc 0.386   1725s elapsed
+  cell 195/361 (ℓA=4, ℓB=10) val acc 0.205   1773s elapsed
+  cell 200/361 (ℓA=9, ℓB=10) val acc 0.377   1816s elapsed
+  cell 205/361 (ℓA=14, ℓB=10) val acc 0.405   1863s elapsed
+  cell 210/361 (ℓA=0, ℓB=11) val acc 0.079   1911s elapsed
+  cell 215/361 (ℓA=5, ℓB=11) val acc 0.219   1954s elapsed
+  cell 220/361 (ℓA=10, ℓB=11) val acc 0.344   1999s elapsed
+  cell 225/361 (ℓA=15, ℓB=11) val acc 0.363   2043s elapsed
+  cell 230/361 (ℓA=1, ℓB=12) val acc 0.102   2086s elapsed
+  cell 235/361 (ℓA=6, ℓB=12) val acc 0.251   2128s elapsed
+  cell 240/361 (ℓA=11, ℓB=12) val acc 0.335   2169s elapsed
+  cell 245/361 (ℓA=16, ℓB=12) val acc 0.316   2210s elapsed
+  cell 250/361 (ℓA=2, ℓB=13) val acc 0.056   2255s elapsed
+  cell 255/361 (ℓA=7, ℓB=13) val acc 0.186   2299s elapsed
+  cell 260/361 (ℓA=12, ℓB=13) val acc 0.233   2343s elapsed
+  cell 265/361 (ℓA=17, ℓB=13) val acc 0.247   2386s elapsed
+  cell 270/361 (ℓA=3, ℓB=14) val acc 0.051   2430s elapsed
+  cell 275/361 (ℓA=8, ℓB=14) val acc 0.195   2473s elapsed
+  cell 280/361 (ℓA=13, ℓB=14) val acc 0.191   2519s elapsed
+  cell 285/361 (ℓA=18, ℓB=14) val acc 0.195   2562s elapsed
+  cell 290/361 (ℓA=4, ℓB=15) val acc 0.014   2605s elapsed
+  cell 295/361 (ℓA=9, ℓB=15) val acc 0.042   2650s elapsed
+  cell 300/361 (ℓA=14, ℓB=15) val acc 0.042   2692s elapsed
+  cell 305/361 (ℓA=0, ℓB=16) val acc 0.009   2735s elapsed
+  cell 310/361 (ℓA=5, ℓB=16) val acc 0.014   2778s elapsed
+  cell 315/361 (ℓA=10, ℓB=16) val acc 0.047   2820s elapsed
+  cell 320/361 (ℓA=15, ℓB=16) val acc 0.033   2864s elapsed
+  cell 325/361 (ℓA=1, ℓB=17) val acc 0.009   2905s elapsed
+  cell 330/361 (ℓA=6, ℓB=17) val acc 0.019   2947s elapsed
+  cell 335/361 (ℓA=11, ℓB=17) val acc 0.019   2989s elapsed
+  cell 340/361 (ℓA=16, ℓB=17) val acc 0.023   3032s elapsed
+  cell 345/361 (ℓA=2, ℓB=18) val acc 0.009   3076s elapsed
+  cell 350/361 (ℓA=7, ℓB=18) val acc 0.023   3119s elapsed
+  cell 355/361 (ℓA=12, ℓB=18) val acc 0.023   3162s elapsed
+  cell 360/361 (ℓA=17, ℓB=18) val acc 0.023   3207s elapsed
+  cell 361/361 (ℓA=18, ℓB=18) val acc 0.028   3216s elapsed
+selected ℓA=10 ℓB=9: val 0.414, test 0.411 [0.338, 0.474] n=207
+exploratory span-restricted (rank 606/1536): test 0.420
+noise floor: 1/207 outcomes flip between batch sizes 64 and 1 (0.5%)
+self-swap: best ℓB=7 test 0.585; at selected ℓB=9 test 0.517
+controls: random 0.000 (max 0.000), shuffled 0.010, mean 0.005, no-swap 0.000
+gate 1 for this pair: {'transfer_ge_10x_best_control': True, 'transfer_ge_half_self_swap': True, 'layers_in_depth_range': True, 'pass': True}

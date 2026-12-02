@@ -1,0 +1,40 @@
+granite-3.1-2b -> llama-3.2-3b: shared facts {'train': 747, 'val': 264, 'test': 269}  d_A=2048 d_B=3072  layers A=40 B=28
+WARNING: fewer than 1,500 shared facts or 200 test facts for this pair (see CLAUDE.md fallback)
+train 747 (cap 5000), val pairs 261, test pairs 267, grid 14x19 = 266 cells
+Loading weights:   0%|          | 0/254 [00:00<?, ?it/s]Loading weights: 100%|██████████| 254/254 [00:00<00:00, 7983.94it/s]
+resuming: 130 cells already done
+NOTICE: numpy SVD (gesdd) failed on a (3072, 2048) matrix (SVD did not converge); recomputing with LAPACK gesvd
+  cell 135/266 (ℓA=16, ℓB=9) val acc 0.291   117s elapsed
+  cell 140/266 (ℓA=26, ℓB=9) val acc 0.368   174s elapsed
+  cell 145/266 (ℓA=8, ℓB=10) val acc 0.299   233s elapsed
+  cell 150/266 (ℓA=18, ℓB=10) val acc 0.318   291s elapsed
+  cell 155/266 (ℓA=0, ℓB=11) val acc 0.038   349s elapsed
+  cell 160/266 (ℓA=10, ℓB=11) val acc 0.307   406s elapsed
+  cell 165/266 (ℓA=20, ℓB=11) val acc 0.326   464s elapsed
+  cell 170/266 (ℓA=2, ℓB=12) val acc 0.057   520s elapsed
+  cell 175/266 (ℓA=12, ℓB=12) val acc 0.241   577s elapsed
+  cell 180/266 (ℓA=22, ℓB=12) val acc 0.352   634s elapsed
+  cell 185/266 (ℓA=4, ℓB=13) val acc 0.054   691s elapsed
+  cell 190/266 (ℓA=14, ℓB=13) val acc 0.184   749s elapsed
+  cell 195/266 (ℓA=24, ℓB=13) val acc 0.241   806s elapsed
+  cell 200/266 (ℓA=6, ℓB=14) val acc 0.061   863s elapsed
+  cell 205/266 (ℓA=16, ℓB=14) val acc 0.149   920s elapsed
+  cell 210/266 (ℓA=26, ℓB=14) val acc 0.203   977s elapsed
+  cell 215/266 (ℓA=8, ℓB=15) val acc 0.019   1035s elapsed
+  cell 220/266 (ℓA=18, ℓB=15) val acc 0.038   1092s elapsed
+  cell 225/266 (ℓA=0, ℓB=16) val acc 0.004   1149s elapsed
+  cell 230/266 (ℓA=10, ℓB=16) val acc 0.027   1206s elapsed
+  cell 235/266 (ℓA=20, ℓB=16) val acc 0.031   1264s elapsed
+  cell 240/266 (ℓA=2, ℓB=17) val acc 0.000   1322s elapsed
+  cell 245/266 (ℓA=12, ℓB=17) val acc 0.015   1380s elapsed
+  cell 250/266 (ℓA=22, ℓB=17) val acc 0.023   1437s elapsed
+  cell 255/266 (ℓA=4, ℓB=18) val acc 0.000   1495s elapsed
+  cell 260/266 (ℓA=14, ℓB=18) val acc 0.008   1551s elapsed
+  cell 265/266 (ℓA=24, ℓB=18) val acc 0.019   1608s elapsed
+  cell 266/266 (ℓA=26, ℓB=18) val acc 0.015   1620s elapsed
+selected ℓA=24 ℓB=10: val 0.379, test 0.371 [0.311, 0.431] n=267
+exploratory span-restricted (rank 745/2048): test 0.390
+noise floor: 2/267 outcomes flip between batch sizes 64 and 1 (0.7%)
+self-swap: best ℓB=7 test 0.524; at selected ℓB=10 test 0.498
+controls: random 0.004 (max 0.011), shuffled 0.007, mean 0.007, no-swap 0.000
+gate 1 for this pair: {'transfer_ge_10x_best_control': True, 'transfer_ge_half_self_swap': True, 'layers_in_depth_range': False, 'pass': False}

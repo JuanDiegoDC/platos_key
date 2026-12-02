@@ -1,0 +1,64 @@
+llama-3.2-3b -> granite-3.1-2b: shared facts {'train': 747, 'val': 264, 'test': 269}  d_A=3072 d_B=2048  layers A=28 B=40
+WARNING: fewer than 1,500 shared facts or 200 test facts for this pair (see CLAUDE.md fallback)
+train 747 (cap 5000), val pairs 261, test pairs 267, grid 19x14 = 266 cells
+Loading weights:   0%|          | 0/362 [00:00<?, ?it/s]Loading weights: 100%|██████████| 362/362 [00:00<00:00, 6610.84it/s]
+  cell 5/266 (ℓA=4, ℓB=0) val acc 0.011   83s elapsed
+  cell 10/266 (ℓA=9, ℓB=0) val acc 0.004   163s elapsed
+  cell 15/266 (ℓA=14, ℓB=0) val acc 0.004   244s elapsed
+  cell 20/266 (ℓA=0, ℓB=2) val acc 0.011   325s elapsed
+  cell 25/266 (ℓA=5, ℓB=2) val acc 0.023   404s elapsed
+  cell 30/266 (ℓA=10, ℓB=2) val acc 0.027   483s elapsed
+  cell 35/266 (ℓA=15, ℓB=2) val acc 0.046   564s elapsed
+  cell 40/266 (ℓA=1, ℓB=4) val acc 0.023   644s elapsed
+  cell 45/266 (ℓA=6, ℓB=4) val acc 0.107   723s elapsed
+  cell 50/266 (ℓA=11, ℓB=4) val acc 0.080   803s elapsed
+  cell 55/266 (ℓA=16, ℓB=4) val acc 0.138   884s elapsed
+  cell 60/266 (ℓA=2, ℓB=6) val acc 0.057   964s elapsed
+  cell 65/266 (ℓA=7, ℓB=6) val acc 0.153   1045s elapsed
+  cell 70/266 (ℓA=12, ℓB=6) val acc 0.126   1124s elapsed
+  cell 75/266 (ℓA=17, ℓB=6) val acc 0.195   1203s elapsed
+  cell 80/266 (ℓA=3, ℓB=8) val acc 0.073   1283s elapsed
+  cell 85/266 (ℓA=8, ℓB=8) val acc 0.153   1362s elapsed
+  cell 90/266 (ℓA=13, ℓB=8) val acc 0.153   1442s elapsed
+  cell 95/266 (ℓA=18, ℓB=8) val acc 0.261   1521s elapsed
+  cell 100/266 (ℓA=4, ℓB=10) val acc 0.103   1600s elapsed
+  cell 105/266 (ℓA=9, ℓB=10) val acc 0.161   1679s elapsed
+  cell 110/266 (ℓA=14, ℓB=10) val acc 0.184   1758s elapsed
+  cell 115/266 (ℓA=0, ℓB=12) val acc 0.046   1839s elapsed
+  cell 120/266 (ℓA=5, ℓB=12) val acc 0.134   1920s elapsed
+  cell 125/266 (ℓA=10, ℓB=12) val acc 0.184   2000s elapsed
+  cell 130/266 (ℓA=15, ℓB=12) val acc 0.238   2079s elapsed
+  cell 135/266 (ℓA=1, ℓB=14) val acc 0.061   2167s elapsed
+  cell 140/266 (ℓA=6, ℓB=14) val acc 0.203   2247s elapsed
+  cell 145/266 (ℓA=11, ℓB=14) val acc 0.192   2328s elapsed
+  cell 150/266 (ℓA=16, ℓB=14) val acc 0.268   2408s elapsed
+  cell 155/266 (ℓA=2, ℓB=16) val acc 0.100   2486s elapsed
+  cell 160/266 (ℓA=7, ℓB=16) val acc 0.226   2566s elapsed
+  cell 165/266 (ℓA=12, ℓB=16) val acc 0.188   2645s elapsed
+  cell 170/266 (ℓA=17, ℓB=16) val acc 0.280   2723s elapsed
+  cell 175/266 (ℓA=3, ℓB=18) val acc 0.077   2801s elapsed
+  cell 180/266 (ℓA=8, ℓB=18) val acc 0.172   2880s elapsed
+  cell 185/266 (ℓA=13, ℓB=18) val acc 0.161   2961s elapsed
+  cell 190/266 (ℓA=18, ℓB=18) val acc 0.218   3040s elapsed
+  cell 195/266 (ℓA=4, ℓB=20) val acc 0.038   3122s elapsed
+  cell 200/266 (ℓA=9, ℓB=20) val acc 0.050   3202s elapsed
+  cell 205/266 (ℓA=14, ℓB=20) val acc 0.069   3281s elapsed
+  cell 210/266 (ℓA=0, ℓB=22) val acc 0.000   3361s elapsed
+  cell 215/266 (ℓA=5, ℓB=22) val acc 0.054   3442s elapsed
+  cell 220/266 (ℓA=10, ℓB=22) val acc 0.054   3521s elapsed
+  cell 225/266 (ℓA=15, ℓB=22) val acc 0.073   3601s elapsed
+  cell 230/266 (ℓA=1, ℓB=24) val acc 0.004   3681s elapsed
+  cell 235/266 (ℓA=6, ℓB=24) val acc 0.057   3760s elapsed
+  cell 240/266 (ℓA=11, ℓB=24) val acc 0.042   3840s elapsed
+  cell 245/266 (ℓA=16, ℓB=24) val acc 0.080   3920s elapsed
+  cell 250/266 (ℓA=2, ℓB=26) val acc 0.027   4001s elapsed
+  cell 255/266 (ℓA=7, ℓB=26) val acc 0.065   4081s elapsed
+  cell 260/266 (ℓA=12, ℓB=26) val acc 0.057   4160s elapsed
+  cell 265/266 (ℓA=17, ℓB=26) val acc 0.092   4239s elapsed
+  cell 266/266 (ℓA=18, ℓB=26) val acc 0.092   4256s elapsed
+selected ℓA=18 ℓB=12: val 0.299, test 0.322 [0.262, 0.378] n=267
+exploratory span-restricted (rank 745/2048): test 0.333
+noise floor: 5/267 outcomes flip between batch sizes 64 and 1 (1.9%)
+self-swap: best ℓB=8 test 0.341; at selected ℓB=12 test 0.326
+controls: random 0.004 (max 0.007), shuffled 0.004, mean 0.004, no-swap 0.000
+gate 1 for this pair: {'transfer_ge_10x_best_control': True, 'transfer_ge_half_self_swap': True, 'layers_in_depth_range': False, 'pass': False}

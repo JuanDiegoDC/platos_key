@@ -157,3 +157,12 @@ The remaining five directed pairs need a separate go-ahead (together they are 1�
 - When n_train < min(d_A, d_B), the Procrustes rotation is not unique on the complement of the training span
   (documented in `pkt.maps.fit_procrustes`). With roughly 1,000–2,500 shared training facts and d = 1536–3072
   this will be the case in Milestone 1; it is the method as described in the post, and it is reported as is.
+
+## Measured (L40S, 2026-12-01/02; replaces the estimates above)
+
+Step 02: 55–72 s per model. Step 03: 27 s (qwen), 32 s (granite), 255 s (llama). Step 04 per directed pair,
+including model load, self-swap, controls and the batch-1 noise floor: qwen→granite 1,888 s (266 cells),
+granite→qwen 2,217 s (266), qwen→llama 3,310 s (361), llama→qwen 4,447 s (361), llama→granite 4,401 s (266),
+granite→llama 3,321 s over three processes (266; see the SVD incident in notes/milestone_1.md). About 7–17 s per
+cell, mostly the float64 CPU SVD of Z_Bᵀ Z_A, so the estimate of 2–6 s per cell was too low. Milestone 1 total:
+20,904 s (5.81 GPU-hours). Step 05 is CPU only (seconds).

@@ -1,0 +1,28 @@
+{
+  "gate1": {
+    "min_pairs": 2,
+    "min_test": 200,
+    "all_pairs": {
+      "n_pairs": 6,
+      "n_pass": 1,
+      "passing": [
+        "qwen2.5-1.5b->llama-3.2-3b"
+      ],
+      "pass": false
+    },
+    "excluding_small": {
+      "n_pairs": 4,
+      "n_pass": 1,
+      "passing": [
+        "qwen2.5-1.5b->llama-3.2-3b"
+      ],
+      "pass": false,
+      "excluded": [
+        "qwen2.5-1.5b->granite-3.1-2b",
+        "granite-3.1-2b->qwen2.5-1.5b"
+      ]
+    },
+    "changes_when_small_excluded": false
+  },
+  "n_pairs": 6
+}

@@ -1,0 +1,20 @@
+granite-3.1-2b -> llama-3.2-3b: shared facts {'train': 747, 'val': 264, 'test': 269}  d_A=2048 d_B=3072  layers A=40 B=28
+WARNING: fewer than 1,500 shared facts or 200 test facts for this pair (see CLAUDE.md fallback)
+train 747 (cap 5000), val pairs 261, test pairs 267, grid 14x19 = 266 cells
+Loading weights:   0%|          | 0/254 [00:00<?, ?it/s]Loading weights: 100%|██████████| 254/254 [00:00<00:00, 7402.40it/s]
+resuming: 130 cells already done
+Traceback (most recent call last):
+  File "/root/platos_key/scripts/04_sweep.py", line 246, in <module>
+    main()
+  File "/root/platos_key/scripts/04_sweep.py", line 110, in main
+    m = fit_procrustes(keys_A_train[lA], keys_B_train[lB])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/platos_key/scripts/../src/pkt/maps.py", line 50, in fit_procrustes
+    U, _, Vt = np.linalg.svd(Z_B.T @ Z_A, full_matrices=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/platos_key/.venv/lib/python3.11/site-packages/numpy/linalg/_linalg.py", line 1841, in svd
+    u, s, vh = gufunc(a, signature=signature)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/platos_key/.venv/lib/python3.11/site-packages/numpy/linalg/_linalg.py", line 153, in _raise_linalgerror_svd_nonconvergence
+    raise LinAlgError("SVD did not converge")
+numpy.linalg.LinAlgError: SVD did not converge

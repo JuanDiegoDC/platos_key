@@ -1,0 +1,142 @@
+{
+  "random_rotation": {
+    "per_seed": [
+      {
+        "mean": 0.004830917874396135,
+        "lo": 0.0,
+        "hi": 0.014492753623188406,
+        "n": 207,
+        "n_boot": 1000
+      },
+      {
+        "mean": 0.00966183574879227,
+        "lo": 0.0,
+        "hi": 0.024154589371980676,
+        "n": 207,
+        "n_boot": 1000
+      },
+      {
+        "mean": 0.00966183574879227,
+        "lo": 0.0,
+        "hi": 0.024154589371980676,
+        "n": 207,
+        "n_boot": 1000
+      },
+      {
+        "mean": 0.004830917874396135,
+        "lo": 0.0,
+        "hi": 0.014492753623188406,
+        "n": 207,
+        "n_boot": 1000
+      },
+      {
+        "mean": 0.00966183574879227,
+        "lo": 0.0,
+        "hi": 0.024154589371980676,
+        "n": 207,
+        "n_boot": 1000
+      }
+    ],
+    "mean_acc": 0.007729468599033816,
+    "max_acc": 0.00966183574879227
+  },
+  "shuffled_procrustes": {
+    "mean": 0.00966183574879227,
+    "lo": 0.0,
+    "hi": 0.024154589371980676,
+    "n": 207,
+    "n_boot": 1000
+  },
+  "recipient_mean": {
+    "mean": 0.004830917874396135,
+    "lo": 0.0,
+    "hi": 0.014492753623188406,
+    "n": 207,
+    "n_boot": 1000
+  },
+  "no_swap": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 207,
+    "n_boot": 1000
+  },
+  "best_control_acc": 0.00966183574879227,
+  "same_relation_chance_rate": {
+    "rate": 0.03727404596408429,
+    "per_relation": {
+      "landmark_in_country": {
+        "n_all_splits": 384,
+        "n_test": 71,
+        "rate": 0.03868853350739774
+      },
+      "cf_country_of_citizenship": {
+        "n_all_splits": 272,
+        "n_test": 57,
+        "rate": 0.053858259170827004
+      },
+      "company_hq": {
+        "n_all_splits": 193,
+        "n_test": 41,
+        "rate": 0.033031088082901554
+      },
+      "cf_headquarters_location": {
+        "n_all_splits": 28,
+        "n_test": 8,
+        "rate": 0.010582010582010581
+      },
+      "cf_location": {
+        "n_all_splits": 29,
+        "n_test": 8,
+        "rate": 0.022167487684729065
+      },
+      "cf_capital": {
+        "n_all_splits": 28,
+        "n_test": 6,
+        "rate": 0.010582010582010581
+      },
+      "cf_place_of_death": {
+        "n_all_splits": 22,
+        "n_test": 4,
+        "rate": 0.06060606060606061
+      },
+      "country_capital_city": {
+        "n_all_splits": 16,
+        "n_test": 4,
+        "rate": 0.0
+      },
+      "cf_place_of_birth": {
+        "n_all_splits": 13,
+        "n_test": 2,
+        "rate": 0.02564102564102564
+      },
+      "country_largest_city": {
+        "n_all_splits": 17,
+        "n_test": 2,
+        "rate": 0.0
+      },
+      "person_father": {
+        "n_all_splits": 10,
+        "n_test": 2,
+        "rate": 0.0
+      },
+      "person_mother": {
+        "n_all_splits": 2,
+        "n_test": 2,
+        "rate": 0.0
+      },
+      "cf_located_in_admin_entity": {
+        "n_all_splits": 8,
+        "n_test": 1,
+        "rate": 0.0
+      },
+      "food_from_country": {
+        "n_all_splits": 3,
+        "n_test": 1,
+        "rate": 0.0
+      }
+    },
+    "n_test_weighted": 209,
+    "n_test_excluded_singleton_relation": 1
+  }
+}

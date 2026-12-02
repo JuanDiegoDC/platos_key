@@ -1,0 +1,14 @@
+sweep_root: results/m1_sweep
+pairs:
+- - qwen2.5-1.5b
+  - granite-3.1-2b
+- - granite-3.1-2b
+  - qwen2.5-1.5b
+- - qwen2.5-1.5b
+  - llama-3.2-3b
+- - llama-3.2-3b
+  - qwen2.5-1.5b
+- - granite-3.1-2b
+  - llama-3.2-3b
+- - llama-3.2-3b
+  - granite-3.1-2b

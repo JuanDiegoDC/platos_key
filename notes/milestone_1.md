@@ -1,4 +1,4 @@
-# Milestone 1 notes (in progress: steps 1–4 built, no GPU run yet)
+# Milestone 1 notes (complete: steps 1–5 run on the L40S, 2026-12-02; Gate 1 failed, 1 of 6 pairs)
 
 Dates: 2026-11-29 (steps 1–3), 2026-11-30 (step 4, real-model checks).
 
@@ -102,14 +102,79 @@ few validation/test facts individually; they only matter pooled across relations
   shared primary facts in that relation (all splits), sum over answers of c(c−1) / (n(n−1)), the chance that
   another fact of the same relation has the donor's answer. Relations are weighted by their share of the test set.
 
-## Known issues / open items
+## 2026-12-02: steps 03–05 on the L40S (results)
 
+All numbers below are in `results/m1_report/table.md` (from `table.json`, built by `05_report_m1.py` from the
+step-04 runs only). Step 04 ran with batch size 64 and `--noise-batch-size 1` for every pair.
+
+- **Gate 1 (pre-registered, at least 2 of 6 directed pairs): failed, 1/6 pass** (qwen2.5-1.5b → llama-3.2-3b:
+  ℓA=10 (0.39), ℓB=9 (0.36), test 41.1% [33.8, 47.4] vs self-swap 58.5%, best control 1.0%).
+  Excluding the two granite–qwen directions (182 shared test facts < 200): 1/4 pass, still failed; the outcome
+  does not change (`results/m1_report/gate1.json`).
+- Every pair passes the 10× control criterion. Four pairs (qwen→llama, llama→qwen, granite→llama, llama→granite)
+  pass the ½ self-swap criterion. Five pairs fail the depth criterion; in four of them it is the donor layer that
+  lies above 50% depth (llama ℓA=18 at 0.68, granite ℓA=22/24 at 0.57/0.62; granite→qwen also has ℓB=15 at 0.57), in qwen→granite it is ℓA=0 (0.04).
+- llama→qwen test transfer (34.3%) is slightly above the self-swap reference at the recipient's validation-best
+  layer (32.9%). Reported as measured; no change made.
+- Controls: every control is at most 1.1% on test (random rotation max over 5 seeds, shuffled, recipient mean);
+  no-swap is 0.0% everywhere. Same-relation chance rate (descriptive) 3.3–3.9%.
+- Noise floor (batch 64 vs 1, same test pairs): 0.5–1.9% of outcomes flip; no pair crosses the 2% flag.
+- Span-restricted Procrustes (exploratory): within 2 points of the full rotation on every pair (rank 524, 606, 745 of
+  1,536–2,048, close to the number of training facts).
+
+### Incidents and known issues
+
+- **SVD non-convergence (granite → llama).** numpy's SVD (LAPACK gesdd) raised "SVD did not converge" at
+  (ℓA=8, ℓB=9), cell 131 of 266, on Z_Bᵀ Z_A (3072×2048, rank 745), after 1,543 s. A `--resume` failed at the
+  same cell (42 s). Run outside the step-04 process (plain script, with torch and CUDA initialized, with Llama
+  loaded, under tmux, and once through the sweep code itself), the same SVD converged every time (8/8 repeats,
+  bit-identical U Vᵀ); the trigger was not isolated. Fix (commit 4d74b6f, test first): `pkt.maps._svd` recomputes
+  the SVD with LAPACK gesvd when gesdd fails and prints a NOTICE to the run log. It fired once in the resumed run,
+  at that cell. This is the same SVD (U Vᵀ is identical on directions with non-zero singular values); the null
+  space choice was already arbitrary (see "Procrustes rank deficiency"). Cells 1–130 of this pair were computed
+  under 8b5f934, the rest under 4d74b6f; the run's `meta.json` records the last commit. Logs of both failed
+  attempts are kept (`results/log_04_granite-3.1-2b__to__llama-3.2-3b.attempt{1,2}_svd_fail.txt`).
+- **Per-cell cost is mostly the CPU SVD** (the 3072×2048 SVD alone took 10–11 s on CPU in isolation; cells took
+  7–17 s). Milestone 2
+  sweeps over more pairs should cache the SVD per (ℓA, ℓB) or compute it on the GPU (float64) to save time.
+- **Llama key extraction (step 03) took 255 s** vs 27–32 s for the others (likely host-side copying of its wider
+  keys); not a blocker.
+- **Batch-composition noise.** Recall flips between two identical step-02 runs: 3, 8 and 8 of 6,565 facts per
+  model; step-04 noise floor above.
+- **P190 (twin city) dropped** from CounterFact as unstable/ill-defined (my judgement call, in DEVIATIONS.md).
+- `llama-3.2-3b → granite-3.1-2b` meta.json has `git.dirty = true`: `scripts/05_report_m1.py` had an uncommitted
+  plotting edit when it started; step-04 code was at 8b5f934 unchanged.
+- The step-04 "run s" column in `table.md` is the final (resumed) process for granite → llama (1,733 s); the two
+  failed attempts add 1,543 s + 42 s.
 - `toy/toy_platos_key.py` is described in CLAUDE.md as already written but is not in the repository.
 - The recall rule is a prefix rule as pre-registered (" Parisian" counts for "Paris"); noted for the paper.
-- Step 5 (`05_report_m1.py`), `metrics.py`, `probes.py` and Milestone 2 analyses are not written yet.
-- `test_controls.py` (GPU) needs the step-3 caches and CUDA; it has not run.
+
+### GPU time (L40S, measured wall time of each process)
+
+| step | seconds |
+|---|---|
+| identity-patch checks (4 models, includes ~7 min Gemma-2-9B download) | 605 |
+| 02 recall, LRE only (qwen / granite / llama) | 33 / 42 / 35 |
+| 02 recall v2 (qwen / granite / llama) | 55 / 72 / 58 |
+| 03 keys (qwen / granite / llama) | 27 / 32 / 255 |
+| 04 smoke run | 89 |
+| 04 qwen → granite | 1,888 |
+| GPU control test | 17 |
+| 04 granite → qwen | 2,217 |
+| 04 qwen → llama | 3,310 |
+| 04 llama → qwen | 4,447 |
+| 04 llama → granite | 4,401 |
+| 04 granite → llama (1,543 failed + 42 failed + 1,736) | 3,321 |
+| **total** | **20,904 s = 5.81 h** |
+
+Not timed: the SVD diagnosis (one model-load check and one 2-cell resume of the sweep in a scratch directory,
+whose outputs were discarded), a few minutes. Within the 6 GPU-hour approval.
 
 ## Run IDs
 
 - Step 1 (LRE only, superseded, kept as the record): `results/m1_facts` (seed 0, LRE commit 1b9ec3c). facts.parquet sha256 = `ff40bd5cee4da033c9e6aceac697aeca4928e8bba7375f473970ad77328ec308`.
 - Step 1 (LRE + CounterFact, effective-answers filter; DEVIATIONS.md 2026-12-01): `results/m1_facts_v2` (seed 0, LRE commit 1b9ec3c, CounterFact sha256 `d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f`). facts.parquet sha256 = `5e1c225fa3e5035e533d32587add553722593e6a28de0d7d97c8c176243a0087`. 11,684 facts (9,032 primary, 2,652 exploratory), 10,566 subjects; splits train 7,014 / val 2,331 / test 2,339 (all facts).
+- Step 2 (recall, LRE + CounterFact): `results/m1_recall_v2/<model>/`, pair counts `results/m1_recall_v2/pair_counts.md`.
+- Step 3 (keys; arrays in `cache/keys/`, gitignored): `results/m1_keys/<model>/` (qwen 1,662 keys, 28×1,536; granite 2,040, 40×2,048; llama 3,032, 28×3,072).
+- Step 4: `results/m1_sweep/<donor>__to__<recipient>/` for the six directed pairs (maps `.npz` gitignored).
+- Step 5: `results/m1_report/` (`table.md`, `table.json`, `gate1.json`, heatmaps, self-swap plots).

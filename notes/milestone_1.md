@@ -85,6 +85,23 @@ few validation/test facts individually; they only matter pooled across relations
 - `results/m1_facts` (700 KB) is committed; its `facts.parquet` sha256 is checked on the GPU machine after
   re-running steps 00 and 01 (runbook).
 
+## 2026-12-01/02: data decision before Gate 1 (GPU machine, L40S)
+
+- The LRE-only recall run (`results/m1_recall`) left every pair under 1,500 shared facts (842–1,177), so the
+  CLAUDE.md fallback ran: CounterFact facts were added and the relation filter became "at least 20 effective
+  answers" (both recorded in DEVIATIONS.md, 2026-12-01, before any key, map, transfer or similarity result).
+- With the fallback (`results/m1_recall_v2/pair_counts.md`), shared primary facts per pair are 904 to 1,280:
+  granite–llama 1,280 (test 269), llama–qwen 1,038 (test 210), granite–qwen 904 (test 182). All three remain
+  below 1,500. The human decided (2026-12-02) to proceed with this data. No further changes to data,
+  prompts or matching before Gate 1.
+- granite–qwen (both directions) has 182 test facts, fewer than 200. As the pre-registration says, it is
+  reported but left out of medians. Gate 1 is reported as pre-registered on all six directed pairs, and
+  separately with the two granite–qwen directions excluded.
+- Few-shot prompting (which would raise recall) moves to Milestone 3 as an exploratory template-robustness check.
+- Chance rate (descriptive, next to the controls; not part of Gate 1): for each relation, over the pair's
+  shared primary facts in that relation (all splits), sum over answers of c(c−1) / (n(n−1)), the chance that
+  another fact of the same relation has the donor's answer. Relations are weighted by their share of the test set.
+
 ## Known issues / open items
 
 - `toy/toy_platos_key.py` is described in CLAUDE.md as already written but is not in the repository.

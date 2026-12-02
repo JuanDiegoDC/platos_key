@@ -1,0 +1,12 @@
+models_yaml: configs/models.yaml
+facts_run: results/m1_facts_v2
+recall_root: results/m1_recall_v2
+batch_size: 16
+seed: 0
+cache_root: cache/keys
+out_root: results/m1_keys
+model: llama-3.2-3b
+hf_id: meta-llama/Llama-3.2-3B
+all: false
+limit: null
+device: cuda

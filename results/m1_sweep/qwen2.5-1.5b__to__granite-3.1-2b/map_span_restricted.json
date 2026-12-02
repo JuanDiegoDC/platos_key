@@ -1,0 +1,14 @@
+{
+  "kind": "procrustes_span_restricted",
+  "layer_A": 0,
+  "layer_B": 8,
+  "rank": 524,
+  "tolerance": 2.0165712788368853e-09,
+  "n_train": 525,
+  "n_singular_values": 1536,
+  "shape_W": [
+    2048,
+    1536
+  ],
+  "s": 0.356079954337878
+}

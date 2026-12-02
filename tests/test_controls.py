@@ -23,7 +23,10 @@ def test_random_rotation_control_below_3_percent():
     donor, recipient = "qwen2.5-1.5b", "granite-3.1-2b"
     if not (os.path.isdir(os.path.join(CACHE, donor)) and os.path.isdir(os.path.join(CACHE, recipient))):
         pytest.skip("cached keys for the pair not found; run steps 2-3 first")
-    pair = load_pair(CACHE, donor, recipient, os.path.join(ROOT, "results", "m1_facts", "facts.parquet"))
+    from pkt.run import load_yaml
+
+    facts_run = load_yaml(os.path.join(ROOT, "configs", "m1_sweep.yaml"))["facts_run"]  # same facts as step 04
+    pair = load_pair(CACHE, donor, recipient, os.path.join(ROOT, facts_run, "facts.parquet"))
     entry = resolve_model(os.path.join(ROOT, "configs", "models.yaml"), recipient)
     model, tok = load_model_and_tokenizer(entry["hf_id"], device="cuda")
     lA, lB = pair.n_layers_A // 4, pair.n_layers_B // 4

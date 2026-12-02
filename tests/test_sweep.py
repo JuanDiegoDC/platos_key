@@ -204,3 +204,31 @@ def test_same_relation_chance_rate_requires_test_facts():
 
     with pytest.raises(ValueError):
         same_relation_chance_rate(pd.DataFrame({"relation": ["r"], "object": ["X"], "split": ["train"]}))
+
+
+def _summary(test_n: int, passes: bool) -> dict:
+    return {"n_test_pairs": test_n, "shared_facts": {"train": 1, "val": 1, "test": test_n},
+            "gate1": {"transfer_ge_10x_best_control": passes, "transfer_ge_half_self_swap": passes,
+                      "layers_in_depth_range": passes, "pass": passes}}
+
+
+def test_gate1_outcome_counts_pairs_and_reports_exclusion_of_small_pairs():
+    from pkt.evaluate import gate1_outcome
+
+    summaries = {"a->b": _summary(250, True), "b->a": _summary(250, False), "a->c": _summary(182, True),
+                 "c->a": _summary(182, False), "b->c": _summary(210, False), "c->b": _summary(210, False)}
+    out = gate1_outcome(summaries, min_pairs=2, min_test=200)
+    assert out["all_pairs"]["n_pass"] == 2 and out["all_pairs"]["n_pairs"] == 6 and out["all_pairs"]["pass"] is True
+    assert out["excluding_small"]["excluded"] == ["a->c", "c->a"]
+    assert out["excluding_small"]["n_pass"] == 1 and out["excluding_small"]["pass"] is False
+    assert out["changes_when_small_excluded"] is True
+
+
+def test_gate1_outcome_uses_shared_test_facts_not_pairs():
+    """The 200 rule counts the pair's shared test facts, not donor-recipient pairings (which can be fewer)."""
+    from pkt.evaluate import gate1_outcome
+
+    s = _summary(205, True)
+    s["n_test_pairs"] = 198
+    out = gate1_outcome({"x->y": s, "y->x": _summary(205, True)}, min_pairs=2, min_test=200)
+    assert out["excluding_small"]["excluded"] == []

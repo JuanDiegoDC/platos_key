@@ -1,0 +1,28 @@
+1662 facts recalled by qwen2.5-1.5b (of 11684)
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 7670.07it/s]
+  cf_capital                      49 facts  max|key|=6720.0  1.3s
+  cf_country                       3 facts  max|key|=179.0  0.7s
+  cf_country_of_citizenship      313 facts  max|key|=276.0  2.3s
+  cf_headquarters_location        36 facts  max|key|=216.0  0.6s
+  cf_located_in_admin_entity      15 facts  max|key|=266.0  0.5s
+  cf_location                     40 facts  max|key|=182.0  0.6s
+  cf_named_after                   5 facts  max|key|=194.0  0.5s
+  cf_place_of_birth               18 facts  max|key|=212.0  0.7s
+  cf_place_of_death               33 facts  max|key|=211.0  0.6s
+  company_hq                     209 facts  max|key|=258.0  1.5s
+  country_capital_city            16 facts  max|key|=168.0  0.4s
+  country_currency                 3 facts  max|key|=166.0  0.5s
+  country_largest_city            17 facts  max|key|=168.0  0.7s
+  food_from_country                3 facts  max|key|=186.0  0.5s
+  landmark_in_country            417 facts  max|key|=6688.0  2.1s
+  person_band_lead_singer          2 facts  max|key|=186.0  0.5s
+  person_father                   14 facts  max|key|=196.0  0.5s
+  person_mother                    6 facts  max|key|=6656.0  0.5s
+  person_occupation               32 facts  max|key|=216.0  0.4s
+  person_university                4 facts  max|key|=166.0  0.5s
+  pokemon_evolutions               4 facts  max|key|=234.0  0.6s
+  product_by_company             229 facts  max|key|=246.0  1.5s
+  star_constellation             188 facts  max|key|=218.0  1.3s
+  superhero_archnemesis            1 facts  max|key|=163.0  0.4s
+  superhero_person                 5 facts  max|key|=196.0  0.5s
+1662 keys x 28 layers x 1536 -> cache/keys/qwen2.5-1.5b

@@ -1,0 +1,12 @@
+models_yaml: configs/models.yaml
+facts_run: results/m1_facts_v2
+recall_root: results/m1_recall_v2
+batch_size: 16
+seed: 0
+cache_root: cache/keys
+out_root: results/m1_keys
+model: granite-3.1-2b
+hf_id: ibm-granite/granite-3.1-2b-base
+all: false
+limit: null
+device: cuda

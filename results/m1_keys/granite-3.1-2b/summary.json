@@ -1,0 +1,284 @@
+{
+  "model": "granite-3.1-2b",
+  "hf_id": "ibm-granite/granite-3.1-2b-base",
+  "n_layers": 40,
+  "hidden_size": 2048,
+  "dtype_model": "torch.bfloat16",
+  "dtype_stored": "float16",
+  "n_facts": 2040,
+  "per_relation": {
+    "cf_capital": {
+      "n": 72,
+      "shape": [
+        72,
+        40,
+        2048
+      ],
+      "max_abs": 79.5,
+      "seconds": 1.6
+    },
+    "cf_country": {
+      "n": 4,
+      "shape": [
+        4,
+        40,
+        2048
+      ],
+      "max_abs": 65.5,
+      "seconds": 0.4
+    },
+    "cf_country_of_citizenship": {
+      "n": 314,
+      "shape": [
+        314,
+        40,
+        2048
+      ],
+      "max_abs": 80.0,
+      "seconds": 2.5
+    },
+    "cf_headquarters_location": {
+      "n": 47,
+      "shape": [
+        47,
+        40,
+        2048
+      ],
+      "max_abs": 69.0,
+      "seconds": 0.8
+    },
+    "cf_located_in_admin_entity": {
+      "n": 35,
+      "shape": [
+        35,
+        40,
+        2048
+      ],
+      "max_abs": 73.0,
+      "seconds": 0.8
+    },
+    "cf_location": {
+      "n": 51,
+      "shape": [
+        51,
+        40,
+        2048
+      ],
+      "max_abs": 74.0,
+      "seconds": 0.8
+    },
+    "cf_location_of_formation": {
+      "n": 4,
+      "shape": [
+        4,
+        40,
+        2048
+      ],
+      "max_abs": 70.0,
+      "seconds": 0.5
+    },
+    "cf_named_after": {
+      "n": 3,
+      "shape": [
+        3,
+        40,
+        2048
+      ],
+      "max_abs": 68.5,
+      "seconds": 0.6
+    },
+    "cf_place_of_birth": {
+      "n": 40,
+      "shape": [
+        40,
+        40,
+        2048
+      ],
+      "max_abs": 78.5,
+      "seconds": 0.6
+    },
+    "cf_place_of_death": {
+      "n": 33,
+      "shape": [
+        33,
+        40,
+        2048
+      ],
+      "max_abs": 78.5,
+      "seconds": 0.7
+    },
+    "city_in_country": {
+      "n": 1,
+      "shape": [
+        1,
+        40,
+        2048
+      ],
+      "max_abs": 71.0,
+      "seconds": 0.4
+    },
+    "company_hq": {
+      "n": 262,
+      "shape": [
+        262,
+        40,
+        2048
+      ],
+      "max_abs": 81.5,
+      "seconds": 2.1
+    },
+    "country_capital_city": {
+      "n": 22,
+      "shape": [
+        22,
+        40,
+        2048
+      ],
+      "max_abs": 65.5,
+      "seconds": 0.6
+    },
+    "country_currency": {
+      "n": 5,
+      "shape": [
+        5,
+        40,
+        2048
+      ],
+      "max_abs": 59.5,
+      "seconds": 0.5
+    },
+    "country_largest_city": {
+      "n": 23,
+      "shape": [
+        23,
+        40,
+        2048
+      ],
+      "max_abs": 63.5,
+      "seconds": 0.6
+    },
+    "food_from_country": {
+      "n": 9,
+      "shape": [
+        9,
+        40,
+        2048
+      ],
+      "max_abs": 72.0,
+      "seconds": 0.5
+    },
+    "landmark_in_country": {
+      "n": 468,
+      "shape": [
+        468,
+        40,
+        2048
+      ],
+      "max_abs": 83.0,
+      "seconds": 3.7
+    },
+    "person_band_lead_singer": {
+      "n": 13,
+      "shape": [
+        13,
+        40,
+        2048
+      ],
+      "max_abs": 76.5,
+      "seconds": 0.5
+    },
+    "person_father": {
+      "n": 98,
+      "shape": [
+        98,
+        40,
+        2048
+      ],
+      "max_abs": 75.5,
+      "seconds": 1.2
+    },
+    "person_mother": {
+      "n": 48,
+      "shape": [
+        48,
+        40,
+        2048
+      ],
+      "max_abs": 75.5,
+      "seconds": 0.7
+    },
+    "person_occupation": {
+      "n": 32,
+      "shape": [
+        32,
+        40,
+        2048
+      ],
+      "max_abs": 76.0,
+      "seconds": 0.5
+    },
+    "person_university": {
+      "n": 7,
+      "shape": [
+        7,
+        40,
+        2048
+      ],
+      "max_abs": 63.75,
+      "seconds": 0.5
+    },
+    "pokemon_evolutions": {
+      "n": 21,
+      "shape": [
+        21,
+        40,
+        2048
+      ],
+      "max_abs": 73.5,
+      "seconds": 0.5
+    },
+    "product_by_company": {
+      "n": 261,
+      "shape": [
+        261,
+        40,
+        2048
+      ],
+      "max_abs": 3296.0,
+      "seconds": 2.1
+    },
+    "star_constellation": {
+      "n": 116,
+      "shape": [
+        116,
+        40,
+        2048
+      ],
+      "max_abs": 79.0,
+      "seconds": 1.1
+    },
+    "superhero_archnemesis": {
+      "n": 22,
+      "shape": [
+        22,
+        40,
+        2048
+      ],
+      "max_abs": 62.0,
+      "seconds": 0.6
+    },
+    "superhero_person": {
+      "n": 29,
+      "shape": [
+        29,
+        40,
+        2048
+      ],
+      "max_abs": 73.5,
+      "seconds": 0.6
+    }
+  },
+  "cache_dir": "cache/keys/granite-3.1-2b",
+  "device": "cuda",
+  "seconds": 25.9
+}

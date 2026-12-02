@@ -336,3 +336,22 @@ def format_pair_counts_md(report: dict) -> str:
         for rel in relations:
             lines.append(f"| {rel} | " + " | ".join(str(report["pairs"][p]["per_relation"].get(rel, 0)) for p in pair_names) + " |")
     return "\n".join(lines) + "\n"
+
+
+def gate1_outcome(summaries: dict[str, dict], min_pairs: int = 2, min_test: int = 200) -> dict:
+    """Pre-registered Gate 1 over directed pairs: pass if at least `min_pairs` pairs pass their per-pair criteria.
+
+    `summaries` maps a pair name to its step-04 summary.json. Also reports the same count with pairs under
+    `min_test` shared test facts excluded (the pre-registration leaves such pairs out of medians; Gate 1 is a
+    count, so this is a sensitivity check, not a different gate).
+    """
+    def count(names: list[str]) -> dict:
+        passing = [n for n in names if summaries[n]["gate1"]["pass"]]
+        return {"n_pairs": len(names), "n_pass": len(passing), "passing": passing, "pass": len(passing) >= min_pairs}
+
+    names = list(summaries)
+    small = [n for n in names if summaries[n]["shared_facts"]["test"] < min_test]
+    all_pairs = count(names)
+    excl = {**count([n for n in names if n not in small]), "excluded": small}
+    return {"min_pairs": min_pairs, "min_test": min_test, "all_pairs": all_pairs, "excluding_small": excl,
+            "changes_when_small_excluded": all_pairs["pass"] != excl["pass"]}

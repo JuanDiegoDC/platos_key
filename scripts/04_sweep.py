@@ -19,7 +19,9 @@ import torch
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 from pkt.data import cap_train  # noqa: E402
-from pkt.evaluate import depth_fraction, layer_grid, load_pair, make_pairing, run_swap, select_best_cell  # noqa: E402
+from pkt.evaluate import (  # noqa: E402
+    depth_fraction, layer_grid, load_pair, make_pairing, run_swap, same_relation_chance_rate, select_best_cell,
+)
 from pkt.maps import (  # noqa: E402
     constant_map, fit_procrustes, fit_procrustes_span_restricted, fit_shuffled_procrustes, random_rotation_map, save_map,
 )
@@ -206,6 +208,9 @@ def main() -> None:
     best_control = max(controls["random_rotation"]["max_acc"], controls["shuffled_procrustes"]["mean"],
                        controls["recipient_mean"]["mean"], controls["no_swap"]["mean"])
     controls["best_control_acc"] = best_control
+    # descriptive only, shown next to the controls; not part of Gate 1 (notes/milestone_1.md, 2026-12-02)
+    chance = same_relation_chance_rate(pair.table)
+    controls["same_relation_chance_rate"] = chance
     run.write_json("controls.json", controls)
     print(f"controls: random {controls['random_rotation']['mean_acc']:.3f} (max {controls['random_rotation']['max_acc']:.3f}), "
           f"shuffled {controls['shuffled_procrustes']['mean']:.3f}, mean {controls['recipient_mean']['mean']:.3f}, "
@@ -226,6 +231,7 @@ def main() -> None:
         "n_val_pairs": len(val_pairs), "n_test_pairs": len(test_pairs), "grid_A": grid_A, "grid_B": grid_B,
         "selected": selected, "self_swap_reference_test": self_ref, "best_control_acc": best_control,
         "gate1": gate, "sweep_seconds": round(sweep_seconds, 1), "device": str(device),
+        "same_relation_chance_rate": chance["rate"],
         "exploratory_span_restricted_test_acc": exploratory["span_restricted_procrustes"]["test"]["mean"],
         "span_restricted_rank": span_info["rank"],
         "noise_floor": noise,

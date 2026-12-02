@@ -201,6 +201,37 @@ def run_swap(model, tokenizer, facts, pairs: list[tuple[int, int]], values, laye
 # -------------------------------------------------------------------------------------------------
 
 
+def same_relation_chance_rate(table) -> dict:
+    """Chance that another fact of the same relation has the donor's answer (descriptive, not part of Gate 1).
+
+    `table` holds one pair's shared primary facts in all splits (columns relation, object, split). For each
+    relation r with n_r >= 2 shared facts: rate_r = sum over answers of c(c-1) / (n_r(n_r-1)), i.e. sampling
+    another fact without replacement. Relations are weighted by their share of the test facts. Test facts in a
+    relation with a single shared fact have no other fact (and no recipient), so they are excluded from the
+    weights and counted in the output.
+    """
+    test_counts = table.loc[table["split"] == "test", "relation"].value_counts()
+    if test_counts.sum() == 0:
+        raise ValueError("no test facts: the chance rate is weighted by the test set")
+    per_relation: dict[str, dict] = {}
+    num = 0.0
+    n_weight = 0
+    n_excluded = 0
+    for rel, n_test in test_counts.items():
+        objs = table.loc[table["relation"] == rel, "object"]
+        n = len(objs)
+        if n < 2:
+            n_excluded += int(n_test)
+            continue
+        counts = objs.value_counts().to_numpy()
+        rate = float((counts * (counts - 1)).sum() / (n * (n - 1)))
+        per_relation[str(rel)] = {"n_all_splits": int(n), "n_test": int(n_test), "rate": rate}
+        num += int(n_test) * rate
+        n_weight += int(n_test)
+    return {"rate": num / n_weight if n_weight else None, "per_relation": per_relation,
+            "n_test_weighted": n_weight, "n_test_excluded_singleton_relation": n_excluded}
+
+
 def pair_count_report(recalls: dict, facts, min_shared: int = 1500, min_test: int = 200) -> dict:
     """Facts recalled by each model and by each unordered pair, per relation, source and split, with flags.
 

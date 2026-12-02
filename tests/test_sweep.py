@@ -170,3 +170,37 @@ def test_pair_data_loads_primary_facts_only(tmp_path):
     assert len(pair.table) == 6
     pair_all = PairData(str(tmp_path / "cache"), "mA", "mB", str(facts_path), primary_only=False)
     assert len(pair_all.table) == 9
+
+
+def test_same_relation_chance_rate_without_replacement():
+    from pkt.evaluate import same_relation_chance_rate
+
+    # relation r1 (all splits): answers X, X, X, Y -> sum c(c-1)/(n(n-1)) = 3*2/12 = 0.5
+    # relation r2: answers U, V, V -> 2*1/6 = 1/3
+    # test set: 3 facts of r1 and 1 of r2 -> weighted (3*0.5 + 1*(1/3)) / 4
+    table = pd.DataFrame({
+        "relation": ["r1", "r1", "r1", "r1", "r2", "r2", "r2"],
+        "object": ["X", "X", "X", "Y", "U", "V", "V"],
+        "split": ["test", "train", "test", "test", "val", "test", "train"],
+    })
+    out = same_relation_chance_rate(table)
+    assert out["rate"] == pytest.approx((3 * 0.5 + 1 / 3) / 4)
+    assert out["per_relation"]["r1"] == {"n_all_splits": 4, "n_test": 3, "rate": pytest.approx(0.5)}
+    assert out["n_test_excluded_singleton_relation"] == 0
+
+
+def test_same_relation_chance_rate_singleton_relation_is_excluded_and_counted():
+    from pkt.evaluate import same_relation_chance_rate
+
+    # r2 has one shared fact: no other fact of the relation exists, so it has no rate and no recipient
+    table = pd.DataFrame({"relation": ["r1", "r1", "r2"], "object": ["X", "Y", "Z"], "split": ["test", "test", "test"]})
+    out = same_relation_chance_rate(table)
+    assert out["rate"] == pytest.approx(0.0)
+    assert out["n_test_excluded_singleton_relation"] == 1
+
+
+def test_same_relation_chance_rate_requires_test_facts():
+    from pkt.evaluate import same_relation_chance_rate
+
+    with pytest.raises(ValueError):
+        same_relation_chance_rate(pd.DataFrame({"relation": ["r"], "object": ["X"], "split": ["train"]}))

@@ -1,4 +1,4 @@
-"""Bootstrap confidence intervals (permutation tests and Spearman are added in Milestone 2)."""
+"""Bootstrap confidence intervals, flip shares, Spearman correlation."""
 from __future__ import annotations
 
 import numpy as np
@@ -24,3 +24,20 @@ def flip_share(outcomes_a, outcomes_b) -> dict:
         raise ValueError(f"outcome vectors differ in length: {a.shape} vs {b.shape}")
     n_flip = int((a != b).sum())
     return {"n": int(a.size), "n_flipped": n_flip, "flip_share": float(n_flip / a.size) if a.size else float("nan")}
+
+
+def spearman(x, y) -> float:
+    """Spearman's ρ (Pearson correlation of average ranks). NaN when either input is constant (ρ undefined);
+    callers count and report such cases."""
+    from scipy.stats import rankdata
+
+    x = np.asarray(x, dtype=np.float64).ravel()
+    y = np.asarray(y, dtype=np.float64).ravel()
+    if x.shape != y.shape:
+        raise ValueError(f"length mismatch: {x.size} vs {y.size}")
+    if np.isnan(x).any() or np.isnan(y).any():
+        raise ValueError("NaN in Spearman input")
+    rx, ry = rankdata(x), rankdata(y)
+    if rx.std() == 0 or ry.std() == 0:
+        return float("nan")
+    return float(np.corrcoef(rx, ry)[0, 1])

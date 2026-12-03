@@ -1,0 +1,14 @@
+# Milestone 2 (Registration 2, confirmatory): 12 directed pairs among the Milestone 2 models.
+# NOT RUN YET. procrustes_method is pending the human's decision (notes/m2_prep.md, "Procrustes completion").
+label: confirmatory
+facts_run: results/m1_facts_v2      # LRE + CounterFact, facts.parquet sha256 5e1c225f... (Registration 2, Section 4)
+cache_root: cache/keys
+out_root: results/m2_sweep
+max_new_tokens: 8
+batch_size: 64
+seed: 0
+train_cap: 5000
+n_random_seeds: 5
+n_boot: 1000
+max_depth: 1.0              # full depth of both models (Registration 2)
+procrustes_method: span

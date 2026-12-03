@@ -1,0 +1,14 @@
+# Dress rehearsal of the Milestone 2 pipeline on Milestone 1 pairs: EXPLORATORY under Registrations 1 and 2.
+# scripts/04_sweep.py --config configs/m1x_sweep.yaml --donor <short> --recipient <short> [--max-depth-A 1.0]
+label: exploratory
+facts_run: results/m1_facts_v2
+cache_root: cache/keys
+out_root: results/m1_exploratory/sweep
+max_new_tokens: 8
+batch_size: 64
+seed: 0
+train_cap: 5000
+n_random_seeds: 5
+n_boot: 1000
+max_depth: 0.70             # Milestone 1 grid; the two Llama-donor pairs run with --max-depth-A 1.0
+procrustes_method: span     # fast path; differs from the M1 numpy completion off the training span (see notes)

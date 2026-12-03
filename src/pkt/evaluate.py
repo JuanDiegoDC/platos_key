@@ -355,3 +355,56 @@ def gate1_outcome(summaries: dict[str, dict], min_pairs: int = 2, min_test: int 
     excl = {**count([n for n in names if n not in small]), "excluded": small}
     return {"min_pairs": min_pairs, "min_test": min_test, "all_pairs": all_pairs, "excluding_small": excl,
             "changes_when_small_excluded": all_pairs["pass"] != excl["pass"]}
+
+
+# -------------------------------------------------------------------------------------------------
+# Registration 2: per-pair replication criteria, Gate 1b, included pairs
+# -------------------------------------------------------------------------------------------------
+
+
+def replication_criteria(transfer: float, best_control: float, self_swap: float) -> dict:
+    """Registration 2 per-pair criteria (no depth window): test transfer at the validation-selected pair is above
+    zero, at least 10x the best control and at least 0.5x the self-swap reference (all inclusive)."""
+    crit = {
+        "transfer_gt_0": bool(transfer > 0),
+        "transfer_ge_10x_best_control": bool(transfer >= 10 * best_control),
+        "transfer_ge_half_self_swap": bool(transfer >= 0.5 * self_swap),
+    }
+    crit["pass"] = all(crit.values())
+    return crit
+
+
+def _criteria_from_summary(summary: dict) -> dict:
+    return replication_criteria(float(summary["selected"]["test"]["mean"]), float(summary["best_control_acc"]),
+                                float(summary["self_swap_reference_test"]))
+
+
+def gate1b_outcome(summaries: dict[str, dict], min_pairs: int = 6, expected_pairs: int = 12) -> dict:
+    """Gate 1b (Registration 2): at least `min_pairs` of the 12 directed pairs meet the per-pair criteria.
+
+    `summaries` maps pair name -> step-04 summary.json. Refuses to evaluate on an incomplete sweep, because
+    Gate 1b is evaluated once, on the first complete Milestone 2 sweep.
+    """
+    if len(summaries) != expected_pairs:
+        raise ValueError(f"Gate 1b needs all {expected_pairs} directed pairs, got {len(summaries)}")
+    per_pair = {name: _criteria_from_summary(s) for name, s in summaries.items()}
+    passing = [n for n, c in per_pair.items() if c["pass"]]
+    return {"min_pairs": min_pairs, "n_pairs": len(summaries), "n_pass": len(passing), "passing": passing,
+            "per_pair": per_pair, "pass": len(passing) >= min_pairs}
+
+
+def included_pairs(summaries: dict[str, dict], min_test: int = 200) -> dict:
+    """Registration 2: P1–P5 use the pairs that meet the per-pair criteria and have at least 200 test facts.
+    Returns included names (input order) and, for each excluded pair, the reasons."""
+    included, excluded = [], {}
+    for name, s in summaries.items():
+        reasons = []
+        if not _criteria_from_summary(s)["pass"]:
+            reasons.append("criteria")
+        if int(s["shared_facts"]["test"]) < min_test:
+            reasons.append(f"test<{min_test}")
+        if reasons:
+            excluded[name] = reasons
+        else:
+            included.append(name)
+    return {"included": included, "excluded": excluded, "min_test": min_test}

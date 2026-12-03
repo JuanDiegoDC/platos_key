@@ -29,3 +29,21 @@ def test_flip_share():
     assert r["n_flipped"] == 2 and r["flip_share"] == 0.5 and r["n"] == 4
     with pytest.raises(ValueError):
         flip_share(a, b[:3])
+
+
+def test_spearman_known_values_and_ties():
+    from pkt.stats import spearman
+
+    assert spearman([1, 2, 3, 4], [10, 20, 30, 40]) == pytest.approx(1.0)
+    assert spearman([1, 2, 3, 4], [4, 3, 2, 1]) == pytest.approx(-1.0)
+    # ties use average ranks: x ranks 1,2.5,2.5,4 ; y ranks 1,2,3,4 -> Pearson of ranks
+    rx, ry = np.array([1, 2.5, 2.5, 4]), np.array([1, 2, 3, 4])
+    assert spearman([1, 2, 2, 3], [1, 2, 3, 4]) == pytest.approx(np.corrcoef(rx, ry)[0, 1])
+
+
+def test_spearman_constant_input_is_nan_and_length_checked():
+    from pkt.stats import spearman
+
+    assert np.isnan(spearman([1, 1, 1], [1, 2, 3]))
+    with pytest.raises(ValueError):
+        spearman([1, 2], [1, 2, 3])

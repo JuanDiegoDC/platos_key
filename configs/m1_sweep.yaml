@@ -9,4 +9,5 @@ train_cap: 5000
 n_random_seeds: 5        # random semi-orthogonal control
 n_boot: 1000             # bootstrap resamples for CIs
 max_depth: 0.70          # layer grid covers the first 70% of depth
+procrustes_method: reference  # Milestone 1 path (numpy SVD of the full d_B x d_A matrix); kept so M1 reruns reproduce
 gate_depth_range: [0.15, 0.50]

@@ -3,8 +3,15 @@
 report test transfer with a bootstrap CI, the self-swap reference, and the four controls.
 
 Only the recipient model is loaded; donor keys come from cache/keys/<donor>/. Outputs in
-results/<out_root>/<donor>__to__<recipient>/: val_grid.parquet (resumable), selected.json, test_outcomes.parquet,
-self_swap.json, controls.json, summary.json. GPU; see notes/gpu_runbook.md for time estimates.
+results/<out_root>/<donor>__to__<recipient>/: val_grid.parquet (resumable; per-cell accuracy and timing),
+val_outcomes.parquet (per-fact validation outcomes of every cell: layer_A, layer_B, pair_idx, success),
+val_pairs.parquet (pair_idx -> donor/recipient fact ids), selected.json, test_outcomes.parquet, self_swap.json,
+controls.json, summary.json. GPU; see notes/gpu_runbook.md for time estimates.
+
+Config keys added for Milestone 2 (Registration 2): max_depth_A / max_depth_B (default: max_depth; 1.0 = full
+depth), procrustes_method ("reference" = Milestone 1 numpy path; "span" = per-layer QR factors on the GPU, with
+the cell's n x n SVD computed on the CPU while the GPU evaluates the previous cell), gate_depth_range (optional;
+Registration 1's depth window, reported as gate1 only when present).
 """
 from __future__ import annotations
 
@@ -12,6 +19,7 @@ import argparse
 import os
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 import pandas as pd
@@ -20,10 +28,12 @@ import torch
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 from pkt.data import cap_train  # noqa: E402
 from pkt.evaluate import (  # noqa: E402
-    depth_fraction, layer_grid, load_pair, make_pairing, run_swap, same_relation_chance_rate, select_best_cell,
+    depth_fraction, layer_grid, load_pair, make_pairing, replication_criteria, run_swap, same_relation_chance_rate,
+    select_best_cell,
 )
 from pkt.maps import (  # noqa: E402
-    constant_map, fit_procrustes, fit_procrustes_span_restricted, fit_shuffled_procrustes, random_rotation_map, save_map,
+    SpanFactor, constant_map, fit_procrustes, fit_procrustes_factored, fit_procrustes_span_restricted,
+    fit_shuffled_procrustes, random_rotation_map, save_map,
 )
 from pkt.models import load_model_and_tokenizer, pick_device  # noqa: E402
 from pkt.run import load_yaml, resolve_model, start_run  # noqa: E402
@@ -43,6 +53,8 @@ def main() -> None:
     ap.add_argument("--resume", action="store_true", help="reuse val_grid.parquet rows already computed")
     ap.add_argument("--noise-batch-size", type=int, default=None,
                     help="re-evaluate the test set at the selected layers with this batch size and report flipped outcomes")
+    ap.add_argument("--max-depth-A", type=float, default=None, help="override the donor grid's max depth (1.0 = full)")
+    ap.add_argument("--max-depth-B", type=float, default=None, help="override the recipient grid's max depth")
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
     if args.donor == args.recipient:
@@ -55,8 +67,12 @@ def main() -> None:
     entry = resolve_model("configs/models.yaml", args.recipient)
     hf_id = args.hf_id or entry["hf_id"]
     out_dir = os.path.join(out_root, f"{args.donor}__to__{args.recipient}")
+    max_depth_A = float(args.max_depth_A if args.max_depth_A is not None else cfg.get("max_depth_A", cfg["max_depth"]))
+    max_depth_B = float(args.max_depth_B if args.max_depth_B is not None else cfg.get("max_depth_B", cfg["max_depth"]))
+    method = cfg.get("procrustes_method", "reference")  # absent in Milestone 1 configs = the Milestone 1 path
     run_cfg = {**cfg, "donor": args.donor, "recipient": args.recipient, "recipient_hf_id": hf_id, "max_cells": args.max_cells,
-               "noise_batch_size": args.noise_batch_size}
+               "noise_batch_size": args.noise_batch_size, "max_depth_A_used": max_depth_A, "max_depth_B_used": max_depth_B,
+               "procrustes_method_used": method}
     run = start_run(out_dir, run_cfg, seed=seed, force=args.force or args.resume)
 
     # ---- data -----------------------------------------------------------------------------------
@@ -72,8 +88,8 @@ def main() -> None:
     val_pairs, test_pairs = make_pairing(val, seed=seed), make_pairing(test, seed=seed)
     val_d = [d for d, _ in val_pairs]
     test_d = [d for d, _ in test_pairs]
-    grid_A = layer_grid(pair.n_layers_A, float(cfg["max_depth"]))
-    grid_B = layer_grid(pair.n_layers_B, float(cfg["max_depth"]))
+    grid_A = layer_grid(pair.n_layers_A, max_depth_A)
+    grid_B = layer_grid(pair.n_layers_B, max_depth_B)
     cells = [(a, b) for b in grid_B for a in grid_A]
     if args.max_cells is not None:
         cells = cells[: args.max_cells]
@@ -88,39 +104,80 @@ def main() -> None:
     bs, mnt = int(cfg["batch_size"]), int(cfg["max_new_tokens"])
     run.record_runtime(model, tok, batch_size=bs)
 
-    # ---- validation sweep (resumable) ----------------------------------------------------------
+    # ---- validation sweep (resumable), per-fact outcomes saved for every cell ------------------------
     grid_path = run.path("val_grid.parquet")
+    outcomes_path = run.path("val_outcomes.parquet")
+    pd.DataFrame({"pair_idx": range(len(val_pairs)), "donor_fact_id": val.iloc[val_d]["fact_id"].tolist(),
+                  "recipient_fact_id": val.iloc[[r for _, r in val_pairs]]["fact_id"].tolist()}
+                 ).to_parquet(run.path("val_pairs.parquet"), index=False)
     done: dict[tuple[int, int], dict] = {}
+    outcome_frames: list[pd.DataFrame] = []
     if args.resume and os.path.exists(grid_path):
         for r in pd.read_parquet(grid_path).to_dict("records"):
             done[(int(r["layer_A"]), int(r["layer_B"]))] = r
+        if done:
+            if not os.path.exists(outcomes_path):
+                raise SystemExit(f"{grid_path} has {len(done)} cells but {outcomes_path} is missing; cannot resume")
+            prev = pd.read_parquet(outcomes_path)
+            have = set(map(tuple, prev[["layer_A", "layer_B"]].drop_duplicates().to_numpy().tolist()))
+            if have != set(done):
+                raise SystemExit("val_grid.parquet and val_outcomes.parquet disagree on the cells done; cannot resume")
+            outcome_frames.append(prev)
         print(f"resuming: {len(done)} cells already done")
     t0 = time.time()
-    keys_B_train: dict[int, np.ndarray] = {}
-    keys_A_train: dict[int, np.ndarray] = {}
+    device_str = str(device) if method == "span" else None
+    factors_A: dict[int, SpanFactor] = {}  # one QR per donor layer, reused across recipient layers
+    factors_B: dict[int, SpanFactor] = {}  # only the current recipient layer is kept (cells are ordered by ℓB)
     keys_A_val: dict[int, np.ndarray] = {}
-    for i, (lA, lB) in enumerate(cells):
-        if (lA, lB) in done:
-            continue
-        if lA not in keys_A_train:
-            keys_A_train[lA] = pair.keys("A", train, lA)
+
+    def fit_cell(lA: int, lB: int):
+        """Fit the cell's map (runs in a worker thread so the CPU SVD overlaps the GPU swap of the previous cell)."""
+        t = time.time()
+        if method == "span":
+            if lA not in factors_A:
+                factors_A[lA] = SpanFactor(pair.keys("A", train, lA), device_str)
+            if lB not in factors_B:
+                factors_B.clear()
+                factors_B[lB] = SpanFactor(pair.keys("B", train, lB), device_str)
+            m = fit_procrustes_factored(factors_A[lA], factors_B[lB])
+        else:
+            m = fit_procrustes(pair.keys("A", train, lA), pair.keys("B", train, lB), method="reference")
+        if lA not in keys_A_val:
             keys_A_val[lA] = pair.keys("A", val, lA)[val_d]
-        if lB not in keys_B_train:
-            keys_B_train[lB] = pair.keys("B", train, lB)
-        m = fit_procrustes(keys_A_train[lA], keys_B_train[lB])
-        res = run_swap(model, tok, val, val_pairs, m.apply(keys_A_val[lA]), layer_B=lB, batch_size=bs, max_new_tokens=mnt)
-        done[(lA, lB)] = {"layer_A": lA, "layer_B": lB, "acc": res["acc"], "n": res["n"], "scale": m.s}
-        if (i + 1) % 5 == 0 or i + 1 == len(cells):
-            pd.DataFrame(list(done.values())).to_parquet(grid_path, index=False)
-            el = time.time() - t0
-            print(f"  cell {i + 1}/{len(cells)} (ℓA={lA}, ℓB={lB}) val acc {res['acc']:.3f}   {el:.0f}s elapsed", flush=True)
+        return m, m.apply(keys_A_val[lA]), time.time() - t
+
+    todo = [c for c in cells if c not in done]
+    with ThreadPoolExecutor(max_workers=1) as pool:  # one worker: fits happen in order, one cell ahead
+        fut = pool.submit(fit_cell, *todo[0]) if todo else None
+        for i, (lA, lB) in enumerate(todo):
+            m, values, t_map = fut.result()
+            fut = pool.submit(fit_cell, *todo[i + 1]) if i + 1 < len(todo) else None
+            t = time.time()
+            res = run_swap(model, tok, val, val_pairs, values, layer_B=lB, batch_size=bs, max_new_tokens=mnt)
+            t_swap = time.time() - t
+            done[(lA, lB)] = {"layer_A": lA, "layer_B": lB, "acc": res["acc"], "n": res["n"], "scale": m.s,
+                              "seconds_map": round(t_map, 3), "seconds_swap": round(t_swap, 3)}
+            outcome_frames.append(pd.DataFrame({"layer_A": lA, "layer_B": lB, "pair_idx": np.arange(res["n"]),
+                                                "success": res["successes"]}))
+            if (i + 1) % 5 == 0 or i + 1 == len(todo):
+                pd.DataFrame(list(done.values())).to_parquet(grid_path, index=False)
+                pd.concat(outcome_frames, ignore_index=True).to_parquet(outcomes_path, index=False)
+                el = time.time() - t0
+                print(f"  cell {i + 1}/{len(todo)} (ℓA={lA}, ℓB={lB}) val acc {res['acc']:.3f}   {el:.0f}s elapsed "
+                      f"(map {t_map:.1f}s, swap {t_swap:.1f}s)", flush=True)
     grid = pd.DataFrame(list(done.values()))
     grid.to_parquet(grid_path, index=False)
+    if outcome_frames:
+        pd.concat(outcome_frames, ignore_index=True).to_parquet(outcomes_path, index=False)
     sweep_seconds = time.time() - t0
+    factors_A.clear()
+    factors_B.clear()
+    torch.cuda.empty_cache() if device.type == "cuda" else None
 
     # ---- selection and test ----------------------------------------------------------------------
     lA_star, lB_star = select_best_cell(grid)
-    m_star = fit_procrustes(pair.keys("A", train, lA_star), pair.keys("B", train, lB_star))
+    fit_kw = {"method": method, "device": device_str} if method == "span" else {"method": "reference"}
+    m_star = fit_procrustes(pair.keys("A", train, lA_star), pair.keys("B", train, lB_star), **fit_kw)
     keys_A_test = pair.keys("A", test, lA_star)[test_d]
     res_test = run_swap(model, tok, test, test_pairs, m_star.apply(keys_A_test), layer_B=lB_star, batch_size=bs, max_new_tokens=mnt)
     n_boot = int(cfg["n_boot"])
@@ -138,11 +195,11 @@ def main() -> None:
     run.write_json("selected.json", selected)
     print(f"selected ℓA={lA_star} ℓB={lB_star}: val {selected['val_acc']:.3f}, test {transfer_ci['mean']:.3f} "
           f"[{transfer_ci['lo']:.3f}, {transfer_ci['hi']:.3f}] n={transfer_ci['n']}")
-    save_map(run.path("map_procrustes"), m_star, {"kind": "procrustes_full", "layer_A": lA_star, "layer_B": lB_star,
+    save_map(run.path("map_procrustes"), m_star, {"kind": "procrustes_full", "method": method, "layer_A": lA_star, "layer_B": lB_star,
                                                    "n_train": len(train), "donor": args.donor, "recipient": args.recipient})
 
     # ---- exploratory: span-restricted Procrustes at the selected cell (DEVIATIONS.md 2026-11-30) -------------
-    m_span, span_info = fit_procrustes_span_restricted(pair.keys("A", train, lA_star), pair.keys("B", train, lB_star))
+    m_span, span_info = fit_procrustes_span_restricted(pair.keys("A", train, lA_star), pair.keys("B", train, lB_star), **fit_kw)
     save_map(run.path("map_span_restricted"), m_span, {"kind": "procrustes_span_restricted", "layer_A": lA_star,
                                                         "layer_B": lB_star, **span_info})
     res_span = run_swap(model, tok, test, test_pairs, m_span.apply(keys_A_test), layer_B=lB_star, batch_size=bs, max_new_tokens=mnt)
@@ -197,7 +254,7 @@ def main() -> None:
         r = run_swap(model, tok, test, test_pairs, random_rotation_map(m_star, seed=seed + s).apply(keys_A_test), layer_B=lB_star, batch_size=bs, max_new_tokens=mnt)
         rand.append(bootstrap_ci(r["successes"], n_boot=n_boot, seed=seed))
     controls["random_rotation"] = {"per_seed": rand, "mean_acc": float(np.mean([c["mean"] for c in rand])), "max_acc": float(max(c["mean"] for c in rand))}
-    m_shuf = fit_shuffled_procrustes(pair.keys("A", train, lA_star), pair.keys("B", train, lB_star), seed=seed)
+    m_shuf = fit_shuffled_procrustes(pair.keys("A", train, lA_star), pair.keys("B", train, lB_star), seed=seed, **fit_kw)
     r = run_swap(model, tok, test, test_pairs, m_shuf.apply(keys_A_test), layer_B=lB_star, batch_size=bs, max_new_tokens=mnt)
     controls["shuffled_procrustes"] = bootstrap_ci(r["successes"], n_boot=n_boot, seed=seed)
     m_mean = constant_map(pair.keys("B", train, lB_star), d_A=pair.d_A)
@@ -217,20 +274,25 @@ def main() -> None:
           f"no-swap {controls['no_swap']['mean']:.3f}")
 
     # ---- summary with the Gate 1 criteria for this pair -------------------------------------------------
-    lo, hi = cfg["gate_depth_range"]
     transfer = transfer_ci["mean"]
     self_ref = self_swap["test_at_best_layer"]["mean"]
-    gate = {
-        "transfer_ge_10x_best_control": bool(transfer > 0 and transfer >= 10 * best_control),
-        "transfer_ge_half_self_swap": bool(transfer >= 0.5 * self_ref),
-        "layers_in_depth_range": bool(lo <= selected["depth_A"] <= hi and lo <= selected["depth_B"] <= hi),
-    }
-    gate["pass"] = all(gate.values())
+    gate = None
+    if "gate_depth_range" in cfg:  # Registration 1 (Milestone 1)
+        lo, hi = cfg["gate_depth_range"]
+        gate = {
+            "transfer_ge_10x_best_control": bool(transfer > 0 and transfer >= 10 * best_control),
+            "transfer_ge_half_self_swap": bool(transfer >= 0.5 * self_ref),
+            "layers_in_depth_range": bool(lo <= selected["depth_A"] <= hi and lo <= selected["depth_B"] <= hi),
+        }
+        gate["pass"] = all(gate.values())
+    replication = replication_criteria(transfer, best_control, self_ref)  # Registration 2 per-pair criteria
     summary = {
         "donor": args.donor, "recipient": args.recipient, "shared_facts": sizes, "n_train_used": len(train),
         "n_val_pairs": len(val_pairs), "n_test_pairs": len(test_pairs), "grid_A": grid_A, "grid_B": grid_B,
         "selected": selected, "self_swap_reference_test": self_ref, "best_control_acc": best_control,
-        "gate1": gate, "sweep_seconds": round(sweep_seconds, 1), "device": str(device),
+        "gate1": gate, "replication_reg2": replication, "n_layers_A": pair.n_layers_A, "n_layers_B": pair.n_layers_B,
+        "procrustes_method": method, "sweep_seconds": round(sweep_seconds, 1), "n_cells": len(cells),
+        "label": cfg.get("label", "confirmatory"), "device": str(device),
         "same_relation_chance_rate": chance["rate"],
         "exploratory_span_restricted_test_acc": exploratory["span_restricted_procrustes"]["test"]["mean"],
         "span_restricted_rank": span_info["rank"],
@@ -239,7 +301,8 @@ def main() -> None:
                  + (["fewer than 1500 shared or 200 test facts"] if sum(sizes.values()) < 1500 or sizes["test"] < 200 else []),
     }
     run.finish(summary)
-    print(f"gate 1 for this pair: {gate}")
+    print(f"gate 1 (Registration 1) for this pair: {gate}")
+    print(f"per-pair replication criteria (Registration 2): {replication}")
 
 
 if __name__ == "__main__":

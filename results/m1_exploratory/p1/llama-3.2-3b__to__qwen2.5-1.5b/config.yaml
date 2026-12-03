@@ -1,0 +1,24 @@
+label: exploratory
+facts_run: results/m1_facts_v2
+cache_root: cache/keys
+out_root: results/m1_exploratory/sweep
+max_new_tokens: 8
+batch_size: 64
+seed: 0
+train_cap: 5000
+n_random_seeds: 5
+n_boot: 1000
+max_depth: 0.7
+procrustes_method: span
+step: 06_p1_profiles
+donor: llama-3.2-3b
+recipient: qwen2.5-1.5b
+k: 10
+versions:
+- raw
+- zscore
+- centered
+- pcrm1
+- pcrm2
+- pcrm4
+- pcrm8

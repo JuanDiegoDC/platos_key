@@ -1,0 +1,7 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 6801.19it/s]
+  ridge α=0.001: val 0.223
+  ridge α=0.01: val 0.242
+  ridge α=0.1: val 0.274
+  ridge α=1: val 0.274
+  ridge α=10: val 0.200
+llama-3.2-3b__to__qwen2.5-1.5b: ridge 0.329 (α=0.1) vs rotation 0.304; spectral mismatch 0.0305

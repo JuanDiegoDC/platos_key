@@ -1,0 +1,24 @@
+{
+  "span_restricted_procrustes": {
+    "rank": 606,
+    "tolerance": 1.0170884907702842e-08,
+    "n_train": 607,
+    "n_singular_values": 1536,
+    "full_dim": 1536,
+    "test": {
+      "mean": 0.4057971014492754,
+      "lo": 0.33804347826086956,
+      "hi": 0.4782608695652174,
+      "n": 207,
+      "n_boot": 1000
+    },
+    "test_primary_full_rotation": {
+      "mean": 0.4106280193236715,
+      "lo": 0.34299516908212563,
+      "hi": 0.4830917874396135,
+      "n": 207,
+      "n_boot": 1000
+    },
+    "agreement_with_primary_per_fact": 0.9855072463768116
+  }
+}

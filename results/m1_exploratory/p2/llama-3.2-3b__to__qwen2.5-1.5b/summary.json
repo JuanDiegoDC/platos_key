@@ -1,0 +1,33 @@
+{
+  "donor": "llama-3.2-3b",
+  "recipient": "qwen2.5-1.5b",
+  "label": "exploratory",
+  "spearman_rpa_transfer": 0.5660481596331715,
+  "n_cells": 532,
+  "rpa_selected": {
+    "layer_A": 18,
+    "layer_B": 16,
+    "depth_A": 0.6785714285714286,
+    "depth_B": 0.6071428571428571,
+    "rpa": 0.7873303167420814,
+    "test": {
+      "mean": 0.2560386473429952,
+      "lo": 0.19806763285024154,
+      "hi": 0.3140096618357488,
+      "n": 207,
+      "n_boot": 1000
+    },
+    "same_as_val_selected": false
+  },
+  "val_selected": {
+    "layer_A": 21,
+    "layer_B": 6,
+    "test_mean": 0.30434782608695654
+  },
+  "abs_diff_test_rpa_vs_val_selected": 0.048309178743961345,
+  "within_5_points": true,
+  "max_rpa": 0.7873303167420814,
+  "seconds_probes": 274.7,
+  "seconds_rpa_surface": 122.6,
+  "seconds_test_swap": 4.1
+}

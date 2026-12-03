@@ -1,0 +1,9 @@
+{
+  "n_cells": 9,
+  "mean_flip_reference_vs_fast": 0.03207500470264438,
+  "mean_flip_between_random_completions": 0.035733497018358464,
+  "mean_flip_reference_vs_random": 0.034476818438326055,
+  "max_acc_range_over_completions_points": 4.186046511627911,
+  "mean_acc_range_over_completions_points": 1.842446563109488,
+  "label": "exploratory"
+}

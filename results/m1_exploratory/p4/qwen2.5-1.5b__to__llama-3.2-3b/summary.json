@@ -1,0 +1,22 @@
+{
+  "donor": "qwen2.5-1.5b",
+  "recipient": "llama-3.2-3b",
+  "label": "exploratory",
+  "layer_A": 15,
+  "layer_B": 10,
+  "ridge_alpha": 1.0,
+  "ridge_test": {
+    "mean": 0.391304347826087,
+    "lo": 0.3285024154589372,
+    "hi": 0.45893719806763283,
+    "n": 207,
+    "n_boot": 1000
+  },
+  "rotation_test": 0.4106280193236715,
+  "ridge_minus_rotation": -0.019323671497584516,
+  "spectral_mismatch": 0.05447786971096151,
+  "n_components": 606,
+  "seconds_spectra": 16.8,
+  "seconds_ridge": 5.3,
+  "n_swaps": 6
+}

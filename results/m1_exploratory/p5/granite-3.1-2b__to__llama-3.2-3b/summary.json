@@ -1,0 +1,26 @@
+{
+  "donor": "granite-3.1-2b",
+  "recipient": "llama-3.2-3b",
+  "label": "exploratory",
+  "transfer_peak": {
+    "depth_A": 0.617857142857143,
+    "depth_B": 0.3401360544217687,
+    "n_cells": 21,
+    "max": 0.3793103448275862,
+    "undefined": false
+  },
+  "p5": {
+    "delta": 0.2777210884353743,
+    "donor_peak_depth": 0.617857142857143,
+    "recipient_peak_depth": 0.3401360544217687,
+    "lo": 0.23185616883116897,
+    "hi": 0.32499999999999996,
+    "n_boot": 1000,
+    "n_boot_undefined": 0,
+    "n_facts": 261,
+    "n_cells": 266
+  },
+  "grid_A_max_depth": 0.675,
+  "grid_B_max_depth": 0.6785714285714286,
+  "seconds": 0.3
+}

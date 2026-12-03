@@ -1,0 +1,22 @@
+{
+  "donor": "granite-3.1-2b",
+  "recipient": "llama-3.2-3b",
+  "label": "exploratory",
+  "layer_A": 22,
+  "layer_B": 10,
+  "ridge_alpha": 0.1,
+  "ridge_test": {
+    "mean": 0.34831460674157305,
+    "lo": 0.2958801498127341,
+    "hi": 0.4044943820224719,
+    "n": 267,
+    "n_boot": 1000
+  },
+  "rotation_test": 0.36329588014981273,
+  "ridge_minus_rotation": -0.014981273408239681,
+  "spectral_mismatch": 0.04091092631920199,
+  "n_components": 746,
+  "seconds_spectra": 20.1,
+  "seconds_ridge": 6.8,
+  "n_swaps": 6
+}

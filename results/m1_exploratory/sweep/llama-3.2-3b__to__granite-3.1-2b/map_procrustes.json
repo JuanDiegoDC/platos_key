@@ -1,0 +1,14 @@
+{
+  "kind": "procrustes_full",
+  "method": "span",
+  "layer_A": 18,
+  "layer_B": 12,
+  "n_train": 747,
+  "donor": "llama-3.2-3b",
+  "recipient": "granite-3.1-2b",
+  "shape_W": [
+    2048,
+    3072
+  ],
+  "s": 0.5611085082761229
+}

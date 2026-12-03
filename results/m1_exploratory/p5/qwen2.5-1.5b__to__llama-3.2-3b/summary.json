@@ -1,0 +1,26 @@
+{
+  "donor": "qwen2.5-1.5b",
+  "recipient": "llama-3.2-3b",
+  "label": "exploratory",
+  "transfer_peak": {
+    "depth_A": 0.5170068027210883,
+    "depth_B": 0.36904761904761907,
+    "n_cells": 21,
+    "max": 0.4232558139534884,
+    "undefined": false
+  },
+  "p5": {
+    "delta": 0.14795918367346927,
+    "donor_peak_depth": 0.5170068027210883,
+    "recipient_peak_depth": 0.36904761904761907,
+    "lo": 0.08806122448979584,
+    "hi": 0.21428571428571436,
+    "n_boot": 1000,
+    "n_boot_undefined": 0,
+    "n_facts": 215,
+    "n_cells": 361
+  },
+  "grid_A_max_depth": 0.6785714285714286,
+  "grid_B_max_depth": 0.6785714285714286,
+  "seconds": 0.3
+}

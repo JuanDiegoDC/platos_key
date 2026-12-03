@@ -1,0 +1,265 @@
+{
+  "label": "ESTIMATE (no Milestone 2 model has been run); inputs measured in the exploratory rehearsal",
+  "measured_rehearsal": [
+    {
+      "pair": "granite-3.1-2b__to__llama-3.2-3b",
+      "recipient": "llama-3.2-3b",
+      "n_cells": 266,
+      "n_val": 261,
+      "swap_s_per_cell_median": 1.44,
+      "map_s_per_cell_median": 0.4835,
+      "sweep_s": 388.3,
+      "step04_total_s": 492,
+      "extras_s": 103.69999999999999,
+      "swap_s_per_val_pair": 0.005517241379310344
+    },
+    {
+      "pair": "llama-3.2-3b__to__granite-3.1-2b",
+      "recipient": "granite-3.1-2b",
+      "n_cells": 392,
+      "n_val": 261,
+      "swap_s_per_cell_median": 1.0605,
+      "map_s_per_cell_median": 0.24,
+      "sweep_s": 421.0,
+      "step04_total_s": 497,
+      "extras_s": 76.0,
+      "swap_s_per_val_pair": 0.004063218390804597
+    },
+    {
+      "pair": "llama-3.2-3b__to__qwen2.5-1.5b",
+      "recipient": "qwen2.5-1.5b",
+      "n_cells": 532,
+      "n_val": 215,
+      "swap_s_per_cell_median": 0.6,
+      "map_s_per_cell_median": 0.122,
+      "sweep_s": 411.5,
+      "step04_total_s": 465,
+      "extras_s": 53.5,
+      "swap_s_per_val_pair": 0.0027906976744186047
+    },
+    {
+      "pair": "qwen2.5-1.5b__to__llama-3.2-3b",
+      "recipient": "llama-3.2-3b",
+      "n_cells": 361,
+      "n_val": 215,
+      "swap_s_per_cell_median": 0.692,
+      "map_s_per_cell_median": 0.16,
+      "sweep_s": 257.8,
+      "step04_total_s": 312,
+      "extras_s": 54.19999999999999,
+      "swap_s_per_val_pair": 0.0032186046511627903
+    }
+  ],
+  "measured_analysis_seconds": [
+    {
+      "step": "06",
+      "pair": "qwen2.5-1.5b__to__llama-3.2-3b",
+      "seconds": 89
+    },
+    {
+      "step": "07",
+      "pair": "qwen2.5-1.5b__to__llama-3.2-3b",
+      "seconds": 394
+    },
+    {
+      "step": "08",
+      "pair": "qwen2.5-1.5b__to__llama-3.2-3b",
+      "seconds": 35
+    },
+    {
+      "step": "09",
+      "pair": "qwen2.5-1.5b__to__llama-3.2-3b",
+      "seconds": 28
+    },
+    {
+      "step": "10",
+      "pair": "qwen2.5-1.5b__to__llama-3.2-3b",
+      "seconds": 2
+    },
+    {
+      "step": "06",
+      "pair": "granite-3.1-2b__to__llama-3.2-3b",
+      "seconds": 93
+    },
+    {
+      "step": "07",
+      "pair": "granite-3.1-2b__to__llama-3.2-3b",
+      "seconds": 434
+    },
+    {
+      "step": "08",
+      "pair": "granite-3.1-2b__to__llama-3.2-3b",
+      "seconds": 41
+    },
+    {
+      "step": "09",
+      "pair": "granite-3.1-2b__to__llama-3.2-3b",
+      "seconds": 34
+    },
+    {
+      "step": "10",
+      "pair": "granite-3.1-2b__to__llama-3.2-3b",
+      "seconds": 2
+    },
+    {
+      "step": "06",
+      "pair": "llama-3.2-3b__to__qwen2.5-1.5b",
+      "seconds": 106
+    },
+    {
+      "step": "07",
+      "pair": "llama-3.2-3b__to__qwen2.5-1.5b",
+      "seconds": 405
+    },
+    {
+      "step": "08",
+      "pair": "llama-3.2-3b__to__qwen2.5-1.5b",
+      "seconds": 17
+    },
+    {
+      "step": "09",
+      "pair": "llama-3.2-3b__to__qwen2.5-1.5b",
+      "seconds": 35
+    },
+    {
+      "step": "10",
+      "pair": "llama-3.2-3b__to__qwen2.5-1.5b",
+      "seconds": 2
+    },
+    {
+      "step": "08",
+      "pair": "qwen2.5-1.5b__to__llama-3.2-3b",
+      "seconds": 39
+    },
+    {
+      "step": "08",
+      "pair": "granite-3.1-2b__to__llama-3.2-3b",
+      "seconds": 43
+    },
+    {
+      "step": "06",
+      "pair": "llama-3.2-3b__to__granite-3.1-2b",
+      "seconds": 108
+    },
+    {
+      "step": "07",
+      "pair": "llama-3.2-3b__to__granite-3.1-2b",
+      "seconds": 427
+    },
+    {
+      "step": "08",
+      "pair": "llama-3.2-3b__to__granite-3.1-2b",
+      "seconds": 24
+    },
+    {
+      "step": "09",
+      "pair": "llama-3.2-3b__to__granite-3.1-2b",
+      "seconds": 46
+    },
+    {
+      "step": "10",
+      "pair": "llama-3.2-3b__to__granite-3.1-2b",
+      "seconds": 2
+    },
+    {
+      "step": "11",
+      "pair": "decisions",
+      "seconds": 3
+    }
+  ],
+  "anchor_pairs": [
+    "qwen2.5-1.5b__to__llama-3.2-3b"
+  ],
+  "excluded_from_anchor": [
+    "granite-3.1-2b__to__llama-3.2-3b"
+  ],
+  "anchor": {
+    "model": "llama-3.2-3b",
+    "params_b": 3.2,
+    "swap_seconds_per_val_pair": 0.0032186046511627903,
+    "step04_extras_seconds": 54.19999999999999,
+    "analysis_seconds_by_step": {
+      "06": 91.0,
+      "07": 414.0,
+      "08": 40.0,
+      "09": 31.0,
+      "10": 2.0
+    }
+  },
+  "m2_grids": {
+    "qwen2.5-7b": 28,
+    "mistral-7b-v0.3": 16,
+    "gemma-2-9b": 21,
+    "falcon3-7b": 28
+  },
+  "m2_cells_total": 6384,
+  "map_seconds_assumed": [
+    1.0,
+    3.0,
+    7.7
+  ],
+  "map_overlap_note": "the CPU map overlaps the GPU swap; it adds wall time only where it exceeds the swap time",
+  "projection": [
+    {
+      "n_val_assumed": 250,
+      "swap_scaling": "none",
+      "gpu_hours_total": 3.5,
+      "max_pair_hours": 0.35,
+      "per_cell_seconds_range": [
+        0.8,
+        0.8
+      ]
+    },
+    {
+      "n_val_assumed": 250,
+      "swap_scaling": "linear_params",
+      "gpu_hours_total": 8.7,
+      "max_pair_hours": 0.88,
+      "per_cell_seconds_range": [
+        1.81,
+        2.31
+      ]
+    },
+    {
+      "n_val_assumed": 400,
+      "swap_scaling": "none",
+      "gpu_hours_total": 5.6,
+      "max_pair_hours": 0.56,
+      "per_cell_seconds_range": [
+        1.29,
+        1.29
+      ]
+    },
+    {
+      "n_val_assumed": 400,
+      "swap_scaling": "linear_params",
+      "gpu_hours_total": 13.8,
+      "max_pair_hours": 1.41,
+      "per_cell_seconds_range": [
+        2.9,
+        3.7
+      ]
+    },
+    {
+      "n_val_assumed": 600,
+      "swap_scaling": "none",
+      "gpu_hours_total": 8.4,
+      "max_pair_hours": 0.84,
+      "per_cell_seconds_range": [
+        1.93,
+        1.93
+      ]
+    },
+    {
+      "n_val_assumed": 600,
+      "swap_scaling": "linear_params",
+      "gpu_hours_total": 20.8,
+      "max_pair_hours": 2.11,
+      "per_cell_seconds_range": [
+        4.35,
+        5.55
+      ]
+    }
+  ],
+  "one_time_costs_not_included": "model downloads (~65 GB), steps 02-03 recall and keys for 4 models (M1: 33-72 s recall and 27-255 s keys per 1.5-3B model)"
+}

@@ -1,0 +1,36 @@
+facts_run: results/m1_facts_v2
+cache_root: cache/keys
+out_root: results/m1_sweep
+max_new_tokens: 8
+batch_size: 64
+seed: 0
+train_cap: 5000
+n_random_seeds: 5
+n_boot: 1000
+max_depth: 0.7
+gate_depth_range:
+- 0.15
+- 0.5
+cells:
+  llama-3.2-3b__to__qwen2.5-1.5b:
+  - - 18
+    - 9
+  - - 14
+    - 9
+  - - 4
+    - 14
+  qwen2.5-1.5b__to__llama-3.2-3b:
+  - - 10
+    - 9
+  - - 8
+    - 10
+  - - 2
+    - 16
+  granite-3.1-2b__to__llama-3.2-3b:
+  - - 24
+    - 10
+  - - 8
+    - 9
+  - - 14
+    - 4
+label: exploratory (Registration 1 and 2)

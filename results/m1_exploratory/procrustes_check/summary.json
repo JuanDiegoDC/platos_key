@@ -1,0 +1,11 @@
+{
+  "n_cells": 9,
+  "max_flip_ref_vs_fast": 0.05581395348837209,
+  "mean_flip_ref_vs_fast": 0.03207500470264438,
+  "max_flip_noise_floor": 0.023255813953488372,
+  "mean_flip_noise_floor": 0.00711435841080321,
+  "max_abs_acc_diff_ref_vs_fast": 0.037209302325581395,
+  "max_abs_acc_diff_ref_vs_stored_m1": 0.0,
+  "within_noise_floor_2pct_rule": false,
+  "label": "exploratory"
+}

@@ -1,0 +1,7 @@
+Loading weights:   0%|          | 0/362 [00:00<?, ?it/s]Loading weights: 100%|██████████| 362/362 [00:00<00:00, 6231.02it/s]
+  ridge α=0.001: val 0.215
+  ridge α=0.01: val 0.234
+  ridge α=0.1: val 0.257
+  ridge α=1: val 0.261
+  ridge α=10: val 0.161
+llama-3.2-3b__to__granite-3.1-2b: ridge 0.288 (α=1) vs rotation 0.322; spectral mismatch 0.0091

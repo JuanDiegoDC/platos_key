@@ -1,0 +1,292 @@
+{
+  "donor": "qwen2.5-1.5b",
+  "recipient": "llama-3.2-3b",
+  "label": "exploratory",
+  "n_val_facts": 221,
+  "n_train": 607,
+  "n_cells": 361,
+  "transfer_peak": {
+    "depth_A": 0.5170068027210883,
+    "depth_B": 0.36904761904761907,
+    "n_cells": 21,
+    "max": 0.4232558139534884,
+    "undefined": false
+  },
+  "per_measure_version": {
+    "cka/centered": {
+      "measure": "cka",
+      "version": "centered",
+      "peak": {
+        "depth_A": 0.4430803571428571,
+        "depth_B": 0.34754464285714287,
+        "n_cells": 160,
+        "max": 0.8970607987863559,
+        "undefined": false
+      },
+      "distance_to_transfer_peak": 0.07699024185492193,
+      "spearman_with_transfer": 0.41576460843266094
+    },
+    "cka/pcrm1": {
+      "measure": "cka",
+      "version": "pcrm1",
+      "peak": {
+        "depth_A": 0.41183035714285715,
+        "depth_B": 0.28794642857142855,
+        "n_cells": 128,
+        "max": 0.8748519735183429,
+        "undefined": false
+      },
+      "distance_to_transfer_peak": 0.13281373348086395,
+      "spearman_with_transfer": 0.4710591638076289
+    },
+    "cka/pcrm2": {
+      "measure": "cka",
+      "version": "pcrm2",
+      "peak": {
+        "depth_A": 0.2120991253644315,
+        "depth_B": 0.14504373177842564,
+        "n_cells": 49,
+        "max": 0.8736068751011296,
+        "undefined": false
+      },
+      "distance_to_transfer_peak": 0.3783469746446252,
+      "spearman_with_transfer": 0.29705481065253186
+    },
+    "cka/pcrm4": {
+      "measure": "cka",
+      "version": "pcrm4",
+      "peak": {
+        "depth_A": 0.2393973214285714,
+        "depth_B": 0.171875,
+        "n_cells": 64,
+        "max": 0.8700042588782871,
+        "undefined": false
+      },
+      "distance_to_transfer_peak": 0.3405056031926609,
+      "spearman_with_transfer": 0.5134821349350731
+    },
+    "cka/pcrm8": {
+      "measure": "cka",
+      "version": "pcrm8",
+      "peak": {
+        "depth_A": 0.2338169642857143,
+        "depth_B": 0.16796875,
+        "n_cells": 64,
+        "max": 0.869591191266298,
+        "undefined": false
+      },
+      "distance_to_transfer_peak": 0.3473171406229799,
+      "spearman_with_transfer": 0.4400558729397464
+    },
+    "cka/raw": {
+      "measure": "cka",
+      "version": "raw",
+      "peak": {
+        "depth_A": 0.4430803571428571,
+        "depth_B": 0.34754464285714287,
+        "n_cells": 160,
+        "max": 0.8970607987863559,
+        "undefined": false
+      },
+      "distance_to_transfer_peak": 0.07699024185492193,
+      "spearman_with_transfer": 0.41576460843266094
+    },
+    "cka/zscore": {
+      "measure": "cka",
+      "version": "zscore",
+      "peak": {
+        "depth_A": 0.4002613240418119,
+        "depth_B": 0.3710801393728223,
+        "n_cells": 164,
+        "max": 0.8814502061385942,
+        "undefined": false
+      },
+      "distance_to_transfer_peak": 0.11676317026753663,
+      "spearman_with_transfer": 0.30505520727149227
+    },
+    "mknn/centered": {
+      "measure": "mknn",
+      "version": "centered",
+      "peak": {
+        "depth_A": 0.5277777777777779,
+        "depth_B": 0.4166666666666666,
+        "n_cells": 9,
+        "max": 0.6208144796380091,
+        "undefined": false
+      },
+      "distance_to_transfer_peak": 0.048821999137857335,
+      "spearman_with_transfer": 0.4696309488154451
+    },
+    "mknn/pcrm1": {
+      "measure": "mknn",
+      "version": "pcrm1",
+      "peak": {
+        "depth_A": 0.570578231292517,
+        "depth_B": 0.37414965986394555,
+        "n_cells": 42,
+        "max": 0.5787330316742082,
+        "undefined": false
+      },
+      "distance_to_transfer_peak": 0.05381383446359438,
+      "spearman_with_transfer": 0.47741053682558005
+    },
+    "mknn/pcrm2": {
+      "measure": "mknn",
+      "version": "pcrm2",
+      "peak": {
+        "depth_A": 0.05357142857142857,
+        "depth_B": 0.03571428571428571,
+        "n_cells": 2,
+        "max": 0.5597285067873303,
+        "undefined": false
+      },
+      "distance_to_transfer_peak": 0.5708620298498984,
+      "spearman_with_transfer": 0.39124681018664725
+    },
+    "mknn/pcrm4": {
+      "measure": "mknn",
+      "version": "pcrm4",
+      "peak": {
+        "depth_A": 0.05357142857142857,
+        "depth_B": 0.03571428571428571,
+        "n_cells": 2,
+        "max": 0.5425339366515837,
+        "undefined": false
+      },
+      "distance_to_transfer_peak": 0.5708620298498984,
+      "spearman_with_transfer": 0.4408680937076574
+    },
+    "mknn/pcrm8": {
+      "measure": "mknn",
+      "version": "pcrm8",
+      "peak": {
+        "depth_A": 0.05357142857142857,
+        "depth_B": 0.03571428571428571,
+        "n_cells": 2,
+        "max": 0.5144796380090497,
+        "undefined": false
+      },
+      "distance_to_transfer_peak": 0.5708620298498984,
+      "spearman_with_transfer": 0.2993999699533209
+    },
+    "mknn/raw": {
+      "measure": "mknn",
+      "version": "raw",
+      "peak": {
+        "depth_A": 0.05357142857142857,
+        "depth_B": 0.03571428571428571,
+        "n_cells": 2,
+        "max": 0.5882352941176471,
+        "undefined": false
+      },
+      "distance_to_transfer_peak": 0.5708620298498984,
+      "spearman_with_transfer": 0.4799218150267436
+    },
+    "mknn/zscore": {
+      "measure": "mknn",
+      "version": "zscore",
+      "peak": {
+        "depth_A": 0.49915635545556813,
+        "depth_B": 0.40551181102362205,
+        "n_cells": 127,
+        "max": 0.5429864253393665,
+        "undefined": false
+      },
+      "distance_to_transfer_peak": 0.04059896259809994,
+      "spearman_with_transfer": 0.47645847661206586
+    },
+    "procrustes/centered": {
+      "measure": "procrustes",
+      "version": "centered",
+      "peak": {
+        "depth_A": 0.36430618092509215,
+        "depth_B": 0.3524355300859599,
+        "n_cells": 349,
+        "max": 0.9606537657515898,
+        "undefined": false
+      },
+      "distance_to_transfer_peak": 0.15360156703808053,
+      "spearman_with_transfer": 0.3917333140826186
+    },
+    "procrustes/pcrm1": {
+      "measure": "procrustes",
+      "version": "pcrm1",
+      "peak": {
+        "depth_A": 0.36333198051948057,
+        "depth_B": 0.3523741883116883,
+        "n_cells": 352,
+        "max": 0.9598286864930126,
+        "undefined": false
+      },
+      "distance_to_transfer_peak": 0.15457669381637595,
+      "spearman_with_transfer": 0.4488680703827616
+    },
+    "procrustes/pcrm2": {
+      "measure": "procrustes",
+      "version": "pcrm2",
+      "peak": {
+        "depth_A": 0.3615569823434992,
+        "depth_B": 0.3532303370786517,
+        "n_cells": 356,
+        "max": 0.9601412426321407,
+        "undefined": false
+      },
+      "distance_to_transfer_peak": 0.15625246578633742,
+      "spearman_with_transfer": 0.32883265441225284
+    },
+    "procrustes/pcrm4": {
+      "measure": "procrustes",
+      "version": "pcrm4",
+      "peak": {
+        "depth_A": 0.3589335455630721,
+        "depth_B": 0.3554516514126542,
+        "n_cells": 359,
+        "max": 0.9597173851147507,
+        "undefined": false
+      },
+      "distance_to_transfer_peak": 0.15865687808751106,
+      "spearman_with_transfer": 0.4561157271112841
+    },
+    "procrustes/pcrm8": {
+      "measure": "procrustes",
+      "version": "pcrm8",
+      "peak": {
+        "depth_A": 0.3571428571428572,
+        "depth_B": 0.3571428571428572,
+        "n_cells": 361,
+        "max": 0.9597671230765568,
+        "undefined": false
+      },
+      "distance_to_transfer_peak": 0.16030659516017648,
+      "spearman_with_transfer": 0.3527317951397746
+    },
+    "procrustes/raw": {
+      "measure": "procrustes",
+      "version": "raw",
+      "peak": {
+        "depth_A": 0.36430618092509215,
+        "depth_B": 0.3524355300859599,
+        "n_cells": 349,
+        "max": 0.9606537657515906,
+        "undefined": false
+      },
+      "distance_to_transfer_peak": 0.15360156703808053,
+      "spearman_with_transfer": 0.3917333140826186
+    },
+    "procrustes/zscore": {
+      "measure": "procrustes",
+      "version": "zscore",
+      "peak": {
+        "depth_A": 0.35641611295681064,
+        "depth_B": 0.3583887043189369,
+        "n_cells": 344,
+        "max": 0.9616102718936554,
+        "undefined": false
+      },
+      "distance_to_transfer_peak": 0.16094403406824315,
+      "spearman_with_transfer": 0.3872125376519933
+    }
+  },
+  "seconds": 86.8,
+  "seconds_factors_A": 22.7
+}

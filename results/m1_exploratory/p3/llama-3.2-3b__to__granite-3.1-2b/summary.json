@@ -1,0 +1,23 @@
+{
+  "donor": "llama-3.2-3b",
+  "recipient": "granite-3.1-2b",
+  "label": "exploratory",
+  "layer_A": 18,
+  "layer_B": 12,
+  "unrestricted_test": 0.32209737827715357,
+  "probe_val_acc_recipient": 0.4306784660766962,
+  "probe_alpha": 0.1,
+  "probe_rank": 152,
+  "probe_minus_pca": {
+    "8": -0.003745318352059925,
+    "16": -0.011235955056179777,
+    "32": -0.06367041198501872,
+    "64": -0.09363295880149813,
+    "128": -0.18726591760299627,
+    "256": NaN
+  },
+  "probe_ge_pca_plus_5_all_k_le_64": false,
+  "seconds_prep": 3.3,
+  "seconds_swaps": 15.2,
+  "n_swaps": 12
+}

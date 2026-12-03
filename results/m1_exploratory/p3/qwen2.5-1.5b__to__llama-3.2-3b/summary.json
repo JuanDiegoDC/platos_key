@@ -1,0 +1,23 @@
+{
+  "donor": "qwen2.5-1.5b",
+  "recipient": "llama-3.2-3b",
+  "label": "exploratory",
+  "layer_A": 15,
+  "layer_B": 10,
+  "unrestricted_test": 0.4106280193236715,
+  "probe_val_acc_recipient": 0.5275590551181102,
+  "probe_alpha": 0.1,
+  "probe_rank": 340,
+  "probe_minus_pca": {
+    "8": 0.004830917874396134,
+    "16": -0.05314009661835749,
+    "32": -0.1111111111111111,
+    "64": -0.18357487922705315,
+    "128": -0.25120772946859904,
+    "256": -0.2463768115942029
+  },
+  "probe_ge_pca_plus_5_all_k_le_64": false,
+  "seconds_prep": 12.4,
+  "seconds_swaps": 20.1,
+  "n_swaps": 12
+}

@@ -1,0 +1,14 @@
+Loading weights:   0%|          | 0/254 [00:00<?, ?it/s]Loading weights: 100%|██████████| 254/254 [00:00<00:00, 7856.53it/s]
+  pca   k=  8: 0.014 [0.000, 0.034]  variance share 0.266
+  pca   k= 16: 0.087 [0.053, 0.126]  variance share 0.354
+  pca   k= 32: 0.179 [0.130, 0.232]  variance share 0.457
+  pca   k= 64: 0.314 [0.251, 0.377]  variance share 0.583
+  pca   k=128: 0.406 [0.333, 0.473]  variance share 0.731
+  pca   k=256: 0.430 [0.362, 0.498]  variance share 0.882
+  probe k=  8: 0.019 [0.005, 0.039]  variance share 0.006
+  probe k= 16: 0.034 [0.014, 0.058]  variance share 0.010
+  probe k= 32: 0.068 [0.034, 0.106]  variance share 0.018
+  probe k= 64: 0.130 [0.087, 0.179]  variance share 0.031
+  probe k=128: 0.155 [0.106, 0.208]  variance share 0.046
+  probe k=256: 0.184 [0.130, 0.242]  variance share 0.072
+qwen2.5-1.5b__to__llama-3.2-3b: probe − PCA by k {8: 0.004830917874396134, 16: -0.05314009661835749, 32: -0.1111111111111111, 64: -0.18357487922705315, 128: -0.25120772946859904, 256: -0.2463768115942029}; 20s of swaps

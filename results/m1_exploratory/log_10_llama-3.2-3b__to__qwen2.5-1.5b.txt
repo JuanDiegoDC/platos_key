@@ -1,0 +1,1 @@
+llama-3.2-3b__to__qwen2.5-1.5b: Δ = +0.476 [+0.338, +0.548] (donor 0.78, recipient 0.30; 25 cells in the peak region)

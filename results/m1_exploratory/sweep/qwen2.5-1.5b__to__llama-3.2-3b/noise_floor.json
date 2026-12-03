@@ -1,0 +1,10 @@
+{
+  "n": 207,
+  "n_flipped": 2,
+  "flip_share": 0.00966183574879227,
+  "batch_size_main": 64,
+  "batch_size_alt": 1,
+  "acc_main": 0.4106280193236715,
+  "acc_alt": 0.4106280193236715,
+  "flagged_over_2pct": false
+}

@@ -1,0 +1,2 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 7421.56it/s]
+llama-3.2-3b__to__qwen2.5-1.5b: rho(RPA, transfer) +0.566; RPA cell (18, 16) test 0.256 vs val-selected (21, 6) 0.304; probes 275s, RPA 123s

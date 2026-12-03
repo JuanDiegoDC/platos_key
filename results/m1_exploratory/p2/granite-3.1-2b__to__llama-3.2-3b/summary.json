@@ -1,0 +1,33 @@
+{
+  "donor": "granite-3.1-2b",
+  "recipient": "llama-3.2-3b",
+  "label": "exploratory",
+  "spearman_rpa_transfer": 0.4784783505646426,
+  "n_cells": 266,
+  "rpa_selected": {
+    "layer_A": 24,
+    "layer_B": 15,
+    "depth_A": 0.625,
+    "depth_B": 0.5714285714285714,
+    "rpa": 0.6742424242424242,
+    "test": {
+      "mean": 0.03745318352059925,
+      "lo": 0.0149812734082397,
+      "hi": 0.0599250936329588,
+      "n": 267,
+      "n_boot": 1000
+    },
+    "same_as_val_selected": false
+  },
+  "val_selected": {
+    "layer_A": 22,
+    "layer_B": 10,
+    "test_mean": 0.36329588014981273
+  },
+  "abs_diff_test_rpa_vs_val_selected": 0.3258426966292135,
+  "within_5_points": false,
+  "max_rpa": 0.6742424242424242,
+  "seconds_probes": 218.1,
+  "seconds_rpa_surface": 191.9,
+  "seconds_test_swap": 20.1
+}

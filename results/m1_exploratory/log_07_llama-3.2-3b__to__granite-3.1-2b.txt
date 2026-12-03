@@ -1,0 +1,2 @@
+Loading weights:   0%|          | 0/362 [00:00<?, ?it/s]Loading weights: 100%|██████████| 362/362 [00:00<00:00, 6251.16it/s]
+llama-3.2-3b__to__granite-3.1-2b: rho(RPA, transfer) +0.623; RPA cell (18, 18) test 0.236 vs val-selected (18, 12) 0.322; probes 298s, RPA 121s

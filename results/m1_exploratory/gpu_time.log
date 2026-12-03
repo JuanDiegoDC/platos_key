@@ -1,0 +1,58 @@
+START qwen2.5-1.5b__to__llama-3.2-3b 2026-12-03T21:30:50+00:00
+END qwen2.5-1.5b__to__llama-3.2-3b rc=0 seconds=312
+START granite-3.1-2b__to__llama-3.2-3b 2026-12-03T21:36:02+00:00
+END granite-3.1-2b__to__llama-3.2-3b rc=0 seconds=492
+START llama-3.2-3b__to__qwen2.5-1.5b 2026-12-03T21:44:14+00:00
+END llama-3.2-3b__to__qwen2.5-1.5b rc=0 seconds=465
+START llama-3.2-3b__to__granite-3.1-2b 2026-12-03T21:51:59+00:00
+END llama-3.2-3b__to__granite-3.1-2b rc=0 seconds=497
+ALLDONE
+START 06 qwen2.5-1.5b__to__llama-3.2-3b 2026-12-03T22:00:21+00:00
+END 06 qwen2.5-1.5b__to__llama-3.2-3b rc=0 seconds=89
+START 07 qwen2.5-1.5b__to__llama-3.2-3b 2026-12-03T22:01:50+00:00
+END 07 qwen2.5-1.5b__to__llama-3.2-3b rc=0 seconds=394
+START 08 qwen2.5-1.5b__to__llama-3.2-3b 2026-12-03T22:08:25+00:00
+END 08 qwen2.5-1.5b__to__llama-3.2-3b rc=0 seconds=35
+START 09 qwen2.5-1.5b__to__llama-3.2-3b 2026-12-03T22:09:00+00:00
+END 09 qwen2.5-1.5b__to__llama-3.2-3b rc=0 seconds=28
+START 10 qwen2.5-1.5b__to__llama-3.2-3b 2026-12-03T22:09:28+00:00
+END 10 qwen2.5-1.5b__to__llama-3.2-3b rc=0 seconds=2
+START 06 granite-3.1-2b__to__llama-3.2-3b 2026-12-03T22:09:30+00:00
+END 06 granite-3.1-2b__to__llama-3.2-3b rc=0 seconds=93
+START 07 granite-3.1-2b__to__llama-3.2-3b 2026-12-03T22:11:03+00:00
+END 07 granite-3.1-2b__to__llama-3.2-3b rc=0 seconds=434
+START 08 granite-3.1-2b__to__llama-3.2-3b 2026-12-03T22:18:17+00:00
+END 08 granite-3.1-2b__to__llama-3.2-3b rc=0 seconds=41
+START 09 granite-3.1-2b__to__llama-3.2-3b 2026-12-03T22:18:58+00:00
+END 09 granite-3.1-2b__to__llama-3.2-3b rc=0 seconds=34
+START 10 granite-3.1-2b__to__llama-3.2-3b 2026-12-03T22:19:32+00:00
+END 10 granite-3.1-2b__to__llama-3.2-3b rc=0 seconds=2
+START 06 llama-3.2-3b__to__qwen2.5-1.5b 2026-12-03T22:19:34+00:00
+END 06 llama-3.2-3b__to__qwen2.5-1.5b rc=0 seconds=106
+START 07 llama-3.2-3b__to__qwen2.5-1.5b 2026-12-03T22:21:20+00:00
+END 07 llama-3.2-3b__to__qwen2.5-1.5b rc=0 seconds=405
+START 08 llama-3.2-3b__to__qwen2.5-1.5b 2026-12-03T22:28:05+00:00
+END 08 llama-3.2-3b__to__qwen2.5-1.5b rc=1 seconds=18
+START 08 llama-3.2-3b__to__qwen2.5-1.5b 2026-12-03T22:29:02+00:00
+END 08 llama-3.2-3b__to__qwen2.5-1.5b rc=0 seconds=17
+START 09 llama-3.2-3b__to__qwen2.5-1.5b 2026-12-03T22:29:19+00:00
+END 09 llama-3.2-3b__to__qwen2.5-1.5b rc=0 seconds=35
+START 10 llama-3.2-3b__to__qwen2.5-1.5b 2026-12-03T22:29:54+00:00
+END 10 llama-3.2-3b__to__qwen2.5-1.5b rc=0 seconds=2
+START 08 qwen2.5-1.5b__to__llama-3.2-3b rerun 2026-12-03T22:29:56+00:00
+END 08 qwen2.5-1.5b__to__llama-3.2-3b rerun rc=0 seconds=39
+START 08 granite-3.1-2b__to__llama-3.2-3b rerun 2026-12-03T22:30:35+00:00
+END 08 granite-3.1-2b__to__llama-3.2-3b rerun rc=0 seconds=43
+START 06 llama-3.2-3b__to__granite-3.1-2b 2026-12-03T22:31:18+00:00
+END 06 llama-3.2-3b__to__granite-3.1-2b rc=0 seconds=108
+START 07 llama-3.2-3b__to__granite-3.1-2b 2026-12-03T22:33:06+00:00
+END 07 llama-3.2-3b__to__granite-3.1-2b rc=0 seconds=427
+START 08 llama-3.2-3b__to__granite-3.1-2b 2026-12-03T22:40:13+00:00
+END 08 llama-3.2-3b__to__granite-3.1-2b rc=0 seconds=24
+START 09 llama-3.2-3b__to__granite-3.1-2b 2026-12-03T22:40:37+00:00
+END 09 llama-3.2-3b__to__granite-3.1-2b rc=0 seconds=46
+START 10 llama-3.2-3b__to__granite-3.1-2b 2026-12-03T22:41:23+00:00
+END 10 llama-3.2-3b__to__granite-3.1-2b rc=0 seconds=2
+START 11 decisions 2026-12-03T22:41:25+00:00
+END 11 decisions rc=0 seconds=3
+END 11 decisions rc=0

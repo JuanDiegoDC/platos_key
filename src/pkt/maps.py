@@ -57,34 +57,142 @@ def _svd(M: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         return scipy.linalg.svd(M, full_matrices=False, lapack_driver="gesvd")
 
 
-def fit_procrustes(K_A: np.ndarray, K_B: np.ndarray) -> LinearMap:
+PROCRUSTES_METHODS = ("span", "reference")
+
+
+def _procrustes_svd_reference(Z_A: np.ndarray, Z_B: np.ndarray):
+    """Milestone 1 path: thin SVD of the d_B x d_A matrix M = Z_Bᵀ Z_A. Returns (U, S, Vt), k = min(d_A, d_B)."""
+    return _svd(Z_B.T @ Z_A)
+
+
+class SpanFactor:
+    """Centered keys of one model at one layer, with the complete QR factorization Zᵀ = Q T (torch float64).
+
+    Built once per (model, layer) and reused for every grid cell that layer takes part in: the QR is the
+    expensive part of the span path (O(d² n)); a cell then only needs an n x n SVD and one d_B x d_A product.
+    Q (d x d) stays on `device`; T's top n x n block is kept on the CPU. When n >= d no QR is done (the
+    rotation is then unique and the reference path is used).
+    """
+
+    def __init__(self, K: np.ndarray, device: str | None = None):
+        import torch
+
+        K = np.asarray(K, dtype=np.float64)
+        if K.ndim != 2 or K.shape[0] < 2:
+            raise ValueError(f"need a [n >= 2, d] key matrix, got shape {K.shape}")
+        self.mu = K.mean(axis=0)
+        self.Z = K - self.mu
+        self.n, self.d = self.Z.shape
+        self.norm = float(np.linalg.norm(self.Z))
+        self.device = torch.device(device or "cpu")
+        self.Q = None
+        self.T = None
+        if self.n < self.d:
+            Q, T = torch.linalg.qr(torch.from_numpy(self.Z.T.copy()).to(self.device), mode="complete")
+            self.Q = Q  # (d, d) float64 on device
+            self.T = T[: self.n].cpu().numpy()  # (n, n) upper triangular
+
+
+def _span_svd_factors(fa: SpanFactor, fb: SpanFactor):
+    """SVD of M = Z_Bᵀ Z_A in the span of the training facts (Registration 2, Section 4).
+
+    With Z_Aᵀ = Q_A T_A and Z_Bᵀ = Q_B T_B (complete QR), M = Q_B[:, :n] C Q_A[:, :n]ᵀ with C = T_B T_Aᵀ (n x n).
+    The SVD C = u S vᵀ gives the singular vectors of M on the training span: U_n = Q_B[:, :n] u,
+    V_n = Q_A[:, :n] v. The other k - n singular values of M are zero; their singular vectors are any orthonormal
+    bases of the complements, and we take Q_B[:, n:k], Q_A[:, n:k] (numpy's choice there is equally arbitrary).
+    Returns torch U (d_B, k), numpy S (k,), torch Vt (k, d_A), on the factors' device.
+    """
+    import torch
+
+    n, k = fa.n, min(fa.d, fb.d)
+    u, S_n, vt = _svd(fb.T @ fa.T.T)  # n x n, on the CPU (keeps the gesvd fallback)
+    dev = fa.Q.device
+    u_t, vt_t = torch.from_numpy(u).to(dev), torch.from_numpy(vt).to(dev)
+    U = torch.cat([fb.Q[:, :n] @ u_t, fb.Q[:, n:k]], dim=1)
+    Vt = torch.cat([vt_t @ fa.Q[:, :n].T, fa.Q[:, n:k].T], dim=0)
+    return U, np.concatenate([S_n, np.zeros(k - n)]), Vt
+
+
+def _check_factors(fa: SpanFactor, fb: SpanFactor) -> None:
+    if fa.n != fb.n:
+        raise ValueError(f"donor and recipient factors hold different numbers of facts ({fa.n} vs {fb.n})")
+    if fa.Q is not None and fb.Q is not None and fa.Q.device != fb.Q.device:
+        raise ValueError(f"factors on different devices ({fa.Q.device} vs {fb.Q.device})")
+
+
+def _use_span(fa: SpanFactor, fb: SpanFactor) -> bool:
+    return fa.n < min(fa.d, fb.d)
+
+
+def fit_procrustes_factored(fa: SpanFactor, fb: SpanFactor) -> LinearMap:
+    """Procrustes rotation plus global scale from per-layer factors; the same map as fit_procrustes(method="span").
+
+    fa and fb must be built from the same training facts in the same row order (checked by count only).
+    """
+    _check_factors(fa, fb)
+    s = fb.norm / fa.norm
+    if not _use_span(fa, fb):
+        U, _, Vt = _procrustes_svd_reference(fa.Z, fb.Z)
+        return LinearMap(mu_A=fa.mu, mu_B=fb.mu, W=U @ Vt, s=float(s))
+    U, _, Vt = _span_svd_factors(fa, fb)
+    R = (U @ Vt).cpu().numpy()
+    return LinearMap(mu_A=fa.mu, mu_B=fb.mu, W=R, s=float(s))
+
+
+def fit_procrustes_span_restricted_factored(fa: SpanFactor, fb: SpanFactor) -> tuple[LinearMap, dict]:
+    """Span-restricted variant (DEVIATIONS.md 2026-11-30) from per-layer factors."""
+    _check_factors(fa, fb)
+    if not _use_span(fa, fb):
+        U, S, Vt = _procrustes_svd_reference(fa.Z, fb.Z)
+    else:
+        U, S, Vt = _span_svd_factors(fa, fb)
+    tol = float(S.max() * max(fa.d, fb.d) * np.finfo(np.float64).eps)  # numpy.linalg.matrix_rank default
+    r = int((S > tol).sum())
+    R_r = U[:, :r] @ Vt[:r]
+    R_r = R_r if isinstance(R_r, np.ndarray) else R_r.cpu().numpy()
+    info = {"rank": r, "tolerance": tol, "n_train": int(fa.n), "n_singular_values": int(S.size)}
+    return LinearMap(mu_A=fa.mu, mu_B=fb.mu, W=R_r, s=float(fb.norm / fa.norm)), info
+
+
+def fit_procrustes(K_A: np.ndarray, K_B: np.ndarray, method: str = "span", device: str | None = None) -> LinearMap:
     """Orthogonal Procrustes rotation plus one global scale. R is semi-orthogonal when d_A != d_B.
 
-    Note: when n_train < min(d_A, d_B), Z_Bᵀ Z_A is rank-deficient and the rotation is not unique on the
-    orthogonal complement of the training span; the SVD returns one deterministic (platform-dependent) choice.
+    method="span" (default since Milestone 2) computes the SVD in the span of the training facts when
+    n_train < min(d_A, d_B), in torch float64 on `device` (CPU by default); method="reference" is the
+    Milestone 1 numpy path. They agree where the rotation is defined (tests/test_procrustes_fast.py). When
+    n_train < min(d_A, d_B), Z_Bᵀ Z_A is rank-deficient and the rotation is not unique on the orthogonal
+    complement of the training span; each path returns one deterministic isometry there.
     """
+    if method not in PROCRUSTES_METHODS:
+        raise ValueError(f"unknown Procrustes method {method!r}; expected one of {PROCRUSTES_METHODS}")
+    if method == "span":
+        _centered(K_A, K_B)  # shape checks
+        return fit_procrustes_factored(SpanFactor(K_A, device), SpanFactor(K_B, device))
     Z_A, Z_B, mu_A, mu_B = _centered(K_A, K_B)
-    U, _, Vt = _svd(Z_B.T @ Z_A)
-    R = U @ Vt
+    U, _, Vt = _procrustes_svd_reference(Z_A, Z_B)
     s = float(np.linalg.norm(Z_B) / np.linalg.norm(Z_A))
-    return LinearMap(mu_A=mu_A, mu_B=mu_B, W=R, s=s)
+    return LinearMap(mu_A=mu_A, mu_B=mu_B, W=U @ Vt, s=s)
 
 
-def fit_procrustes_span_restricted(K_A: np.ndarray, K_B: np.ndarray) -> tuple[LinearMap, dict]:
+def fit_procrustes_span_restricted(K_A: np.ndarray, K_B: np.ndarray, method: str = "span",
+                                   device: str | None = None) -> tuple[LinearMap, dict]:
     """Exploratory variant (DEVIATIONS.md, 2026-11-30): keep only singular directions of Z_Bᵀ Z_A above numpy's
     default rank tolerance, tol = σ_max · max(d_A, d_B) · ε(float64). R_r = U_r V_rᵀ, so components of a key
     outside the training span map to μ_B. The scale s is the same as in the full map. Returns (map, info) with
     info = {rank, tolerance, n_train, n_singular_values}.
     """
+    if method not in PROCRUSTES_METHODS:
+        raise ValueError(f"unknown Procrustes method {method!r}; expected one of {PROCRUSTES_METHODS}")
+    if method == "span":
+        _centered(K_A, K_B)
+        return fit_procrustes_span_restricted_factored(SpanFactor(K_A, device), SpanFactor(K_B, device))
     Z_A, Z_B, mu_A, mu_B = _centered(K_A, K_B)
-    M = Z_B.T @ Z_A
-    U, S, Vt = _svd(M)
-    tol = float(S.max() * max(M.shape) * np.finfo(np.float64).eps)  # numpy.linalg.matrix_rank default
+    U, S, Vt = _procrustes_svd_reference(Z_A, Z_B)
+    tol = float(S.max() * max(Z_A.shape[1], Z_B.shape[1]) * np.finfo(np.float64).eps)
     r = int((S > tol).sum())
-    R_r = U[:, :r] @ Vt[:r]
     s = float(np.linalg.norm(Z_B) / np.linalg.norm(Z_A))
     info = {"rank": r, "tolerance": tol, "n_train": int(Z_A.shape[0]), "n_singular_values": int(S.size)}
-    return LinearMap(mu_A=mu_A, mu_B=mu_B, W=R_r, s=s), info
+    return LinearMap(mu_A=mu_A, mu_B=mu_B, W=U[:, :r] @ Vt[:r], s=s), info
 
 
 def save_map(path_prefix: str, m: LinearMap, meta: dict) -> None:

@@ -166,3 +166,32 @@ granite→qwen 2,217 s (266), qwen→llama 3,310 s (361), llama→qwen 4,447 s (
 granite→llama 3,321 s over three processes (266; see the SVD incident in notes/milestone_1.md). About 7–17 s per
 cell, mostly the float64 CPU SVD of Z_Bᵀ Z_A, so the estimate of 2–6 s per cell was too low. Milestone 1 total:
 20,904 s (5.81 GPU-hours). Step 05 is CPU only (seconds).
+
+---
+
+# Milestone 2 (Registration 2): runbook draft, written 2026-12-03 before any Milestone 2 run
+
+Not to be started until the human has decided the Procrustes completion question (notes/m2_prep.md) and approved
+the projected GPU-hours. Pipeline and commands were rehearsed on Milestone 1 pairs (`scripts/m1x_run_sweeps.sh`,
+`scripts/m1x_run_analyses.sh`, outputs in `results/m1_exploratory/`).
+
+Environment for every step: `OPENBLAS_NUM_THREADS=16 OMP_NUM_THREADS=16` (without a cap, OpenBLAS's 64 threads
+thrash on the many small matrices of steps 06-07 and on the worker thread of step 04), plus the variables above.
+
+```bash
+CFG=configs/m2_sweep.yaml
+for m in qwen2.5-7b mistral-7b-v0.3 gemma-2-9b falcon3-7b; do
+  python scripts/02_recall_filter.py --config configs/m2_recall.yaml --model $m      # configs to be written: same facts_run
+  python scripts/03_extract_keys.py  --config configs/m2_keys.yaml   --model $m
+  python scripts/03b_unembed.py      --config configs/m2_keys.yaml   --model $m --out-root results/m2_unembed
+done
+python scripts/02b_pair_counts.py ...                                                 # shared/test facts per pair
+# 12 directed pairs, each: step 04 (sweep, --noise-batch-size 1), then 06-10; finally 11 over all 12 (Gate 1b)
+python scripts/04_sweep.py --config $CFG --donor <d> --recipient <r> --device cuda --noise-batch-size 1 --resume
+```
+
+- Step 04 now saves per-fact validation outcomes for every cell (`val_outcomes.parquet`); `--resume` refuses to
+  continue if grid and outcomes disagree.
+- The map for the next cell is fitted on the CPU (n x n SVD) while the GPU evaluates the current one; per-layer QR
+  factors live on the GPU (d² · 8 bytes each: 134 MB at d = 4096; all donor layers are cached, ~3.8 GB worst case).
+- Gate 1b is evaluated once, by step 11, on the first complete set of 12 sweeps.

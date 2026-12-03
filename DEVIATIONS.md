@@ -98,3 +98,37 @@ so CounterFact (Meng et al., 2022) facts are added, as CLAUDE.md prescribes.
 
 **Affects.** The fact set for every analysis. Each pair's test-set chance hit rate (Σ p_o² over its test
 answers) is reported next to the controls.
+
+## 2026-12-03 — Implementation choices for P1–P5 not fixed by Registration 2 (before any Milestone 2 data)
+
+**What.** Registration 2 (https://osf.io/vw5d4) defines P1–P5 and their thresholds but leaves the following
+implementation details open. They were fixed while writing the code and rehearsing it on Milestone 1 pairs
+(exploratory), before recall, keys, maps or any other computation on a Milestone 2 model. For review by the human
+before the Milestone 2 runs.
+
+- **Answer probe (P2, P3).** One ridge probe per model and layer, pooled over relations (both registrations:
+  "for each model, a ridge probe maps keys at each layer"; CLAUDE.md had said "per relation" and is corrected).
+  Fitted on all the model's recalled primary training facts (capped as in step 04), not only a pair's facts;
+  splits are global, so there is no leakage. Dual form on centered keys and targets, λ = α · tr(X_c X_cᵀ) / n with
+  α ∈ {1e-4, 1e-3, 1e-2, 1e-1, 1, 10}, chosen on the model's validation facts pooled over relations (ties: smallest
+  α). Target: the output-embedding row of the first token of " " + object. Score: the candidate with the highest
+  cosine similarity to the prediction; candidates are the distinct first-token ids of all primary facts of the
+  relation, so answers that share a first token are one candidate.
+- **RPA (P2).** On all of the pair's validation facts. The RPA-selected cell is the argmax with ties to the lowest
+  layers, as for validation selection; when it equals the validation-selected cell, step 04's test outcomes are
+  reused (identical computation).
+- **Probe basis (P3)** = top-k right singular vectors of the pooled probe's weight matrix at ℓB. **PCA basis** and
+  the mean μ_B = the recipient's training keys of the pair at ℓB (the keys the map is fitted on).
+- **P1.** Similarity on all of the pair's validation facts. z-score statistics and principal components from the
+  pair's training keys of that model and layer. PC removal acts on centered keys (training mean); a "centered"
+  version (m = 0) is reported as its reference. Procrustes similarity (Williams et al. 2021) is descriptive.
+  Peak distance = Euclidean distance between peak centroids in (donor depth, recipient depth). "Shrinks the median
+  distance" and "raises the median ρ" are evaluated as differences of medians across included pairs.
+- **Peaks (P1, P5).** A surface whose maximum is not positive has no peak (NaN). P5's bootstrap resamples
+  validation facts jointly across cells; replicates with an undefined peak are excluded and counted.
+- **P4.** Rescaled ridge with λ = α · ‖Z_A‖_F² / n_train, α ∈ {1e-3, 1e-2, 1e-1, 1, 10}, chosen on validation
+  transfer at the selected cell (ties: smallest α), then scored on test.
+- **Thresholds** are inclusive ("at least"). An undefined Spearman ρ (constant surface) fails any criterion it
+  enters and is counted, not dropped.
+
+**Affects.** How P1–P5 are computed in Milestone 2. No threshold, model, data or decision rule changes.

@@ -80,6 +80,7 @@ def main() -> None:
     t1 = time.time()
     dev = args.device if method == "span" else None
     fac_A: dict[int, SpanFactor] = {}
+    val_A = {lA: pair.keys("A", val, lA) for lA in layers_A}  # donor validation keys, read once per layer
     rows = []
     for lB in layers_B:
         K_B = pair.keys("B", train, lB)
@@ -91,7 +92,7 @@ def main() -> None:
                 m = fit_procrustes_factored(fac_A[lA], fB)
             else:
                 m = fit_map(pair.keys("A", train, lA), K_B, method, None)
-            ok = rec.top1(probes_B[lB], m.apply(pair.keys("A", val, lA)), val)
+            ok = rec.top1(probes_B[lB], m.apply(val_A[lA]), val)
             rows.append({"layer_A": lA, "layer_B": lB, "rpa": float(ok.mean()), "n": int(ok.size)})
     fac_A.clear()
     rpa = pd.DataFrame(rows)

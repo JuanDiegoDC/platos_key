@@ -50,6 +50,8 @@ def main() -> None:
     ap.add_argument("--root", default="results/m1_exploratory")
     ap.add_argument("--n-val", type=int, nargs="+", default=[250, 400, 600],
                     help="assumed validation pairs per M2 pair (M1 had 215-261; larger models recall more)")
+    ap.add_argument("--exclude-from-anchor", nargs="*", default=["granite-3.1-2b__to__llama-3.2-3b"],
+                    help="rehearsal pairs whose timing is contaminated (granite->llama ran next to a CPU-heavy job)")
     ap.add_argument("--map-seconds", type=float, nargs="+", default=[1.0, 3.0, 7.7],
                     help="per-cell map time on this machine for n_train ~ 750 / 1,500 / 2,500 at M2 widths "
                          "(scripts/m2prep_* synthetic timing, notes/m2_prep.md)")
@@ -67,7 +69,7 @@ def main() -> None:
                      "extras_s": (log.get(name) or np.nan) - s["sweep_seconds"]})
     meas = pd.DataFrame(rows)
     meas["swap_s_per_val_pair"] = meas["swap_s_per_cell_median"] / meas["n_val"]
-    anchor = meas[meas.recipient == ANCHOR["model"]]
+    anchor = meas[(meas.recipient == ANCHOR["model"]) & (~meas.pair.isin(args.exclude_from_anchor))]
     if anchor.empty:
         raise SystemExit("no rehearsal sweep with Llama-3.2-3B as recipient")
     per_pair_anchor = float(anchor["swap_s_per_val_pair"].median())
@@ -99,6 +101,7 @@ def main() -> None:
         "label": "ESTIMATE (no Milestone 2 model has been run); inputs measured in the exploratory rehearsal",
         "measured_rehearsal": meas.to_dict("records"),
         "measured_analysis_seconds": an.to_dict("records"),
+        "anchor_pairs": anchor["pair"].tolist(), "excluded_from_anchor": args.exclude_from_anchor,
         "anchor": {**ANCHOR, "swap_seconds_per_val_pair": per_pair_anchor, "step04_extras_seconds": extras_anchor,
                    "analysis_seconds_by_step": an_anchor},
         "m2_grids": grids, "m2_cells_total": int(sum(grids[d] * grids[r] for d, r in pairs)),

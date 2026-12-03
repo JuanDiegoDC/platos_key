@@ -24,7 +24,7 @@ from pkt.maps import restrict_to_subspace, subspace_variance_share  # noqa: E402
 from pkt.metrics import KeyStats  # noqa: E402
 from pkt.models import load_model_and_tokenizer  # noqa: E402
 from pkt.pipeline import ModelProbeData, fit_map, load_sweep, pair_splits, pairings  # noqa: E402
-from pkt.probes import probe_right_basis  # noqa: E402
+from pkt.probes import probe_rank, probe_right_basis  # noqa: E402
 from pkt.run import load_yaml, resolve_model, start_run  # noqa: E402
 from pkt.stats import bootstrap_ci  # noqa: E402
 
@@ -63,7 +63,8 @@ def main() -> None:
     pcs = KeyStats.fit(K_B_train).pcs
     rec = ModelProbeData(cfg["cache_root"], args.recipient, facts_path, args.unembed_cache, args.unembed_run, cap, seed)
     probe, _, probe_val_acc = rec.fit(lB)
-    bases = {"pca": lambda k: pcs[:k], "probe": lambda k: probe_right_basis(probe, k)}
+    rank = probe_rank(probe)  # <= distinct training answers − 1; probe-basis k above it is undefined (NaN)
+    bases = {"pca": lambda k: pcs[:k], "probe": lambda k: probe_right_basis(probe, k) if k <= rank else None}
     t_prep = time.time() - t0
 
     entry = resolve_model("configs/models.yaml", args.recipient)
@@ -73,6 +74,11 @@ def main() -> None:
     for basis, get in bases.items():
         for k in KS:
             B = get(k)
+            if B is None:
+                curves.append({"basis": basis, "k": k, "acc": float("nan"), "lo": float("nan"), "hi": float("nan"),
+                               "n": 0, "variance_share": float("nan")})
+                print(f"  {basis:5s} k={k:3d}: undefined (probe rank {rank})", flush=True)
+                continue
             res = run_swap(model, tok, test, test_pairs, restrict_to_subspace(mapped, m.mu_B, B), layer_B=lB,
                            batch_size=bs, max_new_tokens=mnt)
             ci = bootstrap_ci(res["successes"], n_boot=int(cfg["n_boot"]), seed=seed)
@@ -89,9 +95,9 @@ def main() -> None:
     diff = (piv["probe"] - piv["pca"]).to_dict()
     summary = {"donor": args.donor, "recipient": args.recipient, "label": cfg.get("label", "confirmatory"),
                "layer_A": lA, "layer_B": lB, "unrestricted_test": sweep["selected"]["test"]["mean"],
-               "probe_val_acc_recipient": probe_val_acc, "probe_alpha": probe.alpha,
+               "probe_val_acc_recipient": probe_val_acc, "probe_alpha": probe.alpha, "probe_rank": rank,
                "probe_minus_pca": {int(k): float(v) for k, v in diff.items()},
-               "probe_ge_pca_plus_5_all_k_le_64": bool(all(diff[k] >= 0.05 for k in KS if k <= 64)),
+               "probe_ge_pca_plus_5_all_k_le_64": bool(all(diff[k] >= 0.05 for k in KS if k <= 64)),  # NaN fails
                "seconds_prep": round(t_prep, 1), "seconds_swaps": round(t_swaps, 1), "n_swaps": len(curves)}
     run.finish(summary)
     print(f"{name}: probe − PCA by k {summary['probe_minus_pca']}; {t_swaps:.0f}s of swaps")

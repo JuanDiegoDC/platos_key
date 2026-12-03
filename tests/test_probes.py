@@ -117,3 +117,17 @@ def test_subspace_variance_share():
     K = rng.standard_normal((5000, 3)) * [3.0, 1.0, 0.0] + 5
     assert subspace_variance_share(K, np.array([[1.0, 0, 0]])) == pytest.approx(0.9, abs=0.01)
     assert subspace_variance_share(K, np.eye(3)) == pytest.approx(1.0)
+
+
+def test_probe_rank_bounded_by_distinct_targets():
+    """Ridge weights to unembedding targets have rank <= (distinct targets − 1): P3's probe basis cannot exceed it."""
+    from pkt.probes import probe_rank
+
+    rng = np.random.default_rng(3)
+    U = rng.standard_normal((5, 40))
+    ans = rng.integers(0, 5, size=60)
+    p = fit_ridge_probe(rng.standard_normal((60, 40)), U[ans], alpha=0.01)
+    assert probe_rank(p) == len(np.unique(ans)) - 1
+    probe_right_basis(p, k=probe_rank(p))
+    with pytest.raises(ValueError):
+        probe_right_basis(p, k=probe_rank(p) + 1)

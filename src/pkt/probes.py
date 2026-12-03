@@ -85,6 +85,18 @@ def fit_probe_select_alpha(X_train, Y_train, X_val, val_answer_ids, val_candidat
     return probes[float(best)], table
 
 
+def _row_space_svd(probe: RidgeProbe):
+    Q, _ = np.linalg.qr(probe.Xc.T)
+    _, S, Vt = np.linalg.svd(probe.W @ Q, full_matrices=False)
+    tol = S.max() * max(probe.W.shape) * np.finfo(np.float64).eps
+    return Q, S, Vt, int((S > tol).sum())
+
+
+def probe_rank(probe: RidgeProbe) -> int:
+    """Numerical rank of the probe weights. At most (distinct training targets − 1), since W = Y_cᵀ(...)."""
+    return _row_space_svd(probe)[3]
+
+
 def probe_right_basis(probe: RidgeProbe, k: int) -> np.ndarray:
     """Top-k right singular vectors of the probe weights W (d_u x d), as k orthonormal rows (P3's probe basis).
 

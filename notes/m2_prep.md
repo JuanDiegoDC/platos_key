@@ -90,9 +90,9 @@ peak centroids on those axes are computed on a truncated grid. Full tables: `res
   difference at k = 32: −5.2 points [−7.7, −2.6]); P4 not met (ρ = 0.20, n = 4); P5 met (Δ = +0.15 to +0.48, all
   CIs above 0, median 0.32).
 - Pipeline issues found and fixed during the rehearsal:
-  - P3's probe basis has rank ≤ (distinct training answers − 1); its rank was 187 (qwen recipient) and 152 (granite recipient), 340 for llama;
-    all below k = 256 where < 256. k above the rank is now recorded as undefined (the decision uses k ≤ 64). For Milestone 2 the
-    rank should exceed 64 comfortably, but k = 128/256 may be undefined for some recipients.
+  - P3's probe basis has rank ≤ (distinct training answers − 1): 187 with Qwen as recipient, 152 with Granite,
+    340 with Llama. k above the rank is now recorded as undefined (k = 256 for the two Llama-donor pairs); the
+    decision uses k ≤ 64 only. In Milestone 2, k = 128/256 may be undefined for some recipients.
   - First-token collisions: Granite's 49k vocabulary splits common answers (" Paris" → "ĠPar" + "is"); 56% of its
     facts share a first token with another answer of the same relation (Qwen and Llama: 18%). Mistral-7B-v0.3 has
     a 32k vocabulary, so its probe (P2, P3) will be coarser; worth knowing before Milestone 2.

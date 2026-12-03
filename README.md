@@ -3,7 +3,10 @@
 Reimplementation of "Plato's Key" (Cheng, Liu, Yau, Ré; Hazy Research, Nov 2026) and a test of one
 question: why does geometric similarity between two LLMs' hidden states fail to predict where one model
 can use the other's representations, and what does predict it? See `CLAUDE.md` for the full plan and
-`PREREGISTRATION.md` for the fixed hypotheses and thresholds (never edited; departures go in `DEVIATIONS.md`).
+the two registrations for the fixed hypotheses and thresholds (never edited; departures go in `DEVIATIONS.md`):
+
+- Registration 1, Milestone 1 (`PREREGISTRATION.md`): https://osf.io/zb4pu
+- Registration 2, Milestone 2 (`PREREGISTRATION_2.md`): https://osf.io/vw5d4 (embargoed)
 
 ## Setup
 

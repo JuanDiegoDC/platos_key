@@ -8,7 +8,10 @@ We reimplement "Plato's Key" (Vivien Cheng, Jerry Liu, Morris Yau, Chris Ré; Ha
 
 Central hypothesis: the information that makes a swapped key work lives in low-variance directions of the hidden state. Standard similarity measures (mutual kNN, CKA) are dominated by a few high-variance directions that carry generic information, so they peak in the wrong layers.
 
-The hypotheses, outcome measures and decision thresholds are fixed in `PREREGISTRATION.md`. Never edit that file. Any departure from it goes in `DEVIATIONS.md` with the date and the reason.
+The hypotheses, outcome measures and decision thresholds are fixed in two registrations. Never edit either file. Any departure from them goes in `DEVIATIONS.md` with the date and the reason.
+
+- `PREREGISTRATION.md` = Registration 1 (OSF https://osf.io/zb4pu, 1 Dec 2026): the record for Milestone 1. Gate 1 failed (1 of 6 pairs), so P1–P4 on Milestone 1 pairs are exploratory.
+- `PREREGISTRATION_2.md` = Registration 2 (OSF https://osf.io/vw5d4, filed 3 Dec 2026, embargoed; commit 5bd8420): the confirmatory plan for Milestone 2. Where Registration 2 and this file disagree, Registration 2 wins; fix this file.
 
 Target: arXiv preprint and ICML 2027 submission (abstract 14 Jan 2027, full paper 22 Jan 2027).
 
@@ -41,7 +44,7 @@ Target: arXiv preprint and ICML 2027 submission (abstract 14 Jan 2027, full pape
 
 ```
 platos-key-tail/
-  CLAUDE.md  PREREGISTRATION.md  DEVIATIONS.md  README.md
+  CLAUDE.md  PREREGISTRATION.md  PREREGISTRATION_2.md  DEVIATIONS.md  README.md
   requirements.txt            # pinned at setup
   configs/                    # models.yaml, relations.yaml, one yaml per experiment
   src/pkt/
@@ -113,9 +116,32 @@ Gate 1 (pre-registered): on at least 2 of the 6 directed pairs, test transfer is
 - Run models in bfloat16. Do all linear algebra (SVD, CKA, probes, PCA) in float64 on CPU or float32 on GPU.
 - Model quirks: Granite applies embedding and residual multipliers inside its blocks (block outputs already include them, so patch block outputs). Gemma-2 should be loaded with `attn_implementation="eager"`. Falcon3 and DeepSeek-7B use the Llama architecture.
 
-## Milestone 2: the core analysis (target 10–20 Dec 2026)
+## Milestone 2: the core analysis (target 10–20 Dec 2026), governed by Registration 2
 
-Add models: `Qwen/Qwen2.5-7B`, `mistralai/Mistral-7B-v0.3`, `google/gemma-2-9b` (gated), `tiiuae/Falcon3-7B-Base`. Ask before adding more.
+`PREREGISTRATION_2.md` fixes this milestone; the summary below must agree with it (if not, Registration 2 wins).
+Milestone 1 is pilot data. Nothing has been run on the four Milestone 2 models as of 3 Dec 2026.
+
+Models (base only): `Qwen/Qwen2.5-7B`, `mistralai/Mistral-7B-v0.3`, `google/gemma-2-9b` (gated, eager attention), `tiiuae/Falcon3-7B-Base`. Pairs: all **12 directed pairs** among them (all cross-family). Ask before adding more. Milestone 1 models are not in the confirmatory set.
+
+Design changes from Milestone 1:
+- **Facts:** LRE + CounterFact with the 20-effective-answers rule (`results/m1_facts_v2`, facts.parquet sha256 `5e1c225f…`). Recall filter, splits, swap, map, self-swap and controls unchanged.
+- **Layer grid: full depth** of both models (every layer for ≤ 28 layers, otherwise every second layer). No 70% cap.
+- **Per-fact validation outcomes are saved for every grid cell** (needed for the P5 bootstrap and for peak regions).
+- The Procrustes SVD may run in the span of the training facts or on the GPU (tests show agreement with numpy); the gesvd fallback stays.
+
+Decision rules (Section 3 of Registration 2):
+- **Per-pair replication criteria:** test transfer at the validation-selected pair > 0, ≥ 10× best control, ≥ 0.5× self-swap reference. No depth window.
+- **Gate 1b:** at least 6 of 12 pairs meet the per-pair criteria. Evaluated once, on the first complete Milestone 2 sweep (target 20 Dec 2026). If it fails, P1–P5 are run and reported as exploratory.
+- **Included pairs (for P1–P5):** pairs that meet the per-pair criteria **and** have at least 200 test facts. All other pairs are reported but left out.
+- **Peak location:** mean (donor depth, recipient depth) over all grid cells whose value is ≥ 90% of the surface maximum, on validation facts. Depth = (ℓ + 1) / n_layers.
+- **P1:** mutual kNN (k = 10, cosine; primary) and linear CKA (secondary) per grid cell on validation facts; raw versus z-scored keys (train statistics; primary standardization; top-m PC removal, m ∈ {1, 2, 4, 8}, secondary). Support (judged on mutual kNN): z-scoring (a) shrinks the median similarity-peak-to-transfer-peak distance by ≥ 0.10 depth units and (b) raises the median Spearman ρ(similarity, transfer) over cells by ≥ 0.20.
+- **P2:** RPA (recipient probe at ℓB on donor keys mapped from ℓA, validation, top-1 among the relation's candidate answers). Support: (a) median ρ(RPA, transfer) ≥ 0.70; (b) RPA's ρ exceeds raw mutual kNN's ρ by ≥ 0.30 in ≥ 75% of included pairs; (c) in ≥ 75% of included pairs, test transfer at the RPA-selected cell is within 5 points of test transfer at the validation-selected cell.
+- **P3:** at the selected cell, keep the top-k directions of the mapped key in the recipient's PCA basis or probe basis, others at the recipient's training mean, k ∈ {8, 16, 32, 64, 128, 256}. Support: probe-restricted ≥ PCA-restricted + 5 points at every k ≤ 64 in ≥ 75% of included pairs, and the median-pair difference at k = 32 has a 95% bootstrap CI excluding zero. Report the variance captured by each basis.
+- **P4:** spectral mismatch = mean |difference| between donor and recipient cumulative explained-variance curves at the selected layers, components 1 … min(d_A, d_B, n_train − 1). Support: Spearman ρ(rescaled ridge accuracy − rotation accuracy, mismatch) ≥ 0.5 (low power; say so).
+- **P5 (new):** Δ = donor peak depth − recipient peak depth of the transfer surface, per included pair, with a 95% bootstrap CI over validation facts. Support: median Δ ≥ 0.15 and Δ > 0 in ≥ 75% of included pairs. Descriptive: per model, mean peak depth as donor minus as recipient.
+- **Gate 2:** at least one of P1–P3 supported → full paper reporting the supported mechanism; none → report what does not explain the dissociation, plus the toy theory. P4 and P5 are reported against their thresholds either way.
+- Statistics: 95% bootstrap CIs (1,000 resamples over facts); Spearman across grid cells within a pair, summarized by the median over included pairs; permutation p-values descriptive only.
+- Exploratory only (Registration 2 §6): P1–P5 on Milestone 1 pairs, mixed Milestone 1/2 pairs, collapsed-map remedies, few-shot/second template, other seeds, per-relation breakdowns, any 27B pair.
 
 Implement, with tests:
 - Mutual kNN alignment (k = 10, cosine), as in Huh et al. 2024, between donor and recipient keys on the same facts.
@@ -124,15 +150,15 @@ Implement, with tests:
 - Answer probe per model, layer and relation: ridge regression from the key to that model's unembedding vector for the first token of the answer. Score = top-1 accuracy among the relation's candidate answers. Fit on train, choose λ on validation. This works for answers never seen in training, which a classifier would not.
 - Rotated-probe accuracy (RPA, the pre-registered P2 predictor): the recipient's probe at ℓB applied to the donor's Procrustes-mapped keys from ℓA, scored on validation facts.
 - Restricted swaps (P3): keep only the top-k directions of the mapped key in (a) the recipient's PCA basis, or (b) the recipient's probe basis (top-k right singular vectors of the probe weight matrix, orthonormalized); all other components set to the recipient's training mean. k ∈ {8, 16, 32, 64, 128, 256}.
-- Spectra: eigenvalues of each model's key covariance at every layer.
+- Spectra: eigenvalues of each model's key covariance at every layer; spectral mismatch.
+- Peak-region centroid, P5 Δ with bootstrap CI, Gate 1b and the included-pairs rule.
 
 Analysis scripts:
-- `06_p1_profiles.py`: similarity layer profiles (raw, z-scored, PC-removed) against the transfer profile, per pair.
+- `06_p1_profiles.py`: similarity surfaces (raw, z-scored, PC-removed) against the transfer surface, per pair.
 - `07_p2_predictors.py`: Spearman correlations between each predictor and transfer across grid cells, per pair; layer-selection quality.
 - `08_p3_tail.py`: probe-restricted versus PCA-restricted transfer curves with bootstrap CIs.
 - `09_p4_rotation.py`: rotation versus rescaled ridge accuracy gap, against spectral mismatch.
-
-Gate 2 (pre-registered): at least one of P1–P3 clearly supported → full paper. None supported → report to the human (fallback: workshop paper on what does not explain the dissociation, plus the toy theory).
+- `10_p5_peaks.py`: peak regions, Δ with bootstrap CI.
 
 ## Milestone 3: scale and robustness (21 Dec 2026 – 3 Jan 2027)
 
@@ -166,6 +192,6 @@ Gate 2 (pre-registered): at least one of P1–P3 clearly supported → full pape
 
 - Hugging Face account and access granted for `meta-llama/Llama-3.2-3B` and `google/gemma-2-9b`; `HF_TOKEN` set.
 - GPU rental account; Python 3.11 or newer.
-- GitHub repo created; `PREREGISTRATION.md` committed and timestamped before Milestone 2 analyses.
+- GitHub repo created; `PREREGISTRATION.md` (OSF https://osf.io/zb4pu) and `PREREGISTRATION_2.md` (OSF https://osf.io/vw5d4) committed and timestamped before Milestone 2 analyses.
 - OpenReview profile created (moderation can take up to two weeks without an institutional email).
 - arXiv endorser lined up for cs.LG.

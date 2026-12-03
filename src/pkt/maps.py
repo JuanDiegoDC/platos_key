@@ -93,7 +93,7 @@ class SpanFactor:
             self.T = T[: self.n].cpu().numpy()  # (n, n) upper triangular
 
 
-def _span_svd_factors(fa: SpanFactor, fb: SpanFactor):
+def _span_svd_factors(fa: SpanFactor, fb: SpanFactor, completion_seed: int | None = None):
     """SVD of M = Z_Bᵀ Z_A in the span of the training facts (Registration 2, Section 4).
 
     With Z_Aᵀ = Q_A T_A and Z_Bᵀ = Q_B T_B (complete QR), M = Q_B[:, :n] C Q_A[:, :n]ᵀ with C = T_B T_Aᵀ (n x n).
@@ -101,6 +101,10 @@ def _span_svd_factors(fa: SpanFactor, fb: SpanFactor):
     V_n = Q_A[:, :n] v. The other k - n singular values of M are zero; their singular vectors are any orthonormal
     bases of the complements, and we take Q_B[:, n:k], Q_A[:, n:k] (numpy's choice there is equally arbitrary).
     Returns torch U (d_B, k), numpy S (k,), torch Vt (k, d_A), on the factors' device.
+
+    completion_seed (diagnostic only): instead of Q_A[:, n:k], use k − n Haar-random orthonormal directions of
+    A's complement, span(Q_A[:, n:]). Every such choice is an equally valid Procrustes solution; comparing them
+    measures how much transfer depends on the arbitrary completion.
     """
     import torch
 
@@ -109,7 +113,11 @@ def _span_svd_factors(fa: SpanFactor, fb: SpanFactor):
     dev = fa.Q.device
     u_t, vt_t = torch.from_numpy(u).to(dev), torch.from_numpy(vt).to(dev)
     U = torch.cat([fb.Q[:, :n] @ u_t, fb.Q[:, n:k]], dim=1)
-    Vt = torch.cat([vt_t @ fa.Q[:, :n].T, fa.Q[:, n:k].T], dim=0)
+    comp_A = fa.Q[:, n:k]
+    if completion_seed is not None:
+        G = torch.from_numpy(random_semi_orthogonal(fa.d - n, k - n, seed=completion_seed).copy()).to(dev)  # (d_A−n, k−n)
+        comp_A = fa.Q[:, n:] @ G
+    Vt = torch.cat([vt_t @ fa.Q[:, :n].T, comp_A.T], dim=0)
     return U, np.concatenate([S_n, np.zeros(k - n)]), Vt
 
 
@@ -124,17 +132,20 @@ def _use_span(fa: SpanFactor, fb: SpanFactor) -> bool:
     return fa.n < min(fa.d, fb.d)
 
 
-def fit_procrustes_factored(fa: SpanFactor, fb: SpanFactor) -> LinearMap:
+def fit_procrustes_factored(fa: SpanFactor, fb: SpanFactor, completion_seed: int | None = None) -> LinearMap:
     """Procrustes rotation plus global scale from per-layer factors; the same map as fit_procrustes(method="span").
 
     fa and fb must be built from the same training facts in the same row order (checked by count only).
+    completion_seed: diagnostic random completion off the training span (see _span_svd_factors).
     """
     _check_factors(fa, fb)
     s = fb.norm / fa.norm
     if not _use_span(fa, fb):
+        if completion_seed is not None:
+            raise ValueError("the rotation is unique when n >= min(d_A, d_B); there is no completion to randomize")
         U, _, Vt = _procrustes_svd_reference(fa.Z, fb.Z)
         return LinearMap(mu_A=fa.mu, mu_B=fb.mu, W=U @ Vt, s=float(s))
-    U, _, Vt = _span_svd_factors(fa, fb)
+    U, _, Vt = _span_svd_factors(fa, fb, completion_seed)
     R = (U @ Vt).cpu().numpy()
     return LinearMap(mu_A=fa.mu, mu_B=fb.mu, W=R, s=float(s))
 
@@ -239,11 +250,12 @@ def random_rotation_map(fitted: LinearMap, seed: int) -> LinearMap:
     return LinearMap(mu_A=fitted.mu_A, mu_B=fitted.mu_B, W=random_semi_orthogonal(d_B, d_A, seed), s=fitted.s)
 
 
-def fit_shuffled_procrustes(K_A: np.ndarray, K_B: np.ndarray, seed: int) -> LinearMap:
+def fit_shuffled_procrustes(K_A: np.ndarray, K_B: np.ndarray, seed: int, method: str = "span",
+                            device: str | None = None) -> LinearMap:
     """Control: Procrustes fitted after permuting the donor rows (destroying the fact correspondence)."""
     rng = np.random.default_rng(seed)
     perm = rng.permutation(np.asarray(K_A).shape[0])
-    return fit_procrustes(np.asarray(K_A)[perm], K_B)
+    return fit_procrustes(np.asarray(K_A)[perm], K_B, method=method, device=device)
 
 
 def constant_map(K_B: np.ndarray, d_A: int) -> LinearMap:
@@ -251,3 +263,25 @@ def constant_map(K_B: np.ndarray, d_A: int) -> LinearMap:
     K_B = np.asarray(K_B, dtype=np.float64)
     mu_B = K_B.mean(axis=0)
     return LinearMap(mu_A=np.zeros(d_A), mu_B=mu_B, W=np.zeros((K_B.shape[1], d_A)), s=0.0)
+
+
+# -------------------------------------------------------------------------------------------------
+# Restricted swaps (P3)
+# -------------------------------------------------------------------------------------------------
+
+
+def restrict_to_subspace(values: np.ndarray, mu_B: np.ndarray, basis: np.ndarray) -> np.ndarray:
+    """Keep only the components of (value − μ_B) in span(basis rows); all other components are set to the
+    recipient's training mean μ_B: μ_B + (v − μ_B) Bᵀ B. `basis` must have orthonormal rows (k x d_B)."""
+    B = np.asarray(basis, dtype=np.float64)
+    if not np.allclose(B @ B.T, np.eye(B.shape[0]), atol=1e-8):
+        raise ValueError("basis rows must be orthonormal")
+    V = np.asarray(values, dtype=np.float64) - mu_B
+    return mu_B + (V @ B.T) @ B
+
+
+def subspace_variance_share(K_train: np.ndarray, basis: np.ndarray) -> float:
+    """Share of the total variance of training keys (centered) captured by span(basis rows)."""
+    Z = np.asarray(K_train, dtype=np.float64)
+    Z = Z - Z.mean(axis=0)
+    return float(np.linalg.norm(Z @ np.asarray(basis, dtype=np.float64).T) ** 2 / np.linalg.norm(Z) ** 2)

@@ -230,3 +230,26 @@ def test_gpu_factored_matches_reference_on_cached_m1_keys(donor, recipient, lA, 
     _assert_semi_orthogonal(m.W)
     scale = np.abs(K_B - K_B.mean(0)).max()
     np.testing.assert_allclose(m.apply(K_A), ref.apply(K_A), atol=1e-7 * scale)
+
+
+# ---------------------------------------------------------------------------------------------
+# Random completions (diagnostic): the rotation off the training span is arbitrary; a seeded random choice
+# measures how much transfer depends on it.
+# ---------------------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("n,d_A,d_B", [(30, 80, 60), (30, 60, 80), (40, 64, 64)])
+def test_random_completion_is_a_valid_procrustes_solution(n, d_A, d_B):
+    K_A, K_B = _keys(n, d_A, d_B, seed=11, spectrum_decay=0.02)
+    fa, fb = SpanFactor(K_A, device="cpu"), SpanFactor(K_B, device="cpu")
+    base = fit_procrustes_factored(fa, fb)
+    c1 = fit_procrustes_factored(fa, fb, completion_seed=1)
+    c1b = fit_procrustes_factored(fa, fb, completion_seed=1)
+    c2 = fit_procrustes_factored(fa, fb, completion_seed=2)
+    for m in (c1, c2):
+        _assert_semi_orthogonal(m.W)
+        np.testing.assert_allclose(m.apply(K_A), base.apply(K_A), atol=1e-8 * np.abs(K_B).max())
+        assert _objective(m, K_A, K_B) == pytest.approx(_objective(base, K_A, K_B), rel=1e-10)
+    np.testing.assert_array_equal(c1.W, c1b.W)  # seeded
+    assert np.abs(c1.W - c2.W).max() > 1e-3  # and the completion really differs
+    assert np.abs(c1.W - base.W).max() > 1e-3

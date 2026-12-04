@@ -1,0 +1,45 @@
+#!/usr/bin/env python
+"""Block F (exploratory, after Milestone 2), step 2c(ii): per-layer key statistics of the four Milestone 2 models.
+
+For each model and every layer, on the model's own training keys (primary facts it recalls, train split, capped
+as in step 04): mean key norm, share of variance in the top 1, 8 and 64 principal components, and the number of
+dimensions on which some training key has |z| > 10 (per-dimension z-score, training mean and std). CPU only.
+Output: <out>/key_stats.parquet, summary.json.
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+import time
+
+import pandas as pd
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
+from pkt.evaluate import depth_fraction  # noqa: E402
+from pkt.m2x import key_statistics  # noqa: E402
+from pkt.pipeline import model_keys, pair_splits  # noqa: E402
+from pkt.run import load_yaml, start_run  # noqa: E402
+
+MODELS = ["qwen2.5-7b", "mistral-7b-v0.3", "gemma-2-9b", "falcon3-7b"]
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--config", default="configs/m2_sweep.yaml")
+    ap.add_argument("--out", default="results/m2x/keystats")
+    ap.add_argument("--force", action="store_true")
+    args = ap.parse_args()
+    cfg = load_yaml(args.config)
+    run = start_run(args.out, {**cfg, "step": "m2x_keystats", "label": "exploratory (after Milestone 2)", "models": MODELS},
+                    seed=int(cfg["seed"]), force=args.force)
+    t0 = time.time()
+    rows = []
+    for m in MODELS:
+        keys = model_keys(cfg["cache_root"], m, os.path.join(cfg["facts_run"], "facts.parquet"))
+        train, _, _ = pair_splits(keys, int(cfg["train_cap"]), int(cfg["seed"]))
+        for l in range(keys.n_layers_A):
+            st = key_statistics(keys.keys("A", train, l))
+            rows.append({"model": m, "layer": l, "depth": depth_fraction(l, keys.n_layers_A), "d": keys.d_A, **st})
+        print(f"{m}: {keys.n_layers_A} layers, {len(train)} training keys, {time.time() - t0:.0f}s", flush=True)
+    pd.DataFrame(rows).to_parquet(run.path("key_stats.parquet"), index=False)
+    run.finish({"label": "exploratory (after Milestone 2)", "models": MODELS, "seconds": round(time.time() - t0, 1)})

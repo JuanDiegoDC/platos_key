@@ -1,0 +1,23 @@
+{
+  "donor": "falcon3-7b",
+  "recipient": "gemma-2-9b",
+  "label": "confirmatory",
+  "layer_A": 23,
+  "layer_B": 16,
+  "unrestricted_test": 0.3305785123966942,
+  "probe_val_acc_recipient": 0.4775828460038986,
+  "probe_alpha": 0.1,
+  "probe_rank": 503,
+  "probe_minus_pca": {
+    "8": 0.03305785123966942,
+    "16": 0.0371900826446281,
+    "32": 0.01652892561983471,
+    "64": -0.04545454545454544,
+    "128": -0.0991735537190083,
+    "256": -0.16115702479338842
+  },
+  "probe_ge_pca_plus_5_all_k_le_64": false,
+  "seconds_prep": 68.9,
+  "seconds_swaps": 54.0,
+  "n_swaps": 12
+}

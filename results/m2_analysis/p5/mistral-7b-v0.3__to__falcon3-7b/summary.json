@@ -1,0 +1,26 @@
+{
+  "donor": "mistral-7b-v0.3",
+  "recipient": "falcon3-7b",
+  "label": "confirmatory",
+  "transfer_peak": {
+    "depth_A": 0.765625,
+    "depth_B": 0.2589285714285714,
+    "n_cells": 4,
+    "max": 0.316,
+    "undefined": false
+  },
+  "p5": {
+    "delta": 0.5066964285714286,
+    "donor_peak_depth": 0.765625,
+    "recipient_peak_depth": 0.2589285714285714,
+    "lo": 0.38242984693877546,
+    "hi": 0.5625,
+    "n_boot": 1000,
+    "n_boot_undefined": 0,
+    "n_facts": 250,
+    "n_cells": 448
+  },
+  "grid_A_max_depth": 0.96875,
+  "grid_B_max_depth": 1.0,
+  "seconds": 0.4
+}

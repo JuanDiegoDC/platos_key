@@ -1,0 +1,26 @@
+{
+  "donor": "mistral-7b-v0.3",
+  "recipient": "gemma-2-9b",
+  "label": "confirmatory",
+  "transfer_peak": {
+    "depth_A": 0.64375,
+    "depth_B": 0.36428571428571427,
+    "n_cells": 20,
+    "max": 0.334916864608076,
+    "undefined": false
+  },
+  "p5": {
+    "delta": 0.2794642857142858,
+    "donor_peak_depth": 0.64375,
+    "recipient_peak_depth": 0.36428571428571427,
+    "lo": 0.1717840608465609,
+    "hi": 0.3407986111111111,
+    "n_boot": 1000,
+    "n_boot_undefined": 0,
+    "n_facts": 421,
+    "n_cells": 336
+  },
+  "grid_A_max_depth": 0.96875,
+  "grid_B_max_depth": 0.9761904761904762,
+  "seconds": 0.4
+}

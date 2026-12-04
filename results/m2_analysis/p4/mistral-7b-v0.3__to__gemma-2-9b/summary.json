@@ -1,0 +1,22 @@
+{
+  "donor": "mistral-7b-v0.3",
+  "recipient": "gemma-2-9b",
+  "label": "confirmatory",
+  "layer_A": 20,
+  "layer_B": 14,
+  "ridge_alpha": 0.1,
+  "ridge_test": {
+    "mean": 0.3466981132075472,
+    "lo": 0.3018867924528302,
+    "hi": 0.3891509433962264,
+    "n": 424,
+    "n_boot": 1000
+  },
+  "rotation_test": 0.3443396226415094,
+  "ridge_minus_rotation": 0.002358490566037763,
+  "spectral_mismatch": 0.004314541302863628,
+  "n_components": 1185,
+  "seconds_spectra": 58.5,
+  "seconds_ridge": 24.7,
+  "n_swaps": 6
+}

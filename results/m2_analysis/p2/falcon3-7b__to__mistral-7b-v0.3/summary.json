@@ -1,0 +1,33 @@
+{
+  "donor": "falcon3-7b",
+  "recipient": "mistral-7b-v0.3",
+  "label": "confirmatory",
+  "spearman_rpa_transfer": 0.2585732617241573,
+  "n_cells": 448,
+  "rpa_selected": {
+    "layer_A": 24,
+    "layer_B": 12,
+    "depth_A": 0.8928571428571429,
+    "depth_B": 0.40625,
+    "rpa": 0.6062992125984252,
+    "test": {
+      "mean": 0.228,
+      "lo": 0.18,
+      "hi": 0.28,
+      "n": 250,
+      "n_boot": 1000
+    },
+    "same_as_val_selected": false
+  },
+  "val_selected": {
+    "layer_A": 26,
+    "layer_B": 12,
+    "test_mean": 0.244
+  },
+  "abs_diff_test_rpa_vs_val_selected": 0.015999999999999986,
+  "within_5_points": true,
+  "max_rpa": 0.6062992125984252,
+  "seconds_probes": 588.2,
+  "seconds_rpa_surface": 581.5,
+  "seconds_test_swap": 7.5
+}

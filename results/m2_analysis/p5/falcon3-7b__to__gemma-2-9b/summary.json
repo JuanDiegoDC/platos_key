@@ -1,0 +1,26 @@
+{
+  "donor": "falcon3-7b",
+  "recipient": "gemma-2-9b",
+  "label": "confirmatory",
+  "transfer_peak": {
+    "depth_A": 0.875,
+    "depth_B": 0.4285714285714286,
+    "n_cells": 6,
+    "max": 0.3416666666666667,
+    "undefined": false
+  },
+  "p5": {
+    "delta": 0.4464285714285714,
+    "donor_peak_depth": 0.875,
+    "recipient_peak_depth": 0.4285714285714286,
+    "lo": 0.42326388888888894,
+    "hi": 0.4851190476190477,
+    "n_boot": 1000,
+    "n_boot_undefined": 0,
+    "n_facts": 240,
+    "n_cells": 588
+  },
+  "grid_A_max_depth": 1.0,
+  "grid_B_max_depth": 0.9761904761904762,
+  "seconds": 0.4
+}

@@ -1,0 +1,7 @@
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:00<04:14,  1.82it/s]Loading weights:  15%|█▌        | 71/464 [00:00<00:02, 144.93it/s]Loading weights:  24%|██▍       | 111/464 [00:00<00:02, 162.59it/s]Loading weights:  31%|███       | 142/464 [00:01<00:02, 138.00it/s]Loading weights:  36%|███▌      | 168/464 [00:01<00:01, 157.83it/s]Loading weights:  41%|████▏     | 192/464 [00:01<00:01, 148.16it/s]Loading weights:  46%|████▌     | 212/464 [00:01<00:01, 157.08it/s]Loading weights:  50%|█████     | 234/464 [00:01<00:01, 141.98it/s]Loading weights:  54%|█████▍    | 251/464 [00:01<00:01, 147.63it/s]Loading weights:  58%|█████▊    | 268/464 [00:01<00:01, 151.30it/s]Loading weights:  62%|██████▏   | 289/464 [00:02<00:01, 162.59it/s]Loading weights:  67%|██████▋   | 311/464 [00:02<00:01, 143.29it/s]Loading weights:  72%|███████▏  | 333/464 [00:02<00:00, 157.90it/s]Loading weights:  77%|███████▋  | 355/464 [00:02<00:00, 141.51it/s]Loading weights:  81%|████████▏ | 377/464 [00:02<00:00, 155.66it/s]Loading weights:  86%|████████▌ | 399/464 [00:02<00:00, 140.53it/s]Loading weights:  91%|█████████ | 421/464 [00:02<00:00, 154.29it/s]Loading weights:  95%|█████████▌| 443/464 [00:03<00:00, 140.18it/s]Loading weights: 100%|██████████| 464/464 [00:03<00:00, 142.89it/s]
+  ridge α=0.001: val 0.306
+  ridge α=0.01: val 0.318
+  ridge α=0.1: val 0.340
+  ridge α=1: val 0.311
+  ridge α=10: val 0.192
+mistral-7b-v0.3__to__gemma-2-9b: ridge 0.347 (α=0.1) vs rotation 0.344; spectral mismatch 0.0043

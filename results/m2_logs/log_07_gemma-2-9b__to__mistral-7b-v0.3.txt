@@ -1,0 +1,2 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 7834.34it/s]
+gemma-2-9b__to__mistral-7b-v0.3: rho(RPA, transfer) +0.180; RPA cell (32, 14) test 0.281 vs val-selected (32, 10) 0.316; probes 765s, RPA 903s

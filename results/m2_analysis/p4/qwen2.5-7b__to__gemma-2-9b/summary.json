@@ -1,0 +1,22 @@
+{
+  "donor": "qwen2.5-7b",
+  "recipient": "gemma-2-9b",
+  "label": "confirmatory",
+  "layer_A": 26,
+  "layer_B": 16,
+  "ridge_alpha": 0.1,
+  "ridge_test": {
+    "mean": 0.2696629213483146,
+    "lo": 0.21722846441947566,
+    "hi": 0.3258426966292135,
+    "n": 267,
+    "n_boot": 1000
+  },
+  "rotation_test": 0.27715355805243447,
+  "ridge_minus_rotation": -0.0074906367041198685,
+  "spectral_mismatch": 0.041127579034119476,
+  "n_components": 734,
+  "seconds_spectra": 55.8,
+  "seconds_ridge": 18.2,
+  "n_swaps": 6
+}

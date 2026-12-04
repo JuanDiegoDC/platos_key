@@ -1,0 +1,33 @@
+{
+  "donor": "qwen2.5-7b",
+  "recipient": "falcon3-7b",
+  "label": "confirmatory",
+  "spearman_rpa_transfer": 0.668546980409132,
+  "n_cells": 784,
+  "rpa_selected": {
+    "layer_A": 24,
+    "layer_B": 7,
+    "depth_A": 0.8928571428571429,
+    "depth_B": 0.2857142857142857,
+    "rpa": 0.6729857819905213,
+    "test": {
+      "mean": 0.3047619047619048,
+      "lo": 0.24761904761904763,
+      "hi": 0.36666666666666664,
+      "n": 210,
+      "n_boot": 1000
+    },
+    "same_as_val_selected": false
+  },
+  "val_selected": {
+    "layer_A": 25,
+    "layer_B": 9,
+    "test_mean": 0.3523809523809524
+  },
+  "abs_diff_test_rpa_vs_val_selected": 0.047619047619047616,
+  "within_5_points": true,
+  "max_rpa": 0.6729857819905213,
+  "seconds_probes": 474.4,
+  "seconds_rpa_surface": 580.6,
+  "seconds_test_swap": 5.9
+}

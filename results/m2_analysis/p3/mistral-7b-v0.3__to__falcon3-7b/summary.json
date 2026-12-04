@@ -1,0 +1,23 @@
+{
+  "donor": "mistral-7b-v0.3",
+  "recipient": "falcon3-7b",
+  "label": "confirmatory",
+  "layer_A": 24,
+  "layer_B": 6,
+  "unrestricted_test": 0.264,
+  "probe_val_acc_recipient": 0.5386904761904762,
+  "probe_alpha": 0.01,
+  "probe_rank": 315,
+  "probe_minus_pca": {
+    "8": 0.07200000000000001,
+    "16": 0.068,
+    "32": 0.08399999999999999,
+    "64": 0.06,
+    "128": -0.028000000000000025,
+    "256": -0.03600000000000003
+  },
+  "probe_ge_pca_plus_5_all_k_le_64": true,
+  "seconds_prep": 13.2,
+  "seconds_swaps": 21.6,
+  "n_swaps": 12
+}

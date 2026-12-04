@@ -1,0 +1,14 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 8264.50it/s]
+  pca   k=  8: 0.000 [0.000, 0.000]  variance share 0.210
+  pca   k= 16: 0.012 [0.002, 0.024]  variance share 0.279
+  pca   k= 32: 0.059 [0.038, 0.083]  variance share 0.359
+  pca   k= 64: 0.172 [0.134, 0.210]  variance share 0.462
+  pca   k=128: 0.281 [0.236, 0.323]  variance share 0.593
+  pca   k=256: 0.314 [0.269, 0.356]  variance share 0.744
+  probe k=  8: 0.014 [0.005, 0.026]  variance share 0.004
+  probe k= 16: 0.038 [0.021, 0.057]  variance share 0.007
+  probe k= 32: 0.059 [0.040, 0.083]  variance share 0.013
+  probe k= 64: 0.085 [0.059, 0.113]  variance share 0.024
+  probe k=128: 0.130 [0.099, 0.163]  variance share 0.041
+  probe k=256: 0.153 [0.120, 0.186]  variance share 0.076
+gemma-2-9b__to__mistral-7b-v0.3: probe − PCA by k {8: 0.014150943396226415, 16: 0.025943396226415092, 32: 0.0, 64: -0.08726415094339622, 128: -0.15094339622641512, 256: -0.16037735849056606}; 43s of swaps

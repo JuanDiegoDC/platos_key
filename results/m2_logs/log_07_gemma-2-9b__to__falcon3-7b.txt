@@ -1,0 +1,2 @@
+Loading weights:   0%|          | 0/255 [00:00<?, ?it/s]Loading weights: 100%|██████████| 255/255 [00:00<00:00, 7598.21it/s]
+gemma-2-9b__to__falcon3-7b: rho(RPA, transfer) +0.374; RPA cell (32, 20) test 0.153 vs val-selected (32, 6) 0.347; probes 657s, RPA 679s

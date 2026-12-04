@@ -1,0 +1,23 @@
+{
+  "donor": "qwen2.5-7b",
+  "recipient": "gemma-2-9b",
+  "label": "confirmatory",
+  "layer_A": 26,
+  "layer_B": 16,
+  "unrestricted_test": 0.27715355805243447,
+  "probe_val_acc_recipient": 0.4775828460038986,
+  "probe_alpha": 0.1,
+  "probe_rank": 503,
+  "probe_minus_pca": {
+    "8": 0.026217228464419474,
+    "16": 0.05617977528089887,
+    "32": -0.01498127340823971,
+    "64": -0.048689138576779034,
+    "128": -0.09737827715355807,
+    "256": -0.11985018726591762
+  },
+  "probe_ge_pca_plus_5_all_k_le_64": false,
+  "seconds_prep": 50.2,
+  "seconds_swaps": 39.6,
+  "n_swaps": 12
+}

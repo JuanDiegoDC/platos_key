@@ -65,3 +65,97 @@ START 04 falcon3-7b__to__gemma-2-9b 2026-12-04T08:06:20+00:00
 END 04 falcon3-7b__to__gemma-2-9b rc=0 seconds=1188
 ok falcon3-7b__to__gemma-2-9b
 SWEEPS_DONE qwen2.5-7b__to__mistral-7b-v0.3 qwen2.5-7b__to__falcon3-7b mistral-7b-v0.3__to__qwen2.5-7b mistral-7b-v0.3__to__gemma-2-9b mistral-7b-v0.3__to__falcon3-7b gemma-2-9b__to__mistral-7b-v0.3 gemma-2-9b__to__falcon3-7b falcon3-7b__to__qwen2.5-7b falcon3-7b__to__mistral-7b-v0.3 falcon3-7b__to__gemma-2-9b 2026-12-04T08:26:10+00:00
+ANALYSES label=confirmatory included: qwen2.5-7b__to__mistral-7b-v0.3 qwen2.5-7b__to__gemma-2-9b qwen2.5-7b__to__falcon3-7b mistral-7b-v0.3__to__gemma-2-9b mistral-7b-v0.3__to__falcon3-7b gemma-2-9b__to__mistral-7b-v0.3 gemma-2-9b__to__falcon3-7b falcon3-7b__to__mistral-7b-v0.3 falcon3-7b__to__gemma-2-9b
+START 06 qwen2.5-7b__to__mistral-7b-v0.3 2026-12-04T08:26:52+00:00
+END 06 qwen2.5-7b__to__mistral-7b-v0.3 rc=0 seconds=164
+START 07 qwen2.5-7b__to__mistral-7b-v0.3 2026-12-04T08:29:36+00:00
+END 07 qwen2.5-7b__to__mistral-7b-v0.3 rc=0 seconds=1194
+START 08 qwen2.5-7b__to__mistral-7b-v0.3 2026-12-04T08:49:30+00:00
+END 08 qwen2.5-7b__to__mistral-7b-v0.3 rc=0 seconds=66
+START 09 qwen2.5-7b__to__mistral-7b-v0.3 2026-12-04T08:50:36+00:00
+END 09 qwen2.5-7b__to__mistral-7b-v0.3 rc=0 seconds=66
+START 10 qwen2.5-7b__to__mistral-7b-v0.3 2026-12-04T08:51:42+00:00
+END 10 qwen2.5-7b__to__mistral-7b-v0.3 rc=0 seconds=2
+START 06 qwen2.5-7b__to__gemma-2-9b 2026-12-04T08:51:45+00:00
+END 06 qwen2.5-7b__to__gemma-2-9b rc=0 seconds=241
+START 07 qwen2.5-7b__to__gemma-2-9b 2026-12-04T08:55:46+00:00
+END 07 qwen2.5-7b__to__gemma-2-9b rc=0 seconds=1375
+START 08 qwen2.5-7b__to__gemma-2-9b 2026-12-04T09:18:41+00:00
+END 08 qwen2.5-7b__to__gemma-2-9b rc=0 seconds=104
+START 09 qwen2.5-7b__to__gemma-2-9b 2026-12-04T09:20:25+00:00
+END 09 qwen2.5-7b__to__gemma-2-9b rc=0 seconds=90
+START 10 qwen2.5-7b__to__gemma-2-9b 2026-12-04T09:21:55+00:00
+END 10 qwen2.5-7b__to__gemma-2-9b rc=0 seconds=3
+START 06 qwen2.5-7b__to__falcon3-7b 2026-12-04T09:21:58+00:00
+END 06 qwen2.5-7b__to__falcon3-7b rc=0 seconds=142
+START 07 qwen2.5-7b__to__falcon3-7b 2026-12-04T09:24:20+00:00
+END 07 qwen2.5-7b__to__falcon3-7b rc=0 seconds=1065
+START 08 qwen2.5-7b__to__falcon3-7b 2026-12-04T09:42:05+00:00
+END 08 qwen2.5-7b__to__falcon3-7b rc=0 seconds=43
+START 09 qwen2.5-7b__to__falcon3-7b 2026-12-04T09:42:48+00:00
+END 09 qwen2.5-7b__to__falcon3-7b rc=0 seconds=68
+START 10 qwen2.5-7b__to__falcon3-7b 2026-12-04T09:43:56+00:00
+END 10 qwen2.5-7b__to__falcon3-7b rc=0 seconds=3
+START 06 mistral-7b-v0.3__to__gemma-2-9b 2026-12-04T09:43:59+00:00
+END 06 mistral-7b-v0.3__to__gemma-2-9b rc=0 seconds=232
+START 07 mistral-7b-v0.3__to__gemma-2-9b 2026-12-04T09:47:51+00:00
+END 07 mistral-7b-v0.3__to__gemma-2-9b rc=0 seconds=1944
+START 08 mistral-7b-v0.3__to__gemma-2-9b 2026-12-04T10:20:15+00:00
+END 08 mistral-7b-v0.3__to__gemma-2-9b rc=0 seconds=92
+START 09 mistral-7b-v0.3__to__gemma-2-9b 2026-12-04T10:21:47+00:00
+END 09 mistral-7b-v0.3__to__gemma-2-9b rc=0 seconds=97
+START 10 mistral-7b-v0.3__to__gemma-2-9b 2026-12-04T10:23:24+00:00
+END 10 mistral-7b-v0.3__to__gemma-2-9b rc=0 seconds=2
+START 06 mistral-7b-v0.3__to__falcon3-7b 2026-12-04T10:23:26+00:00
+END 06 mistral-7b-v0.3__to__falcon3-7b rc=0 seconds=142
+START 07 mistral-7b-v0.3__to__falcon3-7b 2026-12-04T10:25:48+00:00
+END 07 mistral-7b-v0.3__to__falcon3-7b rc=0 seconds=1132
+START 08 mistral-7b-v0.3__to__falcon3-7b 2026-12-04T10:44:40+00:00
+END 08 mistral-7b-v0.3__to__falcon3-7b rc=0 seconds=43
+START 09 mistral-7b-v0.3__to__falcon3-7b 2026-12-04T10:45:23+00:00
+END 09 mistral-7b-v0.3__to__falcon3-7b rc=0 seconds=89
+START 10 mistral-7b-v0.3__to__falcon3-7b 2026-12-04T10:46:52+00:00
+END 10 mistral-7b-v0.3__to__falcon3-7b rc=0 seconds=3
+START 06 gemma-2-9b__to__mistral-7b-v0.3 2026-12-04T10:46:55+00:00
+END 06 gemma-2-9b__to__mistral-7b-v0.3 rc=0 seconds=250
+START 07 gemma-2-9b__to__mistral-7b-v0.3 2026-12-04T10:51:05+00:00
+END 07 gemma-2-9b__to__mistral-7b-v0.3 rc=0 seconds=1679
+START 08 gemma-2-9b__to__mistral-7b-v0.3 2026-12-04T11:19:04+00:00
+END 08 gemma-2-9b__to__mistral-7b-v0.3 rc=0 seconds=77
+START 09 gemma-2-9b__to__mistral-7b-v0.3 2026-12-04T11:20:21+00:00
+END 09 gemma-2-9b__to__mistral-7b-v0.3 rc=0 seconds=111
+START 10 gemma-2-9b__to__mistral-7b-v0.3 2026-12-04T11:22:12+00:00
+END 10 gemma-2-9b__to__mistral-7b-v0.3 rc=0 seconds=4
+START 06 gemma-2-9b__to__falcon3-7b 2026-12-04T11:22:16+00:00
+END 06 gemma-2-9b__to__falcon3-7b rc=0 seconds=167
+START 07 gemma-2-9b__to__falcon3-7b 2026-12-04T11:25:03+00:00
+END 07 gemma-2-9b__to__falcon3-7b rc=0 seconds=1347
+START 08 gemma-2-9b__to__falcon3-7b 2026-12-04T11:47:30+00:00
+END 08 gemma-2-9b__to__falcon3-7b rc=0 seconds=53
+START 09 gemma-2-9b__to__falcon3-7b 2026-12-04T11:48:23+00:00
+END 09 gemma-2-9b__to__falcon3-7b rc=0 seconds=54
+START 10 gemma-2-9b__to__falcon3-7b 2026-12-04T11:49:17+00:00
+END 10 gemma-2-9b__to__falcon3-7b rc=0 seconds=3
+START 06 falcon3-7b__to__mistral-7b-v0.3 2026-12-04T11:49:20+00:00
+END 06 falcon3-7b__to__mistral-7b-v0.3 rc=0 seconds=165
+START 07 falcon3-7b__to__mistral-7b-v0.3 2026-12-04T11:52:05+00:00
+END 07 falcon3-7b__to__mistral-7b-v0.3 rc=0 seconds=1185
+START 08 falcon3-7b__to__mistral-7b-v0.3 2026-12-04T12:11:50+00:00
+END 08 falcon3-7b__to__mistral-7b-v0.3 rc=0 seconds=68
+START 09 falcon3-7b__to__mistral-7b-v0.3 2026-12-04T12:12:58+00:00
+END 09 falcon3-7b__to__mistral-7b-v0.3 rc=0 seconds=61
+START 10 falcon3-7b__to__mistral-7b-v0.3 2026-12-04T12:13:59+00:00
+END 10 falcon3-7b__to__mistral-7b-v0.3 rc=0 seconds=2
+START 06 falcon3-7b__to__gemma-2-9b 2026-12-04T12:14:01+00:00
+END 06 falcon3-7b__to__gemma-2-9b rc=0 seconds=151
+START 07 falcon3-7b__to__gemma-2-9b 2026-12-04T12:16:32+00:00
+END 07 falcon3-7b__to__gemma-2-9b rc=0 seconds=1441
+START 08 falcon3-7b__to__gemma-2-9b 2026-12-04T12:40:33+00:00
+END 08 falcon3-7b__to__gemma-2-9b rc=0 seconds=138
+START 09 falcon3-7b__to__gemma-2-9b 2026-12-04T12:42:51+00:00
+END 09 falcon3-7b__to__gemma-2-9b rc=0 seconds=69
+START 10 falcon3-7b__to__gemma-2-9b 2026-12-04T12:44:00+00:00
+END 10 falcon3-7b__to__gemma-2-9b rc=0 seconds=3
+START 11 decisions 2026-12-04T12:44:03+00:00
+END 11 decisions rc=0 seconds=2
+ANALYSES_DONE 2026-12-04T12:44:05+00:00

@@ -1,0 +1,23 @@
+{
+  "donor": "qwen2.5-7b",
+  "recipient": "falcon3-7b",
+  "label": "confirmatory",
+  "layer_A": 25,
+  "layer_B": 9,
+  "unrestricted_test": 0.3523809523809524,
+  "probe_val_acc_recipient": 0.5238095238095238,
+  "probe_alpha": 0.01,
+  "probe_rank": 315,
+  "probe_minus_pca": {
+    "8": 0.028571428571428567,
+    "16": -0.009523809523809518,
+    "32": -0.11904761904761905,
+    "64": -0.16666666666666669,
+    "128": -0.2,
+    "256": -0.18095238095238098
+  },
+  "probe_ge_pca_plus_5_all_k_le_64": false,
+  "seconds_prep": 14.1,
+  "seconds_swaps": 21.6,
+  "n_swaps": 12
+}

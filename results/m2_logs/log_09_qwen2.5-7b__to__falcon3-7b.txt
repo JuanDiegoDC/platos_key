@@ -1,0 +1,7 @@
+Loading weights:   0%|          | 0/255 [00:00<?, ?it/s]Loading weights: 100%|██████████| 255/255 [00:00<00:00, 7832.41it/s]
+  ridge α=0.001: val 0.301
+  ridge α=0.01: val 0.345
+  ridge α=0.1: val 0.306
+  ridge α=1: val 0.121
+  ridge α=10: val 0.010
+qwen2.5-7b__to__falcon3-7b: ridge 0.310 (α=0.01) vs rotation 0.352; spectral mismatch 0.0110

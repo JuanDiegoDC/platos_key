@@ -1,0 +1,33 @@
+  recipient layer 0 (1/28), 61s
+  recipient layer 1 (2/28), 64s
+  recipient layer 2 (3/28), 68s
+  recipient layer 3 (4/28), 72s
+  recipient layer 4 (5/28), 76s
+  recipient layer 5 (6/28), 79s
+  recipient layer 6 (7/28), 83s
+  recipient layer 7 (8/28), 87s
+  recipient layer 8 (9/28), 90s
+  recipient layer 9 (10/28), 94s
+  recipient layer 10 (11/28), 98s
+  recipient layer 11 (12/28), 102s
+  recipient layer 12 (13/28), 106s
+  recipient layer 13 (14/28), 109s
+  recipient layer 14 (15/28), 113s
+  recipient layer 15 (16/28), 117s
+  recipient layer 16 (17/28), 121s
+  recipient layer 17 (18/28), 125s
+  recipient layer 18 (19/28), 128s
+  recipient layer 19 (20/28), 132s
+  recipient layer 20 (21/28), 136s
+  recipient layer 21 (22/28), 140s
+  recipient layer 22 (23/28), 143s
+  recipient layer 23 (24/28), 147s
+  recipient layer 24 (25/28), 151s
+  recipient layer 25 (26/28), 155s
+  recipient layer 26 (27/28), 159s
+  recipient layer 27 (28/28), 162s
+mknn/raw       peak (0.46, 0.51)  dist 0.35  rho +0.27
+mknn/zscore    peak (0.72, 0.74)  dist 0.47  rho +0.10
+cka/raw        peak (0.48, 0.54)  dist 0.35  rho -0.21
+cka/zscore     peak (0.52, 0.70)  dist 0.47  rho -0.20
+transfer peak (0.71, 0.28); 164.1s

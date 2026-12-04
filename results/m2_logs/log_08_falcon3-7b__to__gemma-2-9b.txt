@@ -1,0 +1,14 @@
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:00<03:13,  2.40it/s]Loading weights:  12%|█▎        | 58/464 [00:00<00:02, 144.68it/s]Loading weights:  19%|█▉        | 90/464 [00:00<00:02, 151.55it/s]Loading weights:  25%|██▍       | 115/464 [00:00<00:02, 141.44it/s]Loading weights:  29%|██▉       | 135/464 [00:01<00:02, 149.03it/s]Loading weights:  33%|███▎      | 154/464 [00:01<00:02, 134.24it/s]Loading weights:  37%|███▋      | 171/464 [00:01<00:02, 141.14it/s]Loading weights:  41%|████      | 190/464 [00:01<00:01, 149.67it/s]Loading weights:  45%|████▍     | 207/464 [00:01<00:01, 154.15it/s]Loading weights:  48%|████▊     | 224/464 [00:01<00:01, 128.14it/s]Loading weights:  52%|█████▏    | 243/464 [00:01<00:01, 142.35it/s]Loading weights:  56%|█████▌    | 259/464 [00:01<00:01, 142.13it/s]Loading weights:  60%|█████▉    | 278/464 [00:02<00:01, 125.15it/s]Loading weights:  63%|██████▎   | 292/464 [00:02<00:01, 125.90it/s]Loading weights:  67%|██████▋   | 311/464 [00:02<00:01, 117.30it/s]Loading weights:  70%|██████▉   | 324/464 [00:02<00:01, 120.12it/s]Loading weights:  74%|███████▍  | 344/464 [00:02<00:00, 135.57it/s]Loading weights:  79%|███████▉  | 366/464 [00:02<00:00, 127.19it/s]Loading weights:  84%|████████▎ | 388/464 [00:03<00:00, 122.03it/s]Loading weights:  88%|████████▊ | 410/464 [00:03<00:00, 118.08it/s]Loading weights:  93%|█████████▎| 432/464 [00:03<00:00, 135.46it/s]Loading weights:  98%|█████████▊| 454/464 [00:03<00:00, 127.81it/s]Loading weights: 100%|██████████| 464/464 [00:03<00:00, 131.70it/s]
+  pca   k=  8: 0.012 [0.000, 0.029]  variance share 0.532
+  pca   k= 16: 0.045 [0.021, 0.074]  variance share 0.582
+  pca   k= 32: 0.091 [0.058, 0.128]  variance share 0.641
+  pca   k= 64: 0.202 [0.153, 0.256]  variance share 0.712
+  pca   k=128: 0.277 [0.223, 0.335]  variance share 0.801
+  pca   k=256: 0.339 [0.281, 0.401]  variance share 0.900
+  probe k=  8: 0.045 [0.021, 0.074]  variance share 0.005
+  probe k= 16: 0.083 [0.050, 0.120]  variance share 0.008
+  probe k= 32: 0.107 [0.070, 0.149]  variance share 0.014
+  probe k= 64: 0.157 [0.116, 0.202]  variance share 0.023
+  probe k=128: 0.178 [0.132, 0.227]  variance share 0.036
+  probe k=256: 0.178 [0.132, 0.227]  variance share 0.058
+falcon3-7b__to__gemma-2-9b: probe − PCA by k {8: 0.03305785123966942, 16: 0.0371900826446281, 32: 0.01652892561983471, 64: -0.04545454545454544, 128: -0.0991735537190083, 256: -0.16115702479338842}; 54s of swaps

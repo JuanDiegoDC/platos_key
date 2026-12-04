@@ -1,0 +1,26 @@
+{
+  "donor": "qwen2.5-7b",
+  "recipient": "falcon3-7b",
+  "label": "confirmatory",
+  "transfer_peak": {
+    "depth_A": 0.9285714285714285,
+    "depth_B": 0.32142857142857145,
+    "n_cells": 3,
+    "max": 0.3786407766990291,
+    "undefined": false
+  },
+  "p5": {
+    "delta": 0.607142857142857,
+    "donor_peak_depth": 0.9285714285714285,
+    "recipient_peak_depth": 0.32142857142857145,
+    "lo": 0.5714285714285714,
+    "hi": 0.6607142857142858,
+    "n_boot": 1000,
+    "n_boot_undefined": 0,
+    "n_facts": 206,
+    "n_cells": 784
+  },
+  "grid_A_max_depth": 1.0,
+  "grid_B_max_depth": 1.0,
+  "seconds": 0.4
+}

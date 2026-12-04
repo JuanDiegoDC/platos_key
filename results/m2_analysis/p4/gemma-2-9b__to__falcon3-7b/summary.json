@@ -1,0 +1,22 @@
+{
+  "donor": "gemma-2-9b",
+  "recipient": "falcon3-7b",
+  "label": "confirmatory",
+  "layer_A": 32,
+  "layer_B": 6,
+  "ridge_alpha": 1.0,
+  "ridge_test": {
+    "mean": 0.3181818181818182,
+    "lo": 0.2644628099173554,
+    "hi": 0.3760330578512397,
+    "n": 242,
+    "n_boot": 1000
+  },
+  "rotation_test": 0.34710743801652894,
+  "ridge_minus_rotation": -0.02892561983471076,
+  "spectral_mismatch": 0.1305205063373363,
+  "n_components": 718,
+  "seconds_spectra": 34.4,
+  "seconds_ridge": 12.1,
+  "n_swaps": 6
+}

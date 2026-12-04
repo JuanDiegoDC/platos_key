@@ -1,0 +1,2 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 7072.37it/s]
+falcon3-7b__to__mistral-7b-v0.3: rho(RPA, transfer) +0.259; RPA cell (24, 12) test 0.228 vs val-selected (26, 12) 0.244; probes 588s, RPA 582s

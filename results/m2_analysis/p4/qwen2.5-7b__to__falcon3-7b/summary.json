@@ -1,0 +1,22 @@
+{
+  "donor": "qwen2.5-7b",
+  "recipient": "falcon3-7b",
+  "label": "confirmatory",
+  "layer_A": 25,
+  "layer_B": 9,
+  "ridge_alpha": 0.01,
+  "ridge_test": {
+    "mean": 0.30952380952380953,
+    "lo": 0.2523809523809524,
+    "hi": 0.3761904761904762,
+    "n": 210,
+    "n_boot": 1000
+  },
+  "rotation_test": 0.3523809523809524,
+  "ridge_minus_rotation": -0.04285714285714287,
+  "spectral_mismatch": 0.010962927685945208,
+  "n_components": 621,
+  "seconds_spectra": 47.8,
+  "seconds_ridge": 11.5,
+  "n_swaps": 6
+}

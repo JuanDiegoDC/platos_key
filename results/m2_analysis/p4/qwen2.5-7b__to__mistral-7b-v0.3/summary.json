@@ -1,0 +1,22 @@
+{
+  "donor": "qwen2.5-7b",
+  "recipient": "mistral-7b-v0.3",
+  "label": "confirmatory",
+  "layer_A": 27,
+  "layer_B": 10,
+  "ridge_alpha": 0.1,
+  "ridge_test": {
+    "mean": 0.30935251798561153,
+    "lo": 0.25539568345323743,
+    "hi": 0.3669064748201439,
+    "n": 278,
+    "n_boot": 1000
+  },
+  "rotation_test": 0.23741007194244604,
+  "ridge_minus_rotation": 0.07194244604316549,
+  "spectral_mismatch": 0.09407233972121176,
+  "n_components": 760,
+  "seconds_spectra": 42.3,
+  "seconds_ridge": 16.1,
+  "n_swaps": 6
+}

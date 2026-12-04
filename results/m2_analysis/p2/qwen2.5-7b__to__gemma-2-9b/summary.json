@@ -1,0 +1,33 @@
+{
+  "donor": "qwen2.5-7b",
+  "recipient": "gemma-2-9b",
+  "label": "confirmatory",
+  "spearman_rpa_transfer": 0.38833951990442106,
+  "n_cells": 588,
+  "rpa_selected": {
+    "layer_A": 26,
+    "layer_B": 16,
+    "depth_A": 0.9642857142857143,
+    "depth_B": 0.40476190476190477,
+    "rpa": 0.549618320610687,
+    "test": {
+      "mean": 0.27715355805243447,
+      "lo": 0.2247191011235955,
+      "hi": 0.3333333333333333,
+      "n": 267,
+      "n_boot": 1000
+    },
+    "same_as_val_selected": true
+  },
+  "val_selected": {
+    "layer_A": 26,
+    "layer_B": 16,
+    "test_mean": 0.27715355805243447
+  },
+  "abs_diff_test_rpa_vs_val_selected": 0.0,
+  "within_5_points": true,
+  "max_rpa": 0.549618320610687,
+  "seconds_probes": 663.1,
+  "seconds_rpa_surface": 709.0,
+  "seconds_test_swap": 0.0
+}

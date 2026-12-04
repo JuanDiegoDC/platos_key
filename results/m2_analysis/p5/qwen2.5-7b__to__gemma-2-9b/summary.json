@@ -1,0 +1,26 @@
+{
+  "donor": "qwen2.5-7b",
+  "recipient": "gemma-2-9b",
+  "label": "confirmatory",
+  "transfer_peak": {
+    "depth_A": 0.9642857142857143,
+    "depth_B": 0.4047619047619047,
+    "n_cells": 3,
+    "max": 0.26848249027237353,
+    "undefined": false
+  },
+  "p5": {
+    "delta": 0.5595238095238095,
+    "donor_peak_depth": 0.9642857142857143,
+    "recipient_peak_depth": 0.4047619047619047,
+    "lo": 0.5119047619047619,
+    "hi": 0.6476190476190476,
+    "n_boot": 1000,
+    "n_boot_undefined": 0,
+    "n_facts": 257,
+    "n_cells": 588
+  },
+  "grid_A_max_depth": 1.0,
+  "grid_B_max_depth": 0.9761904761904762,
+  "seconds": 0.4
+}

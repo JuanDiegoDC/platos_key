@@ -1,0 +1,33 @@
+{
+  "donor": "mistral-7b-v0.3",
+  "recipient": "gemma-2-9b",
+  "label": "confirmatory",
+  "spearman_rpa_transfer": 0.34209903395786545,
+  "n_cells": 336,
+  "rpa_selected": {
+    "layer_A": 22,
+    "layer_B": 26,
+    "depth_A": 0.71875,
+    "depth_B": 0.6428571428571429,
+    "rpa": 0.5764705882352941,
+    "test": {
+      "mean": 0.030660377358490566,
+      "lo": 0.014150943396226415,
+      "hi": 0.049528301886792456,
+      "n": 424,
+      "n_boot": 1000
+    },
+    "same_as_val_selected": false
+  },
+  "val_selected": {
+    "layer_A": 20,
+    "layer_B": 14,
+    "test_mean": 0.3443396226415094
+  },
+  "abs_diff_test_rpa_vs_val_selected": 0.3136792452830188,
+  "within_5_points": false,
+  "max_rpa": 0.5764705882352941,
+  "seconds_probes": 771.0,
+  "seconds_rpa_surface": 1153.3,
+  "seconds_test_swap": 14.3
+}

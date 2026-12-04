@@ -1,0 +1,22 @@
+{
+  "donor": "falcon3-7b",
+  "recipient": "mistral-7b-v0.3",
+  "label": "confirmatory",
+  "layer_A": 26,
+  "layer_B": 12,
+  "ridge_alpha": 0.1,
+  "ridge_test": {
+    "mean": 0.256,
+    "lo": 0.204,
+    "hi": 0.312,
+    "n": 250,
+    "n_boot": 1000
+  },
+  "rotation_test": 0.244,
+  "ridge_minus_rotation": 0.01200000000000001,
+  "spectral_mismatch": 0.03637146756199849,
+  "n_components": 726,
+  "seconds_spectra": 38.6,
+  "seconds_ridge": 14.1,
+  "n_swaps": 6
+}

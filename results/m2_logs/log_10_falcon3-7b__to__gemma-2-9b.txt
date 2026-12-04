@@ -1,0 +1,1 @@
+falcon3-7b__to__gemma-2-9b: Δ = +0.446 [+0.423, +0.485] (donor 0.88, recipient 0.43; 6 cells in the peak region)

@@ -1,0 +1,31 @@
+label: confirmatory
+facts_run: results/m1_facts_v2
+cache_root: cache/keys
+out_root: results/m2_sweep
+max_new_tokens: 8
+batch_size: 64
+seed: 0
+train_cap: 5000
+n_random_seeds: 5
+n_boot: 1000
+max_depth: 1.0
+noise_batch_size: 1
+procrustes_method: span
+completion_seed: 0
+completion_band_seeds:
+- 1
+- 2
+- 3
+- 4
+- 5
+step: 09_p4_rotation
+donor: qwen2.5-7b
+recipient: mistral-7b-v0.3
+alphas:
+- 0.001
+- 0.01
+- 0.1
+- 1.0
+- 10.0
+layer_A: 27
+layer_B: 10

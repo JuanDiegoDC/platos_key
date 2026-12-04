@@ -1,0 +1,23 @@
+{
+  "donor": "qwen2.5-7b",
+  "recipient": "mistral-7b-v0.3",
+  "label": "confirmatory",
+  "layer_A": 27,
+  "layer_B": 10,
+  "unrestricted_test": 0.23741007194244604,
+  "probe_val_acc_recipient": 0.42883211678832117,
+  "probe_alpha": 0.1,
+  "probe_rank": 441,
+  "probe_minus_pca": {
+    "8": 0.0,
+    "16": 0.0,
+    "32": -0.06115107913669065,
+    "64": -0.10431654676258995,
+    "128": -0.14028776978417268,
+    "256": -0.13669064748201437
+  },
+  "probe_ge_pca_plus_5_all_k_le_64": false,
+  "seconds_prep": 24.1,
+  "seconds_swaps": 34.9,
+  "n_swaps": 12
+}

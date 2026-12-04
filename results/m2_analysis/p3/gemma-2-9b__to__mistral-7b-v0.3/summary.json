@@ -1,0 +1,23 @@
+{
+  "donor": "gemma-2-9b",
+  "recipient": "mistral-7b-v0.3",
+  "label": "confirmatory",
+  "layer_A": 32,
+  "layer_B": 10,
+  "unrestricted_test": 0.3160377358490566,
+  "probe_val_acc_recipient": 0.42883211678832117,
+  "probe_alpha": 0.1,
+  "probe_rank": 441,
+  "probe_minus_pca": {
+    "8": 0.014150943396226415,
+    "16": 0.025943396226415092,
+    "32": 0.0,
+    "64": -0.08726415094339622,
+    "128": -0.15094339622641512,
+    "256": -0.16037735849056606
+  },
+  "probe_ge_pca_plus_5_all_k_le_64": false,
+  "seconds_prep": 26.3,
+  "seconds_swaps": 43.2,
+  "n_swaps": 12
+}

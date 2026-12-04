@@ -1,0 +1,2 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 7523.90it/s]
+qwen2.5-7b__to__mistral-7b-v0.3: rho(RPA, transfer) +0.210; RPA cell (26, 12) test 0.237 vs val-selected (27, 10) 0.237; probes 634s, RPA 549s

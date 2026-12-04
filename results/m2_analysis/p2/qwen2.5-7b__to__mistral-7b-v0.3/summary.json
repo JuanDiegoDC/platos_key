@@ -1,0 +1,33 @@
+{
+  "donor": "qwen2.5-7b",
+  "recipient": "mistral-7b-v0.3",
+  "label": "confirmatory",
+  "spearman_rpa_transfer": 0.2097099196403274,
+  "n_cells": 448,
+  "rpa_selected": {
+    "layer_A": 26,
+    "layer_B": 12,
+    "depth_A": 0.9642857142857143,
+    "depth_B": 0.40625,
+    "rpa": 0.5304659498207885,
+    "test": {
+      "mean": 0.23741007194244604,
+      "lo": 0.18705035971223022,
+      "hi": 0.28776978417266186,
+      "n": 278,
+      "n_boot": 1000
+    },
+    "same_as_val_selected": false
+  },
+  "val_selected": {
+    "layer_A": 27,
+    "layer_B": 10,
+    "test_mean": 0.23741007194244604
+  },
+  "abs_diff_test_rpa_vs_val_selected": 0.0,
+  "within_5_points": true,
+  "max_rpa": 0.5304659498207885,
+  "seconds_probes": 634.4,
+  "seconds_rpa_surface": 548.9,
+  "seconds_test_swap": 6.4
+}

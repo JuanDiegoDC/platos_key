@@ -1,0 +1,2 @@
+Loading weights:   0%|          | 0/255 [00:00<?, ?it/s]Loading weights: 100%|██████████| 255/255 [00:00<00:00, 8134.74it/s]
+qwen2.5-7b__to__falcon3-7b: rho(RPA, transfer) +0.669; RPA cell (24, 7) test 0.305 vs val-selected (25, 9) 0.352; probes 474s, RPA 581s

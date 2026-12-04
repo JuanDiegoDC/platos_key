@@ -1,0 +1,15 @@
+{
+  "kind": "procrustes_full",
+  "method": "span",
+  "completion_seed": 0,
+  "layer_A": 27,
+  "layer_B": 10,
+  "n_train": 761,
+  "donor": "qwen2.5-7b",
+  "recipient": "mistral-7b-v0.3",
+  "shape_W": [
+    4096,
+    3584
+  ],
+  "s": 0.0068664961654476145
+}

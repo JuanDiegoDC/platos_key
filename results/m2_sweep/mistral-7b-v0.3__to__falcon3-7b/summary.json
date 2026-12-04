@@ -1,0 +1,167 @@
+{
+  "donor": "mistral-7b-v0.3",
+  "recipient": "falcon3-7b",
+  "shared_facts": {
+    "train": 727,
+    "val": 254,
+    "test": 252
+  },
+  "n_train_used": 727,
+  "n_val_pairs": 250,
+  "n_test_pairs": 250,
+  "grid_A": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30
+  ],
+  "grid_B": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+  ],
+  "selected": {
+    "layer_A": 24,
+    "layer_B": 6,
+    "depth_A": 0.78125,
+    "depth_B": 0.25,
+    "val_acc": 0.316,
+    "test": {
+      "mean": 0.264,
+      "lo": 0.208,
+      "hi": 0.32,
+      "n": 250,
+      "n_boot": 1000
+    },
+    "scale": 35.48608567638902
+  },
+  "self_swap_reference_test": 0.516,
+  "best_control_acc": 0.012,
+  "gate1": null,
+  "replication_reg2": {
+    "transfer_gt_0": true,
+    "transfer_ge_10x_best_control": true,
+    "transfer_ge_half_self_swap": true,
+    "pass": true
+  },
+  "n_layers_A": 32,
+  "n_layers_B": 28,
+  "procrustes_method": "span",
+  "completion_seed": 0,
+  "completion_band": {
+    "applicable": true,
+    "primary_completion_seed": 0,
+    "primary_test_acc": 0.264,
+    "per_seed": {
+      "1": 0.264,
+      "2": 0.264,
+      "3": 0.256,
+      "4": 0.264,
+      "5": 0.264
+    },
+    "min": 0.256,
+    "max": 0.264,
+    "n_completions": 5,
+    "flip_share_vs_primary": {
+      "1": 0.088,
+      "2": 0.072,
+      "3": 0.088,
+      "4": 0.064,
+      "5": 0.072
+    },
+    "per_seed_ci": {
+      "1": {
+        "mean": 0.264,
+        "lo": 0.2079,
+        "hi": 0.32,
+        "n": 250,
+        "n_boot": 1000
+      },
+      "2": {
+        "mean": 0.264,
+        "lo": 0.208,
+        "hi": 0.324,
+        "n": 250,
+        "n_boot": 1000
+      },
+      "3": {
+        "mean": 0.256,
+        "lo": 0.204,
+        "hi": 0.316,
+        "n": 250,
+        "n_boot": 1000
+      },
+      "4": {
+        "mean": 0.264,
+        "lo": 0.204,
+        "hi": 0.32,
+        "n": 250,
+        "n_boot": 1000
+      },
+      "5": {
+        "mean": 0.264,
+        "lo": 0.208,
+        "hi": 0.32,
+        "n": 250,
+        "n_boot": 1000
+      }
+    }
+  },
+  "sweep_seconds": 602.5,
+  "n_cells": 448,
+  "label": "confirmatory",
+  "device": "cuda",
+  "same_relation_chance_rate": 0.03056015321328612,
+  "exploratory_span_restricted_test_acc": 0.316,
+  "span_restricted_rank": 715,
+  "noise_floor": {
+    "n": 250,
+    "n_flipped": 0,
+    "flip_share": 0.0,
+    "batch_size_main": 64,
+    "batch_size_alt": 1,
+    "acc_main": 0.264,
+    "acc_alt": 0.264,
+    "flagged_over_2pct": false
+  },
+  "flags": [
+    "fewer than 1500 shared or 200 test facts"
+  ]
+}

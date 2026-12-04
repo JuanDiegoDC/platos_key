@@ -1,0 +1,169 @@
+{
+  "gate1b": {
+    "min_pairs": 6,
+    "n_pairs": 12,
+    "n_pass": 9,
+    "passing": [
+      "qwen2.5-7b__to__mistral-7b-v0.3",
+      "qwen2.5-7b__to__gemma-2-9b",
+      "qwen2.5-7b__to__falcon3-7b",
+      "mistral-7b-v0.3__to__gemma-2-9b",
+      "mistral-7b-v0.3__to__falcon3-7b",
+      "gemma-2-9b__to__mistral-7b-v0.3",
+      "gemma-2-9b__to__falcon3-7b",
+      "falcon3-7b__to__mistral-7b-v0.3",
+      "falcon3-7b__to__gemma-2-9b"
+    ],
+    "per_pair": {
+      "qwen2.5-7b__to__mistral-7b-v0.3": {
+        "transfer_gt_0": true,
+        "transfer_ge_10x_best_control": true,
+        "transfer_ge_half_self_swap": true,
+        "pass": true
+      },
+      "qwen2.5-7b__to__gemma-2-9b": {
+        "transfer_gt_0": true,
+        "transfer_ge_10x_best_control": true,
+        "transfer_ge_half_self_swap": true,
+        "pass": true
+      },
+      "qwen2.5-7b__to__falcon3-7b": {
+        "transfer_gt_0": true,
+        "transfer_ge_10x_best_control": true,
+        "transfer_ge_half_self_swap": true,
+        "pass": true
+      },
+      "mistral-7b-v0.3__to__qwen2.5-7b": {
+        "transfer_gt_0": true,
+        "transfer_ge_10x_best_control": true,
+        "transfer_ge_half_self_swap": false,
+        "pass": false
+      },
+      "mistral-7b-v0.3__to__gemma-2-9b": {
+        "transfer_gt_0": true,
+        "transfer_ge_10x_best_control": true,
+        "transfer_ge_half_self_swap": true,
+        "pass": true
+      },
+      "mistral-7b-v0.3__to__falcon3-7b": {
+        "transfer_gt_0": true,
+        "transfer_ge_10x_best_control": true,
+        "transfer_ge_half_self_swap": true,
+        "pass": true
+      },
+      "gemma-2-9b__to__qwen2.5-7b": {
+        "transfer_gt_0": true,
+        "transfer_ge_10x_best_control": true,
+        "transfer_ge_half_self_swap": false,
+        "pass": false
+      },
+      "gemma-2-9b__to__mistral-7b-v0.3": {
+        "transfer_gt_0": true,
+        "transfer_ge_10x_best_control": true,
+        "transfer_ge_half_self_swap": true,
+        "pass": true
+      },
+      "gemma-2-9b__to__falcon3-7b": {
+        "transfer_gt_0": true,
+        "transfer_ge_10x_best_control": true,
+        "transfer_ge_half_self_swap": true,
+        "pass": true
+      },
+      "falcon3-7b__to__qwen2.5-7b": {
+        "transfer_gt_0": true,
+        "transfer_ge_10x_best_control": true,
+        "transfer_ge_half_self_swap": false,
+        "pass": false
+      },
+      "falcon3-7b__to__mistral-7b-v0.3": {
+        "transfer_gt_0": true,
+        "transfer_ge_10x_best_control": true,
+        "transfer_ge_half_self_swap": true,
+        "pass": true
+      },
+      "falcon3-7b__to__gemma-2-9b": {
+        "transfer_gt_0": true,
+        "transfer_ge_10x_best_control": true,
+        "transfer_ge_half_self_swap": true,
+        "pass": true
+      }
+    },
+    "pass": true
+  },
+  "included": {
+    "included": [
+      "qwen2.5-7b__to__mistral-7b-v0.3",
+      "qwen2.5-7b__to__gemma-2-9b",
+      "qwen2.5-7b__to__falcon3-7b",
+      "mistral-7b-v0.3__to__gemma-2-9b",
+      "mistral-7b-v0.3__to__falcon3-7b",
+      "gemma-2-9b__to__mistral-7b-v0.3",
+      "gemma-2-9b__to__falcon3-7b",
+      "falcon3-7b__to__mistral-7b-v0.3",
+      "falcon3-7b__to__gemma-2-9b"
+    ],
+    "excluded": {
+      "mistral-7b-v0.3__to__qwen2.5-7b": [
+        "criteria"
+      ],
+      "gemma-2-9b__to__qwen2.5-7b": [
+        "criteria"
+      ],
+      "falcon3-7b__to__qwen2.5-7b": [
+        "criteria"
+      ]
+    },
+    "min_test": 200
+  },
+  "label_for_P1_to_P5": "confirmatory",
+  "sweep_commits": {
+    "qwen2.5-7b__to__mistral-7b-v0.3": {
+      "commit": "adb138559683130bc55063505d7de1beca240b1e",
+      "dirty": true
+    },
+    "qwen2.5-7b__to__gemma-2-9b": {
+      "commit": "adb138559683130bc55063505d7de1beca240b1e",
+      "dirty": true
+    },
+    "qwen2.5-7b__to__falcon3-7b": {
+      "commit": "adb138559683130bc55063505d7de1beca240b1e",
+      "dirty": true
+    },
+    "mistral-7b-v0.3__to__qwen2.5-7b": {
+      "commit": "adb138559683130bc55063505d7de1beca240b1e",
+      "dirty": true
+    },
+    "mistral-7b-v0.3__to__gemma-2-9b": {
+      "commit": "adb138559683130bc55063505d7de1beca240b1e",
+      "dirty": true
+    },
+    "mistral-7b-v0.3__to__falcon3-7b": {
+      "commit": "adb138559683130bc55063505d7de1beca240b1e",
+      "dirty": true
+    },
+    "gemma-2-9b__to__qwen2.5-7b": {
+      "commit": "adb138559683130bc55063505d7de1beca240b1e",
+      "dirty": true
+    },
+    "gemma-2-9b__to__mistral-7b-v0.3": {
+      "commit": "adb138559683130bc55063505d7de1beca240b1e",
+      "dirty": true
+    },
+    "gemma-2-9b__to__falcon3-7b": {
+      "commit": "adb138559683130bc55063505d7de1beca240b1e",
+      "dirty": true
+    },
+    "falcon3-7b__to__qwen2.5-7b": {
+      "commit": "adb138559683130bc55063505d7de1beca240b1e",
+      "dirty": true
+    },
+    "falcon3-7b__to__mistral-7b-v0.3": {
+      "commit": "adb138559683130bc55063505d7de1beca240b1e",
+      "dirty": true
+    },
+    "falcon3-7b__to__gemma-2-9b": {
+      "commit": "adb138559683130bc55063505d7de1beca240b1e",
+      "dirty": true
+    }
+  }
+}

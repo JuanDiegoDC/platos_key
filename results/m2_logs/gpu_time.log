@@ -27,3 +27,41 @@ END 03 falcon3-7b rc=0 seconds=20
 START 03b falcon3-7b 2026-12-04T04:56:54+00:00
 END 03b falcon3-7b rc=0 seconds=14
 MODELS_DONE 2026-12-04T04:57:08+00:00
+START 04 qwen2.5-7b__to__gemma-2-9b 2026-12-04T04:58:40+00:00
+END 04 qwen2.5-7b__to__gemma-2-9b rc=0 seconds=1436
+ok qwen2.5-7b__to__gemma-2-9b
+START 04 gemma-2-9b__to__qwen2.5-7b 2026-12-04T05:22:38+00:00
+END 04 gemma-2-9b__to__qwen2.5-7b rc=0 seconds=1075
+ok gemma-2-9b__to__qwen2.5-7b
+SWEEPS_DONE qwen2.5-7b__to__gemma-2-9b gemma-2-9b__to__qwen2.5-7b 2026-12-04T05:40:35+00:00
+START 04 qwen2.5-7b__to__mistral-7b-v0.3 2026-12-04T05:41:23+00:00
+END 04 qwen2.5-7b__to__mistral-7b-v0.3 rc=0 seconds=923
+ok qwen2.5-7b__to__mistral-7b-v0.3
+START 04 qwen2.5-7b__to__falcon3-7b 2026-12-04T05:56:47+00:00
+END 04 qwen2.5-7b__to__falcon3-7b rc=0 seconds=1061
+ok qwen2.5-7b__to__falcon3-7b
+START 04 mistral-7b-v0.3__to__qwen2.5-7b 2026-12-04T06:14:30+00:00
+END 04 mistral-7b-v0.3__to__qwen2.5-7b rc=0 seconds=905
+ok mistral-7b-v0.3__to__qwen2.5-7b
+START 04 mistral-7b-v0.3__to__gemma-2-9b 2026-12-04T06:29:36+00:00
+END 04 mistral-7b-v0.3__to__gemma-2-9b rc=0 seconds=1305
+ok mistral-7b-v0.3__to__gemma-2-9b
+START 04 mistral-7b-v0.3__to__falcon3-7b 2026-12-04T06:51:22+00:00
+END 04 mistral-7b-v0.3__to__falcon3-7b rc=0 seconds=742
+ok mistral-7b-v0.3__to__falcon3-7b
+START 04 gemma-2-9b__to__mistral-7b-v0.3 2026-12-04T07:03:46+00:00
+END 04 gemma-2-9b__to__mistral-7b-v0.3 rc=0 seconds=1026
+ok gemma-2-9b__to__mistral-7b-v0.3
+START 04 gemma-2-9b__to__falcon3-7b 2026-12-04T07:20:53+00:00
+END 04 gemma-2-9b__to__falcon3-7b rc=0 seconds=871
+ok gemma-2-9b__to__falcon3-7b
+START 04 falcon3-7b__to__qwen2.5-7b 2026-12-04T07:35:25+00:00
+END 04 falcon3-7b__to__qwen2.5-7b rc=0 seconds=1092
+ok falcon3-7b__to__qwen2.5-7b
+START 04 falcon3-7b__to__mistral-7b-v0.3 2026-12-04T07:53:38+00:00
+END 04 falcon3-7b__to__mistral-7b-v0.3 rc=0 seconds=761
+ok falcon3-7b__to__mistral-7b-v0.3
+START 04 falcon3-7b__to__gemma-2-9b 2026-12-04T08:06:20+00:00
+END 04 falcon3-7b__to__gemma-2-9b rc=0 seconds=1188
+ok falcon3-7b__to__gemma-2-9b
+SWEEPS_DONE qwen2.5-7b__to__mistral-7b-v0.3 qwen2.5-7b__to__falcon3-7b mistral-7b-v0.3__to__qwen2.5-7b mistral-7b-v0.3__to__gemma-2-9b mistral-7b-v0.3__to__falcon3-7b gemma-2-9b__to__mistral-7b-v0.3 gemma-2-9b__to__falcon3-7b falcon3-7b__to__qwen2.5-7b falcon3-7b__to__mistral-7b-v0.3 falcon3-7b__to__gemma-2-9b 2026-12-04T08:26:10+00:00

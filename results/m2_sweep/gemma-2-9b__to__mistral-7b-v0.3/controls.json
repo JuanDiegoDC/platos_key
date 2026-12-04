@@ -1,0 +1,167 @@
+{
+  "random_rotation": {
+    "per_seed": [
+      {
+        "mean": 0.007075471698113208,
+        "lo": 0.0,
+        "hi": 0.01650943396226415,
+        "n": 424,
+        "n_boot": 1000
+      },
+      {
+        "mean": 0.0047169811320754715,
+        "lo": 0.0,
+        "hi": 0.01179245283018868,
+        "n": 424,
+        "n_boot": 1000
+      },
+      {
+        "mean": 0.0023584905660377358,
+        "lo": 0.0,
+        "hi": 0.007075471698113208,
+        "n": 424,
+        "n_boot": 1000
+      },
+      {
+        "mean": 0.01179245283018868,
+        "lo": 0.0023584905660377358,
+        "hi": 0.02358490566037736,
+        "n": 424,
+        "n_boot": 1000
+      },
+      {
+        "mean": 0.007075471698113208,
+        "lo": 0.0,
+        "hi": 0.01650943396226415,
+        "n": 424,
+        "n_boot": 1000
+      }
+    ],
+    "mean_acc": 0.006603773584905661,
+    "max_acc": 0.01179245283018868
+  },
+  "shuffled_procrustes": {
+    "mean": 0.0023584905660377358,
+    "lo": 0.0,
+    "hi": 0.007075471698113208,
+    "n": 424,
+    "n_boot": 1000
+  },
+  "recipient_mean": {
+    "mean": 0.0023584905660377358,
+    "lo": 0.0,
+    "hi": 0.007075471698113208,
+    "n": 424,
+    "n_boot": 1000
+  },
+  "no_swap": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 424,
+    "n_boot": 1000
+  },
+  "best_control_acc": 0.01179245283018868,
+  "same_relation_chance_rate": {
+    "rate": 0.023095386610648718,
+    "per_relation": {
+      "company_hq": {
+        "n_all_splits": 396,
+        "n_test": 92,
+        "rate": 0.034586370029408
+      },
+      "cf_country_of_citizenship": {
+        "n_all_splits": 399,
+        "n_test": 79,
+        "rate": 0.0382740771526807
+      },
+      "landmark_in_country": {
+        "n_all_splits": 412,
+        "n_test": 73,
+        "rate": 0.02428365577681714
+      },
+      "person_father": {
+        "n_all_splits": 293,
+        "n_test": 55,
+        "rate": 0.0001168825097012483
+      },
+      "person_mother": {
+        "n_all_splits": 154,
+        "n_test": 32,
+        "rate": 0.0001697648756472286
+      },
+      "cf_place_of_birth": {
+        "n_all_splits": 90,
+        "n_test": 26,
+        "rate": 0.020224719101123594
+      },
+      "cf_location": {
+        "n_all_splits": 38,
+        "n_test": 12,
+        "rate": 0.01849217638691323
+      },
+      "cf_headquarters_location": {
+        "n_all_splits": 30,
+        "n_test": 9,
+        "rate": 0.02528735632183908
+      },
+      "cf_place_of_death": {
+        "n_all_splits": 39,
+        "n_test": 9,
+        "rate": 0.044534412955465584
+      },
+      "pokemon_evolutions": {
+        "n_all_splits": 36,
+        "n_test": 9,
+        "rate": 0.0
+      },
+      "cf_capital": {
+        "n_all_splits": 36,
+        "n_test": 7,
+        "rate": 0.026984126984126985
+      },
+      "superhero_person": {
+        "n_all_splits": 17,
+        "n_test": 5,
+        "rate": 0.0
+      },
+      "cf_location_of_formation": {
+        "n_all_splits": 15,
+        "n_test": 4,
+        "rate": 0.01904761904761905
+      },
+      "cf_located_in_admin_entity": {
+        "n_all_splits": 14,
+        "n_test": 3,
+        "rate": 0.0
+      },
+      "country_largest_city": {
+        "n_all_splits": 19,
+        "n_test": 3,
+        "rate": 0.0
+      },
+      "food_from_country": {
+        "n_all_splits": 12,
+        "n_test": 2,
+        "rate": 0.015151515151515152
+      },
+      "person_band_lead_singer": {
+        "n_all_splits": 7,
+        "n_test": 2,
+        "rate": 0.0
+      },
+      "person_university": {
+        "n_all_splits": 13,
+        "n_test": 2,
+        "rate": 0.07692307692307693
+      },
+      "country_capital_city": {
+        "n_all_splits": 5,
+        "n_test": 1,
+        "rate": 0.0
+      }
+    },
+    "n_test_weighted": 425,
+    "n_test_excluded_singleton_relation": 0
+  }
+}

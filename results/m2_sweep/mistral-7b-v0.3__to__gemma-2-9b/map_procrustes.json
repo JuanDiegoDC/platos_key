@@ -1,0 +1,15 @@
+{
+  "kind": "procrustes_full",
+  "method": "span",
+  "completion_seed": 0,
+  "layer_A": 20,
+  "layer_B": 14,
+  "n_train": 1186,
+  "donor": "mistral-7b-v0.3",
+  "recipient": "gemma-2-9b",
+  "shape_W": [
+    3584,
+    4096
+  ],
+  "s": 18.263430166541557
+}

@@ -1,0 +1,158 @@
+{
+  "donor": "mistral-7b-v0.3",
+  "recipient": "gemma-2-9b",
+  "shared_facts": {
+    "train": 1186,
+    "val": 425,
+    "test": 425
+  },
+  "n_train_used": 1186,
+  "n_val_pairs": 421,
+  "n_test_pairs": 424,
+  "grid_A": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30
+  ],
+  "grid_B": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40
+  ],
+  "selected": {
+    "layer_A": 20,
+    "layer_B": 14,
+    "depth_A": 0.65625,
+    "depth_B": 0.35714285714285715,
+    "val_acc": 0.334916864608076,
+    "test": {
+      "mean": 0.3443396226415094,
+      "lo": 0.29946933962264155,
+      "hi": 0.3891509433962264,
+      "n": 424,
+      "n_boot": 1000
+    },
+    "scale": 18.263430166541557
+  },
+  "self_swap_reference_test": 0.5094339622641509,
+  "best_control_acc": 0.0047169811320754715,
+  "gate1": null,
+  "replication_reg2": {
+    "transfer_gt_0": true,
+    "transfer_ge_10x_best_control": true,
+    "transfer_ge_half_self_swap": true,
+    "pass": true
+  },
+  "n_layers_A": 32,
+  "n_layers_B": 42,
+  "procrustes_method": "span",
+  "completion_seed": 0,
+  "completion_band": {
+    "applicable": true,
+    "primary_completion_seed": 0,
+    "primary_test_acc": 0.3443396226415094,
+    "per_seed": {
+      "1": 0.3466981132075472,
+      "2": 0.3443396226415094,
+      "3": 0.3443396226415094,
+      "4": 0.33254716981132076,
+      "5": 0.36556603773584906
+    },
+    "min": 0.33254716981132076,
+    "max": 0.36556603773584906,
+    "n_completions": 5,
+    "flip_share_vs_primary": {
+      "1": 0.03537735849056604,
+      "2": 0.03773584905660377,
+      "3": 0.04716981132075472,
+      "4": 0.03537735849056604,
+      "5": 0.04009433962264151
+    },
+    "per_seed_ci": {
+      "1": {
+        "mean": 0.3466981132075472,
+        "lo": 0.3018867924528302,
+        "hi": 0.3915094339622642,
+        "n": 424,
+        "n_boot": 1000
+      },
+      "2": {
+        "mean": 0.3443396226415094,
+        "lo": 0.2971698113207547,
+        "hi": 0.3867924528301887,
+        "n": 424,
+        "n_boot": 1000
+      },
+      "3": {
+        "mean": 0.3443396226415094,
+        "lo": 0.29946933962264155,
+        "hi": 0.3891509433962264,
+        "n": 424,
+        "n_boot": 1000
+      },
+      "4": {
+        "mean": 0.33254716981132076,
+        "lo": 0.28773584905660377,
+        "hi": 0.375,
+        "n": 424,
+        "n_boot": 1000
+      },
+      "5": {
+        "mean": 0.36556603773584906,
+        "lo": 0.32075471698113206,
+        "hi": 0.41037735849056606,
+        "n": 424,
+        "n_boot": 1000
+      }
+    }
+  },
+  "sweep_seconds": 1038.6,
+  "n_cells": 336,
+  "label": "confirmatory",
+  "device": "cuda",
+  "same_relation_chance_rate": 0.023095386610648718,
+  "exploratory_span_restricted_test_acc": 0.3490566037735849,
+  "span_restricted_rank": 1163,
+  "noise_floor": {
+    "n": 424,
+    "n_flipped": 5,
+    "flip_share": 0.01179245283018868,
+    "batch_size_main": 64,
+    "batch_size_alt": 1,
+    "acc_main": 0.3443396226415094,
+    "acc_alt": 0.33726415094339623,
+    "flagged_over_2pct": false
+  },
+  "flags": []
+}

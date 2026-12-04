@@ -1,0 +1,130 @@
+falcon3-7b -> gemma-2-9b: shared facts {'train': 719, 'val': 245, 'test': 246}  d_A=3072 d_B=3584  layers A=28 B=42
+WARNING: fewer than 1,500 shared facts or 200 test facts for this pair (see CLAUDE.md fallback)
+train 719 (cap 5000), val pairs 240, test pairs 242, grid 28x21 = 588 cells
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:00<04:20,  1.78it/s]Loading weights:  15%|█▍        | 69/464 [00:00<00:02, 138.15it/s]Loading weights:  23%|██▎       | 108/464 [00:00<00:02, 134.36it/s]Loading weights:  29%|██▉       | 135/464 [00:01<00:02, 133.50it/s]Loading weights:  34%|███▍      | 157/464 [00:01<00:02, 128.58it/s]Loading weights:  38%|███▊      | 177/464 [00:01<00:02, 141.35it/s]Loading weights:  42%|████▏     | 196/464 [00:01<00:01, 148.63it/s]Loading weights:  46%|████▋     | 215/464 [00:01<00:01, 130.92it/s]Loading weights:  50%|█████     | 234/464 [00:01<00:01, 140.44it/s]Loading weights:  55%|█████▌    | 256/464 [00:02<00:01, 131.54it/s]Loading weights:  58%|█████▊    | 271/464 [00:02<00:01, 134.97it/s]Loading weights:  62%|██████▏   | 289/464 [00:02<00:01, 143.48it/s]Loading weights:  67%|██████▋   | 311/464 [00:02<00:00, 158.90it/s]Loading weights:  72%|███████▏  | 333/464 [00:02<00:00, 141.94it/s]Loading weights:  77%|███████▋  | 355/464 [00:02<00:00, 157.37it/s]Loading weights:  81%|████████▏ | 377/464 [00:02<00:00, 141.70it/s]Loading weights:  86%|████████▌ | 399/464 [00:02<00:00, 155.08it/s]Loading weights:  91%|█████████ | 421/464 [00:03<00:00, 139.51it/s]Loading weights:  95%|█████████▌| 443/464 [00:03<00:00, 131.00it/s]Loading weights:  98%|█████████▊| 457/464 [00:03<00:00, 132.74it/s]Loading weights: 100%|██████████| 464/464 [00:03<00:00, 134.04it/s]
+  cell 5/588 (ℓA=4, ℓB=0) val acc 0.004   11s elapsed (map 0.4s, swap 1.8s)
+  cell 10/588 (ℓA=9, ℓB=0) val acc 0.004   20s elapsed (map 0.4s, swap 1.8s)
+  cell 15/588 (ℓA=14, ℓB=0) val acc 0.008   29s elapsed (map 0.4s, swap 1.8s)
+  cell 20/588 (ℓA=19, ℓB=0) val acc 0.013   38s elapsed (map 0.4s, swap 1.8s)
+  cell 25/588 (ℓA=24, ℓB=0) val acc 0.037   48s elapsed (map 0.4s, swap 1.8s)
+  cell 30/588 (ℓA=1, ℓB=2) val acc 0.004   57s elapsed (map 0.3s, swap 1.7s)
+  cell 35/588 (ℓA=6, ℓB=2) val acc 0.008   65s elapsed (map 0.3s, swap 1.7s)
+  cell 40/588 (ℓA=11, ℓB=2) val acc 0.008   74s elapsed (map 0.3s, swap 1.8s)
+  cell 45/588 (ℓA=16, ℓB=2) val acc 0.008   83s elapsed (map 0.3s, swap 1.7s)
+  cell 50/588 (ℓA=21, ℓB=2) val acc 0.037   91s elapsed (map 0.3s, swap 1.7s)
+  cell 55/588 (ℓA=26, ℓB=2) val acc 0.121   100s elapsed (map 0.3s, swap 1.7s)
+  cell 60/588 (ℓA=3, ℓB=4) val acc 0.033   109s elapsed (map 0.3s, swap 1.7s)
+  cell 65/588 (ℓA=8, ℓB=4) val acc 0.042   117s elapsed (map 0.3s, swap 1.7s)
+  cell 70/588 (ℓA=13, ℓB=4) val acc 0.029   126s elapsed (map 0.3s, swap 1.7s)
+  cell 75/588 (ℓA=18, ℓB=4) val acc 0.050   135s elapsed (map 0.3s, swap 1.7s)
+  cell 80/588 (ℓA=23, ℓB=4) val acc 0.100   143s elapsed (map 0.3s, swap 1.7s)
+  cell 85/588 (ℓA=0, ℓB=6) val acc 0.042   152s elapsed (map 0.4s, swap 1.7s)
+  cell 90/588 (ℓA=5, ℓB=6) val acc 0.046   161s elapsed (map 0.3s, swap 1.7s)
+  cell 95/588 (ℓA=10, ℓB=6) val acc 0.046   170s elapsed (map 0.3s, swap 1.7s)
+  cell 100/588 (ℓA=15, ℓB=6) val acc 0.046   178s elapsed (map 0.3s, swap 1.7s)
+  cell 105/588 (ℓA=20, ℓB=6) val acc 0.079   187s elapsed (map 0.3s, swap 1.8s)
+  cell 110/588 (ℓA=25, ℓB=6) val acc 0.167   196s elapsed (map 0.3s, swap 1.7s)
+  cell 115/588 (ℓA=2, ℓB=8) val acc 0.050   204s elapsed (map 0.3s, swap 1.7s)
+  cell 120/588 (ℓA=7, ℓB=8) val acc 0.100   213s elapsed (map 0.3s, swap 1.7s)
+  cell 125/588 (ℓA=12, ℓB=8) val acc 0.100   222s elapsed (map 0.3s, swap 1.7s)
+  cell 130/588 (ℓA=17, ℓB=8) val acc 0.100   230s elapsed (map 0.4s, swap 1.7s)
+  cell 135/588 (ℓA=22, ℓB=8) val acc 0.183   239s elapsed (map 0.3s, swap 1.7s)
+  cell 140/588 (ℓA=27, ℓB=8) val acc 0.171   248s elapsed (map 0.3s, swap 1.8s)
+  cell 145/588 (ℓA=4, ℓB=10) val acc 0.092   257s elapsed (map 0.3s, swap 1.7s)
+  cell 150/588 (ℓA=9, ℓB=10) val acc 0.100   265s elapsed (map 0.3s, swap 1.7s)
+  cell 155/588 (ℓA=14, ℓB=10) val acc 0.117   274s elapsed (map 0.3s, swap 1.7s)
+  cell 160/588 (ℓA=19, ℓB=10) val acc 0.150   283s elapsed (map 0.3s, swap 1.7s)
+  cell 165/588 (ℓA=24, ℓB=10) val acc 0.204   291s elapsed (map 0.3s, swap 1.7s)
+  cell 170/588 (ℓA=1, ℓB=12) val acc 0.017   300s elapsed (map 0.3s, swap 1.7s)
+  cell 175/588 (ℓA=6, ℓB=12) val acc 0.100   309s elapsed (map 0.3s, swap 1.8s)
+  cell 180/588 (ℓA=11, ℓB=12) val acc 0.113   318s elapsed (map 0.3s, swap 1.7s)
+  cell 185/588 (ℓA=16, ℓB=12) val acc 0.117   326s elapsed (map 0.3s, swap 1.7s)
+  cell 190/588 (ℓA=21, ℓB=12) val acc 0.188   335s elapsed (map 0.4s, swap 1.7s)
+  cell 195/588 (ℓA=26, ℓB=12) val acc 0.254   344s elapsed (map 0.4s, swap 1.7s)
+  cell 200/588 (ℓA=3, ℓB=14) val acc 0.083   352s elapsed (map 0.3s, swap 1.7s)
+  cell 205/588 (ℓA=8, ℓB=14) val acc 0.146   361s elapsed (map 0.4s, swap 1.7s)
+  cell 210/588 (ℓA=13, ℓB=14) val acc 0.154   370s elapsed (map 0.3s, swap 1.7s)
+  cell 215/588 (ℓA=18, ℓB=14) val acc 0.171   379s elapsed (map 0.4s, swap 1.7s)
+  cell 220/588 (ℓA=23, ℓB=14) val acc 0.283   387s elapsed (map 0.3s, swap 1.7s)
+  cell 225/588 (ℓA=0, ℓB=16) val acc 0.067   396s elapsed (map 0.4s, swap 1.7s)
+  cell 230/588 (ℓA=5, ℓB=16) val acc 0.167   405s elapsed (map 0.3s, swap 1.7s)
+  cell 235/588 (ℓA=10, ℓB=16) val acc 0.192   414s elapsed (map 0.3s, swap 1.8s)
+  cell 240/588 (ℓA=15, ℓB=16) val acc 0.175   423s elapsed (map 0.4s, swap 1.7s)
+  cell 245/588 (ℓA=20, ℓB=16) val acc 0.267   431s elapsed (map 0.3s, swap 1.7s)
+  cell 250/588 (ℓA=25, ℓB=16) val acc 0.300   440s elapsed (map 0.4s, swap 1.7s)
+  cell 255/588 (ℓA=2, ℓB=18) val acc 0.067   449s elapsed (map 0.3s, swap 1.8s)
+  cell 260/588 (ℓA=7, ℓB=18) val acc 0.158   458s elapsed (map 0.3s, swap 1.7s)
+  cell 265/588 (ℓA=12, ℓB=18) val acc 0.196   466s elapsed (map 0.3s, swap 1.7s)
+  cell 270/588 (ℓA=17, ℓB=18) val acc 0.188   475s elapsed (map 0.3s, swap 1.8s)
+  cell 275/588 (ℓA=22, ℓB=18) val acc 0.292   484s elapsed (map 0.4s, swap 1.7s)
+  cell 280/588 (ℓA=27, ℓB=18) val acc 0.242   493s elapsed (map 0.3s, swap 1.8s)
+  cell 285/588 (ℓA=4, ℓB=20) val acc 0.146   501s elapsed (map 0.3s, swap 1.8s)
+  cell 290/588 (ℓA=9, ℓB=20) val acc 0.171   510s elapsed (map 0.4s, swap 1.7s)
+  cell 295/588 (ℓA=14, ℓB=20) val acc 0.171   519s elapsed (map 0.3s, swap 1.7s)
+  cell 300/588 (ℓA=19, ℓB=20) val acc 0.192   528s elapsed (map 0.3s, swap 1.8s)
+  cell 305/588 (ℓA=24, ℓB=20) val acc 0.271   536s elapsed (map 0.4s, swap 1.7s)
+  cell 310/588 (ℓA=1, ℓB=22) val acc 0.029   545s elapsed (map 0.3s, swap 1.8s)
+  cell 315/588 (ℓA=6, ℓB=22) val acc 0.129   554s elapsed (map 0.3s, swap 1.7s)
+  cell 320/588 (ℓA=11, ℓB=22) val acc 0.171   563s elapsed (map 0.4s, swap 1.7s)
+  cell 325/588 (ℓA=16, ℓB=22) val acc 0.167   571s elapsed (map 0.3s, swap 1.7s)
+  cell 330/588 (ℓA=21, ℓB=22) val acc 0.221   580s elapsed (map 0.3s, swap 1.7s)
+  cell 335/588 (ℓA=26, ℓB=22) val acc 0.258   589s elapsed (map 0.3s, swap 1.7s)
+  cell 340/588 (ℓA=3, ℓB=24) val acc 0.029   598s elapsed (map 0.4s, swap 1.8s)
+  cell 345/588 (ℓA=8, ℓB=24) val acc 0.100   606s elapsed (map 0.3s, swap 1.7s)
+  cell 350/588 (ℓA=13, ℓB=24) val acc 0.104   615s elapsed (map 0.3s, swap 1.7s)
+  cell 355/588 (ℓA=18, ℓB=24) val acc 0.129   624s elapsed (map 0.3s, swap 1.7s)
+  cell 360/588 (ℓA=23, ℓB=24) val acc 0.217   633s elapsed (map 0.3s, swap 1.7s)
+  cell 365/588 (ℓA=0, ℓB=26) val acc 0.008   642s elapsed (map 0.5s, swap 1.7s)
+  cell 370/588 (ℓA=5, ℓB=26) val acc 0.004   650s elapsed (map 0.3s, swap 1.7s)
+  cell 375/588 (ℓA=10, ℓB=26) val acc 0.004   659s elapsed (map 0.3s, swap 1.7s)
+  cell 380/588 (ℓA=15, ℓB=26) val acc 0.000   668s elapsed (map 0.3s, swap 1.7s)
+  cell 385/588 (ℓA=20, ℓB=26) val acc 0.025   677s elapsed (map 0.3s, swap 1.7s)
+  cell 390/588 (ℓA=25, ℓB=26) val acc 0.054   685s elapsed (map 0.3s, swap 1.7s)
+  cell 395/588 (ℓA=2, ℓB=28) val acc 0.000   694s elapsed (map 0.4s, swap 1.7s)
+  cell 400/588 (ℓA=7, ℓB=28) val acc 0.000   703s elapsed (map 0.3s, swap 1.7s)
+  cell 405/588 (ℓA=12, ℓB=28) val acc 0.000   712s elapsed (map 0.3s, swap 1.7s)
+  cell 410/588 (ℓA=17, ℓB=28) val acc 0.000   720s elapsed (map 0.3s, swap 1.7s)
+  cell 415/588 (ℓA=22, ℓB=28) val acc 0.029   729s elapsed (map 0.3s, swap 1.7s)
+  cell 420/588 (ℓA=27, ℓB=28) val acc 0.037   738s elapsed (map 0.4s, swap 1.8s)
+  cell 425/588 (ℓA=4, ℓB=30) val acc 0.000   747s elapsed (map 0.3s, swap 1.8s)
+  cell 430/588 (ℓA=9, ℓB=30) val acc 0.000   756s elapsed (map 0.3s, swap 1.7s)
+  cell 435/588 (ℓA=14, ℓB=30) val acc 0.000   764s elapsed (map 0.3s, swap 1.7s)
+  cell 440/588 (ℓA=19, ℓB=30) val acc 0.004   773s elapsed (map 0.3s, swap 1.9s)
+  cell 445/588 (ℓA=24, ℓB=30) val acc 0.004   782s elapsed (map 0.3s, swap 1.7s)
+  cell 450/588 (ℓA=1, ℓB=32) val acc 0.000   791s elapsed (map 0.3s, swap 1.8s)
+  cell 455/588 (ℓA=6, ℓB=32) val acc 0.000   799s elapsed (map 0.3s, swap 1.7s)
+  cell 460/588 (ℓA=11, ℓB=32) val acc 0.000   808s elapsed (map 0.3s, swap 1.7s)
+  cell 465/588 (ℓA=16, ℓB=32) val acc 0.000   817s elapsed (map 0.3s, swap 1.7s)
+  cell 470/588 (ℓA=21, ℓB=32) val acc 0.000   825s elapsed (map 0.3s, swap 1.7s)
+  cell 475/588 (ℓA=26, ℓB=32) val acc 0.004   834s elapsed (map 0.3s, swap 1.7s)
+  cell 480/588 (ℓA=3, ℓB=34) val acc 0.000   843s elapsed (map 0.3s, swap 1.7s)
+  cell 485/588 (ℓA=8, ℓB=34) val acc 0.000   851s elapsed (map 0.3s, swap 1.7s)
+  cell 490/588 (ℓA=13, ℓB=34) val acc 0.000   860s elapsed (map 0.3s, swap 1.7s)
+  cell 495/588 (ℓA=18, ℓB=34) val acc 0.000   869s elapsed (map 0.3s, swap 1.7s)
+  cell 500/588 (ℓA=23, ℓB=34) val acc 0.004   877s elapsed (map 0.3s, swap 1.7s)
+  cell 505/588 (ℓA=0, ℓB=36) val acc 0.000   886s elapsed (map 0.4s, swap 1.7s)
+  cell 510/588 (ℓA=5, ℓB=36) val acc 0.000   895s elapsed (map 0.3s, swap 1.7s)
+  cell 515/588 (ℓA=10, ℓB=36) val acc 0.000   903s elapsed (map 0.3s, swap 1.7s)
+  cell 520/588 (ℓA=15, ℓB=36) val acc 0.000   912s elapsed (map 0.3s, swap 1.7s)
+  cell 525/588 (ℓA=20, ℓB=36) val acc 0.000   920s elapsed (map 0.3s, swap 1.7s)
+  cell 530/588 (ℓA=25, ℓB=36) val acc 0.004   929s elapsed (map 0.3s, swap 1.7s)
+  cell 535/588 (ℓA=2, ℓB=38) val acc 0.000   938s elapsed (map 0.3s, swap 1.7s)
+  cell 540/588 (ℓA=7, ℓB=38) val acc 0.000   947s elapsed (map 0.3s, swap 1.7s)
+  cell 545/588 (ℓA=12, ℓB=38) val acc 0.000   955s elapsed (map 0.3s, swap 1.7s)
+  cell 550/588 (ℓA=17, ℓB=38) val acc 0.000   964s elapsed (map 0.3s, swap 1.7s)
+  cell 555/588 (ℓA=22, ℓB=38) val acc 0.000   972s elapsed (map 0.3s, swap 1.7s)
+  cell 560/588 (ℓA=27, ℓB=38) val acc 0.000   981s elapsed (map 0.3s, swap 1.8s)
+  cell 565/588 (ℓA=4, ℓB=40) val acc 0.000   990s elapsed (map 0.3s, swap 1.7s)
+  cell 570/588 (ℓA=9, ℓB=40) val acc 0.000   998s elapsed (map 0.3s, swap 1.7s)
+  cell 575/588 (ℓA=14, ℓB=40) val acc 0.000   1007s elapsed (map 0.3s, swap 1.7s)
+  cell 580/588 (ℓA=19, ℓB=40) val acc 0.000   1015s elapsed (map 0.3s, swap 1.7s)
+  cell 585/588 (ℓA=24, ℓB=40) val acc 0.000   1024s elapsed (map 0.3s, swap 1.7s)
+  cell 588/588 (ℓA=27, ℓB=40) val acc 0.000   1029s elapsed (map 0.3s, swap 1.5s)
+selected ℓA=23 ℓB=16: val 0.342, test 0.331 [0.273, 0.393] n=242
+exploratory span-restricted (rank 707/3072): test 0.343
+completion band (seeds [1, 2, 3, 4, 5]): test 0.326-0.347 (primary, seed 0: 0.331)
+noise floor: 2/242 outcomes flip between batch sizes 64 and 1 (0.8%)
+self-swap: best ℓB=6 test 0.508; at selected ℓB=16 test 0.421
+controls: random 0.002 (max 0.004), shuffled 0.000, mean 0.000, no-swap 0.000
+gate 1 (Registration 1) for this pair: None
+per-pair replication criteria (Registration 2): {'transfer_gt_0': True, 'transfer_ge_10x_best_control': True, 'transfer_ge_half_self_swap': True, 'pass': True}

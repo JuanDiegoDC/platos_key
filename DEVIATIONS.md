@@ -132,3 +132,56 @@ before the Milestone 2 runs.
   enters and is counted, not dropped.
 
 **Affects.** How P1–P5 are computed in Milestone 2. No threshold, model, data or decision rule changes.
+
+**Approval (2026-12-03).** The human reviewed this entry after Block D (notes/m2_prep.md) and approved it as
+written, before any Milestone 2 computation.
+
+## 2026-12-03 — Procrustes completion off the training span (corrects a sentence of Registration 2; before any Milestone 2 computation)
+
+**What Registration 2 got wrong.** Section 4 of Registration 2 says the Procrustes SVD "may be computed in the
+space spanned by the training facts or on the GPU" and that the gesvd fallback may be used, and then: "Neither
+changes any estimate." That sentence is wrong for one part of the map. When n_train < min(d_A, d_B) the orthogonal
+Procrustes solution is not unique off the span of the training keys: Z_Bᵀ Z_A has rank at most n_train − 1, and
+any isometry between the two orthogonal complements gives the same Procrustes objective. Every implementation
+fills that part arbitrarily, including Milestone 1's numpy path (LAPACK gesdd), so two correct implementations
+give different maps there and different transfer outcomes. Evidence: notes/m2_prep.md, Section 2
+(`results/m1_exploratory/procrustes_check/`, `results/m1_exploratory/procrustes_completion_spread/`): numpy
+versus the fast path flips a mean 3.2% (max 5.6%) of per-fact outcomes against a batch-size noise floor of mean
+0.7%, the same size as the flips between seeded random completions (3.6%). On the training span the two paths
+agree (mapped training keys to about 4e-13).
+
+**What Milestone 2 does (the human's decision, option 1 of notes/m2_prep.md).**
+
+- *Primary map.* The fast path (SVD in the span of the training facts, torch float64) with one explicit,
+  reproducible completion used for every cell of every pair and for every Procrustes map of steps 04 and 06–11
+  (sweep, test, noise floor, shuffled-correspondence control, RPA, restricted swaps, rotation accuracy in P4):
+  completion seed 0, on the same device (the GPU, `cuda`) and the same code path (`pkt.maps`,
+  `fit_procrustes_factored`) throughout. The completion is R_off = Q_B⊥ G Q_A⊥ᵀ, where Q_A⊥ and Q_B⊥ are the
+  bases of the complements of the training spans from the complete QR of each model's centered training keys, and
+  G is a Haar-random semi-orthogonal (d_B − n) × (d_A − n) matrix drawn with numpy's `default_rng(seed)`
+  (`pkt.maps.random_semi_orthogonal`). The seed, the device and the code path are recorded in each run's
+  `meta.json`. The complement bases come from the QR routine of the device, so the completion is reproducible on
+  the same device and library versions (recorded), not across devices.
+- *Completion band.* At each pair's selected cell, step 04 also reports test transfer under 5 further seeded
+  completions (seeds 1–5): each value and their minimum and maximum, next to the primary number.
+- *Span-restricted map* (entry of 2026-11-30; no completion, so it is identified) is reported next to both, as
+  Registration 2 already lists.
+- Neither the band nor the span-restricted map enters layer selection, the per-pair criteria, Gate 1b, the
+  included-pairs rule or any of P1–P5. All of those use the primary map.
+- When n_train ≥ min(d_A, d_B) the rotation is unique; there is then no completion, the seed is unused, and the
+  band is reported as not applicable.
+
+**Milestone 1.** Its numbers stay as computed with the numpy path (`procrustes_method: reference` in
+`configs/m1_sweep.yaml`). They are reproducible with the same LAPACK build only; this is stated wherever they are
+reported.
+
+**Why.** The registered estimator ("orthogonal Procrustes with one global scale") does not determine the map off
+the training span, and the alternatives were worse: the numpy path is about 10× slower and its completion is just
+as arbitrary but not explicit; making the span-restricted map primary would be a larger departure from the
+registered estimator.
+
+**When.** Decided by the human on 2026-12-03, after Block D (Milestone 1 pairs only, exploratory) and before
+recall, keys, maps or any other computation on a Milestone 2 model.
+
+**Affects.** How the registered Procrustes map is completed off the training span in every Milestone 2 analysis.
+No threshold, model, data, grid or decision rule changes.

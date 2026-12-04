@@ -486,7 +486,7 @@ def cmd_p5relation(out_root: str, min_facts: int = 30) -> None:
          f"relation, for every relation with at least {min_facts} validation pairs in that pair; 95% bootstrap CI over those facts "
          "(1,000 resamples). Per-fact outcomes were saved for every cell of all 12 pairs." if not missing else f"Missing per-fact outcomes: {missing}", "",
          "| pair | relation | val facts | max transfer (%) | donor peak | recipient peak | Δ [95% CI] |", "|---|---|---|---|---|---|---|"]
-    n_pos = n_all = 0
+    n_pos = n_all = n_pos_inc = n_all_inc = 0
     for p, r in out.items():
         a = r["all_relations"]
         L.append(f"| {short(p)}{'' if r['included'] else ' (excl.)'} | all | {a['n_facts']} | | {a['donor_peak_depth']:.2f} | {a['recipient_peak_depth']:.2f} | "
@@ -497,11 +497,15 @@ def cmd_p5relation(out_root: str, min_facts: int = 30) -> None:
                 continue
             n_all += 1
             n_pos += x["delta"] > 0
+            n_all_inc += r["included"]
+            n_pos_inc += r["included"] and x["delta"] > 0
             L.append(f"| | {rel} | {x['n_val']} | {100 * x['max']:.1f} | {x['donor_peak_depth']:.2f} | {x['recipient_peak_depth']:.2f} | "
                      f"{x['delta']:+.2f} [{x['lo']:+.2f}, {x['hi']:+.2f}] |")
-    L += ["", f"Δ > 0 in {n_pos} of {n_all} (pair, relation) surfaces with a defined peak (all 12 pairs)."]
+    L += ["", f"Δ > 0 in {n_pos} of {n_all} (pair, relation) surfaces with a defined peak over all 12 pairs; "
+          f"in {n_pos_inc} of {n_all_inc} over the nine included pairs."]
     write_md(run, "p5_relation.md", L)
-    run.finish({"label": LABEL, "n_pair_relation": n_all, "n_delta_positive": int(n_pos)})
+    run.finish({"label": LABEL, "n_pair_relation": n_all, "n_delta_positive": int(n_pos),
+                "n_pair_relation_included": int(n_all_inc), "n_delta_positive_included": int(n_pos_inc)})
     print("\n".join(L))
 
 

@@ -26,7 +26,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from pkt.evaluate import depth_fraction, load_pair, run_swap, select_best_cell  # noqa: E402
 from pkt.maps import SpanFactor, fit_procrustes_factored  # noqa: E402
 from pkt.models import load_model_and_tokenizer  # noqa: E402
-from pkt.pipeline import ModelProbeData, fit_map, load_sweep, pair_splits, pairings, transfer_surface  # noqa: E402
+from pkt.pipeline import (  # noqa: E402
+    ModelProbeData, fit_map, load_sweep, pair_splits, pairings, sweep_completion, transfer_surface,
+)
 from pkt.run import load_yaml, resolve_model, start_run  # noqa: E402
 from pkt.stats import bootstrap_ci, spearman  # noqa: E402
 
@@ -40,15 +42,21 @@ def main() -> None:
     ap.add_argument("--unembed-run", required=True, help="results dir of step 03b (holds <model>/answers.parquet)")
     ap.add_argument("--unembed-cache", default="cache/unembed")
     ap.add_argument("--device", default="cuda")
+    ap.add_argument("--label", choices=("confirmatory", "exploratory"), default=None,
+                    help="override the config's label (Milestone 2: exploratory if Gate 1b failed)")
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
     cfg = load_yaml(args.config)
+    if args.label is not None:
+        cfg["label"] = args.label
     seed, cap = int(cfg["seed"]), int(cfg["train_cap"])
     name = f"{args.donor}__to__{args.recipient}"
     sweep = load_sweep(os.path.join(cfg["out_root"], name))
     method = sweep["summary"].get("procrustes_method", "reference")
+    cseed = sweep_completion(sweep, args.device)  # same completion and device as step 04 (DEVIATIONS.md 2026-12-03)
     run = start_run(os.path.join(args.out_root, name), {**cfg, "step": "07_p2_predictors", "donor": args.donor,
-                    "recipient": args.recipient, "procrustes_method": method}, seed=seed, force=args.force)
+                    "recipient": args.recipient, "procrustes_method": method, "completion_seed_used": cseed,
+                    "map_device": args.device if method == "span" else "cpu"}, seed=seed, force=args.force)
     facts_path = os.path.join(cfg["facts_run"], "facts.parquet")
     pair = load_pair(cfg["cache_root"], args.donor, args.recipient, facts_path)
     train, val, test = pair_splits(pair, cap, seed)
@@ -89,7 +97,7 @@ def main() -> None:
             if method == "span":
                 if lA not in fac_A:
                     fac_A[lA] = SpanFactor(pair.keys("A", train, lA), dev)
-                m = fit_procrustes_factored(fac_A[lA], fB)
+                m = fit_procrustes_factored(fac_A[lA], fB, cseed)
             else:
                 m = fit_map(pair.keys("A", train, lA), K_B, method, None)
             ok = rec.top1(probes_B[lB], m.apply(val_A[lA]), val)
@@ -114,7 +122,7 @@ def main() -> None:
     else:
         entry = resolve_model("configs/models.yaml", args.recipient)
         model, tok = load_model_and_tokenizer(entry["hf_id"], device=args.device, attn_implementation=entry.get("attn_implementation"))
-        m = fit_map(pair.keys("A", train, lA_r), pair.keys("B", train, lB_r), method, dev)
+        m = fit_map(pair.keys("A", train, lA_r), pair.keys("B", train, lB_r), method, dev, cseed)
         test_d = [d for d, _ in test_pairs]
         res = run_swap(model, tok, test, test_pairs, m.apply(pair.keys("A", test, lA_r)[test_d]), layer_B=lB_r,
                        batch_size=int(cfg["batch_size"]), max_new_tokens=int(cfg["max_new_tokens"]))

@@ -39,9 +39,13 @@ def main() -> None:
     ap.add_argument("--recipient", required=True)
     ap.add_argument("--out-root", required=True)
     ap.add_argument("--device", default="cuda")
+    ap.add_argument("--label", choices=("confirmatory", "exploratory"), default=None,
+                    help="override the config's label (Milestone 2: exploratory if Gate 1b failed)")
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
     cfg = load_yaml(args.config)
+    if args.label is not None:
+        cfg["label"] = args.label
     seed, cap, bs, mnt = int(cfg["seed"]), int(cfg["train_cap"]), int(cfg["batch_size"]), int(cfg["max_new_tokens"])
     name = f"{args.donor}__to__{args.recipient}"
     sweep = load_sweep(os.path.join(cfg["out_root"], name))

@@ -253,3 +253,75 @@ def test_random_completion_is_a_valid_procrustes_solution(n, d_A, d_B):
     np.testing.assert_array_equal(c1.W, c1b.W)  # seeded
     assert np.abs(c1.W - c2.W).max() > 1e-3  # and the completion really differs
     assert np.abs(c1.W - base.W).max() > 1e-3
+
+
+# ---------------------------------------------------------------------------------------------
+# The Milestone 2 primary completion (DEVIATIONS.md, 2026-12-03, "Procrustes completion off the training span"):
+# R = R_span + Q_B⊥ G Q_A⊥ᵀ with G = random_semi_orthogonal(d_B − n, d_A − n, seed).
+# ---------------------------------------------------------------------------------------------
+from pkt.maps import fit_shuffled_procrustes, random_semi_orthogonal  # noqa: E402
+
+
+@pytest.mark.parametrize("device", DEVICES)
+@pytest.mark.parametrize("n,d_A,d_B", [(30, 80, 60), (30, 60, 80), (40, 64, 64)])
+def test_seeded_completion_is_the_documented_formula(device, n, d_A, d_B):
+    K_A, K_B = _keys(n, d_A, d_B, seed=12, spectrum_decay=0.02)
+    fa, fb = SpanFactor(K_A, device=device), SpanFactor(K_B, device=device)
+    m = fit_procrustes_factored(fa, fb, completion_seed=0)
+    Q_A, Q_B = fa.Q.cpu().numpy(), fb.Q.cpu().numpy()
+    P_A, P_B = Q_A[:, :n] @ Q_A[:, :n].T, Q_B[:, :n] @ Q_B[:, :n].T  # projectors on the two training spans
+    G = random_semi_orthogonal(d_B - n, d_A - n, seed=0)
+    np.testing.assert_allclose(m.W - P_B @ m.W @ P_A, Q_B[:, n:] @ G @ Q_A[:, n:].T, atol=1e-10)
+    # the on-span part does not depend on the seed, and it is the reference solution there
+    other = fit_procrustes_factored(fa, fb, completion_seed=5)
+    np.testing.assert_allclose(P_B @ m.W @ P_A, P_B @ other.W @ P_A, atol=1e-10)
+    ref = fit_procrustes(K_A, K_B, method="reference")
+    np.testing.assert_allclose(m.apply(K_A), ref.apply(K_A), atol=1e-8 * np.abs(K_B).max())
+    _assert_semi_orthogonal(m.W)
+
+
+def test_seeded_completion_randomizes_the_recipient_side_when_recipient_is_wider():
+    # d_B > d_A: R has orthonormal columns and R Rᵀ projects on its image in recipient space. Which directions of
+    # the recipient's complement receive the off-span donor directions is part of the arbitrary completion, so it
+    # must change with the seed (a completion that only rotates the donor side would leave the image fixed).
+    K_A, K_B = _keys(30, 60, 80, seed=13, spectrum_decay=0.02)
+    fa, fb = SpanFactor(K_A, device="cpu"), SpanFactor(K_B, device="cpu")
+    c1 = fit_procrustes_factored(fa, fb, completion_seed=1)
+    c2 = fit_procrustes_factored(fa, fb, completion_seed=2)
+    assert np.abs(c1.W @ c1.W.T - c2.W @ c2.W.T).max() > 1e-3
+
+
+def test_fit_procrustes_passes_the_completion_seed():
+    K_A, K_B = _keys(30, 60, 50, seed=14)
+    fa, fb = SpanFactor(K_A, device="cpu"), SpanFactor(K_B, device="cpu")
+    a = fit_procrustes(K_A, K_B, method="span", completion_seed=0)
+    np.testing.assert_allclose(a.W, fit_procrustes_factored(fa, fb, completion_seed=0).W, atol=1e-12)
+    assert np.abs(a.W - fit_procrustes(K_A, K_B, method="span").W).max() > 1e-3
+    # the shuffled-correspondence control uses the same completion rule
+    s0 = fit_shuffled_procrustes(K_A, K_B, seed=0, method="span", completion_seed=0)
+    perm = np.random.default_rng(0).permutation(30)
+    np.testing.assert_allclose(s0.W, fit_procrustes(K_A[perm], K_B, method="span", completion_seed=0).W, atol=1e-12)
+
+
+def test_completion_seed_is_unused_when_the_rotation_is_unique():
+    # n >= min(d_A, d_B): nothing to complete; the seed must not change the map (DEVIATIONS.md 2026-12-03)
+    K_A, K_B = _keys(200, 40, 24, seed=15)
+    a = fit_procrustes(K_A, K_B, method="span", completion_seed=0)
+    np.testing.assert_allclose(a.W, fit_procrustes(K_A, K_B, method="reference").W, atol=1e-8)
+
+
+def test_reference_path_refuses_a_completion_seed():
+    K_A, K_B = _keys(30, 60, 50, seed=16)
+    with pytest.raises(ValueError):
+        fit_procrustes(K_A, K_B, method="reference", completion_seed=0)
+
+
+def test_completion_band_summary():
+    from pkt.stats import completion_band
+
+    band = completion_band({1: [1, 0, 1, 1], 2: [0, 0, 1, 1], 3: [1, 1, 1, 1]}, primary=[1, 0, 1, 0])
+    assert band["per_seed"] == {"1": 0.75, "2": 0.5, "3": 1.0}
+    assert band["min"] == 0.5 and band["max"] == 1.0 and band["n_completions"] == 3
+    assert band["flip_share_vs_primary"] == {"1": 0.25, "2": 0.5, "3": 0.5}
+    with pytest.raises(ValueError):
+        completion_band({}, primary=[1, 0])

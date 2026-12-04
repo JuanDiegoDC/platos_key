@@ -12,6 +12,11 @@ Config keys added for Milestone 2 (Registration 2): max_depth_A / max_depth_B (d
 depth), procrustes_method ("reference" = Milestone 1 numpy path; "span" = per-layer QR factors on the GPU, with
 the cell's n x n SVD computed on the CPU while the GPU evaluates the previous cell), gate_depth_range (optional;
 Registration 1's depth window, reported as gate1 only when present).
+
+Config keys added by DEVIATIONS.md 2026-12-03 ("Procrustes completion off the training span"): completion_seed
+(the one seeded completion used for every Procrustes map of the run; span method only), completion_band_seeds
+(further completions evaluated on test at the selected cell -> completion_band.json; descriptive), and
+noise_batch_size (default for --noise-batch-size). Seed, device and code path are recorded in meta.json.
 """
 from __future__ import annotations
 
@@ -37,7 +42,7 @@ from pkt.maps import (  # noqa: E402
 )
 from pkt.models import load_model_and_tokenizer, pick_device  # noqa: E402
 from pkt.run import load_yaml, resolve_model, start_run  # noqa: E402
-from pkt.stats import bootstrap_ci, flip_share  # noqa: E402
+from pkt.stats import bootstrap_ci, completion_band, flip_share  # noqa: E402
 
 
 def main() -> None:
@@ -61,6 +66,8 @@ def main() -> None:
         raise SystemExit("donor and recipient must differ (self-swap is computed inside every run)")
 
     cfg = load_yaml(args.config)
+    if args.noise_batch_size is None and cfg.get("noise_batch_size") is not None:
+        args.noise_batch_size = int(cfg["noise_batch_size"])
     cache_root = args.cache_root or cfg["cache_root"]
     out_root = args.out_root or cfg["out_root"]
     seed = int(cfg["seed"])
@@ -70,6 +77,12 @@ def main() -> None:
     max_depth_A = float(args.max_depth_A if args.max_depth_A is not None else cfg.get("max_depth_A", cfg["max_depth"]))
     max_depth_B = float(args.max_depth_B if args.max_depth_B is not None else cfg.get("max_depth_B", cfg["max_depth"]))
     method = cfg.get("procrustes_method", "reference")  # absent in Milestone 1 configs = the Milestone 1 path
+    completion_seed = cfg.get("completion_seed")  # None = no explicit completion (Milestone 1, Block D rehearsal)
+    band_seeds = [int(x) for x in cfg.get("completion_band_seeds", [])]
+    if method != "span" and (completion_seed is not None or band_seeds):
+        raise SystemExit("completion_seed / completion_band_seeds need procrustes_method: span")
+    if band_seeds and (completion_seed is None or completion_seed in band_seeds or len(set(band_seeds)) != len(band_seeds)):
+        raise SystemExit("completion_band_seeds must be distinct, differ from completion_seed, and need a completion_seed")
     run_cfg = {**cfg, "donor": args.donor, "recipient": args.recipient, "recipient_hf_id": hf_id, "max_cells": args.max_cells,
                "noise_batch_size": args.noise_batch_size, "max_depth_A_used": max_depth_A, "max_depth_B_used": max_depth_B,
                "procrustes_method_used": method}
@@ -103,6 +116,15 @@ def main() -> None:
     model, tok = load_model_and_tokenizer(hf_id, device=device, dtype=dtype, attn_implementation=entry.get("attn_implementation"))
     bs, mnt = int(cfg["batch_size"]), int(cfg["max_new_tokens"])
     run.record_runtime(model, tok, batch_size=bs)
+    run.update_meta("procrustes", {
+        "method": method, "completion_seed": completion_seed, "completion_band_seeds": band_seeds,
+        "device": str(device) if method == "span" else "cpu",
+        "code_path": ("pkt.maps.fit_procrustes_factored: torch float64 complete QR per layer on the device, n x n SVD "
+                      "on the CPU (numpy gesdd, gesvd fallback), completion Q_B_perp G Q_A_perp^T with "
+                      "G = random_semi_orthogonal(d_B - n, d_A - n, completion_seed)") if method == "span"
+                     else "pkt.maps.fit_procrustes(method='reference'): numpy SVD of Z_B^T Z_A",
+        "torch_cuda": torch.version.cuda, "openblas_threads": os.environ.get("OPENBLAS_NUM_THREADS"),
+    })
 
     # ---- validation sweep (resumable), per-fact outcomes saved for every cell ------------------------
     grid_path = run.path("val_grid.parquet")
@@ -139,7 +161,7 @@ def main() -> None:
             if lB not in factors_B:
                 factors_B.clear()
                 factors_B[lB] = SpanFactor(pair.keys("B", train, lB), device_str)
-            m = fit_procrustes_factored(factors_A[lA], factors_B[lB])
+            m = fit_procrustes_factored(factors_A[lA], factors_B[lB], completion_seed)
         else:
             m = fit_procrustes(pair.keys("A", train, lA), pair.keys("B", train, lB), method="reference")
         if lA not in keys_A_val:
@@ -176,7 +198,8 @@ def main() -> None:
 
     # ---- selection and test ----------------------------------------------------------------------
     lA_star, lB_star = select_best_cell(grid)
-    fit_kw = {"method": method, "device": device_str} if method == "span" else {"method": "reference"}
+    fit_kw = ({"method": method, "device": device_str, "completion_seed": completion_seed} if method == "span"
+              else {"method": "reference"})
     m_star = fit_procrustes(pair.keys("A", train, lA_star), pair.keys("B", train, lB_star), **fit_kw)
     keys_A_test = pair.keys("A", test, lA_star)[test_d]
     res_test = run_swap(model, tok, test, test_pairs, m_star.apply(keys_A_test), layer_B=lB_star, batch_size=bs, max_new_tokens=mnt)
@@ -195,11 +218,13 @@ def main() -> None:
     run.write_json("selected.json", selected)
     print(f"selected ℓA={lA_star} ℓB={lB_star}: val {selected['val_acc']:.3f}, test {transfer_ci['mean']:.3f} "
           f"[{transfer_ci['lo']:.3f}, {transfer_ci['hi']:.3f}] n={transfer_ci['n']}")
-    save_map(run.path("map_procrustes"), m_star, {"kind": "procrustes_full", "method": method, "layer_A": lA_star, "layer_B": lB_star,
+    save_map(run.path("map_procrustes"), m_star, {"kind": "procrustes_full", "method": method, "completion_seed": completion_seed,
+                                                   "layer_A": lA_star, "layer_B": lB_star,
                                                    "n_train": len(train), "donor": args.donor, "recipient": args.recipient})
 
     # ---- exploratory: span-restricted Procrustes at the selected cell (DEVIATIONS.md 2026-11-30) -------------
-    m_span, span_info = fit_procrustes_span_restricted(pair.keys("A", train, lA_star), pair.keys("B", train, lB_star), **fit_kw)
+    span_kw = {k: v for k, v in fit_kw.items() if k != "completion_seed"}  # no completion: off-span maps to μ_B
+    m_span, span_info = fit_procrustes_span_restricted(pair.keys("A", train, lA_star), pair.keys("B", train, lB_star), **span_kw)
     save_map(run.path("map_span_restricted"), m_span, {"kind": "procrustes_span_restricted", "layer_A": lA_star,
                                                         "layer_B": lB_star, **span_info})
     res_span = run_swap(model, tok, test, test_pairs, m_span.apply(keys_A_test), layer_B=lB_star, batch_size=bs, max_new_tokens=mnt)
@@ -214,6 +239,30 @@ def main() -> None:
     run.write_json("exploratory.json", exploratory)
     print(f"exploratory span-restricted (rank {span_info['rank']}/{min(pair.d_A, pair.d_B)}): "
           f"test {exploratory['span_restricted_procrustes']['test']['mean']:.3f}")
+
+    # ---- completion band: test transfer under further seeded completions (DEVIATIONS.md 2026-12-03) -------------
+    # Descriptive only: selection, criteria, Gate 1b and P1-P5 all use the primary map (completion_seed).
+    band = None
+    if band_seeds:
+        fa_star = SpanFactor(pair.keys("A", train, lA_star), device_str)
+        fb_star = SpanFactor(pair.keys("B", train, lB_star), device_str)
+        if fa_star.n >= min(fa_star.d, fb_star.d):
+            band = {"applicable": False, "reason": "n_train >= min(d_A, d_B): the rotation is unique", "n_train": fa_star.n}
+        else:
+            band_outcomes = {}
+            for cs in band_seeds:
+                m_c = fit_procrustes_factored(fa_star, fb_star, completion_seed=cs)
+                band_outcomes[cs] = run_swap(model, tok, test, test_pairs, m_c.apply(keys_A_test), layer_B=lB_star,
+                                             batch_size=bs, max_new_tokens=mnt)["successes"]
+            band = {"applicable": True, "primary_completion_seed": completion_seed, "primary_test_acc": res_test["acc"],
+                    **completion_band(band_outcomes, res_test["successes"]),
+                    "per_seed_ci": {str(cs): bootstrap_ci(o, n_boot=n_boot, seed=seed) for cs, o in band_outcomes.items()}}
+            pd.DataFrame({f"seed_{cs}": o for cs, o in band_outcomes.items()}).to_parquet(run.path("completion_band_outcomes.parquet"), index=False)
+            print(f"completion band (seeds {band_seeds}): test {band['min']:.3f}-{band['max']:.3f} "
+                  f"(primary, seed {completion_seed}: {res_test['acc']:.3f})")
+        del fa_star, fb_star
+        torch.cuda.empty_cache() if device.type == "cuda" else None
+        run.write_json("completion_band.json", band)
 
     # ---- noise floor: same test evaluation with a different batch size ------------------------------------------
     noise = None
@@ -291,7 +340,7 @@ def main() -> None:
         "n_val_pairs": len(val_pairs), "n_test_pairs": len(test_pairs), "grid_A": grid_A, "grid_B": grid_B,
         "selected": selected, "self_swap_reference_test": self_ref, "best_control_acc": best_control,
         "gate1": gate, "replication_reg2": replication, "n_layers_A": pair.n_layers_A, "n_layers_B": pair.n_layers_B,
-        "procrustes_method": method, "sweep_seconds": round(sweep_seconds, 1), "n_cells": len(cells),
+        "procrustes_method": method, "completion_seed": completion_seed, "completion_band": band, "sweep_seconds": round(sweep_seconds, 1), "n_cells": len(cells),
         "label": cfg.get("label", "confirmatory"), "device": str(device),
         "same_relation_chance_rate": chance["rate"],
         "exploratory_span_restricted_test_acc": exploratory["span_restricted_procrustes"]["test"]["mean"],

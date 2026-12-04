@@ -408,3 +408,37 @@ def included_pairs(summaries: dict[str, dict], min_test: int = 200) -> dict:
         else:
             included.append(name)
     return {"included": included, "excluded": excluded, "min_test": min_test}
+
+
+# -------------------------------------------------------------------------------------------------
+# Milestone 2 run helpers
+# -------------------------------------------------------------------------------------------------
+
+
+def milestone2_pair_names(models_yaml: str | None = None) -> list[str]:
+    """The 12 directed pairs among the Milestone 2 models, as "<donor>__to__<recipient>" (configs/models.yaml order)."""
+    import os
+
+    import yaml
+
+    path = models_yaml or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "configs", "models.yaml")
+    with open(path, encoding="utf-8") as f:
+        shorts = [m["short"] for m in yaml.safe_load(f)["milestone_2"]]
+    return [f"{d}__to__{r}" for d in shorts for r in shorts if d != r]
+
+
+def pipeline_stop_reasons(controls: dict, self_swap: dict, max_random: float = 0.03, min_self_swap: float = 0.10) -> list[str]:
+    """Signs of a broken pipeline in one step-04 run (the human's stop rules for the Milestone 2 sweep, 2026-12-03):
+    the random-rotation control reaches 3% (highest of its seeds, test), or the self-swap reference is under 10% at
+    every recipient layer of the grid (validation). Returns the reasons; an empty list means carry on."""
+    reasons = []
+    worst = float(controls["random_rotation"]["max_acc"])
+    if worst >= max_random:
+        reasons.append(f"random-rotation control reaches {worst:.1%} (limit {max_random:.0%})")
+    by_layer = self_swap["val_by_layer_B"]
+    if not by_layer:
+        raise ValueError("self_swap has no per-layer values")
+    best = max(float(v) for v in by_layer.values())
+    if best < min_self_swap:
+        reasons.append(f"self-swap is under {min_self_swap:.0%} at every recipient layer (best {best:.1%})")
+    return reasons

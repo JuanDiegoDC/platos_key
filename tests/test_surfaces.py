@@ -185,3 +185,36 @@ def test_included_pairs_need_criteria_and_200_test_facts():
     r = included_pairs(s)
     assert r["included"] == ["a", "d"]
     assert r["excluded"] == {"b": ["test<200"], "c": ["criteria"]}
+
+
+# ---- Milestone 2 run helpers: pair names and the pipeline stop checks --------------------------------------
+from pkt.evaluate import milestone2_pair_names, pipeline_stop_reasons  # noqa: E402
+
+
+def test_milestone2_pair_names_are_the_12_directed_pairs():
+    names = milestone2_pair_names()
+    assert len(names) == 12 and len(set(names)) == 12
+    models = {"qwen2.5-7b", "mistral-7b-v0.3", "gemma-2-9b", "falcon3-7b"}
+    for n in names:
+        d, r = n.split("__to__")
+        assert d in models and r in models and d != r
+
+
+def _controls(rand_accs):
+    return {"random_rotation": {"per_seed": [{"mean": a} for a in rand_accs], "max_acc": max(rand_accs)}}
+
+
+def test_pipeline_stop_reasons_none_for_a_healthy_pair():
+    assert pipeline_stop_reasons(_controls([0.0, 0.01, 0.029, 0.0, 0.0]), {"val_by_layer_B": {"0": 0.0, "4": 0.1, "8": 0.5}}) == []
+
+
+def test_pipeline_stop_when_random_rotation_reaches_3_percent():
+    r = pipeline_stop_reasons(_controls([0.0, 0.03, 0.0, 0.0, 0.0]), {"val_by_layer_B": {"0": 0.5}})
+    assert len(r) == 1 and "random-rotation" in r[0]
+
+
+def test_pipeline_stop_when_self_swap_is_under_10_percent_at_every_layer():
+    r = pipeline_stop_reasons(_controls([0.0]), {"val_by_layer_B": {"0": 0.0, "4": 0.099}})
+    assert len(r) == 1 and "self-swap" in r[0]
+    with pytest.raises(ValueError):
+        pipeline_stop_reasons(_controls([0.0]), {"val_by_layer_B": {}})

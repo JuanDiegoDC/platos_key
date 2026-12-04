@@ -1,4 +1,5 @@
-"""Identity-patch and key-extraction checks on the real Milestone 1 models plus Gemma-2-9B (3 prompts, 3 layers).
+"""Identity-patch and key-extraction checks on the real Milestone 1 and Milestone 2 models (3 prompts, 3 layers).
+Select models with -k, e.g. `-k "Qwen2.5-7B or Mistral or gemma or Falcon3"` for the Milestone 2 set.
 
 Slow and memory-hungry (downloads weights). Enabled with PKT_REAL_MODEL_TESTS=1; device from PKT_TEST_DEVICE
 (default: cuda if available, else cpu; MPS crashes in torch 2.15.0 on macOS 14.6). Gemma-2-9B (18 GB in bf16,
@@ -16,7 +17,7 @@ from pkt.keys import extract_keys, to_float16_checked
 from pkt.models import get_decoder_blocks, load_model_and_tokenizer
 from pkt.patching import PatchSpec, greedy_generate
 from pkt.positions import encode_batch
-from conftest import hub_skip, milestone1_model_ids
+from conftest import attn_implementations, hub_skip, milestone1_model_ids, milestone2_model_ids
 
 pytestmark = pytest.mark.realmodel
 if not os.environ.get("PKT_REAL_MODEL_TESTS"):
@@ -29,8 +30,9 @@ PROMPTS = [
 ]
 
 
-REAL_MODELS = milestone1_model_ids() + ["google/gemma-2-9b"]
-ATTN = {"google/gemma-2-9b": "eager"}  # Gemma-2 must run with eager attention (CLAUDE.md)
+REAL_MODELS = milestone1_model_ids() + milestone2_model_ids()
+ATTN = attn_implementations()  # Gemma-2 must run with eager attention (CLAUDE.md)
+assert ATTN.get("google/gemma-2-9b") == "eager"
 
 
 def _device() -> str:
@@ -43,8 +45,9 @@ def _device() -> str:
 @pytest.fixture(scope="module", params=REAL_MODELS)
 def real_model(request):
     device = _device()
-    if "gemma-2-9b" in request.param and device != "cuda" and not os.environ.get("PKT_REAL_MODEL_GEMMA_CPU"):
-        pytest.skip("Gemma-2-9B real-model check runs on CUDA (set PKT_REAL_MODEL_GEMMA_CPU=1 to force CPU)")
+    big = request.param in milestone2_model_ids()  # 7-9B models: 15-18 GB in bf16
+    if big and device != "cuda" and not os.environ.get("PKT_REAL_MODEL_GEMMA_CPU"):
+        pytest.skip("7-9B real-model checks run on CUDA (set PKT_REAL_MODEL_GEMMA_CPU=1 to force CPU)")
     try:
         model, tok = load_model_and_tokenizer(request.param, device=device, dtype=torch.bfloat16,
                                               attn_implementation=ATTN.get(request.param))

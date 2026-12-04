@@ -102,9 +102,14 @@ def _span_svd_factors(fa: SpanFactor, fb: SpanFactor, completion_seed: int | Non
     bases of the complements, and we take Q_B[:, n:k], Q_A[:, n:k] (numpy's choice there is equally arbitrary).
     Returns torch U (d_B, k), numpy S (k,), torch Vt (k, d_A), on the factors' device.
 
-    completion_seed (diagnostic only): instead of Q_A[:, n:k], use k − n Haar-random orthonormal directions of
-    A's complement, span(Q_A[:, n:]). Every such choice is an equally valid Procrustes solution; comparing them
-    measures how much transfer depends on the arbitrary completion.
+    completion_seed: the explicit completion of DEVIATIONS.md (2026-12-03, "Procrustes completion off the training
+    span"). The part of the rotation off the training span becomes Q_B⊥ G Q_A⊥ᵀ, with Q_A⊥ = Q_A[:, n:],
+    Q_B⊥ = Q_B[:, n:] and G = random_semi_orthogonal(d_B − n, d_A − n, seed): a Haar-random isometry between the
+    two complements. Every such choice is an equally valid Procrustes solution. Milestone 2 uses seed 0 as the
+    primary map and seeds 1–5 as the completion band. Q_A⊥ and Q_B⊥ come from the device's QR routine, so a seed
+    reproduces the same map only on the same device and library versions (recorded in each run's meta.json).
+    (For d_B <= d_A this equals the Block D diagnostic, which drew the same G; for d_B > d_A the diagnostic kept
+    the recipient side fixed at Q_B[:, n:k] and only rotated the donor side.)
     """
     import torch
 
@@ -112,13 +117,32 @@ def _span_svd_factors(fa: SpanFactor, fb: SpanFactor, completion_seed: int | Non
     u, S_n, vt = _svd(fb.T @ fa.T.T)  # n x n, on the CPU (keeps the gesvd fallback)
     dev = fa.Q.device
     u_t, vt_t = torch.from_numpy(u).to(dev), torch.from_numpy(vt).to(dev)
-    U = torch.cat([fb.Q[:, :n] @ u_t, fb.Q[:, n:k]], dim=1)
-    comp_A = fa.Q[:, n:k]
+    comp_B, comp_A = fb.Q[:, n:k], fa.Q[:, n:k]  # (d_B, k−n), (d_A, k−n)
     if completion_seed is not None:
-        G = torch.from_numpy(random_semi_orthogonal(fa.d - n, k - n, seed=completion_seed).copy()).to(dev)  # (d_A−n, k−n)
-        comp_A = fa.Q[:, n:] @ G
+        G = _completion_matrix(fb.d - n, fa.d - n, completion_seed, dev)  # (d_B−n, d_A−n)
+        if fb.d <= fa.d:  # G has orthonormal rows: keep all of B's complement, choose the donor directions
+            comp_B, comp_A = fb.Q[:, n:], fa.Q[:, n:] @ G.T
+        else:  # G has orthonormal columns: keep all of A's complement, choose the recipient directions
+            comp_B, comp_A = fb.Q[:, n:] @ G, fa.Q[:, n:]
+    U = torch.cat([fb.Q[:, :n] @ u_t, comp_B], dim=1)
     Vt = torch.cat([vt_t @ fa.Q[:, :n].T, comp_A.T], dim=0)
     return U, np.concatenate([S_n, np.zeros(k - n)]), Vt
+
+
+_COMPLETION_CACHE: dict[tuple, object] = {}
+
+
+def _completion_matrix(rows: int, cols: int, seed: int, device):
+    """G = random_semi_orthogonal(rows, cols, seed) as a torch float64 tensor on `device`. G depends only on the
+    two complement dimensions and the seed, so it is the same for every grid cell of a pair; the last one is
+    cached (drawing it costs a QR of a (d − n)-sized Gaussian matrix)."""
+    import torch
+
+    key = (rows, cols, seed, str(device))
+    if key not in _COMPLETION_CACHE:
+        _COMPLETION_CACHE.clear()
+        _COMPLETION_CACHE[key] = torch.from_numpy(random_semi_orthogonal(rows, cols, seed=seed).copy()).to(device)
+    return _COMPLETION_CACHE[key]
 
 
 def _check_factors(fa: SpanFactor, fb: SpanFactor) -> None:
@@ -136,13 +160,13 @@ def fit_procrustes_factored(fa: SpanFactor, fb: SpanFactor, completion_seed: int
     """Procrustes rotation plus global scale from per-layer factors; the same map as fit_procrustes(method="span").
 
     fa and fb must be built from the same training facts in the same row order (checked by count only).
-    completion_seed: diagnostic random completion off the training span (see _span_svd_factors).
+    completion_seed: seeded completion off the training span (see _span_svd_factors); None keeps the QR basis as
+    the completion (Block D rehearsal). When n >= min(d_A, d_B) the rotation is unique, there is nothing to
+    complete and the seed is unused (DEVIATIONS.md 2026-12-03).
     """
     _check_factors(fa, fb)
     s = fb.norm / fa.norm
     if not _use_span(fa, fb):
-        if completion_seed is not None:
-            raise ValueError("the rotation is unique when n >= min(d_A, d_B); there is no completion to randomize")
         U, _, Vt = _procrustes_svd_reference(fa.Z, fb.Z)
         return LinearMap(mu_A=fa.mu, mu_B=fb.mu, W=U @ Vt, s=float(s))
     U, _, Vt = _span_svd_factors(fa, fb, completion_seed)
@@ -165,20 +189,24 @@ def fit_procrustes_span_restricted_factored(fa: SpanFactor, fb: SpanFactor) -> t
     return LinearMap(mu_A=fa.mu, mu_B=fb.mu, W=R_r, s=float(fb.norm / fa.norm)), info
 
 
-def fit_procrustes(K_A: np.ndarray, K_B: np.ndarray, method: str = "span", device: str | None = None) -> LinearMap:
+def fit_procrustes(K_A: np.ndarray, K_B: np.ndarray, method: str = "span", device: str | None = None,
+                   completion_seed: int | None = None) -> LinearMap:
     """Orthogonal Procrustes rotation plus one global scale. R is semi-orthogonal when d_A != d_B.
 
     method="span" (default since Milestone 2) computes the SVD in the span of the training facts when
     n_train < min(d_A, d_B), in torch float64 on `device` (CPU by default); method="reference" is the
     Milestone 1 numpy path. They agree where the rotation is defined (tests/test_procrustes_fast.py). When
     n_train < min(d_A, d_B), Z_Bᵀ Z_A is rank-deficient and the rotation is not unique on the orthogonal
-    complement of the training span; each path returns one deterministic isometry there.
+    complement of the training span; each path returns one deterministic isometry there. completion_seed
+    (span path only) makes that isometry explicit and seeded; see _span_svd_factors.
     """
     if method not in PROCRUSTES_METHODS:
         raise ValueError(f"unknown Procrustes method {method!r}; expected one of {PROCRUSTES_METHODS}")
     if method == "span":
         _centered(K_A, K_B)  # shape checks
-        return fit_procrustes_factored(SpanFactor(K_A, device), SpanFactor(K_B, device))
+        return fit_procrustes_factored(SpanFactor(K_A, device), SpanFactor(K_B, device), completion_seed)
+    if completion_seed is not None:
+        raise ValueError("the reference (numpy) path has no explicit completion; completion_seed needs method='span'")
     Z_A, Z_B, mu_A, mu_B = _centered(K_A, K_B)
     U, _, Vt = _procrustes_svd_reference(Z_A, Z_B)
     s = float(np.linalg.norm(Z_B) / np.linalg.norm(Z_A))
@@ -251,11 +279,11 @@ def random_rotation_map(fitted: LinearMap, seed: int) -> LinearMap:
 
 
 def fit_shuffled_procrustes(K_A: np.ndarray, K_B: np.ndarray, seed: int, method: str = "span",
-                            device: str | None = None) -> LinearMap:
+                            device: str | None = None, completion_seed: int | None = None) -> LinearMap:
     """Control: Procrustes fitted after permuting the donor rows (destroying the fact correspondence)."""
     rng = np.random.default_rng(seed)
     perm = rng.permutation(np.asarray(K_A).shape[0])
-    return fit_procrustes(np.asarray(K_A)[perm], K_B, method=method, device=device)
+    return fit_procrustes(np.asarray(K_A)[perm], K_B, method=method, device=device, completion_seed=completion_seed)
 
 
 def constant_map(K_B: np.ndarray, d_A: int) -> LinearMap:

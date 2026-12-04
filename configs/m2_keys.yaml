@@ -1,0 +1,9 @@
+# Milestone 2 (Registration 2, confirmatory). scripts/03_extract_keys.py and scripts/03b_unembed.py, one run per
+# model (--model <short>). 03b: pass --out-root results/m2_unembed.
+models_yaml: configs/models.yaml
+facts_run: results/m1_facts_v2
+recall_root: results/m2_recall        # extract keys only for facts this model recalls
+batch_size: 16
+seed: 0
+cache_root: cache/keys
+out_root: results/m2_keys

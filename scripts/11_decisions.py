@@ -18,7 +18,7 @@ import pandas as pd
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 from pkt.decisions import median_pair_diff_ci, p1_decision, p2_decision, p3_decision, p4_decision  # noqa: E402
-from pkt.evaluate import gate1b_outcome, included_pairs, replication_criteria  # noqa: E402
+from pkt.evaluate import gate1b_outcome, included_pairs, milestone2_pair_names, replication_criteria  # noqa: E402
 from pkt.run import load_yaml, start_run  # noqa: E402
 from pkt.surfaces import p5_decision, role_depths  # noqa: E402
 
@@ -34,9 +34,13 @@ def main() -> None:
     ap.add_argument("--pairs", nargs="+", required=True, help="donor__to__recipient names")
     ap.add_argument("--analysis-root", required=True, help="holds p1/ p2/ p3/ p4/ p5/ subdirectories")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--label", choices=("confirmatory", "exploratory"), default=None,
+                    help="override the config's label (Milestone 2: exploratory if Gate 1b failed)")
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
     cfg = load_yaml(args.config)
+    if args.label is not None:
+        cfg["label"] = args.label
     label = cfg.get("label", "confirmatory")
     run = start_run(args.out, {**cfg, "step": "11_decisions", "pairs": args.pairs}, seed=int(cfg["seed"]), force=args.force)
     S = {p: rj(os.path.join(cfg["out_root"], p, "summary.json")) for p in args.pairs}
@@ -49,6 +53,8 @@ def main() -> None:
                        "selected_depth": [s["selected"]["depth_A"], s["selected"]["depth_B"]],
                        **replication_criteria(s["selected"]["test"]["mean"], s["best_control_acc"], s["self_swap_reference_test"])}
     inc = included_pairs(S)
+    if label == "confirmatory" and set(args.pairs) != set(milestone2_pair_names()):
+        raise SystemExit("label 'confirmatory' is reserved for the 12 Milestone 2 directed pairs (Registration 2)")
     gate = gate1b_outcome(S) if len(S) == 12 else {"evaluated": False, "reason": f"{len(S)} pairs given; Gate 1b needs the 12 Milestone 2 pairs"}
     out = {"label": label, "per_pair": per_pair, "included": inc, "gate1b": gate}
     I = inc["included"]
@@ -106,9 +112,13 @@ def main() -> None:
     # ---- markdown ---------------------------------------------------------------------------------------
     f = lambda x: "nan" if x is None or (isinstance(x, float) and np.isnan(x)) else f"{x:.3f}"  # noqa: E731
     L = [f"# Registration 2 decisions ({label.upper()})", ""]
-    if label != "confirmatory":
-        L += ["**Exploratory under Registrations 1 and 2: these are Milestone 1 pairs (pilot data), not the confirmatory "
-              "Milestone 2 set. Thresholds are applied only to rehearse the analysis.**", ""]
+    m2 = set(args.pairs) == set(milestone2_pair_names())
+    if label != "confirmatory" and m2:
+        L += ["**Exploratory: Gate 1b failed on the 12 Milestone 2 pairs, so under Registration 2 P1–P5 are run and "
+              "reported as exploratory. Thresholds are shown for reference.**", ""]
+    elif label != "confirmatory":
+        L += ["**Exploratory under Registrations 1 and 2: these are not the 12 confirmatory Milestone 2 pairs. "
+              "Thresholds are applied only to rehearse the analysis.**", ""]
     L += ["## Per pair (Registration 2 criteria)", "", "| pair | test facts | transfer | best control | self-swap | selected (depth) | criteria | included |",
           "|---|---|---|---|---|---|---|---|"]
     for p, r in per_pair.items():

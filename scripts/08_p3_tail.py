@@ -23,7 +23,7 @@ from pkt.evaluate import load_pair, run_swap  # noqa: E402
 from pkt.maps import restrict_to_subspace, subspace_variance_share  # noqa: E402
 from pkt.metrics import KeyStats  # noqa: E402
 from pkt.models import load_model_and_tokenizer  # noqa: E402
-from pkt.pipeline import ModelProbeData, fit_map, load_sweep, pair_splits, pairings  # noqa: E402
+from pkt.pipeline import ModelProbeData, fit_map, load_sweep, pair_splits, pairings, sweep_completion  # noqa: E402
 from pkt.probes import probe_rank, probe_right_basis  # noqa: E402
 from pkt.run import load_yaml, resolve_model, start_run  # noqa: E402
 from pkt.stats import bootstrap_ci  # noqa: E402
@@ -40,17 +40,23 @@ def main() -> None:
     ap.add_argument("--unembed-run", required=True)
     ap.add_argument("--unembed-cache", default="cache/unembed")
     ap.add_argument("--device", default="cuda")
+    ap.add_argument("--label", choices=("confirmatory", "exploratory"), default=None,
+                    help="override the config's label (Milestone 2: exploratory if Gate 1b failed)")
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
     cfg = load_yaml(args.config)
+    if args.label is not None:
+        cfg["label"] = args.label
     seed, cap, bs, mnt = int(cfg["seed"]), int(cfg["train_cap"]), int(cfg["batch_size"]), int(cfg["max_new_tokens"])
     name = f"{args.donor}__to__{args.recipient}"
     sweep = load_sweep(os.path.join(cfg["out_root"], name))
     method = sweep["summary"].get("procrustes_method", "reference")
+    cseed = sweep_completion(sweep, args.device)  # same completion and device as step 04 (DEVIATIONS.md 2026-12-03)
     lA, lB = sweep["selected"]["layer_A"], sweep["selected"]["layer_B"]
     run = start_run(os.path.join(args.out_root, name), {**cfg, "step": "08_p3_tail", "donor": args.donor,
                     "recipient": args.recipient, "ks": list(KS), "layer_A": lA, "layer_B": lB,
-                    "procrustes_method": method}, seed=seed, force=args.force)
+                    "procrustes_method": method, "completion_seed_used": cseed,
+                    "map_device": args.device if method == "span" else "cpu"}, seed=seed, force=args.force)
     t0 = time.time()
     facts_path = os.path.join(cfg["facts_run"], "facts.parquet")
     pair = load_pair(cfg["cache_root"], args.donor, args.recipient, facts_path)
@@ -58,7 +64,7 @@ def main() -> None:
     _, test_pairs = pairings(val, test, seed)
     test_d = [d for d, _ in test_pairs]
     K_B_train = pair.keys("B", train, lB)
-    m = fit_map(pair.keys("A", train, lA), K_B_train, method, args.device if method == "span" else None)
+    m = fit_map(pair.keys("A", train, lA), K_B_train, method, args.device if method == "span" else None, cseed)
     mapped = m.apply(pair.keys("A", test, lA)[test_d])
     pcs = KeyStats.fit(K_B_train).pcs
     rec = ModelProbeData(cfg["cache_root"], args.recipient, facts_path, args.unembed_cache, args.unembed_run, cap, seed)

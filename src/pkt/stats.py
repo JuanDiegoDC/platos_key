@@ -26,6 +26,18 @@ def flip_share(outcomes_a, outcomes_b) -> dict:
     return {"n": int(a.size), "n_flipped": n_flip, "flip_share": float(n_flip / a.size) if a.size else float("nan")}
 
 
+def completion_band(outcomes_by_seed: dict, primary) -> dict:
+    """Completion band (DEVIATIONS.md 2026-12-03): test accuracy under further seeded completions of the Procrustes
+    rotation, next to the primary one. Returns per-seed accuracy, their min and max, and the share of per-fact
+    outcomes each completion flips against the primary map. Descriptive; enters no decision."""
+    if not outcomes_by_seed:
+        raise ValueError("completion band needs at least one completion")
+    acc = {str(s): float(np.asarray(o, dtype=np.float64).mean()) for s, o in outcomes_by_seed.items()}
+    flips = {str(s): flip_share(primary, o)["flip_share"] for s, o in outcomes_by_seed.items()}
+    return {"per_seed": acc, "min": min(acc.values()), "max": max(acc.values()), "n_completions": len(acc),
+            "flip_share_vs_primary": flips}
+
+
 def spearman(x, y) -> float:
     """Spearman's ρ (Pearson correlation of average ranks). NaN when either input is constant (ρ undefined);
     callers count and report such cases."""

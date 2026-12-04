@@ -42,11 +42,23 @@ def load_sweep(sweep_dir: str) -> dict:
     return out
 
 
-def fit_map(K_A: np.ndarray, K_B: np.ndarray, method: str, device: str | None) -> LinearMap:
-    """The step-04 map for one cell (same method as the sweep that selected it)."""
+def fit_map(K_A: np.ndarray, K_B: np.ndarray, method: str, device: str | None,
+            completion_seed: int | None = None) -> LinearMap:
+    """The step-04 map for one cell (same method, device and completion seed as the sweep that selected it)."""
     if method == "span":
-        return fit_procrustes_factored(SpanFactor(K_A, device), SpanFactor(K_B, device))
+        return fit_procrustes_factored(SpanFactor(K_A, device), SpanFactor(K_B, device), completion_seed)
     return fit_procrustes(K_A, K_B, method="reference")
+
+
+def sweep_completion(sweep: dict, device: str) -> int | None:
+    """Completion seed of a step-04 run (None for runs made before DEVIATIONS.md 2026-12-03). Refuses a device
+    other than the sweep's: the completion is reproducible on the same device only."""
+    summary = sweep["summary"]
+    seed = summary.get("completion_seed")
+    if seed is not None and str(device) != summary["device"]:
+        raise ValueError(f"the sweep fitted its maps on {summary['device']!r}; rerun this step with --device "
+                         f"{summary['device']} (asked for {device!r}) so the completion is the same")
+    return seed
 
 
 def transfer_surface(grid: pd.DataFrame) -> pd.DataFrame:

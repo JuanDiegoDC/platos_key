@@ -23,9 +23,13 @@ def main() -> None:
     ap.add_argument("--donor", required=True)
     ap.add_argument("--recipient", required=True)
     ap.add_argument("--out-root", required=True)
+    ap.add_argument("--label", choices=("confirmatory", "exploratory"), default=None,
+                    help="override the config's label (Milestone 2: exploratory if Gate 1b failed)")
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
     cfg = load_yaml(args.config)
+    if args.label is not None:
+        cfg["label"] = args.label
     name = f"{args.donor}__to__{args.recipient}"
     sweep = load_sweep(os.path.join(cfg["out_root"], name))
     if sweep["val_outcomes"] is None:

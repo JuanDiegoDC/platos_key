@@ -1,0 +1,53 @@
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:00<02:28,  3.12it/s]Loading weights:  12%|█▏        | 56/464 [00:00<00:02, 138.17it/s]Loading weights:  16%|█▌        | 75/464 [00:00<00:02, 147.18it/s]Loading weights:  20%|██        | 93/464 [00:00<00:02, 124.21it/s]Loading weights:  24%|██▎       | 110/464 [00:00<00:02, 133.04it/s]Loading weights:  27%|██▋       | 125/464 [00:01<00:02, 135.18it/s]Loading weights:  30%|███       | 140/464 [00:01<00:02, 113.75it/s]Loading weights:  34%|███▍      | 158/464 [00:01<00:02, 127.67it/s]Loading weights:  39%|███▊      | 179/464 [00:01<00:02, 118.93it/s]Loading weights:  43%|████▎     | 201/464 [00:01<00:01, 139.84it/s]Loading weights:  47%|████▋     | 219/464 [00:01<00:01, 148.16it/s]Loading weights:  51%|█████     | 236/464 [00:01<00:01, 125.19it/s]Loading weights:  54%|█████▍    | 250/464 [00:02<00:01, 128.25it/s]Loading weights:  58%|█████▊    | 267/464 [00:02<00:01, 137.50it/s]Loading weights:  61%|██████▏   | 285/464 [00:02<00:01, 146.24it/s]Loading weights:  65%|██████▍   | 301/464 [00:02<00:01, 122.13it/s]Loading weights:  69%|██████▉   | 321/464 [00:02<00:01, 140.53it/s]Loading weights:  73%|███████▎  | 337/464 [00:02<00:00, 142.97it/s]Loading weights:  77%|███████▋  | 355/464 [00:02<00:00, 150.60it/s]Loading weights:  81%|████████▏ | 377/464 [00:02<00:00, 137.36it/s]Loading weights:  86%|████████▌ | 397/464 [00:03<00:00, 149.32it/s]Loading weights:  89%|████████▉ | 413/464 [00:03<00:00, 151.17it/s]Loading weights:  93%|█████████▎| 432/464 [00:03<00:00, 130.84it/s]Loading weights:  96%|█████████▋| 447/464 [00:03<00:00, 135.07it/s]Loading weights: 100%|██████████| 464/464 [00:03<00:00, 135.90it/s]
+loaded google/gemma-2-9b on cuda (torch.bfloat16) in 12s; 11684 prompts
+  32/11684  1s
+  672/11684  7s
+  1312/11684  14s
+  1952/11684  21s
+  2592/11684  27s
+  3232/11684  34s
+  3872/11684  41s
+  4512/11684  47s
+  5152/11684  54s
+  5792/11684  60s
+  6432/11684  67s
+  7072/11684  74s
+  7712/11684  80s
+  8352/11684  87s
+  8992/11684  93s
+  9632/11684  100s
+  10272/11684  106s
+  10912/11684  113s
+  11552/11684  120s
+recalled 2898/11684 (24.8%) -> results/m2_recall/gemma-2-9b
+  cf_capital                      43/  131  32.8%
+  cf_country                       4/   39  10.3%
+  cf_country_of_citizenship      477/  958  49.8%
+  cf_headquarters_location        36/   81  44.4%
+  cf_located_in_admin_entity      20/  712  2.8%
+  cf_location                     60/  575  10.4%
+  cf_location_of_formation        20/  756  2.6%
+  cf_named_after                   3/  272  1.1%
+  cf_place_of_birth              122/  779  15.7%
+  cf_place_of_death               57/  816  7.0%
+  city_in_country                  1/   27  3.7%
+  company_hq                     438/  673  65.1%
+  country_capital_city             7/   24  29.2%
+  country_currency                 2/   30  6.7%
+  country_largest_city            21/   24  87.5%
+  food_from_country               12/   30  40.0%
+  landmark_in_country            519/  835  62.2%
+  person_band_lead_singer         10/   21  47.6%
+  person_father                  365/  991  36.8%
+  person_mother                  231/  994  23.2%
+  person_native_language           0/  918  0.0%
+  person_occupation               34/  821  4.1%
+  person_university               15/   91  16.5%
+  pokemon_evolutions              40/   44  90.9%
+  product_by_company             299/  494  60.5%
+  star_constellation              26/  362  7.2%
+  superhero_archnemesis           12/   96  12.5%
+  superhero_person                24/   90  26.7%
+  pair gemma-2-9b|mistral-7b-v0.3               shared  2036  test  425
+  pair gemma-2-9b|qwen2.5-7b                    shared  1266  test  269  FLAG: shared<1500
+  pair mistral-7b-v0.3|qwen2.5-7b               shared  1319  test  279  FLAG: shared<1500

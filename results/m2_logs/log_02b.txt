@@ -1,0 +1,6 @@
+  pair falcon3-7b|gemma-2-9b                    shared  1210  test  246  FLAG: shared<1500
+  pair falcon3-7b|mistral-7b-v0.3               shared  1233  test  252  FLAG: shared<1500
+  pair falcon3-7b|qwen2.5-7b                    shared  1045  test  212  FLAG: shared<1500
+  pair gemma-2-9b|mistral-7b-v0.3               shared  2036  test  425
+  pair gemma-2-9b|qwen2.5-7b                    shared  1266  test  269  FLAG: shared<1500
+  pair mistral-7b-v0.3|qwen2.5-7b               shared  1319  test  279  FLAG: shared<1500

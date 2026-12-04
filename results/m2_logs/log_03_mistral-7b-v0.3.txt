@@ -1,0 +1,30 @@
+3274 facts recalled by mistral-7b-v0.3 (of 11684)
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 7639.71it/s]
+  cf_capital                      45 facts  max|key|=19.4  0.7s
+  cf_country                       3 facts  max|key|=17.5  0.0s
+  cf_country_of_citizenship      536 facts  max|key|=24.9  3.4s
+  cf_headquarters_location        39 facts  max|key|=16.5  0.2s
+  cf_located_in_admin_entity      33 facts  max|key|=15.9  0.2s
+  cf_location                     72 facts  max|key|=16.0  0.5s
+  cf_location_of_formation        32 facts  max|key|=21.0  0.2s
+  cf_named_after                   4 facts  max|key|=19.0  0.1s
+  cf_place_of_birth              135 facts  max|key|=18.8  1.1s
+  cf_place_of_death               64 facts  max|key|=18.2  0.5s
+  city_in_country                  1 facts  max|key|=7.4  0.0s
+  company_hq                     447 facts  max|key|=22.2  3.6s
+  country_capital_city            10 facts  max|key|=16.8  0.1s
+  country_currency                 1 facts  max|key|=12.5  0.0s
+  country_largest_city            22 facts  max|key|=17.0  0.1s
+  food_from_country               16 facts  max|key|=14.8  0.1s
+  landmark_in_country            491 facts  max|key|=23.8  4.0s
+  person_band_lead_singer          7 facts  max|key|=15.9  0.1s
+  person_father                  386 facts  max|key|=16.2  3.1s
+  person_mother                  226 facts  max|key|=18.1  1.9s
+  person_occupation               42 facts  max|key|=18.9  0.2s
+  person_university               15 facts  max|key|=18.0  0.1s
+  pokemon_evolutions              38 facts  max|key|=18.9  0.2s
+  product_by_company             304 facts  max|key|=25.1  2.4s
+  star_constellation             251 facts  max|key|=25.4  2.0s
+  superhero_archnemesis           16 facts  max|key|=16.4  0.1s
+  superhero_person                38 facts  max|key|=20.2  0.2s
+3274 keys x 32 layers x 4096 -> cache/keys/mistral-7b-v0.3

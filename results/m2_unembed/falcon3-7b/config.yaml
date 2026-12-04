@@ -1,0 +1,9 @@
+models_yaml: configs/models.yaml
+facts_run: results/m1_facts_v2
+recall_root: results/m2_recall
+batch_size: 16
+seed: 0
+cache_root: cache/keys
+out_root: results/m2_keys
+model: falcon3-7b
+hf_id: tiiuae/Falcon3-7B-Base

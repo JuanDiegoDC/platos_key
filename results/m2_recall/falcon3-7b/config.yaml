@@ -1,0 +1,10 @@
+models_yaml: configs/models.yaml
+facts_run: results/m1_facts_v2
+max_new_tokens: 8
+batch_size: 32
+seed: 0
+out_root: results/m2_recall
+model: falcon3-7b
+hf_id: tiiuae/Falcon3-7B-Base
+limit: null
+device: cuda

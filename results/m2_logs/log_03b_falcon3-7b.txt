@@ -1,0 +1,2 @@
+Loading weights:   0%|          | 0/255 [00:00<?, ?it/s]Loading weights: 100%|██████████| 255/255 [00:00<00:00, 8005.06it/s]
+falcon3-7b: 1557 unique first tokens, d=3072

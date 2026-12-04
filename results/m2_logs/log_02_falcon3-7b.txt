@@ -1,0 +1,56 @@
+Loading weights:   0%|          | 0/255 [00:00<?, ?it/s]Loading weights: 100%|██████████| 255/255 [00:00<00:00, 8040.20it/s]
+loaded tiiuae/Falcon3-7B-Base on cuda (torch.bfloat16) in 6s; 11684 prompts
+  32/11684  1s
+  672/11684  5s
+  1312/11684  10s
+  1952/11684  14s
+  2592/11684  19s
+  3232/11684  23s
+  3872/11684  28s
+  4512/11684  32s
+  5152/11684  37s
+  5792/11684  41s
+  6432/11684  46s
+  7072/11684  50s
+  7712/11684  55s
+  8352/11684  59s
+  8992/11684  63s
+  9632/11684  68s
+  10272/11684  72s
+  10912/11684  77s
+  11552/11684  81s
+recalled 2022/11684 (17.3%) -> results/m2_recall/falcon3-7b
+  cf_capital                      73/  131  55.7%
+  cf_country                       3/   39  7.7%
+  cf_country_of_citizenship      319/  958  33.3%
+  cf_headquarters_location        34/   81  42.0%
+  cf_located_in_admin_entity      32/  712  4.5%
+  cf_location                     51/  575  8.9%
+  cf_location_of_formation         2/  756  0.3%
+  cf_named_after                   4/  272  1.5%
+  cf_place_of_birth               52/  779  6.7%
+  cf_place_of_death               53/  816  6.5%
+  city_in_country                  0/   27  0.0%
+  company_hq                     225/  673  33.4%
+  country_capital_city            21/   24  87.5%
+  country_currency                 3/   30  10.0%
+  country_largest_city            24/   24  100.0%
+  food_from_country                8/   30  26.7%
+  landmark_in_country            416/  835  49.8%
+  person_band_lead_singer          6/   21  28.6%
+  person_father                  193/  991  19.5%
+  person_mother                   95/  994  9.6%
+  person_native_language           0/  918  0.0%
+  person_occupation               29/  821  3.5%
+  person_university                6/   91  6.6%
+  pokemon_evolutions               6/   44  13.6%
+  product_by_company             213/  494  43.1%
+  star_constellation             130/  362  35.9%
+  superhero_archnemesis           10/   96  10.4%
+  superhero_person                14/   90  15.6%
+  pair falcon3-7b|gemma-2-9b                    shared  1210  test  246  FLAG: shared<1500
+  pair falcon3-7b|mistral-7b-v0.3               shared  1233  test  252  FLAG: shared<1500
+  pair falcon3-7b|qwen2.5-7b                    shared  1045  test  212  FLAG: shared<1500
+  pair gemma-2-9b|mistral-7b-v0.3               shared  2036  test  425
+  pair gemma-2-9b|qwen2.5-7b                    shared  1266  test  269  FLAG: shared<1500
+  pair mistral-7b-v0.3|qwen2.5-7b               shared  1319  test  279  FLAG: shared<1500

@@ -1,0 +1,50 @@
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 6948.49it/s]
+loaded Qwen/Qwen2.5-7B on cuda (torch.bfloat16) in 6s; 11684 prompts
+  32/11684  1s
+  672/11684  5s
+  1312/11684  10s
+  1952/11684  15s
+  2592/11684  19s
+  3232/11684  24s
+  3872/11684  28s
+  4512/11684  33s
+  5152/11684  38s
+  5792/11684  42s
+  6432/11684  47s
+  7072/11684  52s
+  7712/11684  56s
+  8352/11684  61s
+  8992/11684  66s
+  9632/11684  70s
+  10272/11684  75s
+  10912/11684  79s
+  11552/11684  84s
+recalled 2321/11684 (19.9%) -> results/m2_recall/qwen2.5-7b
+  cf_capital                      56/  131  42.8%
+  cf_country                       3/   39  7.7%
+  cf_country_of_citizenship      313/  958  32.7%
+  cf_headquarters_location        41/   81  50.6%
+  cf_located_in_admin_entity      25/  712  3.5%
+  cf_location                     52/  575  9.0%
+  cf_location_of_formation         6/  756  0.8%
+  cf_named_after                   5/  272  1.8%
+  cf_place_of_birth               37/  779  4.8%
+  cf_place_of_death               35/  816  4.3%
+  city_in_country                  1/   27  3.7%
+  company_hq                     312/  673  46.4%
+  country_capital_city            20/   24  83.3%
+  country_currency                11/   30  36.7%
+  country_largest_city            11/   24  45.8%
+  food_from_country                7/   30  23.3%
+  landmark_in_country            542/  835  64.9%
+  person_band_lead_singer          0/   21  0.0%
+  person_father                  109/  991  11.0%
+  person_mother                   60/  994  6.0%
+  person_native_language           0/  918  0.0%
+  person_occupation               42/  821  5.1%
+  person_university                8/   91  8.8%
+  pokemon_evolutions              28/   44  63.6%
+  product_by_company             299/  494  60.5%
+  star_constellation             270/  362  74.6%
+  superhero_archnemesis            2/   96  2.1%
+  superhero_person                26/   90  28.9%

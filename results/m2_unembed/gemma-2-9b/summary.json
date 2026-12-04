@@ -1,0 +1,9 @@
+{
+  "model": "gemma-2-9b",
+  "n_facts": 9032,
+  "n_unique_first_tokens": 1610,
+  "d": 3584,
+  "n_relation_token_collisions": 333,
+  "share_facts_with_colliding_first_token": 0.15899025686448184,
+  "seconds": 18.9
+}

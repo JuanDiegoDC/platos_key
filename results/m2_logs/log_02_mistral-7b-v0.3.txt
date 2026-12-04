@@ -1,0 +1,51 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 7411.60it/s]
+loaded mistralai/Mistral-7B-v0.3 on cuda (torch.bfloat16) in 5s; 11684 prompts
+  32/11684  1s
+  672/11684  6s
+  1312/11684  10s
+  1952/11684  15s
+  2592/11684  20s
+  3232/11684  24s
+  3872/11684  29s
+  4512/11684  34s
+  5152/11684  39s
+  5792/11684  43s
+  6432/11684  48s
+  7072/11684  53s
+  7712/11684  58s
+  8352/11684  62s
+  8992/11684  67s
+  9632/11684  72s
+  10272/11684  76s
+  10912/11684  81s
+  11552/11684  86s
+recalled 3274/11684 (28.0%) -> results/m2_recall/mistral-7b-v0.3
+  cf_capital                      45/  131  34.4%
+  cf_country                       3/   39  7.7%
+  cf_country_of_citizenship      536/  958  56.0%
+  cf_headquarters_location        39/   81  48.1%
+  cf_located_in_admin_entity      33/  712  4.6%
+  cf_location                     72/  575  12.5%
+  cf_location_of_formation        32/  756  4.2%
+  cf_named_after                   4/  272  1.5%
+  cf_place_of_birth              135/  779  17.3%
+  cf_place_of_death               64/  816  7.8%
+  city_in_country                  1/   27  3.7%
+  company_hq                     447/  673  66.4%
+  country_capital_city            10/   24  41.7%
+  country_currency                 1/   30  3.3%
+  country_largest_city            22/   24  91.7%
+  food_from_country               16/   30  53.3%
+  landmark_in_country            491/  835  58.8%
+  person_band_lead_singer          7/   21  33.3%
+  person_father                  386/  991  39.0%
+  person_mother                  226/  994  22.7%
+  person_native_language           0/  918  0.0%
+  person_occupation               42/  821  5.1%
+  person_university               15/   91  16.5%
+  pokemon_evolutions              38/   44  86.4%
+  product_by_company             304/  494  61.5%
+  star_constellation             251/  362  69.3%
+  superhero_archnemesis           16/   96  16.7%
+  superhero_person                38/   90  42.2%
+  pair mistral-7b-v0.3|qwen2.5-7b               shared  1319  test  279  FLAG: shared<1500

@@ -1,0 +1,30 @@
+2898 facts recalled by gemma-2-9b (of 11684)
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:00<02:56,  2.62it/s]Loading weights:  10%|█         | 48/464 [00:00<00:03, 129.49it/s]Loading weights:  16%|█▋        | 76/464 [00:00<00:02, 136.70it/s]Loading weights:  21%|██        | 98/464 [00:00<00:02, 126.02it/s]Loading weights:  25%|██▌       | 116/464 [00:00<00:02, 137.60it/s]Loading weights:  29%|██▉       | 134/464 [00:01<00:02, 147.06it/s]Loading weights:  33%|███▎      | 152/464 [00:01<00:02, 125.90it/s]Loading weights:  36%|███▌      | 167/464 [00:01<00:02, 130.52it/s]Loading weights:  39%|███▉      | 182/464 [00:01<00:02, 133.49it/s]Loading weights:  42%|████▏     | 197/464 [00:01<00:01, 137.62it/s]Loading weights:  46%|████▌     | 212/464 [00:01<00:01, 140.41it/s]Loading weights:  50%|█████     | 234/464 [00:01<00:01, 159.46it/s]Loading weights:  55%|█████▌    | 256/464 [00:01<00:01, 142.70it/s]Loading weights:  59%|█████▊    | 272/464 [00:02<00:01, 146.79it/s]Loading weights:  62%|██████▏   | 289/464 [00:02<00:01, 151.52it/s]Loading weights:  67%|██████▋   | 311/464 [00:02<00:01, 135.08it/s]Loading weights:  72%|███████▏  | 333/464 [00:02<00:00, 152.24it/s]Loading weights:  77%|███████▋  | 355/464 [00:02<00:00, 137.52it/s]Loading weights:  81%|████████▏ | 377/464 [00:02<00:00, 151.74it/s]Loading weights:  85%|████████▍ | 394/464 [00:02<00:00, 152.57it/s]Loading weights:  88%|████████▊ | 410/464 [00:03<00:00, 128.13it/s]Loading weights:  93%|█████████▎| 432/464 [00:03<00:00, 145.93it/s]Loading weights:  97%|█████████▋| 450/464 [00:03<00:00, 153.91it/s]Loading weights: 100%|██████████| 464/464 [00:03<00:00, 137.40it/s]
+  cf_capital                      43 facts  max|key|=1328.0  0.8s
+  cf_country                       4 facts  max|key|=612.0  0.1s
+  cf_country_of_citizenship      477 facts  max|key|=1216.0  4.8s
+  cf_headquarters_location        36 facts  max|key|=1440.0  0.2s
+  cf_located_in_admin_entity      20 facts  max|key|=736.0  0.2s
+  cf_location                     60 facts  max|key|=716.0  0.5s
+  cf_location_of_formation        20 facts  max|key|=704.0  0.2s
+  cf_named_after                   3 facts  max|key|=532.0  0.1s
+  cf_place_of_birth              122 facts  max|key|=852.0  1.1s
+  cf_place_of_death               57 facts  max|key|=888.0  0.3s
+  city_in_country                  1 facts  max|key|=504.0  0.1s
+  company_hq                     438 facts  max|key|=1360.0  4.4s
+  country_capital_city             7 facts  max|key|=506.0  0.1s
+  country_currency                 2 facts  max|key|=516.0  0.1s
+  country_largest_city            21 facts  max|key|=500.0  0.2s
+  food_from_country               12 facts  max|key|=1336.0  0.1s
+  landmark_in_country            519 facts  max|key|=1376.0  5.4s
+  person_band_lead_singer         10 facts  max|key|=532.0  0.1s
+  person_father                  365 facts  max|key|=1368.0  3.6s
+  person_mother                  231 facts  max|key|=1368.0  2.3s
+  person_occupation               34 facts  max|key|=852.0  0.3s
+  person_university               15 facts  max|key|=560.0  0.1s
+  pokemon_evolutions              40 facts  max|key|=1256.0  0.3s
+  product_by_company             299 facts  max|key|=1336.0  3.0s
+  star_constellation              26 facts  max|key|=1200.0  0.2s
+  superhero_archnemesis           12 facts  max|key|=568.0  0.1s
+  superhero_person                24 facts  max|key|=704.0  0.2s
+2898 keys x 42 layers x 3584 -> cache/keys/gemma-2-9b

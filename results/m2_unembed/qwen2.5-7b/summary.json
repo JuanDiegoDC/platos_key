@@ -1,0 +1,9 @@
+{
+  "model": "qwen2.5-7b",
+  "n_facts": 9032,
+  "n_unique_first_tokens": 1360,
+  "d": 3584,
+  "n_relation_token_collisions": 366,
+  "share_facts_with_colliding_first_token": 0.1812444641275465,
+  "seconds": 13.2
+}

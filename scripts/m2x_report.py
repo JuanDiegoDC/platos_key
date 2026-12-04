@@ -276,12 +276,14 @@ def main() -> None:
                 r = g.iloc[l]
                 L.append(f"| {SHORT[m]} | {r['d']} | {l} ({r['depth']:.2f}) | {r['mean_norm']:.1f} | {pct(r['var_share_top1'])} / {pct(r['var_share_top8'])} / "
                          f"{pct(r['var_share_top64'])} | {int(r[zcol])} | {r['max_abs_z']:.1f} |")
-        L += ["", "| model | mean key norm, min–max over layers | top-1 PC share (%), min–max | median over layers | dimensions with \\|z\\| > 10, min–max | median | constant dimensions (max over layers) |",
-              "|---|---|---|---|---|---|---|"]
+        L += ["", "| model | mean key norm, min–max over layers | top-1 PC share (%), min–max | median over layers | dimensions with \\|z\\| > 10, min–max | median | constant dimensions (max over layers) | training keys at sequence position 0 | median over layers of mean norm: position 0 / other positions | median top-1 PC share without position-0 keys (%) |",
+              "|---|---|---|---|---|---|---|---|---|---|"]
         for m in MODELS:
             g = k[k.model == m]
             L.append(f"| {SHORT[m]} | {g['mean_norm'].min():.1f}–{g['mean_norm'].max():.1f} | {pct(g['var_share_top1'].min())}–{pct(g['var_share_top1'].max())} | "
-                     f"{pct(float(g['var_share_top1'].median()))} | {int(g[zcol].min())}–{int(g[zcol].max())} | {int(g[zcol].median())} | {int(g['n_constant_dims'].max())} |")
+                     f"{pct(float(g['var_share_top1'].median()))} | {int(g[zcol].min())}–{int(g[zcol].max())} | {int(g[zcol].median())} | {int(g['n_constant_dims'].max())} | "
+                     f"{int(g['n_keys_at_position_0'].iloc[0])} of {int(g['n'].iloc[0])} | {g['mean_norm_position_0'].median():.1f} / {g['mean_norm_other_positions'].median():.1f} | "
+                     f"{pct(float(g['var_share_top1_without_position_0'].median()))} |")
         L.append("")
 
     # ---- 2d -------------------------------------------------------------------------------------------

@@ -1,0 +1,27 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 3387.06it/s]
+qwen2.5-7b__to__mistral-7b-v0.3: train 761, val pairs 276, test pairs 278, 448 cells
+  cell 20/448 (ℓA=19, ℓB=0) val acc A 0.033 [run] B 0.018  98s
+  cell 40/448 (ℓA=11, ℓB=2) val acc A 0.069 [run] B 0.000  190s
+  cell 60/448 (ℓA=3, ℓB=4) val acc A 0.058 [run] B 0.018  272s
+  cell 80/448 (ℓA=23, ℓB=4) val acc A 0.149 [run] B 0.130  363s
+  cell 100/448 (ℓA=15, ℓB=6) val acc A 0.232 [run] B 0.054  448s
+  cell 120/448 (ℓA=7, ℓB=8) val acc A 0.185 [run] B 0.025  533s
+  cell 140/448 (ℓA=27, ℓB=8) val acc A 0.250 [span_sweep] B 0.246  625s
+  cell 160/448 (ℓA=19, ℓB=10) val acc A 0.301 [run] B 0.105  714s
+  cell 180/448 (ℓA=11, ℓB=12) val acc A 0.254 [run] B 0.036  800s
+  cell 200/448 (ℓA=3, ℓB=14) val acc A 0.047 [run] B 0.000  887s
+  cell 220/448 (ℓA=23, ℓB=14) val acc A 0.293 [run] B 0.181  979s
+  cell 240/448 (ℓA=15, ℓB=16) val acc A 0.123 [run] B 0.004  1068s
+  cell 260/448 (ℓA=7, ℓB=18) val acc A 0.004 [run] B 0.000  1157s
+  cell 280/448 (ℓA=27, ℓB=18) val acc A 0.007 [span_sweep] B 0.007  1250s
+  cell 300/448 (ℓA=19, ℓB=20) val acc A 0.000 [run] B 0.000  1340s
+  cell 320/448 (ℓA=11, ℓB=22) val acc A 0.000 [run] B 0.000  1427s
+  cell 340/448 (ℓA=3, ℓB=24) val acc A 0.000 [run] B 0.000  1514s
+  cell 360/448 (ℓA=23, ℓB=24) val acc A 0.000 [run] B 0.000  1608s
+  cell 380/448 (ℓA=15, ℓB=26) val acc A 0.000 [run] B 0.000  1696s
+  cell 400/448 (ℓA=7, ℓB=28) val acc A 0.000 [run] B 0.000  1785s
+  cell 420/448 (ℓA=27, ℓB=28) val acc A 0.000 [span_sweep] B 0.000  1876s
+  cell 440/448 (ℓA=19, ℓB=30) val acc A 0.000 [run] B 0.000  1964s
+  cell 448/448 (ℓA=27, ℓB=30) val acc A 0.000 [span_sweep] B 0.000  1994s
+qwen2.5-7b__to__mistral-7b-v0.3 variant A: selected (25,8) val 0.337 test 0.327 [0.273, 0.385]  s 0.010 (span 0.002)  controls {'random_map_per_seed': [0.014388489208633094, 0.0, 0.007194244604316547, 0.014388489208633094, 0.007194244604316547], 'random_map_max': 0.014388489208633094, 'shuffled': 0.0035971223021582736, 'recipient_mean': 0.0035971223021582736, 'no_swap': 0.0, 'best_control_acc': 0.014388489208633094}  criteria True  val check {'grid_source': 'run', 'grid_val_acc': 0.33695652173913043, 'standard_run_val_acc': 0.3333333333333333, 'per_fact_agreement': 0.9963768115942029}
+qwen2.5-7b__to__mistral-7b-v0.3 variant B: selected (26,8) val 0.337 test 0.320 [0.266, 0.374]  s 0.009 (span 0.005)  controls {'random_map_per_seed': [0.007194244604316547, 0.0035971223021582736, 0.007194244604316547, 0.01079136690647482, 0.007194244604316547], 'random_map_max': 0.01079136690647482, 'shuffled': 0.0035971223021582736, 'recipient_mean': 0.0035971223021582736, 'no_swap': 0.0, 'best_control_acc': 0.01079136690647482}  criteria True  val check {'grid_source': 'run', 'grid_val_acc': 0.33695652173913043, 'standard_run_val_acc': 0.33695652173913043, 'per_fact_agreement': 1.0}

@@ -1,0 +1,111 @@
+{
+  "donor": "mistral-7b-v0.3",
+  "recipient": "gemma-2-9b",
+  "variant": "B",
+  "variant_dir": "B_median_scale",
+  "label": "exploratory (after Milestone 2)",
+  "n_train": 1186,
+  "n_val_pairs": 421,
+  "n_test_pairs": 424,
+  "n_cells": 336,
+  "n_layers_A": 32,
+  "n_layers_B": 42,
+  "n_cells_reused_from_span_sweep": 0,
+  "selected": {
+    "layer_A": 20,
+    "layer_B": 14,
+    "depth_A": 0.65625,
+    "depth_B": 0.35714285714285715,
+    "val_acc": 0.35629453681710216,
+    "test": {
+      "mean": 0.3443396226415094,
+      "lo": 0.29952830188679247,
+      "hi": 0.3867924528301887,
+      "n": 424,
+      "n_boot": 1000
+    }
+  },
+  "selected_cell_validation_check": {
+    "grid_source": "run",
+    "grid_val_acc": 0.35629453681710216,
+    "standard_run_val_acc": 0.35629453681710216,
+    "per_fact_agreement": 1.0
+  },
+  "map_at_selected": {
+    "s": 17.034720179209373,
+    "s_span_restricted_frobenius": 18.263430166541557,
+    "span_rank": 1163,
+    "arrival_this_variant": {
+      "median_norm_over_recipient_median_norm": 0.9676925532383541,
+      "median_centered_norm_over_recipient_median": 0.8903785595344018,
+      "mu_B_norm_over_recipient_median_norm": 0.7422522254430646,
+      "s": 17.034720179209373
+    },
+    "arrival_span_restricted": {
+      "median_norm_over_recipient_median_norm": 0.9979275107249219,
+      "median_centered_norm_over_recipient_median": 0.9546013361398898,
+      "mu_B_norm_over_recipient_median_norm": 0.7422522254430646,
+      "s": 18.263430166541557
+    },
+    "note": "arrival = mapped test keys relative to the recipient's training keys at the selected layer: median norm over the median training-key norm; median centered norm (around the map's own μ_B) over the median centered norm of the recipient's non-outlier training keys; norm of μ_B over the median training-key norm"
+  },
+  "controls": {
+    "random_map_per_seed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "random_map_max": 0.0,
+    "shuffled": 0.007075471698113208,
+    "recipient_mean": 0.0023584905660377358,
+    "no_swap": 0.0,
+    "best_control_acc": 0.007075471698113208
+  },
+  "self_swap_reference_test": 0.5094339622641509,
+  "criteria_reg2_form": {
+    "transfer_gt_0": true,
+    "transfer_ge_10x_best_control": true,
+    "transfer_ge_half_self_swap": true,
+    "pass": true
+  },
+  "peak": {
+    "depth_A": 0.6194852941176471,
+    "depth_B": 0.35994397759103647,
+    "n_cells": 17,
+    "max": 0.35629453681710216,
+    "undefined": false
+  },
+  "delta": {
+    "delta": 0.2595413165266106,
+    "donor_peak_depth": 0.6194852941176471,
+    "recipient_peak_depth": 0.35994397759103647,
+    "lo": 0.1845895176252319,
+    "hi": 0.3497321428571428,
+    "n_boot": 1000,
+    "n_boot_undefined": 0,
+    "n_facts": 421,
+    "n_cells": 336
+  },
+  "m2_primary": {
+    "selected": [
+      20,
+      14
+    ],
+    "val_acc": 0.334916864608076,
+    "test": 0.3443396226415094,
+    "span_restricted_test_at_m2_cell": 0.3490566037735849,
+    "best_control_acc": 0.0047169811320754715,
+    "criteria_pass": true
+  },
+  "span_sweep": {
+    "selected": [
+      20,
+      14
+    ],
+    "val_acc": 0.36104513064133004,
+    "test": 0.34905660377358405
+  },
+  "sweep_seconds_both_variants": 1180.5
+}

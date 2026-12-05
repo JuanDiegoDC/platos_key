@@ -1,0 +1,39 @@
+START 0_repro 2026-12-05T07:16:28+00:00
+END 0_repro rc=0 seconds=61
+START smoke_stack 2026-12-05T07:19:31+00:00
+END smoke_stack rc=0 seconds=168
+START smoke_stack2 2026-12-05T07:22:32+00:00
+END smoke_stack2 rc=0 seconds=178
+START smoke_nostack2 2026-12-05T07:25:30+00:00
+END smoke_nostack2 rc=0 seconds=217
+START 2_sweep_mistral-7b-v0.3__to__qwen2.5-7b 2026-12-05T07:30:50+00:00
+START 2_sweep_gemma-2-9b__to__qwen2.5-7b 2026-12-05T07:31:10+00:00
+END 2_sweep_mistral-7b-v0.3__to__qwen2.5-7b rc=0 seconds=1832
+START 2_sweep_falcon3-7b__to__qwen2.5-7b 2026-12-05T08:01:23+00:00
+END 2_sweep_gemma-2-9b__to__qwen2.5-7b rc=0 seconds=2212
+START 2_sweep_qwen2.5-7b__to__mistral-7b-v0.3 2026-12-05T08:08:03+00:00
+END 2_sweep_falcon3-7b__to__qwen2.5-7b rc=0 seconds=2433
+START 2_sweep_qwen2.5-7b__to__gemma-2-9b 2026-12-05T08:41:56+00:00
+END 2_sweep_qwen2.5-7b__to__mistral-7b-v0.3 rc=0 seconds=2095
+START 2_sweep_qwen2.5-7b__to__falcon3-7b 2026-12-05T08:42:58+00:00
+END 2_sweep_qwen2.5-7b__to__falcon3-7b rc=1 seconds=83
+STOP 2 qwen2.5-7b__to__falcon3-7b
+END 2_sweep_qwen2.5-7b__to__gemma-2-9b rc=0 seconds=1765
+START 2_sweep_qwen2.5-7b__to__falcon3-7b 2026-12-05T09:11:35+00:00
+START 2_sweep_falcon3-7b__to__mistral-7b-v0.3 2026-12-05T09:11:55+00:00
+END 2_sweep_falcon3-7b__to__mistral-7b-v0.3 rc=0 seconds=1763
+START 2_sweep_mistral-7b-v0.3__to__falcon3-7b 2026-12-05T09:41:18+00:00
+END 2_sweep_qwen2.5-7b__to__falcon3-7b rc=0 seconds=2360
+START 2_sweep_gemma-2-9b__to__falcon3-7b 2026-12-05T09:50:55+00:00
+END 2_sweep_mistral-7b-v0.3__to__falcon3-7b rc=0 seconds=1474
+START 2_sweep_gemma-2-9b__to__mistral-7b-v0.3 2026-12-05T10:05:52+00:00
+END 2_sweep_gemma-2-9b__to__falcon3-7b rc=0 seconds=1892
+END 2_sweep_gemma-2-9b__to__mistral-7b-v0.3 rc=0 seconds=1452
+START 2_sweep_falcon3-7b__to__gemma-2-9b 2026-12-05T10:30:04+00:00
+END 2_sweep_falcon3-7b__to__gemma-2-9b rc=0 seconds=1542
+START 2_sweep_mistral-7b-v0.3__to__gemma-2-9b 2026-12-05T10:55:46+00:00
+END 2_sweep_mistral-7b-v0.3__to__gemma-2-9b rc=0 seconds=1285
+SWEEPS2_DONE pairs=12 2026-12-05T11:17:11+00:00
+START 3_selection 2026-12-05T11:19:01+00:00
+END 3_selection rc=0 seconds=206
+AFTER_DONE 2026-12-05T11:22:27+00:00

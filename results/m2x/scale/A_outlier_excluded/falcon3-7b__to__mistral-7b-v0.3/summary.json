@@ -1,0 +1,122 @@
+{
+  "donor": "falcon3-7b",
+  "recipient": "mistral-7b-v0.3",
+  "variant": "A",
+  "variant_dir": "A_outlier_excluded",
+  "label": "exploratory (after Milestone 2)",
+  "n_train": 727,
+  "n_val_pairs": 250,
+  "n_test_pairs": 250,
+  "n_cells": 448,
+  "n_layers_A": 28,
+  "n_layers_B": 32,
+  "n_cells_reused_from_span_sweep": 48,
+  "selected": {
+    "layer_A": 23,
+    "layer_B": 12,
+    "depth_A": 0.8571428571428571,
+    "depth_B": 0.40625,
+    "val_acc": 0.356,
+    "test": {
+      "mean": 0.288,
+      "lo": 0.232,
+      "hi": 0.344,
+      "n": 250,
+      "n_boot": 1000
+    }
+  },
+  "selected_cell_validation_check": {
+    "grid_source": "run",
+    "grid_val_acc": 0.356,
+    "standard_run_val_acc": 0.356,
+    "per_fact_agreement": 1.0
+  },
+  "map_at_selected": {
+    "s": 0.009471409504585533,
+    "s_span_restricted_frobenius": 0.005599119887509981,
+    "span_rank": 709,
+    "n_excluded": 7,
+    "n_train_kept": 720,
+    "excluded_fact_ids": [
+      "cf_capital::Belgium",
+      "cf_capital::Portugal",
+      "company_hq::WWE",
+      "company_hq::EMI",
+      "person_father::Batman",
+      "person_father::Moses",
+      "superhero_person::Batman"
+    ],
+    "arrival_this_variant": {
+      "median_norm_over_recipient_median_norm": 0.8962815901839334,
+      "median_centered_norm_over_recipient_median": 0.8458368617304122,
+      "mu_B_norm_over_recipient_median_norm": 0.5736141205116136,
+      "s": 0.009471409504585533
+    },
+    "arrival_span_restricted": {
+      "median_norm_over_recipient_median_norm": 0.703148427202298,
+      "median_centered_norm_over_recipient_median": 0.5063260338445452,
+      "mu_B_norm_over_recipient_median_norm": 0.574099534398113,
+      "s": 0.005599119887509981
+    },
+    "note": "arrival = mapped test keys relative to the recipient's training keys at the selected layer: median norm over the median training-key norm; median centered norm (around the map's own μ_B) over the median centered norm of the recipient's non-outlier training keys; norm of μ_B over the median training-key norm"
+  },
+  "controls": {
+    "random_map_per_seed": [
+      0.016,
+      0.004,
+      0.008,
+      0.0,
+      0.008
+    ],
+    "random_map_max": 0.016,
+    "shuffled": 0.012,
+    "recipient_mean": 0.008,
+    "no_swap": 0.0,
+    "best_control_acc": 0.016
+  },
+  "self_swap_reference_test": 0.452,
+  "criteria_reg2_form": {
+    "transfer_gt_0": true,
+    "transfer_ge_10x_best_control": true,
+    "transfer_ge_half_self_swap": true,
+    "pass": true
+  },
+  "peak": {
+    "depth_A": 0.8233082706766917,
+    "depth_B": 0.3536184210526316,
+    "n_cells": 19,
+    "max": 0.356,
+    "undefined": false
+  },
+  "delta": {
+    "delta": 0.4696898496240602,
+    "donor_peak_depth": 0.8233082706766918,
+    "recipient_peak_depth": 0.3536184210526316,
+    "lo": 0.2949588358070502,
+    "hi": 0.5491071428571429,
+    "n_boot": 1000,
+    "n_boot_undefined": 0,
+    "n_facts": 250,
+    "n_cells": 448
+  },
+  "m2_primary": {
+    "selected": [
+      26,
+      12
+    ],
+    "val_acc": 0.316,
+    "test": 0.244,
+    "span_restricted_test_at_m2_cell": 0.252,
+    "best_control_acc": 0.012,
+    "criteria_pass": true
+  },
+  "span_sweep": {
+    "selected": [
+      26,
+      12
+    ],
+    "val_acc": 0.328,
+    "test": 0.252
+  },
+  "sweep_seconds_both_variants": 1684.1
+}

@@ -1,0 +1,68 @@
+{
+  "label": "exploratory (after Milestone 2)",
+  "cells": {
+    "template_ii_lomo_donor_out": "rank-1 template, donor's model held out",
+    "template_ii_lomo_recipient_out": "rank-1 template, recipient's model held out"
+  },
+  "per_variant": {
+    "A": {
+      "n_pairs_meeting_criteria": 12,
+      "median_test": {
+        "template_ii_lomo_donor_out": 0.31114285714285717,
+        "template_ii_lomo_recipient_out": 0.31114285714285717,
+        "val_selected": 0.34002692914848176
+      },
+      "n_within_5_points_of_val_selected": {
+        "template_ii_lomo_donor_out": 8,
+        "template_ii_lomo_recipient_out": 9
+      },
+      "median_loss_points": {
+        "template_ii_lomo_donor_out": 2.9295664591921984,
+        "template_ii_lomo_recipient_out": 1.4566108402233047
+      }
+    },
+    "B": {
+      "n_pairs_meeting_criteria": 11,
+      "median_test": {
+        "template_ii_lomo_donor_out": 0.264,
+        "template_ii_lomo_recipient_out": 0.2806603773584906,
+        "val_selected": 0.32014388489208634
+      },
+      "n_within_5_points_of_val_selected": {
+        "template_ii_lomo_donor_out": 4,
+        "template_ii_lomo_recipient_out": 4
+      },
+      "median_loss_points": {
+        "template_ii_lomo_donor_out": 6.367924528301883,
+        "template_ii_lomo_recipient_out": 6.367924528301883
+      }
+    }
+  },
+  "val_selected_rerun_agreement_with_sweep": {
+    "qwen2.5-7b__to__falcon3-7b|A": 1.0,
+    "qwen2.5-7b__to__falcon3-7b|B": 1.0,
+    "mistral-7b-v0.3__to__falcon3-7b|A": 1.0,
+    "mistral-7b-v0.3__to__falcon3-7b|B": 1.0,
+    "gemma-2-9b__to__falcon3-7b|A": 1.0,
+    "gemma-2-9b__to__falcon3-7b|B": 1.0,
+    "qwen2.5-7b__to__gemma-2-9b|A": 1.0,
+    "qwen2.5-7b__to__gemma-2-9b|B": 1.0,
+    "mistral-7b-v0.3__to__gemma-2-9b|A": 1.0,
+    "mistral-7b-v0.3__to__gemma-2-9b|B": 1.0,
+    "falcon3-7b__to__gemma-2-9b|A": 1.0,
+    "falcon3-7b__to__gemma-2-9b|B": 1.0,
+    "qwen2.5-7b__to__mistral-7b-v0.3|A": 1.0,
+    "qwen2.5-7b__to__mistral-7b-v0.3|B": 1.0,
+    "gemma-2-9b__to__mistral-7b-v0.3|A": 1.0,
+    "gemma-2-9b__to__mistral-7b-v0.3|B": 1.0,
+    "falcon3-7b__to__mistral-7b-v0.3|A": 1.0,
+    "falcon3-7b__to__mistral-7b-v0.3|B": 1.0,
+    "mistral-7b-v0.3__to__qwen2.5-7b|A": 1.0,
+    "mistral-7b-v0.3__to__qwen2.5-7b|B": 1.0,
+    "gemma-2-9b__to__qwen2.5-7b|A": 1.0,
+    "gemma-2-9b__to__qwen2.5-7b|B": 1.0,
+    "falcon3-7b__to__qwen2.5-7b|A": 1.0,
+    "falcon3-7b__to__qwen2.5-7b|B": 1.0
+  },
+  "seconds": 200.6
+}

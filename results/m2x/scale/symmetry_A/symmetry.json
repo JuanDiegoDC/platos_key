@@ -1,0 +1,450 @@
+{
+  "label": "exploratory (after Milestone 2)",
+  "surfaces": "variant A: A: outlier keys excluded from mean, rotation and scale; validation surfaces",
+  "pairs": {
+    "qwen2.5-7b|mistral-7b-v0.3": {
+      "X": "qwen2.5-7b",
+      "Y": "mistral-7b-v0.3",
+      "surfaces": "variant A: A: outlier keys excluded from mean, rotation and scale; validation surfaces",
+      "included": {
+        "qwen2.5-7b__to__mistral-7b-v0.3": true,
+        "mistral-7b-v0.3__to__qwen2.5-7b": true
+      },
+      "peak_xy": [
+        0.8801020408163264,
+        0.35267857142857145
+      ],
+      "peak_yx": [
+        0.4598214285714286,
+        0.75
+      ],
+      "peak_xy_max": 0.33695652173913043,
+      "peak_yx_max": 0.32608695652173914,
+      "distance_between_peaks": 0.57835984527886,
+      "half_distance_bound": 0.28917992263943,
+      "spearman_between_directions": -0.15761444237550193,
+      "bound_mean_rho": 0.6489936662343085,
+      "antisymmetric_rank_share": 0.578807221187751,
+      "scores": {
+        "mknn/raw": {
+          "peak": [
+            0.6679748822605965,
+            0.5264423076923077
+          ],
+          "dist_to_peak_xy": 0.27421117307152354,
+          "dist_to_peak_yx": 0.30546014809246297,
+          "mean_peak_distance": 0.2898356605819933,
+          "rho_xy": 0.21791512824576265,
+          "rho_yx": 0.23344610348784747,
+          "mean_rho": 0.22568061586680505
+        },
+        "mknn/zscore": {
+          "peak": [
+            0.81,
+            0.7025
+          ],
+          "dist_to_peak_xy": 0.3567762996814236,
+          "dist_to_peak_yx": 0.3533854579460721,
+          "mean_peak_distance": 0.35508087881374784,
+          "rho_xy": 0.05435413201835887,
+          "rho_yx": 0.19658873833948676,
+          "mean_rho": 0.1254714351789228
+        },
+        "cka/raw": {
+          "peak": [
+            0.6075680272108842,
+            0.49330357142857145
+          ],
+          "dist_to_peak_xy": 0.30667601666398914,
+          "dist_to_peak_yx": 0.2961791921301274,
+          "mean_peak_distance": 0.3014276043970583,
+          "rho_xy": 0.268708499160611,
+          "rho_yx": 0.3189173699264975,
+          "mean_rho": 0.2938129345435543
+        },
+        "cka/zscore": {
+          "peak": [
+            0.6037884767166533,
+            0.5219267955801105
+          ],
+          "dist_to_peak_xy": 0.3240280035489429,
+          "dist_to_peak_yx": 0.2697107664258254,
+          "mean_peak_distance": 0.29686938498738413,
+          "rho_xy": 0.15575077808111196,
+          "rho_yx": 0.2714611188145483,
+          "mean_rho": 0.21360594844783015
+        }
+      }
+    },
+    "qwen2.5-7b|gemma-2-9b": {
+      "X": "qwen2.5-7b",
+      "Y": "gemma-2-9b",
+      "surfaces": "variant A: A: outlier keys excluded from mean, rotation and scale; validation surfaces",
+      "included": {
+        "qwen2.5-7b__to__gemma-2-9b": true,
+        "gemma-2-9b__to__qwen2.5-7b": true
+      },
+      "peak_xy": [
+        0.7500000000000001,
+        0.3465608465608466
+      ],
+      "peak_yx": [
+        0.44047619047619047,
+        0.7592592592592592
+      ],
+      "peak_xy_max": 0.33073929961089493,
+      "peak_yx_max": 0.35797665369649806,
+      "distance_between_peaks": 0.5158730158730158,
+      "half_distance_bound": 0.2579365079365079,
+      "spearman_between_directions": -0.10693830375217671,
+      "bound_mean_rho": 0.6682296372684405,
+      "antisymmetric_rank_share": 0.5534691518760883,
+      "scores": {
+        "mknn/raw": {
+          "peak": [
+            0.7012548262548263,
+            0.6229086229086229
+          ],
+          "dist_to_peak_xy": 0.2806139438014579,
+          "dist_to_peak_yx": 0.29427367009603467,
+          "mean_peak_distance": 0.28744380694874627,
+          "rho_xy": 0.22955312976190426,
+          "rho_yx": 0.25587772333714165,
+          "mean_rho": 0.24271542654952294
+        },
+        "mknn/zscore": {
+          "peak": [
+            0.7234794908062234,
+            0.6305987741631306
+          ],
+          "dist_to_peak_xy": 0.28527334562573053,
+          "dist_to_peak_yx": 0.3108768058618429,
+          "mean_peak_distance": 0.2980750757437867,
+          "rho_xy": 0.14299482018453835,
+          "rho_yx": 0.21086858495158134,
+          "mean_rho": 0.17693170256805985
+        },
+        "cka/raw": {
+          "peak": [
+            0.5830026455026455,
+            0.560405643738977
+          ],
+          "dist_to_peak_xy": 0.2713258441233914,
+          "dist_to_peak_yx": 0.24465598457404694,
+          "mean_peak_distance": 0.2579909143487192,
+          "rho_xy": -0.2990602511820889,
+          "rho_yx": 0.2524869903945756,
+          "mean_rho": -0.02328663039375664
+        },
+        "cka/zscore": {
+          "peak": [
+            0.5848024316109423,
+            0.5391084093211753
+          ],
+          "dist_to_peak_xy": 0.2537021886515766,
+          "dist_to_peak_yx": 0.2632422090177547,
+          "mean_peak_distance": 0.25847219883466566,
+          "rho_xy": 0.12487556474265277,
+          "rho_yx": 0.3294862197006974,
+          "mean_rho": 0.2271808922216751
+        }
+      }
+    },
+    "qwen2.5-7b|falcon3-7b": {
+      "X": "qwen2.5-7b",
+      "Y": "falcon3-7b",
+      "surfaces": "variant A: A: outlier keys excluded from mean, rotation and scale; validation surfaces",
+      "included": {
+        "qwen2.5-7b__to__falcon3-7b": true,
+        "falcon3-7b__to__qwen2.5-7b": true
+      },
+      "peak_xy": [
+        0.6653439153439153,
+        0.31216931216931226
+      ],
+      "peak_yx": [
+        0.4642857142857143,
+        0.8545918367346939
+      ],
+      "peak_xy_max": 0.4174757281553398,
+      "peak_yx_max": 0.32038834951456313,
+      "distance_between_peaks": 0.5784864694775859,
+      "half_distance_bound": 0.28924323473879293,
+      "spearman_between_directions": -0.05324304832472579,
+      "bound_mean_rho": 0.6880250546583584,
+      "antisymmetric_rank_share": 0.5266215241623629,
+      "scores": {
+        "mknn/raw": {
+          "peak": [
+            0.5957875457875458,
+            0.5494505494505494
+          ],
+          "dist_to_peak_xy": 0.24726599869690336,
+          "dist_to_peak_yx": 0.332270878792832,
+          "mean_peak_distance": 0.2897684387448677,
+          "rho_xy": 0.45214148977054625,
+          "rho_yx": 0.3805840915084434,
+          "mean_rho": 0.41636279063949483
+        },
+        "mknn/zscore": {
+          "peak": [
+            0.6672932330827068,
+            0.6627819548872181
+          ],
+          "dist_to_peak_xy": 0.35061806153317415,
+          "dist_to_peak_yx": 0.2792903211041404,
+          "mean_peak_distance": 0.3149541913186573,
+          "rho_xy": 0.1962851837432183,
+          "rho_yx": 0.3665578586245443,
+          "mean_rho": 0.2814215211838813
+        },
+        "cka/raw": {
+          "peak": [
+            0.5243506493506493,
+            0.6266233766233764
+          ],
+          "dist_to_peak_xy": 0.34461639500628605,
+          "dist_to_peak_yx": 0.23574862720677758,
+          "mean_peak_distance": 0.2901825111065318,
+          "rho_xy": -0.7416388314934068,
+          "rho_yx": 0.3418434762797352,
+          "mean_rho": -0.1998976776068358
+        },
+        "cka/zscore": {
+          "peak": [
+            0.5840242346938774,
+            0.6678890306122449
+          ],
+          "dist_to_peak_xy": 0.364896435376044,
+          "dist_to_peak_yx": 0.2218000249854198,
+          "mean_peak_distance": 0.2933482301807319,
+          "rho_xy": -0.11576251349739328,
+          "rho_yx": 0.48021927223145605,
+          "mean_rho": 0.1822283793670314
+        }
+      }
+    },
+    "mistral-7b-v0.3|gemma-2-9b": {
+      "X": "mistral-7b-v0.3",
+      "Y": "gemma-2-9b",
+      "surfaces": "variant A: A: outlier keys excluded from mean, rotation and scale; validation surfaces",
+      "included": {
+        "mistral-7b-v0.3__to__gemma-2-9b": true,
+        "gemma-2-9b__to__mistral-7b-v0.3": true
+      },
+      "peak_xy": [
+        0.625,
+        0.35374149659863946
+      ],
+      "peak_yx": [
+        0.36041666666666666,
+        0.6968253968253969
+      ],
+      "peak_xy_max": 0.36104513064133015,
+      "peak_yx_max": 0.3586698337292161,
+      "distance_between_peaks": 0.433256163109749,
+      "half_distance_bound": 0.2166280815548745,
+      "spearman_between_directions": -0.12554832028630292,
+      "bound_mean_rho": 0.661230549700215,
+      "antisymmetric_rank_share": 0.5627741601431515,
+      "scores": {
+        "mknn/raw": {
+          "peak": [
+            0.647159090909091,
+            0.7311688311688311
+          ],
+          "dist_to_peak_xy": 0.3780772648423557,
+          "dist_to_peak_yx": 0.28879177506107095,
+          "mean_peak_distance": 0.33343451995171336,
+          "rho_xy": 0.05176967578739524,
+          "rho_yx": 0.13241762675613028,
+          "mean_rho": 0.09209365127176276
+        },
+        "mknn/zscore": {
+          "peak": [
+            0.7116745283018868,
+            0.7515723270440252
+          ],
+          "dist_to_peak_xy": 0.40716316570782757,
+          "dist_to_peak_yx": 0.3554986803476362,
+          "mean_peak_distance": 0.38133092302773186,
+          "rho_xy": 0.0546692203742339,
+          "rho_yx": 0.045680190873502016,
+          "mean_rho": 0.05017470562386796
+        },
+        "cka/raw": {
+          "peak": [
+            0.5981691919191919,
+            0.6635401635401637
+          ],
+          "dist_to_peak_xy": 0.3109583674722624,
+          "dist_to_peak_yx": 0.24007117698467068,
+          "mean_peak_distance": 0.27551477222846654,
+          "rho_xy": -0.4162029619024703,
+          "rho_yx": 0.11718255296367597,
+          "mean_rho": -0.14951020446939717
+        },
+        "cka/zscore": {
+          "peak": [
+            0.5533854166666666,
+            0.5886243386243387
+          ],
+          "dist_to_peak_xy": 0.2455577284959212,
+          "dist_to_peak_yx": 0.2212338298551812,
+          "mean_peak_distance": 0.2333957791755512,
+          "rho_xy": 0.029196069082312627,
+          "rho_yx": 0.12131475482043429,
+          "mean_rho": 0.07525541195137346
+        }
+      }
+    },
+    "mistral-7b-v0.3|falcon3-7b": {
+      "X": "mistral-7b-v0.3",
+      "Y": "falcon3-7b",
+      "surfaces": "variant A: A: outlier keys excluded from mean, rotation and scale; validation surfaces",
+      "included": {
+        "mistral-7b-v0.3__to__falcon3-7b": true,
+        "falcon3-7b__to__mistral-7b-v0.3": true
+      },
+      "peak_xy": [
+        0.73125,
+        0.30000000000000004
+      ],
+      "peak_yx": [
+        0.3536184210526316,
+        0.8233082706766917
+      ],
+      "peak_xy_max": 0.412,
+      "peak_yx_max": 0.356,
+      "distance_between_peaks": 0.6453349173699747,
+      "half_distance_bound": 0.32266745868498736,
+      "spearman_between_directions": -0.22695170174587326,
+      "bound_mean_rho": 0.6217106635140364,
+      "antisymmetric_rank_share": 0.6134758508729365,
+      "scores": {
+        "mknn/raw": {
+          "peak": [
+            0.33125,
+            0.47261904761904755
+          ],
+          "dist_to_peak_xy": 0.4356573603199043,
+          "dist_to_peak_yx": 0.35140187453848604,
+          "mean_peak_distance": 0.3935296174291952,
+          "rho_xy": 0.251048004266433,
+          "rho_yx": 0.30658781395140156,
+          "mean_rho": 0.27881790910891724
+        },
+        "mknn/zscore": {
+          "peak": [
+            0.577183734939759,
+            0.6807228915662651
+          ],
+          "dist_to_peak_xy": 0.4107144192650051,
+          "dist_to_peak_yx": 0.2651641753885956,
+          "mean_peak_distance": 0.3379392973268004,
+          "rho_xy": 0.09370208011671895,
+          "rho_yx": 0.06984887272631962,
+          "mean_rho": 0.08177547642151928
+        },
+        "cka/raw": {
+          "peak": [
+            0.5020833333333333,
+            0.7785714285714285
+          ],
+          "dist_to_peak_xy": 0.5306109434943921,
+          "dist_to_peak_yx": 0.15505874764123342,
+          "mean_peak_distance": 0.34283484556781274,
+          "rho_xy": -0.7463043381860472,
+          "rho_yx": 0.21582341270883793,
+          "mean_rho": -0.2652404627386047
+        },
+        "cka/zscore": {
+          "peak": [
+            0.4902223926380368,
+            0.6711218229623137
+          ],
+          "dist_to_peak_xy": 0.44252199379183804,
+          "dist_to_peak_yx": 0.20450271372484838,
+          "mean_peak_distance": 0.3235123537583432,
+          "rho_xy": -0.18683243321415352,
+          "rho_yx": 0.2706299490511739,
+          "mean_rho": 0.04189875791851018
+        }
+      }
+    },
+    "gemma-2-9b|falcon3-7b": {
+      "X": "gemma-2-9b",
+      "Y": "falcon3-7b",
+      "surfaces": "variant A: A: outlier keys excluded from mean, rotation and scale; validation surfaces",
+      "included": {
+        "gemma-2-9b__to__falcon3-7b": true,
+        "falcon3-7b__to__gemma-2-9b": true
+      },
+      "peak_xy": [
+        0.7266009852216747,
+        0.3226600985221675
+      ],
+      "peak_yx": [
+        0.3754578754578754,
+        0.8461538461538461
+      ],
+      "peak_xy_max": 0.42083333333333334,
+      "peak_yx_max": 0.3458333333333333,
+      "distance_between_peaks": 0.630354810677329,
+      "half_distance_bound": 0.3151774053386645,
+      "spearman_between_directions": -0.19639628009537474,
+      "bound_mean_rho": 0.6338784267920092,
+      "antisymmetric_rank_share": 0.5981981400476873,
+      "scores": {
+        "mknn/raw": {
+          "peak": [
+            0.4578313253012048,
+            0.510972461273666
+          ],
+          "dist_to_peak_xy": 0.32817476450637856,
+          "dist_to_peak_yx": 0.3451549594157484,
+          "mean_peak_distance": 0.3366648619610635,
+          "rho_xy": 0.310383261626515,
+          "rho_yx": 0.2640930173844961,
+          "mean_rho": 0.28723813950550553
+        },
+        "mknn/zscore": {
+          "peak": [
+            0.7155844155844155,
+            0.7448051948051951
+          ],
+          "dist_to_peak_xy": 0.42228881955644915,
+          "dist_to_peak_yx": 0.354905075236522,
+          "mean_peak_distance": 0.38859694739648554,
+          "rho_xy": 0.10168524858784704,
+          "rho_yx": 0.20071797734776448,
+          "mean_rho": 0.15120161296780577
+        },
+        "cka/raw": {
+          "peak": [
+            0.48204527712724426,
+            0.5351288056206088
+          ],
+          "dist_to_peak_xy": 0.3239605621949245,
+          "dist_to_peak_yx": 0.3287817665767512,
+          "mean_peak_distance": 0.3263711643858378,
+          "rho_xy": -0.38938646966992085,
+          "rho_yx": 0.40074984270085273,
+          "mean_rho": 0.005681686515465939
+        },
+        "cka/zscore": {
+          "peak": [
+            0.5195430773465456,
+            0.7021056977704376
+          ],
+          "dist_to_peak_xy": 0.432263738940134,
+          "dist_to_peak_yx": 0.2037410475480759,
+          "mean_peak_distance": 0.31800239324410495,
+          "rho_xy": -0.22126515536896146,
+          "rho_yx": 0.34866128106574606,
+          "mean_rho": 0.0636980628483923
+        }
+      }
+    }
+  }
+}

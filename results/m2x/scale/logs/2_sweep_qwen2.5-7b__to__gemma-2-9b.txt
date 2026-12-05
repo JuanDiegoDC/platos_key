@@ -1,0 +1,34 @@
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:01<12:27,  1.62s/it]Loading weights:  21%|██        | 98/464 [00:01<00:04, 79.22it/s]Loading weights:  33%|███▎      | 154/464 [00:02<00:04, 71.27it/s]Loading weights:  41%|████      | 188/464 [00:03<00:03, 69.92it/s]Loading weights:  45%|████▌     | 211/464 [00:03<00:03, 67.35it/s]Loading weights:  49%|████▉     | 228/464 [00:03<00:03, 65.12it/s]Loading weights:  52%|█████▏    | 241/464 [00:04<00:03, 63.87it/s]Loading weights:  54%|█████▍    | 252/464 [00:04<00:03, 57.73it/s]Loading weights:  56%|█████▋    | 261/464 [00:04<00:03, 54.49it/s]Loading weights:  58%|█████▊    | 269/464 [00:04<00:03, 51.76it/s]Loading weights:  60%|█████▉    | 278/464 [00:04<00:03, 55.76it/s]Loading weights:  62%|██████▏   | 289/464 [00:05<00:03, 55.51it/s]Loading weights:  65%|██████▍   | 300/464 [00:05<00:02, 56.50it/s]Loading weights:  67%|██████▋   | 311/464 [00:05<00:02, 56.76it/s]Loading weights:  69%|██████▉   | 322/464 [00:05<00:02, 56.36it/s]Loading weights:  72%|███████▏  | 333/464 [00:05<00:02, 62.73it/s]Loading weights:  74%|███████▍  | 344/464 [00:05<00:01, 61.51it/s]Loading weights:  77%|███████▋  | 355/464 [00:06<00:01, 59.83it/s]Loading weights:  79%|███████▉  | 366/464 [00:06<00:01, 59.00it/s]Loading weights:  81%|████████▏ | 377/464 [00:06<00:01, 58.44it/s]Loading weights:  84%|████████▎ | 388/464 [00:06<00:01, 64.11it/s]Loading weights:  86%|████████▌ | 399/464 [00:06<00:01, 61.61it/s]Loading weights:  88%|████████▊ | 410/464 [00:07<00:00, 60.95it/s]Loading weights:  91%|█████████ | 421/464 [00:07<00:00, 67.92it/s]Loading weights:  93%|█████████▎| 432/464 [00:07<00:00, 65.11it/s]Loading weights:  95%|█████████▌| 443/464 [00:07<00:00, 60.52it/s]Loading weights:  98%|█████████▊| 454/464 [00:07<00:00, 60.85it/s]Loading weights: 100%|██████████| 464/464 [00:07<00:00, 60.23it/s]
+qwen2.5-7b__to__gemma-2-9b: train 735, val pairs 257, test pairs 267, 588 cells
+  cell 20/588 (ℓA=19, ℓB=0) val acc A 0.035 [run] B 0.008  99s
+  cell 40/588 (ℓA=11, ℓB=2) val acc A 0.113 [run] B 0.012  167s
+  cell 60/588 (ℓA=3, ℓB=4) val acc A 0.062 [run] B 0.008  222s
+  cell 80/588 (ℓA=23, ℓB=4) val acc A 0.183 [run] B 0.062  279s
+  cell 100/588 (ℓA=15, ℓB=6) val acc A 0.191 [run] B 0.016  335s
+  cell 120/588 (ℓA=7, ℓB=8) val acc A 0.179 [run] B 0.023  388s
+  cell 140/588 (ℓA=27, ℓB=8) val acc A 0.171 [span_sweep] B 0.167  445s
+  cell 160/588 (ℓA=19, ℓB=10) val acc A 0.257 [run] B 0.058  499s
+  cell 180/588 (ℓA=11, ℓB=12) val acc A 0.288 [run] B 0.074  556s
+  cell 200/588 (ℓA=3, ℓB=14) val acc A 0.093 [run] B 0.039  608s
+  cell 220/588 (ℓA=23, ℓB=14) val acc A 0.292 [run] B 0.323  664s
+  cell 240/588 (ℓA=15, ℓB=16) val acc A 0.261 [run] B 0.179  719s
+  cell 260/588 (ℓA=7, ℓB=18) val acc A 0.167 [run] B 0.101  775s
+  cell 280/588 (ℓA=27, ℓB=18) val acc A 0.198 [run] B 0.198  832s
+  cell 300/588 (ℓA=19, ℓB=20) val acc A 0.210 [run] B 0.198  889s
+  cell 320/588 (ℓA=11, ℓB=22) val acc A 0.195 [run] B 0.093  944s
+  cell 340/588 (ℓA=3, ℓB=24) val acc A 0.051 [run] B 0.012  998s
+  cell 360/588 (ℓA=23, ℓB=24) val acc A 0.206 [run] B 0.152  1054s
+  cell 380/588 (ℓA=15, ℓB=26) val acc A 0.031 [run] B 0.004  1107s
+  cell 400/588 (ℓA=7, ℓB=28) val acc A 0.012 [run] B 0.000  1160s
+  cell 420/588 (ℓA=27, ℓB=28) val acc A 0.023 [span_sweep] B 0.023  1214s
+  cell 440/588 (ℓA=19, ℓB=30) val acc A 0.000 [run] B 0.000  1268s
+  cell 460/588 (ℓA=11, ℓB=32) val acc A 0.000 [run] B 0.000  1321s
+  cell 480/588 (ℓA=3, ℓB=34) val acc A 0.000 [run] B 0.000  1381s
+  cell 500/588 (ℓA=23, ℓB=34) val acc A 0.000 [run] B 0.000  1439s
+  cell 520/588 (ℓA=15, ℓB=36) val acc A 0.000 [run] B 0.000  1492s
+  cell 540/588 (ℓA=7, ℓB=38) val acc A 0.000 [run] B 0.000  1546s
+  cell 560/588 (ℓA=27, ℓB=38) val acc A 0.000 [span_sweep] B 0.000  1601s
+  cell 580/588 (ℓA=19, ℓB=40) val acc A 0.000 [run] B 0.000  1655s
+  cell 588/588 (ℓA=27, ℓB=40) val acc A 0.000 [span_sweep] B 0.000  1676s
+qwen2.5-7b__to__gemma-2-9b variant A: selected (24,12) val 0.331 test 0.337 [0.281, 0.393]  s 0.783 (span 0.114)  controls {'random_map_per_seed': [0.003745318352059925, 0.003745318352059925, 0.0, 0.0, 0.0], 'random_map_max': 0.003745318352059925, 'shuffled': 0.003745318352059925, 'recipient_mean': 0.0, 'no_swap': 0.0, 'best_control_acc': 0.003745318352059925}  criteria True  val check {'grid_source': 'run', 'grid_val_acc': 0.33073929961089493, 'standard_run_val_acc': 0.33073929961089493, 'per_fact_agreement': 1.0}
+qwen2.5-7b__to__gemma-2-9b variant B: selected (24,14) val 0.339 test 0.315 [0.258, 0.371]  s 0.689 (span 0.129)  controls {'random_map_per_seed': [0.0, 0.0, 0.00749063670411985, 0.0, 0.0], 'random_map_max': 0.00749063670411985, 'shuffled': 0.00749063670411985, 'recipient_mean': 0.00749063670411985, 'no_swap': 0.0, 'best_control_acc': 0.00749063670411985}  criteria True  val check {'grid_source': 'run', 'grid_val_acc': 0.33852140077821014, 'standard_run_val_acc': 0.33852140077821014, 'per_fact_agreement': 1.0}

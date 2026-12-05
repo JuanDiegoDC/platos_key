@@ -1,0 +1,21 @@
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:01<15:14,  1.98s/it]Loading weights:  23%|██▎       | 109/464 [00:02<00:04, 73.13it/s]Loading weights:  37%|███▋      | 171/464 [00:03<00:04, 67.72it/s]Loading weights:  45%|████▍     | 208/464 [00:03<00:03, 66.75it/s]Loading weights:  50%|█████     | 233/464 [00:03<00:03, 69.29it/s]Loading weights:  54%|█████▍    | 252/464 [00:04<00:03, 64.45it/s]Loading weights:  57%|█████▋    | 266/464 [00:04<00:02, 68.84it/s]Loading weights:  60%|██████    | 279/464 [00:04<00:03, 58.89it/s]Loading weights:  62%|██████▏   | 289/464 [00:04<00:02, 61.26it/s]Loading weights:  65%|██████▍   | 300/464 [00:05<00:02, 60.41it/s]Loading weights:  67%|██████▋   | 311/464 [00:05<00:02, 59.24it/s]Loading weights:  69%|██████▉   | 322/464 [00:05<00:02, 58.80it/s]Loading weights:  72%|███████▏  | 333/464 [00:05<00:02, 57.99it/s]Loading weights:  74%|███████▍  | 344/464 [00:05<00:01, 64.90it/s]Loading weights:  77%|███████▋  | 355/464 [00:06<00:01, 62.55it/s]Loading weights:  79%|███████▉  | 366/464 [00:06<00:01, 60.70it/s]Loading weights:  81%|████████▏ | 377/464 [00:06<00:01, 59.65it/s]Loading weights:  84%|████████▎ | 388/464 [00:06<00:01, 58.15it/s]Loading weights:  86%|████████▌ | 399/464 [00:06<00:01, 62.15it/s]Loading weights:  88%|████████▊ | 406/464 [00:06<00:01, 57.12it/s]Loading weights:  90%|█████████ | 418/464 [00:07<00:00, 69.40it/s]Loading weights:  92%|█████████▏| 426/464 [00:07<00:00, 70.09it/s]Loading weights:  94%|█████████▎| 434/464 [00:07<00:00, 58.79it/s]Loading weights:  95%|█████████▌| 443/464 [00:07<00:00, 55.87it/s]Loading weights:  98%|█████████▊| 454/464 [00:07<00:00, 63.12it/s]Loading weights: 100%|██████████| 464/464 [00:07<00:00, 59.87it/s]
+mistral-7b-v0.3__to__gemma-2-9b: train 1186, val pairs 421, test pairs 424, 336 cells
+  cell 20/336 (ℓA=6, ℓB=2) val acc A 0.109 [span_sweep] B 0.109  72s
+  cell 40/336 (ℓA=14, ℓB=4) val acc A 0.133 [span_sweep] B 0.133  135s
+  cell 60/336 (ℓA=22, ℓB=6) val acc A 0.228 [span_sweep] B 0.228  198s
+  cell 80/336 (ℓA=30, ℓB=8) val acc A 0.173 [span_sweep] B 0.176  260s
+  cell 100/336 (ℓA=6, ℓB=12) val acc A 0.283 [span_sweep] B 0.283  326s
+  cell 120/336 (ℓA=14, ℓB=14) val acc A 0.299 [span_sweep] B 0.292  389s
+  cell 140/336 (ℓA=22, ℓB=16) val acc A 0.349 [run] B 0.342  469s
+  cell 160/336 (ℓA=30, ℓB=18) val acc A 0.254 [run] B 0.254  570s
+  cell 180/336 (ℓA=6, ℓB=22) val acc A 0.211 [run] B 0.204  662s
+  cell 200/336 (ℓA=14, ℓB=24) val acc A 0.197 [span_sweep] B 0.192  742s
+  cell 220/336 (ℓA=22, ℓB=26) val acc A 0.067 [span_sweep] B 0.067  805s
+  cell 240/336 (ℓA=30, ℓB=28) val acc A 0.048 [span_sweep] B 0.045  868s
+  cell 260/336 (ℓA=6, ℓB=32) val acc A 0.002 [span_sweep] B 0.002  933s
+  cell 280/336 (ℓA=14, ℓB=34) val acc A 0.000 [span_sweep] B 0.000  1000s
+  cell 300/336 (ℓA=22, ℓB=36) val acc A 0.005 [span_sweep] B 0.005  1064s
+  cell 320/336 (ℓA=30, ℓB=38) val acc A 0.000 [span_sweep] B 0.000  1130s
+  cell 336/336 (ℓA=30, ℓB=40) val acc A 0.000 [span_sweep] B 0.000  1181s
+mistral-7b-v0.3__to__gemma-2-9b variant A: selected (20,14) val 0.361 test 0.349 [0.304, 0.394]  s 18.263 (span 18.263)  controls {'random_map_per_seed': [0.0, 0.0, 0.0, 0.0023584905660377358, 0.0], 'random_map_max': 0.0023584905660377358, 'shuffled': 0.007075471698113208, 'recipient_mean': 0.0023584905660377358, 'no_swap': 0.0, 'best_control_acc': 0.007075471698113208}  criteria True  val check {'grid_source': 'span_sweep', 'grid_val_acc': 0.36104513064133015, 'standard_run_val_acc': 0.36104513064133015, 'per_fact_agreement': 1.0}
+mistral-7b-v0.3__to__gemma-2-9b variant B: selected (20,14) val 0.356 test 0.344 [0.300, 0.387]  s 17.035 (span 18.263)  controls {'random_map_per_seed': [0.0, 0.0, 0.0, 0.0, 0.0], 'random_map_max': 0.0, 'shuffled': 0.007075471698113208, 'recipient_mean': 0.0023584905660377358, 'no_swap': 0.0, 'best_control_acc': 0.007075471698113208}  criteria True  val check {'grid_source': 'run', 'grid_val_acc': 0.35629453681710216, 'standard_run_val_acc': 0.35629453681710216, 'per_fact_agreement': 1.0}

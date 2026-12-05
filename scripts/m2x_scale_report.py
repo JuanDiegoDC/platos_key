@@ -313,7 +313,7 @@ def main() -> None:
     L += ["## GPU time (results/m2x/scale/logs/gpu_time.log)", ""] + gl + [""]
     run.write_json("gpu_time.json", ginfo)
     with open(args.out, "w", encoding="utf-8") as f:
-        f.write("\n".join(L) + "\n")
+        f.write("\n".join(L).replace("**nan**", "**n/a**").replace("| nan |", "| n/a |") + "\n")
     run.finish({"label": LABEL, "report": args.out, "gpu_time": ginfo})
     print(f"wrote {args.out} ({len(L)} lines)")
 

@@ -1,0 +1,96 @@
+Loading weights:   0%|          | 0/255 [00:00<?, ?it/s]Loading weights: 100%|██████████| 255/255 [00:00<00:00, 2652.02it/s]
+qwen2.5-7b__to__falcon3-7b A: val_selected (9, 9) 0.386  template_ii_lomo_donor_out (22, 9) 0.314  template_ii_lomo_recipient_out (22, 9) 0.314  (agreement of the re-run validation-selected cell with the sweep: 1.000)
+qwen2.5-7b__to__falcon3-7b B: val_selected (19, 9) 0.329  template_ii_lomo_donor_out (22, 9) 0.305  template_ii_lomo_recipient_out (26, 11) 0.310  (agreement of the re-run validation-selected cell with the sweep: 1.000)
+mistral-7b-v0.3__to__falcon3-7b A: val_selected (22, 7) 0.364  template_ii_lomo_donor_out (26, 9) 0.308  template_ii_lomo_recipient_out (26, 9) 0.308  (agreement of the re-run validation-selected cell with the sweep: 1.000)
+mistral-7b-v0.3__to__falcon3-7b B: val_selected (22, 7) 0.364  template_ii_lomo_donor_out (26, 11) 0.284  template_ii_lomo_recipient_out (30, 11) 0.224  (agreement of the re-run validation-selected cell with the sweep: 1.000)
+gemma-2-9b__to__falcon3-7b A: val_selected (34, 8) 0.421  template_ii_lomo_donor_out (34, 11) 0.380  template_ii_lomo_recipient_out (34, 9) 0.417  (agreement of the re-run validation-selected cell with the sweep: 1.000)
+gemma-2-9b__to__falcon3-7b B: val_selected (34, 7) 0.384  template_ii_lomo_donor_out (36, 11) 0.368  template_ii_lomo_recipient_out (40, 11) 0.318  (agreement of the re-run validation-selected cell with the sweep: 1.000)
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:01<13:47,  1.79s/it]Loading weights:  23%|██▎       | 109/464 [00:01<00:04, 80.38it/s]Loading weights:  37%|███▋      | 172/464 [00:02<00:04, 71.42it/s]Loading weights:  45%|████▌     | 209/464 [00:03<00:03, 69.32it/s]Loading weights:  50%|█████     | 234/464 [00:03<00:03, 64.29it/s]Loading weights:  54%|█████▍    | 252/464 [00:04<00:02, 70.79it/s]Loading weights:  58%|█████▊    | 269/464 [00:04<00:03, 63.49it/s]Loading weights:  61%|██████    | 282/464 [00:04<00:02, 64.58it/s]Loading weights:  63%|██████▎   | 293/464 [00:04<00:02, 62.85it/s]Loading weights:  65%|██████▌   | 303/464 [00:04<00:02, 65.79it/s]Loading weights:  67%|██████▋   | 312/464 [00:05<00:02, 60.92it/s]Loading weights:  69%|██████▉   | 322/464 [00:05<00:02, 59.16it/s]Loading weights:  72%|███████▏  | 333/464 [00:05<00:02, 64.23it/s]Loading weights:  74%|███████▍  | 344/464 [00:05<00:01, 62.65it/s]Loading weights:  77%|███████▋  | 355/464 [00:05<00:01, 62.07it/s]Loading weights:  79%|███████▉  | 366/464 [00:05<00:01, 67.10it/s]Loading weights:  81%|████████▏ | 377/464 [00:06<00:01, 63.62it/s]Loading weights:  84%|████████▎ | 388/464 [00:06<00:01, 61.84it/s]Loading weights:  86%|████████▌ | 399/464 [00:06<00:01, 60.53it/s]Loading weights:  88%|████████▊ | 410/464 [00:06<00:00, 67.42it/s]Loading weights:  91%|█████████ | 421/464 [00:06<00:00, 64.05it/s]Loading weights:  93%|█████████▎| 432/464 [00:07<00:00, 62.29it/s]Loading weights:  95%|█████████▌| 443/464 [00:07<00:00, 67.66it/s]Loading weights:  98%|█████████▊| 454/464 [00:07<00:00, 65.52it/s]Loading weights: 100%|██████████| 464/464 [00:07<00:00, 62.87it/s]
+qwen2.5-7b__to__gemma-2-9b A: val_selected (24, 12) 0.337  template_ii_lomo_donor_out (22, 14) 0.266  template_ii_lomo_recipient_out (23, 16) 0.288  (agreement of the re-run validation-selected cell with the sweep: 1.000)
+qwen2.5-7b__to__gemma-2-9b B: val_selected (24, 14) 0.315  template_ii_lomo_donor_out (22, 14) 0.255  template_ii_lomo_recipient_out (23, 18) 0.251  (agreement of the re-run validation-selected cell with the sweep: 1.000)
+mistral-7b-v0.3__to__gemma-2-9b A: val_selected (20, 14) 0.349  template_ii_lomo_donor_out (26, 14) 0.325  template_ii_lomo_recipient_out (26, 16) 0.300  (agreement of the re-run validation-selected cell with the sweep: 1.000)
+mistral-7b-v0.3__to__gemma-2-9b B: val_selected (20, 14) 0.344  template_ii_lomo_donor_out (26, 18) 0.281  template_ii_lomo_recipient_out (26, 18) 0.281  (agreement of the re-run validation-selected cell with the sweep: 1.000)
+falcon3-7b__to__gemma-2-9b A: val_selected (23, 16) 0.343  template_ii_lomo_donor_out (22, 14) 0.335  template_ii_lomo_recipient_out (23, 16) 0.343  (agreement of the re-run validation-selected cell with the sweep: 1.000)
+falcon3-7b__to__gemma-2-9b B: val_selected (23, 16) 0.339  template_ii_lomo_donor_out (26, 18) 0.256  template_ii_lomo_recipient_out (23, 18) 0.339  (agreement of the re-run validation-selected cell with the sweep: 1.000)
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  62%|██████▏   | 181/291 [00:00<00:00, 1806.93it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 2013.31it/s]
+qwen2.5-7b__to__mistral-7b-v0.3 A: val_selected (25, 8) 0.327  template_ii_lomo_donor_out (22, 10) 0.295  template_ii_lomo_recipient_out (23, 10) 0.324  (agreement of the re-run validation-selected cell with the sweep: 1.000)
+qwen2.5-7b__to__mistral-7b-v0.3 B: val_selected (26, 8) 0.320  template_ii_lomo_donor_out (22, 10) 0.169  template_ii_lomo_recipient_out (23, 12) 0.194  (agreement of the re-run validation-selected cell with the sweep: 1.000)
+gemma-2-9b__to__mistral-7b-v0.3 A: val_selected (32, 10) 0.330  template_ii_lomo_donor_out (34, 12) 0.318  template_ii_lomo_recipient_out (34, 10) 0.316  (agreement of the re-run validation-selected cell with the sweep: 1.000)
+gemma-2-9b__to__mistral-7b-v0.3 B: val_selected (34, 10) 0.316  template_ii_lomo_donor_out (36, 12) 0.311  template_ii_lomo_recipient_out (36, 12) 0.311  (agreement of the re-run validation-selected cell with the sweep: 1.000)
+falcon3-7b__to__mistral-7b-v0.3 A: val_selected (23, 12) 0.288  template_ii_lomo_donor_out (22, 12) 0.288  template_ii_lomo_recipient_out (23, 10) 0.288  (agreement of the re-run validation-selected cell with the sweep: 1.000)
+falcon3-7b__to__mistral-7b-v0.3 B: val_selected (20, 10) 0.276  template_ii_lomo_donor_out (26, 12) 0.264  template_ii_lomo_recipient_out (23, 12) 0.292  (agreement of the re-run validation-selected cell with the sweep: 1.000)
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:  66%|██████▌   | 223/339 [00:00<00:00, 2221.62it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 2431.22it/s]
+mistral-7b-v0.3__to__qwen2.5-7b A: val_selected (24, 13) 0.320  template_ii_lomo_donor_out (26, 9) 0.187  template_ii_lomo_recipient_out (26, 9) 0.187  (agreement of the re-run validation-selected cell with the sweep: 1.000)
+mistral-7b-v0.3__to__qwen2.5-7b B: val_selected (22, 17) 0.219  template_ii_lomo_donor_out (26, 11) 0.054  template_ii_lomo_recipient_out (26, 9) 0.040  (agreement of the re-run validation-selected cell with the sweep: 1.000)
+gemma-2-9b__to__qwen2.5-7b A: val_selected (34, 12) 0.360  template_ii_lomo_donor_out (34, 11) 0.333  template_ii_lomo_recipient_out (34, 9) 0.345  (agreement of the re-run validation-selected cell with the sweep: 1.000)
+gemma-2-9b__to__qwen2.5-7b B: val_selected (32, 18) 0.221  template_ii_lomo_donor_out (36, 11) 0.086  template_ii_lomo_recipient_out (34, 9) 0.045  (agreement of the re-run validation-selected cell with the sweep: 1.000)
+falcon3-7b__to__qwen2.5-7b A: val_selected (23, 12) 0.262  template_ii_lomo_donor_out (22, 9) 0.252  template_ii_lomo_recipient_out (22, 9) 0.252  (agreement of the re-run validation-selected cell with the sweep: 1.000)
+falcon3-7b__to__qwen2.5-7b B: val_selected (22, 18) 0.210  template_ii_lomo_donor_out (26, 11) 0.100  template_ii_lomo_recipient_out (22, 9) 0.081  (agreement of the re-run validation-selected cell with the sweep: 1.000)
+{
+ "label": "exploratory (after Milestone 2)",
+ "cells": {
+  "template_ii_lomo_donor_out": "rank-1 template, donor's model held out",
+  "template_ii_lomo_recipient_out": "rank-1 template, recipient's model held out"
+ },
+ "per_variant": {
+  "A": {
+   "n_pairs_meeting_criteria": 12,
+   "median_test": {
+    "template_ii_lomo_donor_out": 0.31114285714285717,
+    "template_ii_lomo_recipient_out": 0.31114285714285717,
+    "val_selected": 0.34002692914848176
+   },
+   "n_within_5_points_of_val_selected": {
+    "template_ii_lomo_donor_out": 8,
+    "template_ii_lomo_recipient_out": 9
+   },
+   "median_loss_points": {
+    "template_ii_lomo_donor_out": 2.9295664591921984,
+    "template_ii_lomo_recipient_out": 1.4566108402233047
+   }
+  },
+  "B": {
+   "n_pairs_meeting_criteria": 11,
+   "median_test": {
+    "template_ii_lomo_donor_out": 0.264,
+    "template_ii_lomo_recipient_out": 0.2806603773584906,
+    "val_selected": 0.32014388489208634
+   },
+   "n_within_5_points_of_val_selected": {
+    "template_ii_lomo_donor_out": 4,
+    "template_ii_lomo_recipient_out": 4
+   },
+   "median_loss_points": {
+    "template_ii_lomo_donor_out": 6.367924528301883,
+    "template_ii_lomo_recipient_out": 6.367924528301883
+   }
+  }
+ },
+ "val_selected_rerun_agreement_with_sweep": {
+  "qwen2.5-7b__to__falcon3-7b|A": 1.0,
+  "qwen2.5-7b__to__falcon3-7b|B": 1.0,
+  "mistral-7b-v0.3__to__falcon3-7b|A": 1.0,
+  "mistral-7b-v0.3__to__falcon3-7b|B": 1.0,
+  "gemma-2-9b__to__falcon3-7b|A": 1.0,
+  "gemma-2-9b__to__falcon3-7b|B": 1.0,
+  "qwen2.5-7b__to__gemma-2-9b|A": 1.0,
+  "qwen2.5-7b__to__gemma-2-9b|B": 1.0,
+  "mistral-7b-v0.3__to__gemma-2-9b|A": 1.0,
+  "mistral-7b-v0.3__to__gemma-2-9b|B": 1.0,
+  "falcon3-7b__to__gemma-2-9b|A": 1.0,
+  "falcon3-7b__to__gemma-2-9b|B": 1.0,
+  "qwen2.5-7b__to__mistral-7b-v0.3|A": 1.0,
+  "qwen2.5-7b__to__mistral-7b-v0.3|B": 1.0,
+  "gemma-2-9b__to__mistral-7b-v0.3|A": 1.0,
+  "gemma-2-9b__to__mistral-7b-v0.3|B": 1.0,
+  "falcon3-7b__to__mistral-7b-v0.3|A": 1.0,
+  "falcon3-7b__to__mistral-7b-v0.3|B": 1.0,
+  "mistral-7b-v0.3__to__qwen2.5-7b|A": 1.0,
+  "mistral-7b-v0.3__to__qwen2.5-7b|B": 1.0,
+  "gemma-2-9b__to__qwen2.5-7b|A": 1.0,
+  "gemma-2-9b__to__qwen2.5-7b|B": 1.0,
+  "falcon3-7b__to__qwen2.5-7b|A": 1.0,
+  "falcon3-7b__to__qwen2.5-7b|B": 1.0
+ },
+ "seconds": 200.6
+}

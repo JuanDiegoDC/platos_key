@@ -1,0 +1,108 @@
+{
+  "label": "exploratory (after Milestone 2)",
+  "pairs_meeting_criteria": {
+    "primary": {
+      "n_pairs_run": 12,
+      "n_meeting": 9,
+      "meeting": [
+        "qwen2.5-7b__to__mistral-7b-v0.3",
+        "qwen2.5-7b__to__gemma-2-9b",
+        "qwen2.5-7b__to__falcon3-7b",
+        "mistral-7b-v0.3__to__gemma-2-9b",
+        "mistral-7b-v0.3__to__falcon3-7b",
+        "gemma-2-9b__to__mistral-7b-v0.3",
+        "gemma-2-9b__to__falcon3-7b",
+        "falcon3-7b__to__mistral-7b-v0.3",
+        "falcon3-7b__to__gemma-2-9b"
+      ],
+      "small": []
+    },
+    "span": {
+      "n_pairs_run": 12,
+      "n_meeting": 9,
+      "meeting": [
+        "qwen2.5-7b__to__mistral-7b-v0.3",
+        "qwen2.5-7b__to__gemma-2-9b",
+        "qwen2.5-7b__to__falcon3-7b",
+        "mistral-7b-v0.3__to__gemma-2-9b",
+        "mistral-7b-v0.3__to__falcon3-7b",
+        "gemma-2-9b__to__mistral-7b-v0.3",
+        "gemma-2-9b__to__falcon3-7b",
+        "falcon3-7b__to__mistral-7b-v0.3",
+        "falcon3-7b__to__gemma-2-9b"
+      ],
+      "small": []
+    },
+    "A": {
+      "n_pairs_run": 12,
+      "n_meeting": 12,
+      "meeting": [
+        "qwen2.5-7b__to__mistral-7b-v0.3",
+        "qwen2.5-7b__to__gemma-2-9b",
+        "qwen2.5-7b__to__falcon3-7b",
+        "mistral-7b-v0.3__to__qwen2.5-7b",
+        "mistral-7b-v0.3__to__gemma-2-9b",
+        "mistral-7b-v0.3__to__falcon3-7b",
+        "gemma-2-9b__to__qwen2.5-7b",
+        "gemma-2-9b__to__mistral-7b-v0.3",
+        "gemma-2-9b__to__falcon3-7b",
+        "falcon3-7b__to__qwen2.5-7b",
+        "falcon3-7b__to__mistral-7b-v0.3",
+        "falcon3-7b__to__gemma-2-9b"
+      ],
+      "small": []
+    },
+    "B": {
+      "n_pairs_run": 12,
+      "n_meeting": 11,
+      "meeting": [
+        "qwen2.5-7b__to__mistral-7b-v0.3",
+        "qwen2.5-7b__to__gemma-2-9b",
+        "qwen2.5-7b__to__falcon3-7b",
+        "mistral-7b-v0.3__to__qwen2.5-7b",
+        "mistral-7b-v0.3__to__gemma-2-9b",
+        "mistral-7b-v0.3__to__falcon3-7b",
+        "gemma-2-9b__to__mistral-7b-v0.3",
+        "gemma-2-9b__to__falcon3-7b",
+        "falcon3-7b__to__qwen2.5-7b",
+        "falcon3-7b__to__mistral-7b-v0.3",
+        "falcon3-7b__to__gemma-2-9b"
+      ],
+      "small": []
+    }
+  },
+  "p5": {
+    "primary": {
+      "median_delta": 0.5066964285714286,
+      "share_positive": 1.0,
+      "n_pairs": 9,
+      "a_median_ge_0.15": true,
+      "b_share_positive_ge_0.75": true,
+      "support": true
+    },
+    "span": {
+      "median_delta": 0.4571428571428571,
+      "share_positive": 1.0,
+      "n_pairs": 9,
+      "a_median_ge_0.15": true,
+      "b_share_positive_ge_0.75": true,
+      "support": true
+    },
+    "A": {
+      "median_delta": 0.39687263794406646,
+      "share_positive": 1.0,
+      "n_pairs": 12,
+      "a_median_ge_0.15": true,
+      "b_share_positive_ge_0.75": true,
+      "support": true
+    },
+    "B": {
+      "median_delta": 0.44761904761904764,
+      "share_positive": 1.0,
+      "n_pairs": 11,
+      "a_median_ge_0.15": true,
+      "b_share_positive_ge_0.75": true,
+      "support": true
+    }
+  }
+}

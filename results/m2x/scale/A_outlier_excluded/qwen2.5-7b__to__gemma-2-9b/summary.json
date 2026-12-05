@@ -1,0 +1,122 @@
+{
+  "donor": "qwen2.5-7b",
+  "recipient": "gemma-2-9b",
+  "variant": "A",
+  "variant_dir": "A_outlier_excluded",
+  "label": "exploratory (after Milestone 2)",
+  "n_train": 735,
+  "n_val_pairs": 257,
+  "n_test_pairs": 267,
+  "n_cells": 588,
+  "n_layers_A": 28,
+  "n_layers_B": 42,
+  "n_cells_reused_from_span_sweep": 72,
+  "selected": {
+    "layer_A": 24,
+    "layer_B": 12,
+    "depth_A": 0.8928571428571429,
+    "depth_B": 0.30952380952380953,
+    "val_acc": 0.33073929961089493,
+    "test": {
+      "mean": 0.33707865168539325,
+      "lo": 0.2808988764044944,
+      "hi": 0.3933520599250936,
+      "n": 267,
+      "n_boot": 1000
+    }
+  },
+  "selected_cell_validation_check": {
+    "grid_source": "run",
+    "grid_val_acc": 0.33073929961089493,
+    "standard_run_val_acc": 0.33073929961089493,
+    "per_fact_agreement": 1.0
+  },
+  "map_at_selected": {
+    "s": 0.7832108467199492,
+    "s_span_restricted_frobenius": 0.11354762308619606,
+    "span_rank": 725,
+    "n_excluded": 7,
+    "n_train_kept": 728,
+    "excluded_fact_ids": [
+      "company_hq::BP",
+      "food_from_country::Pizza",
+      "landmark_in_country::.af",
+      "person_father::Batman",
+      "person_father::Apollo",
+      "person_mother::Batman",
+      "person_mother::Apollo"
+    ],
+    "arrival_this_variant": {
+      "median_norm_over_recipient_median_norm": 0.925774535664157,
+      "median_centered_norm_over_recipient_median": 0.8518450685552739,
+      "mu_B_norm_over_recipient_median_norm": 0.6604674404604974,
+      "s": 0.7832108467199492
+    },
+    "arrival_span_restricted": {
+      "median_norm_over_recipient_median_norm": 0.6792303782088055,
+      "median_centered_norm_over_recipient_median": 0.15660250124545838,
+      "mu_B_norm_over_recipient_median_norm": 0.6597983741268125,
+      "s": 0.11354762308619606
+    },
+    "note": "arrival = mapped test keys relative to the recipient's training keys at the selected layer: median norm over the median training-key norm; median centered norm (around the map's own μ_B) over the median centered norm of the recipient's non-outlier training keys; norm of μ_B over the median training-key norm"
+  },
+  "controls": {
+    "random_map_per_seed": [
+      0.003745318352059925,
+      0.003745318352059925,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "random_map_max": 0.003745318352059925,
+    "shuffled": 0.003745318352059925,
+    "recipient_mean": 0.0,
+    "no_swap": 0.0,
+    "best_control_acc": 0.003745318352059925
+  },
+  "self_swap_reference_test": 0.5093632958801498,
+  "criteria_reg2_form": {
+    "transfer_gt_0": true,
+    "transfer_ge_10x_best_control": true,
+    "transfer_ge_half_self_swap": true,
+    "pass": true
+  },
+  "peak": {
+    "depth_A": 0.75,
+    "depth_B": 0.3465608465608466,
+    "n_cells": 18,
+    "max": 0.33073929961089493,
+    "undefined": false
+  },
+  "delta": {
+    "delta": 0.4034391534391535,
+    "donor_peak_depth": 0.7500000000000001,
+    "recipient_peak_depth": 0.3465608465608466,
+    "lo": 0.29217300556586256,
+    "hi": 0.5803819444444446,
+    "n_boot": 1000,
+    "n_boot_undefined": 0,
+    "n_facts": 257,
+    "n_cells": 588
+  },
+  "m2_primary": {
+    "selected": [
+      26,
+      16
+    ],
+    "val_acc": 0.26848249027237353,
+    "test": 0.27715355805243447,
+    "span_restricted_test_at_m2_cell": 0.27715355805243447,
+    "best_control_acc": 0.00749063670411985,
+    "criteria_pass": true
+  },
+  "span_sweep": {
+    "selected": [
+      26,
+      16
+    ],
+    "val_acc": 0.27237354085603105,
+    "test": 0.277153558052434
+  },
+  "sweep_seconds_both_variants": 1676.3
+}

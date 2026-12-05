@@ -1,0 +1,44 @@
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:  59%|█████▉    | 201/339 [00:00<00:00, 2001.35it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 2545.95it/s]
+falcon3-7b__to__qwen2.5-7b: train 622, val pairs 206, test pairs 210, 784 cells
+  cell 20/784 (ℓA=19, ℓB=0) val acc A 0.029 [run] B 0.024  68s
+  cell 40/784 (ℓA=11, ℓB=1) val acc A 0.024 [run] B 0.029  129s
+  cell 60/784 (ℓA=3, ℓB=2) val acc A 0.068 [run] B 0.029  191s
+  cell 80/784 (ℓA=23, ℓB=2) val acc A 0.063 [run] B 0.044  252s
+  cell 100/784 (ℓA=15, ℓB=3) val acc A 0.078 [run] B 0.000  311s
+  cell 120/784 (ℓA=7, ℓB=4) val acc A 0.121 [run] B 0.053  365s
+  cell 140/784 (ℓA=27, ℓB=4) val acc A 0.083 [run] B 0.000  410s
+  cell 160/784 (ℓA=19, ℓB=5) val acc A 0.150 [run] B 0.034  468s
+  cell 180/784 (ℓA=11, ℓB=6) val acc A 0.146 [run] B 0.078  529s
+  cell 200/784 (ℓA=3, ℓB=7) val acc A 0.165 [run] B 0.068  592s
+  cell 220/784 (ℓA=23, ℓB=7) val acc A 0.286 [run] B 0.083  655s
+  cell 240/784 (ℓA=15, ℓB=8) val acc A 0.194 [run] B 0.107  714s
+  cell 260/784 (ℓA=7, ℓB=9) val acc A 0.175 [run] B 0.083  775s
+  cell 280/784 (ℓA=27, ℓB=9) val acc A 0.136 [run] B 0.034  837s
+  cell 300/784 (ℓA=19, ℓB=10) val acc A 0.223 [run] B 0.063  901s
+  cell 320/784 (ℓA=11, ℓB=11) val acc A 0.257 [run] B 0.092  963s
+  cell 340/784 (ℓA=3, ℓB=12) val acc A 0.194 [run] B 0.112  1025s
+  cell 360/784 (ℓA=23, ℓB=12) val acc A 0.320 [run] B 0.126  1085s
+  cell 380/784 (ℓA=15, ℓB=13) val acc A 0.218 [run] B 0.141  1143s
+  cell 400/784 (ℓA=7, ℓB=14) val acc A 0.199 [run] B 0.136  1203s
+  cell 420/784 (ℓA=27, ℓB=14) val acc A 0.199 [run] B 0.131  1261s
+  cell 440/784 (ℓA=19, ℓB=15) val acc A 0.189 [run] B 0.155  1319s
+  cell 460/784 (ℓA=11, ℓB=16) val acc A 0.170 [run] B 0.131  1379s
+  cell 480/784 (ℓA=3, ℓB=17) val acc A 0.117 [run] B 0.097  1443s
+  cell 500/784 (ℓA=23, ℓB=17) val acc A 0.228 [run] B 0.175  1504s
+  cell 520/784 (ℓA=15, ℓB=18) val acc A 0.121 [run] B 0.126  1564s
+  cell 540/784 (ℓA=7, ℓB=19) val acc A 0.073 [run] B 0.078  1621s
+  cell 560/784 (ℓA=27, ℓB=19) val acc A 0.112 [run] B 0.097  1680s
+  cell 580/784 (ℓA=19, ℓB=20) val acc A 0.097 [run] B 0.112  1741s
+  cell 600/784 (ℓA=11, ℓB=21) val acc A 0.039 [run] B 0.068  1802s
+  cell 620/784 (ℓA=3, ℓB=22) val acc A 0.000 [run] B 0.000  1862s
+  cell 640/784 (ℓA=23, ℓB=22) val acc A 0.015 [run] B 0.010  1922s
+  cell 660/784 (ℓA=15, ℓB=23) val acc A 0.000 [run] B 0.000  1984s
+  cell 680/784 (ℓA=7, ℓB=24) val acc A 0.000 [run] B 0.000  2047s
+  cell 700/784 (ℓA=27, ℓB=24) val acc A 0.000 [run] B 0.000  2108s
+  cell 720/784 (ℓA=19, ℓB=25) val acc A 0.000 [run] B 0.000  2172s
+  cell 740/784 (ℓA=11, ℓB=26) val acc A 0.000 [run] B 0.000  2231s
+  cell 760/784 (ℓA=3, ℓB=27) val acc A 0.000 [run] B 0.000  2289s
+  cell 780/784 (ℓA=23, ℓB=27) val acc A 0.000 [run] B 0.000  2348s
+  cell 784/784 (ℓA=27, ℓB=27) val acc A 0.000 [span_sweep] B 0.000  2358s
+falcon3-7b__to__qwen2.5-7b variant A: selected (23,12) val 0.320 test 0.262 [0.205, 0.324]  s 0.186 (span 1.894)  controls {'random_map_per_seed': [0.009523809523809525, 0.004761904761904762, 0.004761904761904762, 0.004761904761904762, 0.0], 'random_map_max': 0.009523809523809525, 'shuffled': 0.004761904761904762, 'recipient_mean': 0.014285714285714285, 'no_swap': 0.0, 'best_control_acc': 0.014285714285714285}  criteria True  val check {'grid_source': 'run', 'grid_val_acc': 0.32038834951456313, 'standard_run_val_acc': 0.32038834951456313, 'per_fact_agreement': 1.0}
+falcon3-7b__to__qwen2.5-7b variant B: selected (22,18) val 0.189 test 0.210 [0.162, 0.271]  s 0.390 (span 1.985)  controls {'random_map_per_seed': [0.0, 0.0, 0.0, 0.0, 0.0], 'random_map_max': 0.0, 'shuffled': 0.009523809523809525, 'recipient_mean': 0.0, 'no_swap': 0.0, 'best_control_acc': 0.009523809523809525}  criteria True  val check {'grid_source': 'run', 'grid_val_acc': 0.18932038834951456, 'standard_run_val_acc': 0.18932038834951456, 'per_fact_agreement': 1.0}

@@ -791,6 +791,68 @@
           "n_success": 68,
           "acc": 0.2446043165467626
         }
+      },
+      "A": {
+        "selected": [
+          25,
+          8
+        ],
+        "all": {
+          "n": 278,
+          "n_success": 91,
+          "acc": 0.3273381294964029
+        },
+        "donor_position_0": {
+          "n": 1,
+          "n_success": 0,
+          "acc": 0.0
+        },
+        "donor_other": {
+          "n": 277,
+          "n_success": 91,
+          "acc": 0.3285198555956679
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 278,
+          "n_success": 91,
+          "acc": 0.3273381294964029
+        }
+      },
+      "B": {
+        "selected": [
+          26,
+          8
+        ],
+        "all": {
+          "n": 278,
+          "n_success": 89,
+          "acc": 0.32014388489208634
+        },
+        "donor_position_0": {
+          "n": 1,
+          "n_success": 0,
+          "acc": 0.0
+        },
+        "donor_other": {
+          "n": 277,
+          "n_success": 89,
+          "acc": 0.3212996389891697
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 278,
+          "n_success": 89,
+          "acc": 0.32014388489208634
+        }
       }
     },
     "qwen2.5-7b__to__gemma-2-9b": {
@@ -854,6 +916,68 @@
           "n": 267,
           "n_success": 74,
           "acc": 0.27715355805243447
+        }
+      },
+      "A": {
+        "selected": [
+          24,
+          12
+        ],
+        "all": {
+          "n": 267,
+          "n_success": 90,
+          "acc": 0.33707865168539325
+        },
+        "donor_position_0": {
+          "n": 1,
+          "n_success": 0,
+          "acc": 0.0
+        },
+        "donor_other": {
+          "n": 266,
+          "n_success": 90,
+          "acc": 0.3383458646616541
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 267,
+          "n_success": 90,
+          "acc": 0.33707865168539325
+        }
+      },
+      "B": {
+        "selected": [
+          24,
+          14
+        ],
+        "all": {
+          "n": 267,
+          "n_success": 84,
+          "acc": 0.3146067415730337
+        },
+        "donor_position_0": {
+          "n": 1,
+          "n_success": 0,
+          "acc": 0.0
+        },
+        "donor_other": {
+          "n": 266,
+          "n_success": 84,
+          "acc": 0.3157894736842105
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 267,
+          "n_success": 84,
+          "acc": 0.3146067415730337
         }
       }
     },
@@ -919,6 +1043,68 @@
           "n_success": 68,
           "acc": 0.3269230769230769
         }
+      },
+      "A": {
+        "selected": [
+          9,
+          9
+        ],
+        "all": {
+          "n": 210,
+          "n_success": 81,
+          "acc": 0.38571428571428573
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 210,
+          "n_success": 81,
+          "acc": 0.38571428571428573
+        },
+        "recipient_position_0": {
+          "n": 2,
+          "n_success": 0,
+          "acc": 0.0
+        },
+        "recipient_other": {
+          "n": 208,
+          "n_success": 81,
+          "acc": 0.3894230769230769
+        }
+      },
+      "B": {
+        "selected": [
+          19,
+          9
+        ],
+        "all": {
+          "n": 210,
+          "n_success": 69,
+          "acc": 0.32857142857142857
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 210,
+          "n_success": 69,
+          "acc": 0.32857142857142857
+        },
+        "recipient_position_0": {
+          "n": 2,
+          "n_success": 0,
+          "acc": 0.0
+        },
+        "recipient_other": {
+          "n": 208,
+          "n_success": 69,
+          "acc": 0.3317307692307692
+        }
       }
     },
     "mistral-7b-v0.3__to__qwen2.5-7b": {
@@ -982,6 +1168,68 @@
           "n": 278,
           "n_success": 29,
           "acc": 0.10431654676258993
+        }
+      },
+      "A": {
+        "selected": [
+          24,
+          13
+        ],
+        "all": {
+          "n": 278,
+          "n_success": 89,
+          "acc": 0.32014388489208634
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 278,
+          "n_success": 89,
+          "acc": 0.32014388489208634
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 278,
+          "n_success": 89,
+          "acc": 0.32014388489208634
+        }
+      },
+      "B": {
+        "selected": [
+          22,
+          17
+        ],
+        "all": {
+          "n": 278,
+          "n_success": 61,
+          "acc": 0.21942446043165467
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 278,
+          "n_success": 61,
+          "acc": 0.21942446043165467
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 278,
+          "n_success": 61,
+          "acc": 0.21942446043165467
         }
       }
     },
@@ -1047,6 +1295,68 @@
           "n_success": 148,
           "acc": 0.3490566037735849
         }
+      },
+      "A": {
+        "selected": [
+          20,
+          14
+        ],
+        "all": {
+          "n": 424,
+          "n_success": 148,
+          "acc": 0.3490566037735849
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 424,
+          "n_success": 148,
+          "acc": 0.3490566037735849
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 424,
+          "n_success": 148,
+          "acc": 0.3490566037735849
+        }
+      },
+      "B": {
+        "selected": [
+          20,
+          14
+        ],
+        "all": {
+          "n": 424,
+          "n_success": 146,
+          "acc": 0.3443396226415094
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 424,
+          "n_success": 146,
+          "acc": 0.3443396226415094
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 424,
+          "n_success": 146,
+          "acc": 0.3443396226415094
+        }
       }
     },
     "mistral-7b-v0.3__to__falcon3-7b": {
@@ -1110,6 +1420,68 @@
           "n": 250,
           "n_success": 73,
           "acc": 0.292
+        }
+      },
+      "A": {
+        "selected": [
+          22,
+          7
+        ],
+        "all": {
+          "n": 250,
+          "n_success": 91,
+          "acc": 0.364
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 250,
+          "n_success": 91,
+          "acc": 0.364
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 250,
+          "n_success": 91,
+          "acc": 0.364
+        }
+      },
+      "B": {
+        "selected": [
+          22,
+          7
+        ],
+        "all": {
+          "n": 250,
+          "n_success": 91,
+          "acc": 0.364
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 250,
+          "n_success": 91,
+          "acc": 0.364
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 250,
+          "n_success": 91,
+          "acc": 0.364
         }
       }
     },
@@ -1175,6 +1547,68 @@
           "n_success": 42,
           "acc": 0.1590909090909091
         }
+      },
+      "A": {
+        "selected": [
+          34,
+          12
+        ],
+        "all": {
+          "n": 267,
+          "n_success": 96,
+          "acc": 0.3595505617977528
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 267,
+          "n_success": 96,
+          "acc": 0.3595505617977528
+        },
+        "recipient_position_0": {
+          "n": 3,
+          "n_success": 0,
+          "acc": 0.0
+        },
+        "recipient_other": {
+          "n": 264,
+          "n_success": 96,
+          "acc": 0.36363636363636365
+        }
+      },
+      "B": {
+        "selected": [
+          32,
+          18
+        ],
+        "all": {
+          "n": 267,
+          "n_success": 59,
+          "acc": 0.2209737827715356
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 267,
+          "n_success": 59,
+          "acc": 0.2209737827715356
+        },
+        "recipient_position_0": {
+          "n": 3,
+          "n_success": 0,
+          "acc": 0.0
+        },
+        "recipient_other": {
+          "n": 264,
+          "n_success": 59,
+          "acc": 0.22348484848484848
+        }
       }
     },
     "gemma-2-9b__to__mistral-7b-v0.3": {
@@ -1238,6 +1672,68 @@
           "n": 424,
           "n_success": 140,
           "acc": 0.330188679245283
+        }
+      },
+      "A": {
+        "selected": [
+          32,
+          10
+        ],
+        "all": {
+          "n": 424,
+          "n_success": 140,
+          "acc": 0.330188679245283
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 424,
+          "n_success": 140,
+          "acc": 0.330188679245283
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 424,
+          "n_success": 140,
+          "acc": 0.330188679245283
+        }
+      },
+      "B": {
+        "selected": [
+          34,
+          10
+        ],
+        "all": {
+          "n": 424,
+          "n_success": 134,
+          "acc": 0.3160377358490566
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 424,
+          "n_success": 134,
+          "acc": 0.3160377358490566
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 424,
+          "n_success": 134,
+          "acc": 0.3160377358490566
         }
       }
     },
@@ -1303,6 +1799,68 @@
           "n_success": 94,
           "acc": 0.3884297520661157
         }
+      },
+      "A": {
+        "selected": [
+          34,
+          8
+        ],
+        "all": {
+          "n": 242,
+          "n_success": 102,
+          "acc": 0.4214876033057851
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 242,
+          "n_success": 102,
+          "acc": 0.4214876033057851
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 242,
+          "n_success": 102,
+          "acc": 0.4214876033057851
+        }
+      },
+      "B": {
+        "selected": [
+          34,
+          7
+        ],
+        "all": {
+          "n": 242,
+          "n_success": 93,
+          "acc": 0.384297520661157
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 242,
+          "n_success": 93,
+          "acc": 0.384297520661157
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 242,
+          "n_success": 93,
+          "acc": 0.384297520661157
+        }
       }
     },
     "falcon3-7b__to__qwen2.5-7b": {
@@ -1366,6 +1924,68 @@
           "n": 210,
           "n_success": 27,
           "acc": 0.12857142857142856
+        }
+      },
+      "A": {
+        "selected": [
+          23,
+          12
+        ],
+        "all": {
+          "n": 210,
+          "n_success": 55,
+          "acc": 0.2619047619047619
+        },
+        "donor_position_0": {
+          "n": 2,
+          "n_success": 0,
+          "acc": 0.0
+        },
+        "donor_other": {
+          "n": 208,
+          "n_success": 55,
+          "acc": 0.2644230769230769
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 210,
+          "n_success": 55,
+          "acc": 0.2619047619047619
+        }
+      },
+      "B": {
+        "selected": [
+          22,
+          18
+        ],
+        "all": {
+          "n": 210,
+          "n_success": 44,
+          "acc": 0.20952380952380953
+        },
+        "donor_position_0": {
+          "n": 2,
+          "n_success": 0,
+          "acc": 0.0
+        },
+        "donor_other": {
+          "n": 208,
+          "n_success": 44,
+          "acc": 0.21153846153846154
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 210,
+          "n_success": 44,
+          "acc": 0.20952380952380953
         }
       }
     },
@@ -1431,6 +2051,68 @@
           "n_success": 63,
           "acc": 0.252
         }
+      },
+      "A": {
+        "selected": [
+          23,
+          12
+        ],
+        "all": {
+          "n": 250,
+          "n_success": 72,
+          "acc": 0.288
+        },
+        "donor_position_0": {
+          "n": 2,
+          "n_success": 0,
+          "acc": 0.0
+        },
+        "donor_other": {
+          "n": 248,
+          "n_success": 72,
+          "acc": 0.2903225806451613
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 250,
+          "n_success": 72,
+          "acc": 0.288
+        }
+      },
+      "B": {
+        "selected": [
+          20,
+          10
+        ],
+        "all": {
+          "n": 250,
+          "n_success": 69,
+          "acc": 0.276
+        },
+        "donor_position_0": {
+          "n": 2,
+          "n_success": 0,
+          "acc": 0.0
+        },
+        "donor_other": {
+          "n": 248,
+          "n_success": 69,
+          "acc": 0.2782258064516129
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 250,
+          "n_success": 69,
+          "acc": 0.276
+        }
       }
     },
     "falcon3-7b__to__gemma-2-9b": {
@@ -1494,6 +2176,68 @@
           "n": 242,
           "n_success": 83,
           "acc": 0.34297520661157027
+        }
+      },
+      "A": {
+        "selected": [
+          23,
+          16
+        ],
+        "all": {
+          "n": 242,
+          "n_success": 83,
+          "acc": 0.34297520661157027
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 242,
+          "n_success": 83,
+          "acc": 0.34297520661157027
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 242,
+          "n_success": 83,
+          "acc": 0.34297520661157027
+        }
+      },
+      "B": {
+        "selected": [
+          23,
+          16
+        ],
+        "all": {
+          "n": 242,
+          "n_success": 82,
+          "acc": 0.33884297520661155
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 242,
+          "n_success": 82,
+          "acc": 0.33884297520661155
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 242,
+          "n_success": 82,
+          "acc": 0.33884297520661155
         }
       }
     }

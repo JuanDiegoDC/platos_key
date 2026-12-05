@@ -1,0 +1,7 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  67%|██████▋   | 195/291 [00:00<00:00, 1946.71it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 2242.51it/s]
+falcon3-7b__to__mistral-7b-v0.3: train 727, val pairs 250, test pairs 250, 56 cells
+  cell 20/56 (ℓA=19, ℓB=0) val acc A 0.020 [run] B 0.020  49s
+  cell 40/56 (ℓA=11, ℓB=2) val acc A 0.060 [run] B 0.064  89s
+  cell 56/56 (ℓA=27, ℓB=2) val acc A 0.076 [span_sweep] B 0.076  124s
+falcon3-7b__to__mistral-7b-v0.3 variant A: selected (23,2) val 0.148 test 0.148 [0.108, 0.196]  s 0.002 (span 0.001)  controls {'random_map_per_seed': [0.008, 0.008, 0.004, 0.0, 0.008], 'random_map_max': 0.008, 'shuffled': 0.0, 'recipient_mean': 0.008, 'no_swap': 0.0, 'best_control_acc': 0.008}  criteria False  val check {'grid_source': 'run', 'grid_val_acc': 0.148, 'standard_run_val_acc': 0.148, 'per_fact_agreement': 1.0}
+falcon3-7b__to__mistral-7b-v0.3 variant B: selected (23,2) val 0.148 test 0.148 [0.108, 0.196]  s 0.002 (span 0.001)  controls {'random_map_per_seed': [0.004, 0.008, 0.008, 0.004, 0.008], 'random_map_max': 0.008, 'shuffled': 0.0, 'recipient_mean': 0.008, 'no_swap': 0.0, 'best_control_acc': 0.008}  criteria False  val check {'grid_source': 'run', 'grid_val_acc': 0.148, 'standard_run_val_acc': 0.148, 'per_fact_agreement': 1.0}

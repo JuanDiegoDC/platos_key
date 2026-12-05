@@ -59,3 +59,41 @@ Successes / test facts (%). Donor side: the donor fact's subject is at position 
 | falcon→qwen | (4, 7) | 27/210 (12.9) | 0/2 (0.0) | 27/208 (13.0) | 0 facts | 27/210 (12.9) |
 | falcon→mistral | (26, 12) | 63/250 (25.2) | 0/2 (0.0) | 63/248 (25.4) | 0 facts | 63/250 (25.2) |
 | falcon→gemma | (23, 16) | 83/242 (34.3) | 0 facts | 83/242 (34.3) | 0 facts | 83/242 (34.3) |
+
+## Test transfer at the selected cell by position-0 status: A: outlier keys excluded from mean, rotation and scale
+
+Successes / test facts (%). Donor side: the donor fact's subject is at position 0 in the donor model (the key is read there). Recipient side: the recipient prompt's subject is at position 0 in the recipient model (the key is written there).
+
+| pair | cell | all | donor at position 0 | donor elsewhere | recipient at position 0 | recipient elsewhere |
+|---|---|---|---|---|---|---|
+| qwen→mistral | (25, 8) | 91/278 (32.7) | 0/1 (0.0) | 91/277 (32.9) | 0 facts | 91/278 (32.7) |
+| qwen→gemma | (24, 12) | 90/267 (33.7) | 0/1 (0.0) | 90/266 (33.8) | 0 facts | 90/267 (33.7) |
+| qwen→falcon | (9, 9) | 81/210 (38.6) | 0 facts | 81/210 (38.6) | 0/2 (0.0) | 81/208 (38.9) |
+| mistral→qwen | (24, 13) | 89/278 (32.0) | 0 facts | 89/278 (32.0) | 0 facts | 89/278 (32.0) |
+| mistral→gemma | (20, 14) | 148/424 (34.9) | 0 facts | 148/424 (34.9) | 0 facts | 148/424 (34.9) |
+| mistral→falcon | (22, 7) | 91/250 (36.4) | 0 facts | 91/250 (36.4) | 0 facts | 91/250 (36.4) |
+| gemma→qwen | (34, 12) | 96/267 (36.0) | 0 facts | 96/267 (36.0) | 0/3 (0.0) | 96/264 (36.4) |
+| gemma→mistral | (32, 10) | 140/424 (33.0) | 0 facts | 140/424 (33.0) | 0 facts | 140/424 (33.0) |
+| gemma→falcon | (34, 8) | 102/242 (42.1) | 0 facts | 102/242 (42.1) | 0 facts | 102/242 (42.1) |
+| falcon→qwen | (23, 12) | 55/210 (26.2) | 0/2 (0.0) | 55/208 (26.4) | 0 facts | 55/210 (26.2) |
+| falcon→mistral | (23, 12) | 72/250 (28.8) | 0/2 (0.0) | 72/248 (29.0) | 0 facts | 72/250 (28.8) |
+| falcon→gemma | (23, 16) | 83/242 (34.3) | 0 facts | 83/242 (34.3) | 0 facts | 83/242 (34.3) |
+
+## Test transfer at the selected cell by position-0 status: B: span-restricted mean and rotation, median scale
+
+Successes / test facts (%). Donor side: the donor fact's subject is at position 0 in the donor model (the key is read there). Recipient side: the recipient prompt's subject is at position 0 in the recipient model (the key is written there).
+
+| pair | cell | all | donor at position 0 | donor elsewhere | recipient at position 0 | recipient elsewhere |
+|---|---|---|---|---|---|---|
+| qwen→mistral | (26, 8) | 89/278 (32.0) | 0/1 (0.0) | 89/277 (32.1) | 0 facts | 89/278 (32.0) |
+| qwen→gemma | (24, 14) | 84/267 (31.5) | 0/1 (0.0) | 84/266 (31.6) | 0 facts | 84/267 (31.5) |
+| qwen→falcon | (19, 9) | 69/210 (32.9) | 0 facts | 69/210 (32.9) | 0/2 (0.0) | 69/208 (33.2) |
+| mistral→qwen | (22, 17) | 61/278 (21.9) | 0 facts | 61/278 (21.9) | 0 facts | 61/278 (21.9) |
+| mistral→gemma | (20, 14) | 146/424 (34.4) | 0 facts | 146/424 (34.4) | 0 facts | 146/424 (34.4) |
+| mistral→falcon | (22, 7) | 91/250 (36.4) | 0 facts | 91/250 (36.4) | 0 facts | 91/250 (36.4) |
+| gemma→qwen | (32, 18) | 59/267 (22.1) | 0 facts | 59/267 (22.1) | 0/3 (0.0) | 59/264 (22.3) |
+| gemma→mistral | (34, 10) | 134/424 (31.6) | 0 facts | 134/424 (31.6) | 0 facts | 134/424 (31.6) |
+| gemma→falcon | (34, 7) | 93/242 (38.4) | 0 facts | 93/242 (38.4) | 0 facts | 93/242 (38.4) |
+| falcon→qwen | (22, 18) | 44/210 (21.0) | 0/2 (0.0) | 44/208 (21.2) | 0 facts | 44/210 (21.0) |
+| falcon→mistral | (20, 10) | 69/250 (27.6) | 0/2 (0.0) | 69/248 (27.8) | 0 facts | 69/250 (27.6) |
+| falcon→gemma | (23, 16) | 82/242 (33.9) | 0 facts | 82/242 (33.9) | 0 facts | 82/242 (33.9) |

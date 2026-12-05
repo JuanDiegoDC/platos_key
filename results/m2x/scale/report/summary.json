@@ -1,0 +1,18 @@
+{
+  "label": "exploratory (after Milestone 2)",
+  "report": "notes/m2x_scale_report.md",
+  "gpu_time": {
+    "per_step_seconds": {
+      "0": 61,
+      "smoke": 563,
+      "2": 22188,
+      "3": 206
+    },
+    "sum_seconds": 23018,
+    "gpu_busy_wall_seconds": 14397.0,
+    "first_start_to_last_end_seconds": 14759.0,
+    "failed_steps": [
+      "2_sweep_qwen2.5-7b__to__falcon3-7b"
+    ]
+  }
+}

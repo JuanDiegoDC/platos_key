@@ -1,0 +1,7 @@
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:  93%|█████████▎| 316/339 [00:00<00:00, 3140.07it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 3189.00it/s]
+gemma-2-9b__to__qwen2.5-7b: train 735, val pairs 257, test pairs 267, 60 cells
+  cell 20/60 (ℓA=38, ℓB=0) val acc A 0.047 [span_sweep] B 0.047  40s
+  cell 40/60 (ℓA=36, ℓB=1) val acc A 0.043 [span_sweep] B 0.043  75s
+  cell 60/60 (ℓA=34, ℓB=2) val acc A 0.082 [span_sweep] B 0.078  111s
+gemma-2-9b__to__qwen2.5-7b variant A: selected (32,2) val 0.086 test 0.049 [0.022, 0.075]  s 0.109 (span 0.109)  controls {'random_map_per_seed': [0.0, 0.0, 0.0, 0.0, 0.003745318352059925], 'random_map_max': 0.003745318352059925, 'shuffled': 0.003745318352059925, 'recipient_mean': 0.0, 'no_swap': 0.0, 'best_control_acc': 0.003745318352059925}  criteria False  val check {'grid_source': 'span_sweep', 'grid_val_acc': 0.08560311284046693, 'standard_run_val_acc': 0.08560311284046693, 'per_fact_agreement': 1.0}
+gemma-2-9b__to__qwen2.5-7b variant B: selected (32,2) val 0.086 test 0.041 [0.019, 0.067]  s 0.107 (span 0.109)  controls {'random_map_per_seed': [0.0, 0.0, 0.0, 0.0, 0.003745318352059925], 'random_map_max': 0.003745318352059925, 'shuffled': 0.003745318352059925, 'recipient_mean': 0.0, 'no_swap': 0.0, 'best_control_acc': 0.003745318352059925}  criteria False  val check {'grid_source': 'run', 'grid_val_acc': 0.08560311284046693, 'standard_run_val_acc': 0.08560311284046693, 'per_fact_agreement': 1.0}

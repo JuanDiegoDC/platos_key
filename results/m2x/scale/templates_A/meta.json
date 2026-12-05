@@ -1,0 +1,35 @@
+{
+  "git": {
+    "commit": "0483c61c353e62a89a54d712ec0b7ae061e01a0a",
+    "dirty": true
+  },
+  "packages": {
+    "torch": "2.15.0",
+    "transformers": "5.24.1",
+    "tokenizers": "0.23.3",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "pyarrow": "26.0.1",
+    "safetensors": "0.8.0",
+    "accelerate": "1.16.0",
+    "scipy": "1.17.1"
+  },
+  "python": "3.11.18 (main, Nov 11 2026, 00:16:37) [Clang 23.1.3 ]",
+  "platform": "Linux-5.15.0-186-generic-x86_64-with-glibc2.39",
+  "device": {
+    "cuda": true,
+    "mps": false,
+    "gpu_name": "NVIDIA L40S",
+    "gpu_mem_gb": 47.7
+  },
+  "seed": 0,
+  "argv": [
+    "scripts/m2x_scale_cpu.py",
+    "templates",
+    "--variant",
+    "A"
+  ],
+  "started_at": "2026-12-05T11:18:34+0000",
+  "elapsed_seconds": 2.9,
+  "finished_at": "2026-12-05T11:18:36+0000"
+}

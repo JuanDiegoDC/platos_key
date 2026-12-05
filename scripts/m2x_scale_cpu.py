@@ -284,6 +284,31 @@ def cmd_tables() -> None:
     print("\n".join(L))
 
 
+def cmd_stackcheck() -> None:
+    """Per-fact agreement between stacked batches (the sweep's validation grid) and the standard batch of 64, on the
+    first 56 cells of falcon→mistral run both ways before the sweeps (results/m2x/scale/stack_check/{stacked,standard})."""
+    run = new_run("stack_check/summary")
+    base, pair, out = os.path.join(OUT, "stack_check"), "falcon3-7b__to__mistral-7b-v0.3", {}
+    key = ["layer_A", "layer_B", "pair_idx"]
+    for v, d in VARIANTS.items():
+        a = pd.read_parquet(os.path.join(base, "stacked", d, pair, "val_outcomes.parquet")).sort_values(key)
+        b = pd.read_parquet(os.path.join(base, "standard", d, pair, "val_outcomes.parquet")).sort_values(key)
+        g = pd.read_parquet(os.path.join(base, "stacked", d, pair, "val_grid.parquet"))
+        if not (a[key].to_numpy() == b[key].to_numpy()).all():
+            raise RuntimeError("the two runs hold different cells or facts")
+        run_cells = g.loc[g["source"] == "run", ["layer_A", "layer_B"]]
+        m = a.merge(run_cells, on=["layer_A", "layer_B"])
+        mb = b.merge(run_cells, on=["layer_A", "layer_B"])
+        ca = a.groupby(["layer_A", "layer_B"])["success"].mean()
+        cb = b.groupby(["layer_A", "layer_B"])["success"].mean()
+        out[v] = {"n_cells": int(len(g)), "n_cells_run": int(len(run_cells)), "n_outcomes_in_run_cells": int(len(m)),
+                  "n_differing": int((m["success"].to_numpy() != mb["success"].to_numpy()).sum()),
+                  "agreement": float((m["success"].to_numpy() == mb["success"].to_numpy()).mean()),
+                  "max_abs_cell_accuracy_difference": float((ca - cb).abs().max())}
+    run.finish({"label": LABEL, "pair": pair, "per_variant": out})
+    print(json.dumps(out, indent=1))
+
+
 def cmd_block_f(which: str, variant: str) -> None:
     """Block F's 1c (symmetry) or 1d (templates) on a variant's surfaces, included pairs = pairs meeting the criteria
     under that variant (results/m2x/scale/tables/meeting_<variant>.json)."""
@@ -297,13 +322,15 @@ def cmd_block_f(which: str, variant: str) -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("command", choices=["position0", "tables", "symmetry", "templates"])
+    ap.add_argument("command", choices=["position0", "tables", "symmetry", "templates", "stackcheck"])
     ap.add_argument("--variant", choices=["A", "B"], default=None)
     a = ap.parse_args()
     if a.command == "position0":
         cmd_position0()
     elif a.command == "tables":
         cmd_tables()
+    elif a.command == "stackcheck":
+        cmd_stackcheck()
     else:
         if a.variant is None:
             raise SystemExit("--variant is required")

@@ -1,0 +1,22 @@
+{
+  "label": "exploratory (after Milestone 2)",
+  "pair": "falcon3-7b__to__mistral-7b-v0.3",
+  "per_variant": {
+    "A": {
+      "n_cells": 56,
+      "n_cells_run": 50,
+      "n_outcomes_in_run_cells": 12500,
+      "n_differing": 6,
+      "agreement": 0.99952,
+      "max_abs_cell_accuracy_difference": 0.0040000000000000036
+    },
+    "B": {
+      "n_cells": 56,
+      "n_cells_run": 56,
+      "n_outcomes_in_run_cells": 14000,
+      "n_differing": 8,
+      "agreement": 0.9994285714285714,
+      "max_abs_cell_accuracy_difference": 0.0040000000000000036
+    }
+  }
+}

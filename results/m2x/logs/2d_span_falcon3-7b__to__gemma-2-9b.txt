@@ -1,0 +1,33 @@
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:02<19:47,  2.57s/it]Loading weights:  25%|██▍       | 114/464 [00:02<00:05, 59.94it/s]Loading weights:  39%|███▉      | 180/464 [00:03<00:05, 55.29it/s]Loading weights:  47%|████▋     | 218/464 [00:04<00:04, 57.05it/s]Loading weights:  53%|█████▎    | 244/464 [00:04<00:03, 58.75it/s]Loading weights:  57%|█████▋    | 263/464 [00:05<00:03, 59.10it/s]Loading weights:  60%|█████▉    | 278/464 [00:05<00:03, 54.67it/s]Loading weights:  62%|██████▏   | 289/464 [00:05<00:03, 54.36it/s]Loading weights:  65%|██████▍   | 300/464 [00:06<00:02, 54.73it/s]Loading weights:  67%|██████▋   | 311/464 [00:06<00:02, 54.92it/s]Loading weights:  69%|██████▉   | 322/464 [00:06<00:02, 54.80it/s]Loading weights:  72%|███████▏  | 333/464 [00:06<00:02, 54.39it/s]Loading weights:  74%|███████▍  | 344/464 [00:06<00:01, 60.96it/s]Loading weights:  77%|███████▋  | 355/464 [00:07<00:02, 53.35it/s]Loading weights:  79%|███████▉  | 366/464 [00:07<00:01, 52.74it/s]Loading weights:  81%|████████▏ | 377/464 [00:07<00:01, 60.84it/s]Loading weights:  84%|████████▎ | 388/464 [00:07<00:01, 52.71it/s]Loading weights:  86%|████████▌ | 399/464 [00:07<00:01, 53.81it/s]Loading weights:  88%|████████▊ | 410/464 [00:07<00:00, 60.60it/s]Loading weights:  91%|█████████ | 421/464 [00:08<00:00, 59.68it/s]Loading weights:  93%|█████████▎| 432/464 [00:08<00:00, 56.47it/s]Loading weights:  95%|█████████▌| 442/464 [00:08<00:00, 55.23it/s]Loading weights:  97%|█████████▋| 450/464 [00:08<00:00, 58.40it/s]Loading weights:  98%|█████████▊| 457/464 [00:08<00:00, 54.19it/s]Loading weights: 100%|██████████| 464/464 [00:08<00:00, 52.33it/s]
+falcon3-7b__to__gemma-2-9b map=span: train 719, val pairs 240, test pairs 242, 588 cells
+  cell 20/588 (ℓA=19, ℓB=0) val acc 0.013  74s
+  cell 40/588 (ℓA=11, ℓB=2) val acc 0.013  140s
+  cell 60/588 (ℓA=3, ℓB=4) val acc 0.021  206s
+  cell 80/588 (ℓA=23, ℓB=4) val acc 0.096  271s
+  cell 100/588 (ℓA=15, ℓB=6) val acc 0.046  337s
+  cell 120/588 (ℓA=7, ℓB=8) val acc 0.096  403s
+  cell 140/588 (ℓA=27, ℓB=8) val acc 0.167  445s
+  cell 160/588 (ℓA=19, ℓB=10) val acc 0.154  480s
+  cell 180/588 (ℓA=11, ℓB=12) val acc 0.121  516s
+  cell 200/588 (ℓA=3, ℓB=14) val acc 0.083  550s
+  cell 220/588 (ℓA=23, ℓB=14) val acc 0.300  584s
+  cell 240/588 (ℓA=15, ℓB=16) val acc 0.175  619s
+  cell 260/588 (ℓA=7, ℓB=18) val acc 0.167  653s
+  cell 280/588 (ℓA=27, ℓB=18) val acc 0.237  687s
+  cell 300/588 (ℓA=19, ℓB=20) val acc 0.192  722s
+  cell 320/588 (ℓA=11, ℓB=22) val acc 0.171  756s
+  cell 340/588 (ℓA=3, ℓB=24) val acc 0.050  790s
+  cell 360/588 (ℓA=23, ℓB=24) val acc 0.242  825s
+  cell 380/588 (ℓA=15, ℓB=26) val acc 0.000  859s
+  cell 400/588 (ℓA=7, ℓB=28) val acc 0.000  894s
+  cell 420/588 (ℓA=27, ℓB=28) val acc 0.042  928s
+  cell 440/588 (ℓA=19, ℓB=30) val acc 0.000  963s
+  cell 460/588 (ℓA=11, ℓB=32) val acc 0.000  997s
+  cell 480/588 (ℓA=3, ℓB=34) val acc 0.000  1031s
+  cell 500/588 (ℓA=23, ℓB=34) val acc 0.004  1066s
+  cell 520/588 (ℓA=15, ℓB=36) val acc 0.000  1100s
+  cell 540/588 (ℓA=7, ℓB=38) val acc 0.000  1135s
+  cell 560/588 (ℓA=27, ℓB=38) val acc 0.000  1169s
+  cell 580/588 (ℓA=19, ℓB=40) val acc 0.000  1204s
+  cell 588/588 (ℓA=27, ℓB=40) val acc 0.000  1217s
+falcon3-7b__to__gemma-2-9b map=span: selected (23,16) val 0.346 test 0.343 [0.281, 0.405]; Milestone 2 primary: test 0.331

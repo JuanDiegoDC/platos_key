@@ -1,0 +1,44 @@
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:  99%|█████████▉| 335/339 [00:00<00:00, 3297.58it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 3303.12it/s]
+falcon3-7b__to__qwen2.5-7b map=zscore: train 622, val pairs 206, test pairs 210, 784 cells
+  cell 20/784 (ℓA=19, ℓB=0) val acc 0.010  57s
+  cell 40/784 (ℓA=11, ℓB=1) val acc 0.015  110s
+  cell 60/784 (ℓA=3, ℓB=2) val acc 0.039  162s
+  cell 80/784 (ℓA=23, ℓB=2) val acc 0.078  215s
+  cell 100/784 (ℓA=15, ℓB=3) val acc 0.000  267s
+  cell 120/784 (ℓA=7, ℓB=4) val acc 0.000  320s
+  cell 140/784 (ℓA=27, ℓB=4) val acc 0.000  372s
+  cell 160/784 (ℓA=19, ℓB=5) val acc 0.000  426s
+  cell 180/784 (ℓA=11, ℓB=6) val acc 0.000  467s
+  cell 200/784 (ℓA=3, ℓB=7) val acc 0.000  520s
+  cell 220/784 (ℓA=23, ℓB=7) val acc 0.000  574s
+  cell 240/784 (ℓA=15, ℓB=8) val acc 0.000  627s
+  cell 260/784 (ℓA=7, ℓB=9) val acc 0.000  680s
+  cell 280/784 (ℓA=27, ℓB=9) val acc 0.000  733s
+  cell 300/784 (ℓA=19, ℓB=10) val acc 0.000  787s
+  cell 320/784 (ℓA=11, ℓB=11) val acc 0.000  840s
+  cell 340/784 (ℓA=3, ℓB=12) val acc 0.000  893s
+  cell 360/784 (ℓA=23, ℓB=12) val acc 0.005  946s
+  cell 380/784 (ℓA=15, ℓB=13) val acc 0.000  999s
+  cell 400/784 (ℓA=7, ℓB=14) val acc 0.005  1052s
+  cell 420/784 (ℓA=27, ℓB=14) val acc 0.000  1105s
+  cell 440/784 (ℓA=19, ℓB=15) val acc 0.005  1158s
+  cell 460/784 (ℓA=11, ℓB=16) val acc 0.000  1211s
+  cell 480/784 (ℓA=3, ℓB=17) val acc 0.000  1264s
+  cell 500/784 (ℓA=23, ℓB=17) val acc 0.000  1317s
+  cell 520/784 (ℓA=15, ℓB=18) val acc 0.000  1370s
+  cell 540/784 (ℓA=7, ℓB=19) val acc 0.005  1423s
+  cell 560/784 (ℓA=27, ℓB=19) val acc 0.000  1477s
+  cell 580/784 (ℓA=19, ℓB=20) val acc 0.010  1530s
+  cell 600/784 (ℓA=11, ℓB=21) val acc 0.000  1583s
+  cell 620/784 (ℓA=3, ℓB=22) val acc 0.000  1637s
+  cell 640/784 (ℓA=23, ℓB=22) val acc 0.000  1691s
+  cell 660/784 (ℓA=15, ℓB=23) val acc 0.000  1744s
+  cell 680/784 (ℓA=7, ℓB=24) val acc 0.000  1798s
+  cell 700/784 (ℓA=27, ℓB=24) val acc 0.000  1852s
+  cell 720/784 (ℓA=19, ℓB=25) val acc 0.000  1906s
+  cell 740/784 (ℓA=11, ℓB=26) val acc 0.000  1960s
+  cell 760/784 (ℓA=3, ℓB=27) val acc 0.000  2013s
+  cell 780/784 (ℓA=23, ℓB=27) val acc 0.000  2067s
+  cell 784/784 (ℓA=27, ℓB=27) val acc 0.000  2078s
+controls: {'random_rotation_per_seed': [0.0, 0.0, 0.0, 0.0, 0.0], 'random_rotation_max': 0.0, 'shuffled': 0.004761904761904762, 'recipient_mean': 0.004761904761904762, 'no_swap': 0.0, 'best_control_acc': 0.004761904761904762}
+falcon3-7b__to__qwen2.5-7b map=zscore: selected (21,2) val 0.083 test 0.067 [0.038, 0.100]; Milestone 2 primary: test 0.114

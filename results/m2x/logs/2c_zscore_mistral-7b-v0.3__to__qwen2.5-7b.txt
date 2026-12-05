@@ -1,0 +1,27 @@
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:  90%|████████▉ | 304/339 [00:00<00:00, 3036.89it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 3138.13it/s]
+mistral-7b-v0.3__to__qwen2.5-7b map=zscore: train 761, val pairs 276, test pairs 278, 448 cells
+  cell 20/448 (ℓA=6, ℓB=1) val acc 0.022  80s
+  cell 40/448 (ℓA=14, ℓB=2) val acc 0.022  153s
+  cell 60/448 (ℓA=22, ℓB=3) val acc 0.007  225s
+  cell 80/448 (ℓA=30, ℓB=4) val acc 0.000  293s
+  cell 100/448 (ℓA=6, ℓB=6) val acc 0.000  362s
+  cell 120/448 (ℓA=14, ℓB=7) val acc 0.000  433s
+  cell 140/448 (ℓA=22, ℓB=8) val acc 0.000  504s
+  cell 160/448 (ℓA=30, ℓB=9) val acc 0.000  574s
+  cell 180/448 (ℓA=6, ℓB=11) val acc 0.000  649s
+  cell 200/448 (ℓA=14, ℓB=12) val acc 0.000  724s
+  cell 220/448 (ℓA=22, ℓB=13) val acc 0.000  798s
+  cell 240/448 (ℓA=30, ℓB=14) val acc 0.000  867s
+  cell 260/448 (ℓA=6, ℓB=16) val acc 0.000  935s
+  cell 280/448 (ℓA=14, ℓB=17) val acc 0.000  1003s
+  cell 300/448 (ℓA=22, ℓB=18) val acc 0.000  1072s
+  cell 320/448 (ℓA=30, ℓB=19) val acc 0.000  1140s
+  cell 340/448 (ℓA=6, ℓB=21) val acc 0.000  1208s
+  cell 360/448 (ℓA=14, ℓB=22) val acc 0.000  1276s
+  cell 380/448 (ℓA=22, ℓB=23) val acc 0.000  1344s
+  cell 400/448 (ℓA=30, ℓB=24) val acc 0.000  1412s
+  cell 420/448 (ℓA=6, ℓB=26) val acc 0.000  1480s
+  cell 440/448 (ℓA=14, ℓB=27) val acc 0.000  1547s
+  cell 448/448 (ℓA=30, ℓB=27) val acc 0.000  1574s
+controls: {'random_rotation_per_seed': [0.0, 0.0035971223021582736, 0.007194244604316547, 0.0035971223021582736, 0.0], 'random_rotation_max': 0.007194244604316547, 'shuffled': 0.0, 'recipient_mean': 0.0035971223021582736, 'no_swap': 0.0, 'best_control_acc': 0.007194244604316547}
+mistral-7b-v0.3__to__qwen2.5-7b map=zscore: selected (24,2) val 0.062 test 0.043 [0.022, 0.068]; Milestone 2 primary: test 0.061

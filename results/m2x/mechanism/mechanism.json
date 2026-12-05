@@ -1,0 +1,104 @@
+{
+  "label": "exploratory (after Milestone 2)",
+  "pairs": [
+    {
+      "pair": "qwen2.5-7b__to__mistral-7b-v0.3",
+      "write_peak": 0.375,
+      "reading_finished_last": 0.65625,
+      "reading_finished_all": 0.78125,
+      "write_le_reading_last": true,
+      "write_le_reading_all": true,
+      "read_peak": 0.9821428571428572,
+      "completion": 0.35714285714285715,
+      "read_ge_completion": true
+    },
+    {
+      "pair": "qwen2.5-7b__to__gemma-2-9b",
+      "write_peak": 0.4047619047619047,
+      "reading_finished_last": 0.7857142857142857,
+      "reading_finished_all": 0.8333333333333334,
+      "write_le_reading_last": true,
+      "write_le_reading_all": true,
+      "read_peak": 0.9642857142857143,
+      "completion": 0.35714285714285715,
+      "read_ge_completion": true
+    },
+    {
+      "pair": "qwen2.5-7b__to__falcon3-7b",
+      "write_peak": 0.32142857142857145,
+      "reading_finished_last": 0.8571428571428571,
+      "reading_finished_all": 0.9285714285714286,
+      "write_le_reading_last": true,
+      "write_le_reading_all": true,
+      "read_peak": 0.9285714285714285,
+      "completion": 0.35714285714285715,
+      "read_ge_completion": true
+    },
+    {
+      "pair": "mistral-7b-v0.3__to__gemma-2-9b",
+      "write_peak": 0.36428571428571427,
+      "reading_finished_last": 0.7857142857142857,
+      "reading_finished_all": 0.8333333333333334,
+      "write_le_reading_last": true,
+      "write_le_reading_all": true,
+      "read_peak": 0.64375,
+      "completion": 0.59375,
+      "read_ge_completion": true
+    },
+    {
+      "pair": "mistral-7b-v0.3__to__falcon3-7b",
+      "write_peak": 0.2589285714285714,
+      "reading_finished_last": 0.8571428571428571,
+      "reading_finished_all": 0.9285714285714286,
+      "write_le_reading_last": true,
+      "write_le_reading_all": true,
+      "read_peak": 0.765625,
+      "completion": 0.59375,
+      "read_ge_completion": true
+    },
+    {
+      "pair": "gemma-2-9b__to__mistral-7b-v0.3",
+      "write_peak": 0.36328125,
+      "reading_finished_last": 0.65625,
+      "reading_finished_all": 0.78125,
+      "write_le_reading_last": true,
+      "write_le_reading_all": true,
+      "read_peak": 0.7172619047619048,
+      "completion": 0.21428571428571427,
+      "read_ge_completion": true
+    },
+    {
+      "pair": "gemma-2-9b__to__falcon3-7b",
+      "write_peak": 0.2755102040816327,
+      "reading_finished_last": 0.8571428571428571,
+      "reading_finished_all": 0.9285714285714286,
+      "write_le_reading_last": true,
+      "write_le_reading_all": true,
+      "read_peak": 0.7108843537414966,
+      "completion": 0.21428571428571427,
+      "read_ge_completion": true
+    },
+    {
+      "pair": "falcon3-7b__to__mistral-7b-v0.3",
+      "write_peak": 0.3854166666666667,
+      "reading_finished_last": 0.65625,
+      "reading_finished_all": 0.78125,
+      "write_le_reading_last": true,
+      "write_le_reading_all": true,
+      "read_peak": 0.9523809523809524,
+      "completion": 0.17857142857142858,
+      "read_ge_completion": true
+    },
+    {
+      "pair": "falcon3-7b__to__gemma-2-9b",
+      "write_peak": 0.4285714285714286,
+      "reading_finished_last": 0.7857142857142857,
+      "reading_finished_all": 0.8333333333333334,
+      "write_le_reading_last": true,
+      "write_le_reading_all": true,
+      "read_peak": 0.875,
+      "completion": 0.17857142857142858,
+      "read_ge_completion": true
+    }
+  ]
+}

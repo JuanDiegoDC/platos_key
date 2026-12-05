@@ -1,0 +1,310 @@
+# 1a. Per-pair criteria under each map — exploratory (after Milestone 2)
+
+Test transfer at the validation-selected cell (%), saved Milestone 2 runs. Criteria: > 0, ≥ 10× best control, ≥ 0.5× self-swap reference. p = pass, F = fail.
+
+| pair | 10× control | 0.5× self-swap | primary (seed 0) | completion seed 1 | completion seed 2 | completion seed 3 | completion seed 4 | completion seed 5 | span-restricted | changes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| qwen→mistral | 10.8 | 21.4 | 23.7 p | 24.5 p | 24.8 p | 25.2 p | 23.0 p | 24.5 p | 24.5 p | – |
+| qwen→gemma | 7.5 | 25.5 | 27.7 p | 25.5 p | 25.5 p | 25.5 p | 26.2 p | 27.0 p | 27.7 p | – |
+| qwen→falcon | 14.3 | 21.7 | 35.2 p | 33.8 p | 33.3 p | 33.3 p | 33.8 p | 31.9 p | 35.2 p | – |
+| mistral→qwen | 3.6 | 18.5 | 6.1 F | 6.1 F | 6.8 F | 5.8 F | 6.5 F | 6.5 F | 8.3 F | – |
+| mistral→gemma | 4.7 | 25.5 | 34.4 p | 34.7 p | 34.4 p | 34.4 p | 33.3 p | 36.6 p | 34.9 p | – |
+| mistral→falcon | 12.0 | 25.8 | 26.4 p | 26.4 p | 26.4 p | 25.6 F | 26.4 p | 26.4 p | 31.6 p | completion seed 3 |
+| gemma→qwen | 3.7 | 23.0 | 13.9 F | 10.9 F | 12.4 F | 12.4 F | 11.6 F | 12.0 F | 15.0 F | – |
+| gemma→mistral | 11.8 | 20.4 | 31.6 p | 32.8 p | 32.8 p | 32.1 p | 31.8 p | 31.4 p | 33.0 p | – |
+| gemma→falcon | 8.3 | 25.8 | 34.7 p | 32.6 p | 33.9 p | 35.5 p | 33.9 p | 35.5 p | 38.8 p | – |
+| falcon→qwen | 4.8 | 20.0 | 11.4 F | 10.5 F | 10.0 F | 10.0 F | 10.0 F | 11.4 F | 13.8 F | – |
+| falcon→mistral | 12.0 | 22.6 | 24.4 p | 26.0 p | 24.0 p | 26.0 p | 26.0 p | 23.2 p | 25.2 p | – |
+| falcon→gemma | 4.1 | 25.4 | 33.1 p | 34.7 p | 33.9 p | 34.3 p | 32.6 p | 33.9 p | 34.3 p | – |
+
+| | primary (seed 0) | completion seed 1 | completion seed 2 | completion seed 3 | completion seed 4 | completion seed 5 | span-restricted |
+|---|---|---|---|---|---|---|---|
+| pairs passing (of 12) | 9 | 9 | 9 | 8 | 9 | 9 | 9 |
+| Gate 1b (≥ 6) | pass | pass | pass | pass | pass | pass | pass |
+# 1b. Chance rate (within relation) — exploratory (after Milestone 2)
+
+| pair | test facts | with replacement (old column) | without replacement (test facts) | controls table (all splits pooled) | new − controls (points) |
+|---|---|---|---|---|---|
+| falcon\|gemma | 246 | 9.79 | 3.02 | 3.16 | -0.14 |
+| falcon\|mistral | 252 | 10.28 | 3.27 | 3.06 | +0.21 |
+| falcon\|qwen | 212 | 10.55 | 3.12 | 3.29 | -0.17 |
+| gemma\|mistral | 425 | 6.63 | 2.20 | 2.31 | -0.10 |
+| gemma\|qwen | 269 | 8.75 | 2.51 | 2.66 | -0.15 |
+| mistral\|qwen | 279 | 8.54 | 2.53 | 2.70 | -0.17 |
+
+All values in %. The controls-table value recomputed from the recall files equals the saved controls.json value for both directions of every pair: True.
+# 1c. Symmetry of the two directions (primary map, Milestone 2 validation surfaces) — exploratory (after Milestone 2)
+
+For the unordered pair X|Y both transfer surfaces are put on the plane (X depth, Y depth). Peaks follow Registration 2 (mean depth of cells ≥ 90% of the maximum). A symmetric score has one surface for both directions, so its mean peak distance is at least half the distance between the two transfer peaks, and its mean ρ over the two directions is at most sqrt((1 + c)/2), c = Spearman ρ between the two directions' surfaces. Antisymmetric share = (1 − c)/2. (excl.) = direction not among the included pairs.
+
+## qwen | mistral
+
+- qwen→mistral transfer peak at (qwen 0.98, mistral 0.38); mistral→qwen (excl.) transfer peak at (qwen 0.67, mistral 0.69).
+- Distance between the two peaks 0.446; half of it (lower bound on any symmetric score's mean peak distance) 0.223.
+- Spearman ρ between the two directions' surfaces c = -0.370; bound on mean ρ 0.561; share of rank variance in the antisymmetric part 0.685.
+
+| symmetric score | peak (qwen, mistral) | distance to qwen→mistral peak | distance to mistral→qwen peak | mean peak distance (bound 0.223) | ρ with qwen→mistral | ρ with mistral→qwen | mean ρ (bound 0.561) |
+|---|---|---|---|---|---|---|---|
+| mknn/raw | (0.67, 0.53) | 0.349 | 0.166 | 0.257 | -0.185 | +0.303 | +0.059 |
+| mknn/zscore | (0.81, 0.70) | 0.370 | 0.142 | 0.256 | -0.293 | +0.258 | -0.018 |
+| cka/raw | (0.61, 0.49) | 0.393 | 0.208 | 0.300 | -0.114 | +0.356 | +0.121 |
+| cka/zscore | (0.60, 0.52) | 0.406 | 0.182 | 0.294 | -0.157 | +0.261 | +0.052 |
+
+## qwen | gemma
+
+- qwen→gemma transfer peak at (qwen 0.96, gemma 0.40); gemma→qwen (excl.) transfer peak at (qwen 0.49, gemma 0.64).
+- Distance between the two peaks 0.531; half of it (lower bound on any symmetric score's mean peak distance) 0.265.
+- Spearman ρ between the two directions' surfaces c = -0.171; bound on mean ρ 0.644; share of rank variance in the antisymmetric part 0.585.
+
+| symmetric score | peak (qwen, gemma) | distance to qwen→gemma peak | distance to gemma→qwen peak | mean peak distance (bound 0.265) | ρ with qwen→gemma | ρ with gemma→qwen | mean ρ (bound 0.644) |
+|---|---|---|---|---|---|---|---|
+| mknn/raw | (0.70, 0.62) | 0.342 | 0.212 | 0.277 | -0.118 | +0.184 | +0.033 |
+| mknn/zscore | (0.72, 0.63) | 0.330 | 0.234 | 0.282 | -0.174 | +0.114 | -0.030 |
+| cka/raw | (0.58, 0.56) | 0.412 | 0.124 | 0.268 | -0.511 | +0.068 | -0.221 |
+| cka/zscore | (0.58, 0.54) | 0.403 | 0.141 | 0.272 | -0.163 | +0.172 | +0.004 |
+
+## qwen | falcon
+
+- qwen→falcon transfer peak at (qwen 0.93, falcon 0.32); falcon→qwen (excl.) transfer peak at (qwen 0.57, falcon 0.79).
+- Distance between the two peaks 0.586; half of it (lower bound on any symmetric score's mean peak distance) 0.293.
+- Spearman ρ between the two directions' surfaces c = -0.137; bound on mean ρ 0.657; share of rank variance in the antisymmetric part 0.568.
+
+| symmetric score | peak (qwen, falcon) | distance to qwen→falcon peak | distance to falcon→qwen peak | mean peak distance (bound 0.293) | ρ with qwen→falcon | ρ with falcon→qwen | mean ρ (bound 0.657) |
+|---|---|---|---|---|---|---|---|
+| mknn/raw | (0.60, 0.55) | 0.403 | 0.238 | 0.320 | +0.225 | +0.559 | +0.392 |
+| mknn/zscore | (0.67, 0.66) | 0.430 | 0.156 | 0.293 | +0.019 | +0.424 | +0.221 |
+| cka/raw | (0.52, 0.63) | 0.506 | 0.166 | 0.336 | -0.723 | +0.165 | -0.279 |
+| cka/zscore | (0.58, 0.67) | 0.489 | 0.118 | 0.304 | -0.286 | +0.458 | +0.086 |
+
+## mistral | gemma
+
+- mistral→gemma transfer peak at (mistral 0.64, gemma 0.36); gemma→mistral transfer peak at (mistral 0.36, gemma 0.72).
+- Distance between the two peaks 0.451; half of it (lower bound on any symmetric score's mean peak distance) 0.225.
+- Spearman ρ between the two directions' surfaces c = -0.129; bound on mean ρ 0.660; share of rank variance in the antisymmetric part 0.565.
+
+| symmetric score | peak (mistral, gemma) | distance to mistral→gemma peak | distance to gemma→mistral peak | mean peak distance (bound 0.225) | ρ with mistral→gemma | ρ with gemma→mistral | mean ρ (bound 0.660) |
+|---|---|---|---|---|---|---|---|
+| mknn/raw | (0.65, 0.73) | 0.367 | 0.284 | 0.326 | +0.044 | +0.116 | +0.080 |
+| mknn/zscore | (0.71, 0.75) | 0.393 | 0.350 | 0.372 | +0.044 | +0.028 | +0.036 |
+| cka/raw | (0.60, 0.66) | 0.303 | 0.241 | 0.272 | -0.420 | +0.117 | -0.151 |
+| cka/zscore | (0.55, 0.59) | 0.242 | 0.230 | 0.236 | +0.018 | +0.104 | +0.061 |
+
+## mistral | falcon
+
+- mistral→falcon transfer peak at (mistral 0.77, falcon 0.26); falcon→mistral transfer peak at (mistral 0.39, falcon 0.95).
+- Distance between the two peaks 0.791; half of it (lower bound on any symmetric score's mean peak distance) 0.395.
+- Spearman ρ between the two directions' surfaces c = -0.327; bound on mean ρ 0.580; share of rank variance in the antisymmetric part 0.663.
+
+| symmetric score | peak (mistral, falcon) | distance to mistral→falcon peak | distance to falcon→mistral peak | mean peak distance (bound 0.395) | ρ with mistral→falcon | ρ with falcon→mistral | mean ρ (bound 0.580) |
+|---|---|---|---|---|---|---|---|
+| mknn/raw | (0.33, 0.47) | 0.484 | 0.483 | 0.483 | +0.267 | +0.217 | +0.242 |
+| mknn/zscore | (0.58, 0.68) | 0.462 | 0.333 | 0.397 | +0.130 | +0.011 | +0.071 |
+| cka/raw | (0.50, 0.78) | 0.583 | 0.209 | 0.396 | -0.743 | +0.344 | -0.200 |
+| cka/zscore | (0.49, 0.67) | 0.496 | 0.300 | 0.398 | -0.146 | +0.249 | +0.051 |
+
+## gemma | falcon
+
+- gemma→falcon transfer peak at (gemma 0.71, falcon 0.28); falcon→gemma transfer peak at (gemma 0.43, falcon 0.88).
+- Distance between the two peaks 0.663; half of it (lower bound on any symmetric score's mean peak distance) 0.331.
+- Spearman ρ between the two directions' surfaces c = -0.192; bound on mean ρ 0.636; share of rank variance in the antisymmetric part 0.596.
+
+| symmetric score | peak (gemma, falcon) | distance to gemma→falcon peak | distance to falcon→gemma peak | mean peak distance (bound 0.331) | ρ with gemma→falcon | ρ with falcon→gemma | mean ρ (bound 0.636) |
+|---|---|---|---|---|---|---|---|
+| mknn/raw | (0.46, 0.51) | 0.346 | 0.365 | 0.355 | +0.275 | +0.171 | +0.223 |
+| mknn/zscore | (0.72, 0.74) | 0.469 | 0.315 | 0.392 | +0.096 | +0.152 | +0.124 |
+| cka/raw | (0.48, 0.54) | 0.346 | 0.344 | 0.345 | -0.206 | +0.546 | +0.170 |
+| cka/zscore | (0.52, 0.70) | 0.468 | 0.195 | 0.331 | -0.204 | +0.366 | +0.081 |
+
+# 1d. Depth templates — exploratory (after Milestone 2)
+
+Spearman ρ between each predictor and the pair's validation transfer surface (results/m2_sweep). Templates are fitted on included pairs only (the held-out pair, or every pair involving the held-out model, removed). LOPO = leave one pair out; LOMO = leave one model out (two folds per pair). (excl.) = not an included pair.
+
+| pair | (i) mean, LOPO | (ii) rank-1, LOPO | (i) LOMO donor out | (i) LOMO recipient out | (ii) LOMO donor out | (ii) LOMO recipient out | (iii) matched depth | mkNN raw | mkNN z | CKA raw | CKA z | RPA |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| qwen→mistral | 0.59 | 0.58 | 0.57 | 0.55 | 0.56 | 0.55 | -0.17 | -0.19 | -0.29 | -0.11 | -0.16 | 0.21 |
+| qwen→gemma | 0.72 | 0.72 | 0.69 | 0.72 | 0.69 | 0.72 | -0.02 | -0.12 | -0.17 | -0.51 | -0.16 | 0.39 |
+| qwen→falcon | 0.79 | 0.79 | 0.78 | 0.75 | 0.77 | 0.76 | -0.02 | 0.23 | 0.02 | -0.72 | -0.29 | 0.67 |
+| mistral→qwen (excl.) | 0.50 | 0.49 | 0.55 | 0.53 | 0.54 | 0.52 | 0.31 | 0.30 | 0.26 | 0.36 | 0.26 | – |
+| mistral→gemma | 0.94 | 0.94 | 0.91 | 0.90 | 0.92 | 0.90 | 0.18 | 0.04 | 0.04 | -0.42 | 0.02 | 0.34 |
+| mistral→falcon | 0.89 | 0.90 | 0.89 | 0.86 | 0.89 | 0.87 | 0.19 | 0.27 | 0.13 | -0.74 | -0.15 | 0.49 |
+| gemma→qwen (excl.) | 0.58 | 0.57 | 0.60 | 0.59 | 0.58 | 0.58 | 0.24 | 0.18 | 0.11 | 0.07 | 0.17 | – |
+| gemma→mistral | 0.91 | 0.91 | 0.87 | 0.86 | 0.87 | 0.86 | 0.07 | 0.12 | 0.03 | 0.12 | 0.10 | 0.18 |
+| gemma→falcon | 0.91 | 0.91 | 0.90 | 0.88 | 0.90 | 0.89 | 0.17 | 0.27 | 0.10 | -0.21 | -0.20 | 0.37 |
+| falcon→qwen (excl.) | 0.60 | 0.59 | 0.52 | 0.62 | 0.53 | 0.61 | 0.36 | 0.56 | 0.42 | 0.17 | 0.46 | – |
+| falcon→mistral | 0.89 | 0.89 | 0.93 | 0.85 | 0.93 | 0.85 | -0.06 | 0.22 | 0.01 | 0.34 | 0.25 | 0.26 |
+| falcon→gemma | 0.93 | 0.93 | 0.91 | 0.91 | 0.92 | 0.91 | 0.05 | 0.17 | 0.15 | 0.55 | 0.37 | 0.46 |
+| **median, included pairs** | **0.89** | **0.90** | **0.89** | **0.86** | **0.89** | **0.86** | **0.05** | **0.17** | **0.03** | **-0.21** | **-0.15** | **0.37** |
+
+## Cell each predictor selects (ℓA, ℓB)
+
+| pair | validation-selected | (i) LOPO | (ii) LOPO | (ii) LOMO donor out | (ii) LOMO recipient out | (iii) | mkNN raw | mkNN z | CKA raw |
+|---|---|---|---|---|---|---|---|---|---|
+| qwen→mistral | (27, 10) | (26, 10) | (26, 10) | (23, 10) | (26, 12) | (7, 8) | (19, 16) | (24, 22) | (10, 6) |
+| qwen→gemma | (26, 16) | (26, 14) | (26, 14) | (23, 14) | (26, 14) | (1, 2) | (22, 28) | (25, 38) | (13, 12) |
+| qwen→falcon | (25, 9) | (26, 9) | (26, 9) | (23, 9) | (26, 9) | (0, 0) | (14, 12) | (26, 26) | (2, 0) |
+| mistral→qwen | (20, 18) | (30, 9) | (30, 9) | (30, 11) | (26, 9) | (8, 7) | (16, 19) | (22, 24) | (6, 10) |
+| mistral→gemma | (20, 14) | (30, 14) | (30, 14) | (30, 16) | (30, 14) | (12, 16) | (18, 28) | (24, 36) | (18, 30) |
+| mistral→falcon | (24, 6) | (30, 9) | (30, 9) | (30, 11) | (30, 9) | (8, 7) | (6, 9) | (24, 23) | (2, 0) |
+| gemma→qwen | (24, 16) | (40, 9) | (40, 9) | (40, 9) | (34, 9) | (2, 1) | (28, 22) | (38, 25) | (12, 13) |
+| gemma→mistral | (32, 10) | (40, 10) | (40, 10) | (40, 10) | (40, 12) | (16, 12) | (28, 18) | (36, 24) | (30, 18) |
+| gemma→falcon | (32, 6) | (40, 9) | (40, 9) | (40, 9) | (40, 9) | (2, 1) | (8, 7) | (34, 23) | (18, 25) |
+| falcon→qwen | (21, 14) | (26, 9) | (26, 9) | (26, 9) | (23, 9) | (0, 0) | (12, 14) | (26, 26) | (0, 2) |
+| falcon→mistral | (26, 12) | (26, 10) | (26, 10) | (26, 10) | (26, 12) | (7, 8) | (9, 6) | (23, 24) | (0, 2) |
+| falcon→gemma | (23, 16) | (26, 14) | (26, 14) | (26, 14) | (26, 14) | (1, 2) | (7, 8) | (23, 34) | (25, 18) |
+
+## Milestone 1 pairs (exploratory sweeps), templates fitted on all nine included Milestone 2 pairs
+
+| pair | grid max depth (A, B) | (i) mean | (ii) rank-1 | (iii) matched depth | mkNN raw | mkNN z | CKA raw | CKA z | RPA | cell (ii) / validation-selected |
+|---|---|---|---|---|---|---|---|---|---|---|
+| granite→llama | (0.68, 0.68) | 0.93 | 0.93 | 0.27 | 0.35 | 0.32 | 0.42 | 0.37 | 0.48 | (26, 9) / (22, 10) |
+| llama→granite | (1.00, 0.68) | 0.89 | 0.89 | -0.01 | 0.42 | 0.45 | 0.27 | 0.21 | 0.62 | (26, 14) / (18, 12) |
+| llama→qwen1.5 | (1.00, 0.68) | 0.84 | 0.84 | 0.05 | 0.32 | 0.46 | 0.18 | 0.33 | 0.57 | (26, 9) / (21, 6) |
+| qwen1.5→llama | (0.68, 0.68) | 0.92 | 0.92 | 0.29 | 0.48 | 0.48 | 0.42 | 0.31 | 0.56 | (18, 9) / (15, 10) |
+# 1e. P5 by relation — exploratory (after Milestone 2)
+
+Transfer peak (Registration 2 definition) and Δ = donor peak depth − recipient peak depth on the validation facts of one relation, for every relation with at least 30 validation pairs in that pair; 95% bootstrap CI over those facts (1,000 resamples). Per-fact outcomes were saved for every cell of all 12 pairs.
+
+| pair | relation | val facts | max transfer (%) | donor peak | recipient peak | Δ [95% CI] |
+|---|---|---|---|---|---|---|
+| qwen→mistral | all | 276 | | 0.98 | 0.38 | +0.61 [+0.58, +0.66] |
+| | cf_country_of_citizenship | 63 | 49.2 | 1.00 | 0.41 | +0.59 [+0.56, +0.62] |
+| | company_hq | 57 | 28.1 | 0.98 | 0.36 | +0.62 [+0.54, +0.72] |
+| | landmark_in_country | 87 | 31.0 | 0.98 | 0.36 | +0.61 [+0.56, +0.70] |
+| qwen→gemma | all | 257 | | 0.96 | 0.40 | +0.56 [+0.51, +0.65] |
+| | cf_country_of_citizenship | 48 | 29.2 | 0.98 | 0.50 | +0.48 [+0.42, +0.67] |
+| | company_hq | 54 | 31.5 | 1.00 | 0.31 | +0.69 [+0.54, +0.71] |
+| | landmark_in_country | 90 | 41.1 | 0.96 | 0.38 | +0.58 [+0.51, +0.61] |
+| qwen→falcon | all | 206 | | 0.93 | 0.32 | +0.61 [+0.57, +0.66] |
+| | cf_country_of_citizenship | 41 | 39.0 | 0.95 | 0.43 | +0.52 [+0.46, +0.79] |
+| | company_hq | 36 | 38.9 | 0.93 | 0.29 | +0.64 [+0.57, +0.71] |
+| | landmark_in_country | 82 | 52.4 | 0.92 | 0.33 | +0.59 [+0.55, +0.68] |
+| mistral→qwen (excl.) | all | 276 | | 0.69 | 0.67 | +0.02 [-0.21, +0.20] |
+| | cf_country_of_citizenship | 63 | 25.4 | 0.76 | 0.69 | +0.07 [-0.11, +0.26] |
+| | company_hq | 57 | 7.0 | 0.53 | 0.09 | +0.44 [-0.33, +0.75] |
+| | landmark_in_country | 87 | 11.5 | 0.69 | 0.48 | +0.21 [-0.43, +0.61] |
+| mistral→gemma | all | 421 | | 0.64 | 0.36 | +0.28 [+0.17, +0.34] |
+| | cf_country_of_citizenship | 92 | 63.0 | 0.77 | 0.43 | +0.34 [+0.21, +0.38] |
+| | company_hq | 70 | 48.6 | 0.67 | 0.32 | +0.35 [+0.14, +0.42] |
+| | landmark_in_country | 87 | 42.5 | 0.70 | 0.35 | +0.36 [+0.26, +0.52] |
+| | person_father | 69 | 10.1 | 0.38 | 0.36 | +0.02 [-0.08, +0.35] |
+| | person_mother | 39 | 7.7 | 0.72 | 0.17 | +0.55 [+0.04, +0.58] |
+| mistral→falcon | all | 250 | | 0.77 | 0.26 | +0.51 [+0.38, +0.56] |
+| | cf_country_of_citizenship | 65 | 44.6 | 0.76 | 0.31 | +0.45 [+0.18, +0.53] |
+| | company_hq | 40 | 32.5 | 0.78 | 0.26 | +0.52 [+0.37, +0.59] |
+| | landmark_in_country | 67 | 44.8 | 0.74 | 0.24 | +0.50 [+0.32, +0.56] |
+| gemma→qwen (excl.) | all | 257 | | 0.64 | 0.49 | +0.15 [-0.05, +0.85] |
+| | cf_country_of_citizenship | 48 | 31.2 | 0.98 | 0.68 | +0.30 [+0.07, +0.35] |
+| | company_hq | 54 | 9.3 | 0.55 | 0.57 | -0.02 [-0.11, +0.90] |
+| | landmark_in_country | 90 | 18.9 | 0.60 | 0.61 | -0.01 [-0.03, +0.82] |
+| gemma→mistral | all | 421 | | 0.72 | 0.36 | +0.35 [+0.25, +0.46] |
+| | cf_country_of_citizenship | 92 | 66.3 | 0.77 | 0.36 | +0.41 [+0.32, +0.54] |
+| | company_hq | 70 | 45.7 | 0.56 | 0.30 | +0.26 [-0.08, +0.54] |
+| | landmark_in_country | 87 | 48.3 | 0.86 | 0.39 | +0.47 [+0.29, +0.50] |
+| | person_father | 69 | 5.8 | 0.53 | 0.18 | +0.35 [+0.01, +0.49] |
+| | person_mother | 39 | 5.1 | 0.45 | 0.12 | +0.33 [-0.08, +0.60] |
+| gemma→falcon | all | 240 | | 0.71 | 0.28 | +0.44 [+0.26, +0.58] |
+| | cf_country_of_citizenship | 60 | 48.3 | 0.87 | 0.33 | +0.54 [+0.40, +0.61] |
+| | company_hq | 41 | 22.0 | 0.74 | 0.24 | +0.50 [+0.21, +0.66] |
+| | landmark_in_country | 68 | 50.0 | 0.52 | 0.25 | +0.27 [+0.11, +0.54] |
+| falcon→qwen (excl.) | all | 206 | | 0.79 | 0.57 | +0.21 [-0.07, +0.39] |
+| | cf_country_of_citizenship | 41 | 17.1 | 0.96 | 0.50 | +0.46 [-0.11, +0.46] |
+| | company_hq | 36 | 2.8 | 0.55 | 0.24 | +0.31 [-0.23, +0.44] |
+| | landmark_in_country | 82 | 9.8 | 0.92 | 0.25 | +0.67 [+0.02, +0.89] |
+| falcon→mistral | all | 250 | | 0.95 | 0.39 | +0.57 [+0.50, +0.62] |
+| | cf_country_of_citizenship | 65 | 60.0 | 0.96 | 0.41 | +0.56 [+0.53, +0.65] |
+| | company_hq | 40 | 30.0 | 0.88 | 0.41 | +0.47 [+0.15, +0.65] |
+| | landmark_in_country | 67 | 37.3 | 0.99 | 0.36 | +0.62 [+0.56, +0.70] |
+| falcon→gemma | all | 240 | | 0.88 | 0.43 | +0.45 [+0.42, +0.49] |
+| | cf_country_of_citizenship | 60 | 50.0 | 0.95 | 0.48 | +0.47 [+0.40, +0.51] |
+| | company_hq | 41 | 24.4 | 0.85 | 0.39 | +0.46 [+0.37, +0.56] |
+| | landmark_in_country | 68 | 45.6 | 0.90 | 0.38 | +0.52 [+0.43, +0.61] |
+
+Δ > 0 in 38 of 40 (pair, relation) surfaces with a defined peak (all 12 pairs).
+# 1f. Where raw mutual kNN is highest — exploratory (after Milestone 2)
+
+Highest cell of the raw mutual kNN surface (k = 10, cosine, validation facts; ties to the lowest layers). Plato's Key reports that the mutual-kNN-selected layers usually fall in the first 5% of depth. The first grid layer sits at depth 1/n_layers (0.036 for 28 layers, 0.031 for Mistral, 0.024 for Gemma), so only layer 0 is within 5%. (excl.) pairs use the transposed surface of the reverse direction.
+
+| pair | highest cell (ℓA, ℓB) | donor depth | recipient depth | value | peak region (donor, recipient) | transfer peak (donor, recipient) |
+|---|---|---|---|---|---|---|
+| qwen→mistral | (19, 16) | 0.71 | 0.53 | 0.554 | (0.67, 0.53) | (0.98, 0.38) |
+| qwen→gemma | (22, 28) | 0.82 | 0.69 | 0.579 | (0.70, 0.62) | (0.96, 0.40) |
+| qwen→falcon | (14, 12) | 0.54 | 0.46 | 0.552 | (0.60, 0.55) | (0.93, 0.32) |
+| mistral→qwen (excl.) | (16, 19) | 0.53 | 0.71 | 0.554 | (0.53, 0.67) | (0.69, 0.67) |
+| mistral→gemma | (18, 28) | 0.59 | 0.69 | 0.574 | (0.65, 0.73) | (0.64, 0.36) |
+| mistral→falcon | (6, 9) | 0.22 | 0.36 | 0.483 | (0.33, 0.47) | (0.77, 0.26) |
+| gemma→qwen (excl.) | (28, 22) | 0.69 | 0.82 | 0.579 | (0.62, 0.70) | (0.64, 0.49) |
+| gemma→mistral | (28, 18) | 0.69 | 0.59 | 0.574 | (0.73, 0.65) | (0.72, 0.36) |
+| gemma→falcon | (8, 7) | 0.21 | 0.29 | 0.495 | (0.46, 0.51) | (0.71, 0.28) |
+| falcon→qwen (excl.) | (12, 14) | 0.46 | 0.54 | 0.552 | (0.55, 0.60) | (0.79, 0.57) |
+| falcon→mistral | (9, 6) | 0.36 | 0.22 | 0.483 | (0.47, 0.33) | (0.95, 0.39) |
+| falcon→gemma | (7, 8) | 0.29 | 0.21 | 0.495 | (0.51, 0.46) | (0.88, 0.43) |
+
+Highest cell within the first 5% of the recipient's depth: 0 of 12 pairs; of the donor's depth: 0 of 12.
+# 2e(i). Answer-probe accuracy per layer and completion layer — exploratory (after Milestone 2)
+
+| model | layers probed | max probe accuracy (layer) | completion layer (depth) |
+|---|---|---|---|
+| qwen | 28 of 28 | 63.7% (24) | 9 (0.36) |
+| mistral | 16 of 32 | 52.6% (22) | 18 (0.59) |
+| gemma | 21 of 42 | 58.9% (32) | 8 (0.21) |
+| falcon | 28 of 28 | 62.5% (23) | 4 (0.18) |
+# 1e. P5 by relation — exploratory (after Milestone 2)
+
+Transfer peak (Registration 2 definition) and Δ = donor peak depth − recipient peak depth on the validation facts of one relation, for every relation with at least 30 validation pairs in that pair; 95% bootstrap CI over those facts (1,000 resamples). Per-fact outcomes were saved for every cell of all 12 pairs.
+
+| pair | relation | val facts | max transfer (%) | donor peak | recipient peak | Δ [95% CI] |
+|---|---|---|---|---|---|---|
+| qwen→mistral | all | 276 | | 0.98 | 0.38 | +0.61 [+0.58, +0.66] |
+| | cf_country_of_citizenship | 63 | 49.2 | 1.00 | 0.41 | +0.59 [+0.56, +0.62] |
+| | company_hq | 57 | 28.1 | 0.98 | 0.36 | +0.62 [+0.54, +0.72] |
+| | landmark_in_country | 87 | 31.0 | 0.98 | 0.36 | +0.61 [+0.56, +0.70] |
+| qwen→gemma | all | 257 | | 0.96 | 0.40 | +0.56 [+0.51, +0.65] |
+| | cf_country_of_citizenship | 48 | 29.2 | 0.98 | 0.50 | +0.48 [+0.42, +0.67] |
+| | company_hq | 54 | 31.5 | 1.00 | 0.31 | +0.69 [+0.54, +0.71] |
+| | landmark_in_country | 90 | 41.1 | 0.96 | 0.38 | +0.58 [+0.51, +0.61] |
+| qwen→falcon | all | 206 | | 0.93 | 0.32 | +0.61 [+0.57, +0.66] |
+| | cf_country_of_citizenship | 41 | 39.0 | 0.95 | 0.43 | +0.52 [+0.46, +0.79] |
+| | company_hq | 36 | 38.9 | 0.93 | 0.29 | +0.64 [+0.57, +0.71] |
+| | landmark_in_country | 82 | 52.4 | 0.92 | 0.33 | +0.59 [+0.55, +0.68] |
+| mistral→qwen (excl.) | all | 276 | | 0.69 | 0.67 | +0.02 [-0.21, +0.20] |
+| | cf_country_of_citizenship | 63 | 25.4 | 0.76 | 0.69 | +0.07 [-0.11, +0.26] |
+| | company_hq | 57 | 7.0 | 0.53 | 0.09 | +0.44 [-0.33, +0.75] |
+| | landmark_in_country | 87 | 11.5 | 0.69 | 0.48 | +0.21 [-0.43, +0.61] |
+| mistral→gemma | all | 421 | | 0.64 | 0.36 | +0.28 [+0.17, +0.34] |
+| | cf_country_of_citizenship | 92 | 63.0 | 0.77 | 0.43 | +0.34 [+0.21, +0.38] |
+| | company_hq | 70 | 48.6 | 0.67 | 0.32 | +0.35 [+0.14, +0.42] |
+| | landmark_in_country | 87 | 42.5 | 0.70 | 0.35 | +0.36 [+0.26, +0.52] |
+| | person_father | 69 | 10.1 | 0.38 | 0.36 | +0.02 [-0.08, +0.35] |
+| | person_mother | 39 | 7.7 | 0.72 | 0.17 | +0.55 [+0.04, +0.58] |
+| mistral→falcon | all | 250 | | 0.77 | 0.26 | +0.51 [+0.38, +0.56] |
+| | cf_country_of_citizenship | 65 | 44.6 | 0.76 | 0.31 | +0.45 [+0.18, +0.53] |
+| | company_hq | 40 | 32.5 | 0.78 | 0.26 | +0.52 [+0.37, +0.59] |
+| | landmark_in_country | 67 | 44.8 | 0.74 | 0.24 | +0.50 [+0.32, +0.56] |
+| gemma→qwen (excl.) | all | 257 | | 0.64 | 0.49 | +0.15 [-0.05, +0.85] |
+| | cf_country_of_citizenship | 48 | 31.2 | 0.98 | 0.68 | +0.30 [+0.07, +0.35] |
+| | company_hq | 54 | 9.3 | 0.55 | 0.57 | -0.02 [-0.11, +0.90] |
+| | landmark_in_country | 90 | 18.9 | 0.60 | 0.61 | -0.01 [-0.03, +0.82] |
+| gemma→mistral | all | 421 | | 0.72 | 0.36 | +0.35 [+0.25, +0.46] |
+| | cf_country_of_citizenship | 92 | 66.3 | 0.77 | 0.36 | +0.41 [+0.32, +0.54] |
+| | company_hq | 70 | 45.7 | 0.56 | 0.30 | +0.26 [-0.08, +0.54] |
+| | landmark_in_country | 87 | 48.3 | 0.86 | 0.39 | +0.47 [+0.29, +0.50] |
+| | person_father | 69 | 5.8 | 0.53 | 0.18 | +0.35 [+0.01, +0.49] |
+| | person_mother | 39 | 5.1 | 0.45 | 0.12 | +0.33 [-0.08, +0.60] |
+| gemma→falcon | all | 240 | | 0.71 | 0.28 | +0.44 [+0.26, +0.58] |
+| | cf_country_of_citizenship | 60 | 48.3 | 0.87 | 0.33 | +0.54 [+0.40, +0.61] |
+| | company_hq | 41 | 22.0 | 0.74 | 0.24 | +0.50 [+0.21, +0.66] |
+| | landmark_in_country | 68 | 50.0 | 0.52 | 0.25 | +0.27 [+0.11, +0.54] |
+| falcon→qwen (excl.) | all | 206 | | 0.79 | 0.57 | +0.21 [-0.07, +0.39] |
+| | cf_country_of_citizenship | 41 | 17.1 | 0.96 | 0.50 | +0.46 [-0.11, +0.46] |
+| | company_hq | 36 | 2.8 | 0.55 | 0.24 | +0.31 [-0.23, +0.44] |
+| | landmark_in_country | 82 | 9.8 | 0.92 | 0.25 | +0.67 [+0.02, +0.89] |
+| falcon→mistral | all | 250 | | 0.95 | 0.39 | +0.57 [+0.50, +0.62] |
+| | cf_country_of_citizenship | 65 | 60.0 | 0.96 | 0.41 | +0.56 [+0.53, +0.65] |
+| | company_hq | 40 | 30.0 | 0.88 | 0.41 | +0.47 [+0.15, +0.65] |
+| | landmark_in_country | 67 | 37.3 | 0.99 | 0.36 | +0.62 [+0.56, +0.70] |
+| falcon→gemma | all | 240 | | 0.88 | 0.43 | +0.45 [+0.42, +0.49] |
+| | cf_country_of_citizenship | 60 | 50.0 | 0.95 | 0.48 | +0.47 [+0.40, +0.51] |
+| | company_hq | 41 | 24.4 | 0.85 | 0.39 | +0.46 [+0.37, +0.56] |
+| | landmark_in_country | 68 | 45.6 | 0.90 | 0.38 | +0.52 [+0.43, +0.61] |
+
+Δ > 0 in 38 of 40 (pair, relation) surfaces with a defined peak over all 12 pairs; in 31 of 31 over the nine included pairs.

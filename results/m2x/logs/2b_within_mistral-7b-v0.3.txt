@@ -1,0 +1,20 @@
+mistral-7b-v0.3: train 1563, val pairs 546, test pairs 564, grid 16x16
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 3426.71it/s]
+diagonal check layer 0: {'self_swap_acc': 0.045787545787545784, 'scale_map_acc': 0.045787545787545784, 'n': 546, 'identical_continuations': True, 'identical_outcomes': True}
+diagonal check layer 10: {'self_swap_acc': 0.336996336996337, 'scale_map_acc': 0.336996336996337, 'n': 546, 'identical_continuations': True, 'identical_outcomes': True}
+diagonal check layer 20: {'self_swap_acc': 0.003663003663003663, 'scale_map_acc': 0.003663003663003663, 'n': 546, 'identical_continuations': True, 'identical_outcomes': True}
+  cell 20/256 (read 6, write 2) val acc 0.313  105s
+  cell 40/256 (read 14, write 4) val acc 0.247  209s
+  cell 60/256 (read 22, write 6) val acc 0.247  314s
+  cell 80/256 (read 30, write 8) val acc 0.165  418s
+  cell 100/256 (read 6, write 12) val acc 0.282  522s
+  cell 120/256 (read 14, write 14) val acc 0.278  627s
+  cell 140/256 (read 22, write 16) val acc 0.112  731s
+  cell 160/256 (read 30, write 18) val acc 0.004  836s
+  cell 180/256 (read 6, write 22) val acc 0.000  920s
+  cell 200/256 (read 14, write 24) val acc 0.000  1026s
+  cell 220/256 (read 22, write 26) val acc 0.000  1131s
+  cell 240/256 (read 30, write 28) val acc 0.000  1236s
+  cell 256/256 (read 30, write 30) val acc 0.000  1318s
+{'best_cell': {'read_layer': 8, 'write_layer': 6, 'read_depth': 0.28125, 'write_depth': 0.21875, 'val_acc': 0.36446886446886445, 'test': {'mean': 0.38652482269503546, 'lo': 0.34397163120567376, 'hi': 0.425531914893617, 'n': 564, 'n_boot': 1000}}, 'best_diagonal_cell': {'read_layer': 8, 'write_layer': 8, 'read_depth': 0.28125, 'write_depth': 0.28125, 'val_acc': 0.3443223443223443, 'test': {'mean': 0.3900709219858156, 'lo': 0.34929078014184395, 'hi': 0.4308510638297872, 'n': 564, 'n_boot': 1000}}, 'peak': {'depth_A': 0.30625, 'depth_B': 0.25625, 'n_cells': 10, 'max': 0.36446886446886445, 'undefined': False}}
+delta (read depth - write depth) +0.050 [+0.016, +0.125]

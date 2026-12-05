@@ -1,0 +1,41 @@
+{
+  "model": "gemma-2-9b",
+  "label": "exploratory (after Milestone 2)",
+  "n_layers": 42,
+  "grid": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40
+  ],
+  "n_val_facts": 513,
+  "normal_recall_eager": 0.9883040935672515,
+  "reading_finished": {
+    "last": {
+      "layer": 32,
+      "depth": 0.7857142857142857
+    },
+    "all": {
+      "layer": 34,
+      "depth": 0.8333333333333334
+    }
+  },
+  "seconds": 486.7
+}

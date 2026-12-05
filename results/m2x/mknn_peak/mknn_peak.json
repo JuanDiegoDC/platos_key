@@ -1,0 +1,271 @@
+{
+  "label": "exploratory (after Milestone 2)",
+  "pairs": {
+    "qwen2.5-7b__to__mistral-7b-v0.3": {
+      "included": true,
+      "from_transpose": false,
+      "argmax": {
+        "layer_A": 19,
+        "layer_B": 16,
+        "depth_A": 0.7142857142857143,
+        "depth_B": 0.53125,
+        "value": 0.5544802867383513
+      },
+      "peak_region": {
+        "depth_A": 0.6679748822605965,
+        "depth_B": 0.5264423076923077,
+        "n_cells": 91
+      },
+      "transfer_peak": {
+        "depth_A": 0.9821428571428572,
+        "depth_B": 0.375
+      },
+      "lowest_grid_depth_B": 0.03125,
+      "recipient_depth_le_0.05": false
+    },
+    "qwen2.5-7b__to__gemma-2-9b": {
+      "included": true,
+      "from_transpose": false,
+      "argmax": {
+        "layer_A": 22,
+        "layer_B": 28,
+        "depth_A": 0.8214285714285714,
+        "depth_B": 0.6904761904761905,
+        "value": 0.5786259541984733
+      },
+      "peak_region": {
+        "depth_A": 0.7012548262548263,
+        "depth_B": 0.6229086229086229,
+        "n_cells": 74
+      },
+      "transfer_peak": {
+        "depth_A": 0.9642857142857143,
+        "depth_B": 0.4047619047619047
+      },
+      "lowest_grid_depth_B": 0.023809523809523808,
+      "recipient_depth_le_0.05": false
+    },
+    "qwen2.5-7b__to__falcon3-7b": {
+      "included": true,
+      "from_transpose": false,
+      "argmax": {
+        "layer_A": 14,
+        "layer_B": 12,
+        "depth_A": 0.5357142857142857,
+        "depth_B": 0.4642857142857143,
+        "value": 0.5516587677725119
+      },
+      "peak_region": {
+        "depth_A": 0.5957875457875458,
+        "depth_B": 0.5494505494505494,
+        "n_cells": 195
+      },
+      "transfer_peak": {
+        "depth_A": 0.9285714285714285,
+        "depth_B": 0.32142857142857145
+      },
+      "lowest_grid_depth_B": 0.03571428571428571,
+      "recipient_depth_le_0.05": false
+    },
+    "mistral-7b-v0.3__to__qwen2.5-7b": {
+      "included": false,
+      "from_transpose": true,
+      "argmax": {
+        "layer_A": 16,
+        "layer_B": 19,
+        "depth_A": 0.53125,
+        "depth_B": 0.7142857142857143,
+        "value": 0.5544802867383513
+      },
+      "peak_region": {
+        "depth_A": 0.5264423076923077,
+        "depth_B": 0.6679748822605966,
+        "n_cells": 91
+      },
+      "transfer_peak": {
+        "depth_A": 0.6919642857142857,
+        "depth_B": 0.6683673469387755
+      },
+      "lowest_grid_depth_B": 0.03571428571428571,
+      "recipient_depth_le_0.05": false
+    },
+    "mistral-7b-v0.3__to__gemma-2-9b": {
+      "included": true,
+      "from_transpose": false,
+      "argmax": {
+        "layer_A": 18,
+        "layer_B": 28,
+        "depth_A": 0.59375,
+        "depth_B": 0.6904761904761905,
+        "value": 0.5736470588235294
+      },
+      "peak_region": {
+        "depth_A": 0.647159090909091,
+        "depth_B": 0.7311688311688311,
+        "n_cells": 55
+      },
+      "transfer_peak": {
+        "depth_A": 0.64375,
+        "depth_B": 0.36428571428571427
+      },
+      "lowest_grid_depth_B": 0.023809523809523808,
+      "recipient_depth_le_0.05": false
+    },
+    "mistral-7b-v0.3__to__falcon3-7b": {
+      "included": true,
+      "from_transpose": false,
+      "argmax": {
+        "layer_A": 6,
+        "layer_B": 9,
+        "depth_A": 0.21875,
+        "depth_B": 0.35714285714285715,
+        "value": 0.4826771653543307
+      },
+      "peak_region": {
+        "depth_A": 0.33125,
+        "depth_B": 0.47261904761904755,
+        "n_cells": 60
+      },
+      "transfer_peak": {
+        "depth_A": 0.765625,
+        "depth_B": 0.2589285714285714
+      },
+      "lowest_grid_depth_B": 0.03571428571428571,
+      "recipient_depth_le_0.05": false
+    },
+    "gemma-2-9b__to__qwen2.5-7b": {
+      "included": false,
+      "from_transpose": true,
+      "argmax": {
+        "layer_A": 28,
+        "layer_B": 22,
+        "depth_A": 0.6904761904761905,
+        "depth_B": 0.8214285714285714,
+        "value": 0.5786259541984733
+      },
+      "peak_region": {
+        "depth_A": 0.6229086229086229,
+        "depth_B": 0.7012548262548263,
+        "n_cells": 74
+      },
+      "transfer_peak": {
+        "depth_A": 0.6428571428571429,
+        "depth_B": 0.4897959183673469
+      },
+      "lowest_grid_depth_B": 0.03571428571428571,
+      "recipient_depth_le_0.05": false
+    },
+    "gemma-2-9b__to__mistral-7b-v0.3": {
+      "included": true,
+      "from_transpose": false,
+      "argmax": {
+        "layer_A": 28,
+        "layer_B": 18,
+        "depth_A": 0.6904761904761905,
+        "depth_B": 0.59375,
+        "value": 0.5736470588235294
+      },
+      "peak_region": {
+        "depth_A": 0.7311688311688311,
+        "depth_B": 0.647159090909091,
+        "n_cells": 55
+      },
+      "transfer_peak": {
+        "depth_A": 0.7172619047619048,
+        "depth_B": 0.36328125
+      },
+      "lowest_grid_depth_B": 0.03125,
+      "recipient_depth_le_0.05": false
+    },
+    "gemma-2-9b__to__falcon3-7b": {
+      "included": true,
+      "from_transpose": false,
+      "argmax": {
+        "layer_A": 8,
+        "layer_B": 7,
+        "depth_A": 0.21428571428571427,
+        "depth_B": 0.2857142857142857,
+        "value": 0.4951020408163265
+      },
+      "peak_region": {
+        "depth_A": 0.4578313253012048,
+        "depth_B": 0.510972461273666,
+        "n_cells": 166
+      },
+      "transfer_peak": {
+        "depth_A": 0.7108843537414966,
+        "depth_B": 0.2755102040816327
+      },
+      "lowest_grid_depth_B": 0.03571428571428571,
+      "recipient_depth_le_0.05": false
+    },
+    "falcon3-7b__to__qwen2.5-7b": {
+      "included": false,
+      "from_transpose": true,
+      "argmax": {
+        "layer_A": 12,
+        "layer_B": 14,
+        "depth_A": 0.4642857142857143,
+        "depth_B": 0.5357142857142857,
+        "value": 0.5516587677725119
+      },
+      "peak_region": {
+        "depth_A": 0.5494505494505494,
+        "depth_B": 0.5957875457875458,
+        "n_cells": 195
+      },
+      "transfer_peak": {
+        "depth_A": 0.7857142857142857,
+        "depth_B": 0.5714285714285714
+      },
+      "lowest_grid_depth_B": 0.03571428571428571,
+      "recipient_depth_le_0.05": false
+    },
+    "falcon3-7b__to__mistral-7b-v0.3": {
+      "included": true,
+      "from_transpose": false,
+      "argmax": {
+        "layer_A": 9,
+        "layer_B": 6,
+        "depth_A": 0.35714285714285715,
+        "depth_B": 0.21875,
+        "value": 0.4826771653543307
+      },
+      "peak_region": {
+        "depth_A": 0.47261904761904766,
+        "depth_B": 0.33125,
+        "n_cells": 60
+      },
+      "transfer_peak": {
+        "depth_A": 0.9523809523809524,
+        "depth_B": 0.3854166666666667
+      },
+      "lowest_grid_depth_B": 0.03125,
+      "recipient_depth_le_0.05": false
+    },
+    "falcon3-7b__to__gemma-2-9b": {
+      "included": true,
+      "from_transpose": false,
+      "argmax": {
+        "layer_A": 7,
+        "layer_B": 8,
+        "depth_A": 0.2857142857142857,
+        "depth_B": 0.21428571428571427,
+        "value": 0.4951020408163265
+      },
+      "peak_region": {
+        "depth_A": 0.5109724612736661,
+        "depth_B": 0.4578313253012048,
+        "n_cells": 166
+      },
+      "transfer_peak": {
+        "depth_A": 0.875,
+        "depth_B": 0.4285714285714286
+      },
+      "lowest_grid_depth_B": 0.023809523809523808,
+      "recipient_depth_le_0.05": false
+    }
+  },
+  "n_recipient_depth_le_0.05": 0,
+  "n_donor_depth_le_0.05": 0
+}

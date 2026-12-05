@@ -1,0 +1,43 @@
+Loading weights:   0%|          | 0/255 [00:00<?, ?it/s]Loading weights: 100%|██████████| 255/255 [00:00<00:00, 3326.93it/s]
+qwen2.5-7b__to__falcon3-7b map=span: train 622, val pairs 206, test pairs 210, 784 cells
+  cell 20/784 (ℓA=19, ℓB=0) val acc 0.005  51s
+  cell 40/784 (ℓA=11, ℓB=1) val acc 0.005  99s
+  cell 60/784 (ℓA=3, ℓB=2) val acc 0.000  146s
+  cell 80/784 (ℓA=23, ℓB=2) val acc 0.194  193s
+  cell 100/784 (ℓA=15, ℓB=3) val acc 0.005  240s
+  cell 120/784 (ℓA=7, ℓB=4) val acc 0.005  288s
+  cell 140/784 (ℓA=27, ℓB=4) val acc 0.233  333s
+  cell 160/784 (ℓA=19, ℓB=5) val acc 0.034  379s
+  cell 180/784 (ℓA=11, ℓB=6) val acc 0.039  425s
+  cell 200/784 (ℓA=3, ℓB=7) val acc 0.000  471s
+  cell 220/784 (ℓA=23, ℓB=7) val acc 0.252  517s
+  cell 240/784 (ℓA=15, ℓB=8) val acc 0.078  564s
+  cell 260/784 (ℓA=7, ℓB=9) val acc 0.039  612s
+  cell 280/784 (ℓA=27, ℓB=9) val acc 0.228  658s
+  cell 300/784 (ℓA=19, ℓB=10) val acc 0.092  704s
+  cell 320/784 (ℓA=11, ℓB=11) val acc 0.063  751s
+  cell 340/784 (ℓA=3, ℓB=12) val acc 0.024  797s
+  cell 360/784 (ℓA=23, ℓB=12) val acc 0.257  843s
+  cell 380/784 (ℓA=15, ℓB=13) val acc 0.078  889s
+  cell 400/784 (ℓA=7, ℓB=14) val acc 0.034  935s
+  cell 420/784 (ℓA=27, ℓB=14) val acc 0.189  981s
+  cell 440/784 (ℓA=19, ℓB=15) val acc 0.092  1027s
+  cell 460/784 (ℓA=11, ℓB=16) val acc 0.034  1073s
+  cell 480/784 (ℓA=3, ℓB=17) val acc 0.015  1120s
+  cell 500/784 (ℓA=23, ℓB=17) val acc 0.204  1167s
+  cell 520/784 (ℓA=15, ℓB=18) val acc 0.019  1213s
+  cell 540/784 (ℓA=7, ℓB=19) val acc 0.010  1259s
+  cell 560/784 (ℓA=27, ℓB=19) val acc 0.112  1305s
+  cell 580/784 (ℓA=19, ℓB=20) val acc 0.010  1351s
+  cell 600/784 (ℓA=11, ℓB=21) val acc 0.010  1396s
+  cell 620/784 (ℓA=3, ℓB=22) val acc 0.005  1442s
+  cell 640/784 (ℓA=23, ℓB=22) val acc 0.010  1489s
+  cell 660/784 (ℓA=15, ℓB=23) val acc 0.000  1536s
+  cell 680/784 (ℓA=7, ℓB=24) val acc 0.000  1584s
+  cell 700/784 (ℓA=27, ℓB=24) val acc 0.000  1631s
+  cell 720/784 (ℓA=19, ℓB=25) val acc 0.000  1679s
+  cell 740/784 (ℓA=11, ℓB=26) val acc 0.000  1726s
+  cell 760/784 (ℓA=3, ℓB=27) val acc 0.000  1767s
+  cell 780/784 (ℓA=23, ℓB=27) val acc 0.000  1806s
+  cell 784/784 (ℓA=27, ℓB=27) val acc 0.000  1815s
+qwen2.5-7b__to__falcon3-7b map=span: selected (26,6) val 0.369 test 0.324 [0.262, 0.386]; Milestone 2 primary: test 0.352

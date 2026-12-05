@@ -1,0 +1,802 @@
+{
+  "label": "exploratory (after Milestone 2)",
+  "per_seed": {
+    "0": {
+      "train": {
+        "A": {
+          "steps": 1000,
+          "train_acc": 1.0,
+          "final_loss": 0.017590772360563278
+        },
+        "B": {
+          "steps": 1000,
+          "train_acc": 1.0,
+          "final_loss": 0.043746210634708405
+        }
+      },
+      "normal_val_acc": {
+        "A": 1.0,
+        "B": 1.0
+      },
+      "probe": {
+        "A": [
+          0.024375,
+          0.026875000000000003,
+          0.025,
+          0.02625,
+          0.024375,
+          0.0225,
+          0.025625000000000002,
+          0.024375
+        ],
+        "B": [
+          0.02,
+          0.023125,
+          0.025,
+          0.02875,
+          0.028125,
+          0.029375000000000002,
+          0.029375000000000002,
+          0.028749999999999998
+        ]
+      },
+      "knockout": {
+        "A": [
+          0.07312499731779099,
+          0.11749999970197678,
+          0.21062499284744263,
+          0.3100000023841858,
+          0.4181250035762787,
+          0.6268749833106995,
+          0.9424999952316284,
+          1.0
+        ],
+        "B": [
+          0.07312499731779099,
+          0.11187499761581421,
+          0.1837499886751175,
+          0.28437498211860657,
+          0.445624977350235,
+          0.7318750023841858,
+          0.9274999499320984,
+          0.9931249618530273
+        ]
+      },
+      "acc_name1_blocked_all_layers": {
+        "A": 0.09874999523162842,
+        "B": 0.09749999642372131
+      },
+      "chance": 0.02,
+      "completion_layer": {
+        "A": 0,
+        "B": 3
+      },
+      "reading_finished_layer": {
+        "A": 6,
+        "B": 6
+      },
+      "directions": {
+        "A->B": {
+          "direction": "A→B",
+          "within": false,
+          "selected": {
+            "layer_A": 5,
+            "layer_B": 0,
+            "val": 0.0425,
+            "test": 0.031875
+          },
+          "n_val": 1600,
+          "n_test": 1600,
+          "peak": {
+            "depth_A": 0.675,
+            "depth_B": 0.125,
+            "n_cells": 5,
+            "max": 0.0425,
+            "undefined": false
+          },
+          "delta": {
+            "delta": 0.55,
+            "donor_peak_depth": 0.675,
+            "recipient_peak_depth": 0.125,
+            "lo": 0.24955357142857146,
+            "hi": 0.875,
+            "n_boot": 1000,
+            "n_boot_undefined": 0,
+            "n_facts": 1600,
+            "n_cells": 64
+          },
+          "controls": {
+            "random_rotation": [
+              0.018125,
+              0.02625,
+              0.019375,
+              0.014375,
+              0.019375
+            ],
+            "random_rotation_max": 0.02625,
+            "shuffled": 0.01875,
+            "recipient_mean": 0.021875
+          },
+          "mknn_peak": {
+            "depth_A": 0.5625,
+            "depth_B": 0.5625,
+            "n_cells": 64,
+            "max": 0.24425,
+            "undefined": false
+          },
+          "mknn_argmax": {
+            "layer_A": 0,
+            "layer_B": 1,
+            "value": 0.24425
+          }
+        },
+        "B->A": {
+          "direction": "B→A",
+          "within": false,
+          "selected": {
+            "layer_A": 6,
+            "layer_B": 0,
+            "val": 0.04125,
+            "test": 0.034375
+          },
+          "n_val": 1600,
+          "n_test": 1600,
+          "peak": {
+            "depth_A": 0.6875,
+            "depth_B": 0.125,
+            "n_cells": 4,
+            "max": 0.04125,
+            "undefined": false
+          },
+          "delta": {
+            "delta": 0.5625,
+            "donor_peak_depth": 0.6875,
+            "recipient_peak_depth": 0.125,
+            "lo": 0.12500000000000003,
+            "hi": 0.875,
+            "n_boot": 1000,
+            "n_boot_undefined": 0,
+            "n_facts": 1600,
+            "n_cells": 64
+          },
+          "controls": {
+            "random_rotation": [
+              0.019375,
+              0.0175,
+              0.01625,
+              0.01875,
+              0.01625
+            ],
+            "random_rotation_max": 0.019375,
+            "shuffled": 0.02375,
+            "recipient_mean": 0.01375
+          },
+          "mknn_peak": {
+            "depth_A": 0.5625,
+            "depth_B": 0.5625,
+            "n_cells": 64,
+            "max": 0.24425,
+            "undefined": false
+          },
+          "mknn_argmax": {
+            "layer_A": 1,
+            "layer_B": 0,
+            "value": 0.24425
+          }
+        },
+        "A->A": {
+          "direction": "A→A",
+          "within": true,
+          "selected": {
+            "layer_A": 0,
+            "layer_B": 0,
+            "val": 0.068125,
+            "test": 0.065
+          },
+          "n_val": 1600,
+          "n_test": 1600,
+          "peak": {
+            "depth_A": 0.3333333333333333,
+            "depth_B": 0.125,
+            "n_cells": 3,
+            "max": 0.068125,
+            "undefined": false
+          },
+          "delta": {
+            "delta": 0.20833333333333331,
+            "donor_peak_depth": 0.3333333333333333,
+            "recipient_peak_depth": 0.125,
+            "lo": 0.0,
+            "hi": 0.4004166666666663,
+            "n_boot": 1000,
+            "n_boot_undefined": 0,
+            "n_facts": 1600,
+            "n_cells": 64
+          }
+        },
+        "B->B": {
+          "direction": "B→B",
+          "within": true,
+          "selected": {
+            "layer_A": 0,
+            "layer_B": 0,
+            "val": 0.074375,
+            "test": 0.0525
+          },
+          "n_val": 1600,
+          "n_test": 1600,
+          "peak": {
+            "depth_A": 0.375,
+            "depth_B": 0.125,
+            "n_cells": 3,
+            "max": 0.074375,
+            "undefined": false
+          },
+          "delta": {
+            "delta": 0.25,
+            "donor_peak_depth": 0.375,
+            "recipient_peak_depth": 0.125,
+            "lo": 0.0,
+            "hi": 0.4375,
+            "n_boot": 1000,
+            "n_boot_undefined": 0,
+            "n_facts": 1600,
+            "n_cells": 64
+          }
+        }
+      },
+      "checks": {
+        "A->B": {
+          "delta_gt_0": true,
+          "best_write_layer": 0,
+          "reading_finished_layer_recipient": 6,
+          "write_at_or_before_reading_finished": true,
+          "best_read_layer": 5,
+          "completion_layer_donor": 0,
+          "read_at_or_after_completion": true
+        },
+        "B->A": {
+          "delta_gt_0": true,
+          "best_write_layer": 0,
+          "reading_finished_layer_recipient": 6,
+          "write_at_or_before_reading_finished": true,
+          "best_read_layer": 6,
+          "completion_layer_donor": 3,
+          "read_at_or_after_completion": true
+        }
+      }
+    },
+    "1": {
+      "train": {
+        "A": {
+          "steps": 1000,
+          "train_acc": 1.0,
+          "final_loss": 0.017351198941469193
+        },
+        "B": {
+          "steps": 1000,
+          "train_acc": 1.0,
+          "final_loss": 0.04014953225851059
+        }
+      },
+      "normal_val_acc": {
+        "A": 1.0,
+        "B": 1.0
+      },
+      "probe": {
+        "A": [
+          0.030625,
+          0.025625,
+          0.025,
+          0.025,
+          0.028749999999999998,
+          0.025625000000000002,
+          0.029375000000000002,
+          0.026875000000000003
+        ],
+        "B": [
+          0.023125,
+          0.021875,
+          0.023125,
+          0.024999999999999998,
+          0.026875000000000003,
+          0.025625000000000002,
+          0.028749999999999998,
+          0.03
+        ]
+      },
+      "knockout": {
+        "A": [
+          0.07124999910593033,
+          0.10187499970197678,
+          0.15625,
+          0.328125,
+          0.5418750047683716,
+          0.784375011920929,
+          0.95374995470047,
+          0.9981249570846558
+        ],
+        "B": [
+          0.06937500089406967,
+          0.10125000029802322,
+          0.14249999821186066,
+          0.30124998092651367,
+          0.5231249928474426,
+          0.76624995470047,
+          0.9375,
+          0.9831249713897705
+        ]
+      },
+      "acc_name1_blocked_all_layers": {
+        "A": 0.1262499988079071,
+        "B": 0.11687500029802322
+      },
+      "chance": 0.02,
+      "completion_layer": {
+        "A": 0,
+        "B": 6
+      },
+      "reading_finished_layer": {
+        "A": 6,
+        "B": 6
+      },
+      "directions": {
+        "A->B": {
+          "direction": "A→B",
+          "within": false,
+          "selected": {
+            "layer_A": 7,
+            "layer_B": 0,
+            "val": 0.0325,
+            "test": 0.03375
+          },
+          "n_val": 1600,
+          "n_test": 1600,
+          "peak": {
+            "depth_A": 0.6875,
+            "depth_B": 0.125,
+            "n_cells": 2,
+            "max": 0.0325,
+            "undefined": false
+          },
+          "delta": {
+            "delta": 0.5625,
+            "donor_peak_depth": 0.6875,
+            "recipient_peak_depth": 0.125,
+            "lo": 0.08312500000000002,
+            "hi": 0.875,
+            "n_boot": 1000,
+            "n_boot_undefined": 0,
+            "n_facts": 1600,
+            "n_cells": 64
+          },
+          "controls": {
+            "random_rotation": [
+              0.020625,
+              0.01625,
+              0.020625,
+              0.0175,
+              0.024375
+            ],
+            "random_rotation_max": 0.024375,
+            "shuffled": 0.018125,
+            "recipient_mean": 0.02125
+          },
+          "mknn_peak": {
+            "depth_A": 0.5625,
+            "depth_B": 0.5625,
+            "n_cells": 64,
+            "max": 0.223,
+            "undefined": false
+          },
+          "mknn_argmax": {
+            "layer_A": 0,
+            "layer_B": 2,
+            "value": 0.223
+          }
+        },
+        "B->A": {
+          "direction": "B→A",
+          "within": false,
+          "selected": {
+            "layer_A": 5,
+            "layer_B": 0,
+            "val": 0.0425,
+            "test": 0.034375
+          },
+          "n_val": 1600,
+          "n_test": 1600,
+          "peak": {
+            "depth_A": 0.875,
+            "depth_B": 0.125,
+            "n_cells": 2,
+            "max": 0.0425,
+            "undefined": false
+          },
+          "delta": {
+            "delta": 0.75,
+            "donor_peak_depth": 0.875,
+            "recipient_peak_depth": 0.125,
+            "lo": 0.29125,
+            "hi": 0.875,
+            "n_boot": 1000,
+            "n_boot_undefined": 0,
+            "n_facts": 1600,
+            "n_cells": 64
+          },
+          "controls": {
+            "random_rotation": [
+              0.0175,
+              0.0175,
+              0.01875,
+              0.021875,
+              0.02875
+            ],
+            "random_rotation_max": 0.02875,
+            "shuffled": 0.015625,
+            "recipient_mean": 0.016875
+          },
+          "mknn_peak": {
+            "depth_A": 0.5625,
+            "depth_B": 0.5625,
+            "n_cells": 64,
+            "max": 0.223,
+            "undefined": false
+          },
+          "mknn_argmax": {
+            "layer_A": 2,
+            "layer_B": 0,
+            "value": 0.223
+          }
+        },
+        "A->A": {
+          "direction": "A→A",
+          "within": true,
+          "selected": {
+            "layer_A": 1,
+            "layer_B": 0,
+            "val": 0.079375,
+            "test": 0.065
+          },
+          "n_val": 1600,
+          "n_test": 1600,
+          "peak": {
+            "depth_A": 0.375,
+            "depth_B": 0.125,
+            "n_cells": 5,
+            "max": 0.079375,
+            "undefined": false
+          },
+          "delta": {
+            "delta": 0.25,
+            "donor_peak_depth": 0.375,
+            "recipient_peak_depth": 0.125,
+            "lo": 0.125,
+            "hi": 0.4375,
+            "n_boot": 1000,
+            "n_boot_undefined": 0,
+            "n_facts": 1600,
+            "n_cells": 64
+          }
+        },
+        "B->B": {
+          "direction": "B→B",
+          "within": true,
+          "selected": {
+            "layer_A": 2,
+            "layer_B": 0,
+            "val": 0.064375,
+            "test": 0.051875
+          },
+          "n_val": 1600,
+          "n_test": 1600,
+          "peak": {
+            "depth_A": 0.4375,
+            "depth_B": 0.125,
+            "n_cells": 6,
+            "max": 0.064375,
+            "undefined": false
+          },
+          "delta": {
+            "delta": 0.3125,
+            "donor_peak_depth": 0.4375,
+            "recipient_peak_depth": 0.125,
+            "lo": 0.125,
+            "hi": 0.4375,
+            "n_boot": 1000,
+            "n_boot_undefined": 0,
+            "n_facts": 1600,
+            "n_cells": 64
+          }
+        }
+      },
+      "checks": {
+        "A->B": {
+          "delta_gt_0": true,
+          "best_write_layer": 0,
+          "reading_finished_layer_recipient": 6,
+          "write_at_or_before_reading_finished": true,
+          "best_read_layer": 7,
+          "completion_layer_donor": 0,
+          "read_at_or_after_completion": true
+        },
+        "B->A": {
+          "delta_gt_0": true,
+          "best_write_layer": 0,
+          "reading_finished_layer_recipient": 6,
+          "write_at_or_before_reading_finished": true,
+          "best_read_layer": 5,
+          "completion_layer_donor": 6,
+          "read_at_or_after_completion": false
+        }
+      }
+    },
+    "2": {
+      "train": {
+        "A": {
+          "steps": 1000,
+          "train_acc": 1.0,
+          "final_loss": 0.017289012670516968
+        },
+        "B": {
+          "steps": 1000,
+          "train_acc": 1.0,
+          "final_loss": 0.04233153909444809
+        }
+      },
+      "normal_val_acc": {
+        "A": 1.0,
+        "B": 1.0
+      },
+      "probe": {
+        "A": [
+          0.0175,
+          0.01875,
+          0.021249999999999998,
+          0.024375,
+          0.0275,
+          0.025625,
+          0.03,
+          0.02625
+        ],
+        "B": [
+          0.0175,
+          0.0175,
+          0.01875,
+          0.02125,
+          0.023125,
+          0.02875,
+          0.026875000000000003,
+          0.03
+        ]
+      },
+      "knockout": {
+        "A": [
+          0.09749999642372131,
+          0.1262499988079071,
+          0.16749998927116394,
+          0.3318749964237213,
+          0.59375,
+          0.8424999713897705,
+          0.9624999761581421,
+          0.9993749856948853
+        ],
+        "B": [
+          0.0768750011920929,
+          0.10437499731779099,
+          0.19874998927116394,
+          0.2868749797344208,
+          0.4806250035762787,
+          0.7206249833106995,
+          0.9143750071525574,
+          0.9862499833106995
+        ]
+      },
+      "acc_name1_blocked_all_layers": {
+        "A": 0.12437500059604645,
+        "B": 0.1068749949336052
+      },
+      "chance": 0.02,
+      "completion_layer": {
+        "A": 4,
+        "B": 5
+      },
+      "reading_finished_layer": {
+        "A": 6,
+        "B": 6
+      },
+      "directions": {
+        "A->B": {
+          "direction": "A→B",
+          "within": false,
+          "selected": {
+            "layer_A": 0,
+            "layer_B": 0,
+            "val": 0.04,
+            "test": 0.02875
+          },
+          "n_val": 1600,
+          "n_test": 1600,
+          "peak": {
+            "depth_A": 0.5357142857142857,
+            "depth_B": 0.125,
+            "n_cells": 7,
+            "max": 0.04,
+            "undefined": false
+          },
+          "delta": {
+            "delta": 0.4107142857142857,
+            "donor_peak_depth": 0.5357142857142857,
+            "recipient_peak_depth": 0.125,
+            "lo": 0.0,
+            "hi": 0.875,
+            "n_boot": 1000,
+            "n_boot_undefined": 0,
+            "n_facts": 1600,
+            "n_cells": 64
+          },
+          "controls": {
+            "random_rotation": [
+              0.015625,
+              0.0175,
+              0.018125,
+              0.01375,
+              0.02375
+            ],
+            "random_rotation_max": 0.02375,
+            "shuffled": 0.01875,
+            "recipient_mean": 0.021875
+          },
+          "mknn_peak": {
+            "depth_A": 0.5625,
+            "depth_B": 0.5625,
+            "n_cells": 64,
+            "max": 0.21749999999999997,
+            "undefined": false
+          },
+          "mknn_argmax": {
+            "layer_A": 6,
+            "layer_B": 7,
+            "value": 0.21749999999999997
+          }
+        },
+        "B->A": {
+          "direction": "B→A",
+          "within": false,
+          "selected": {
+            "layer_A": 3,
+            "layer_B": 0,
+            "val": 0.040625,
+            "test": 0.036875
+          },
+          "n_val": 1600,
+          "n_test": 1600,
+          "peak": {
+            "depth_A": 0.75,
+            "depth_B": 0.125,
+            "n_cells": 2,
+            "max": 0.040625,
+            "undefined": false
+          },
+          "delta": {
+            "delta": 0.625,
+            "donor_peak_depth": 0.75,
+            "recipient_peak_depth": 0.125,
+            "lo": 0.0625,
+            "hi": 0.8125,
+            "n_boot": 1000,
+            "n_boot_undefined": 0,
+            "n_facts": 1600,
+            "n_cells": 64
+          },
+          "controls": {
+            "random_rotation": [
+              0.02,
+              0.0225,
+              0.020625,
+              0.01625,
+              0.021875
+            ],
+            "random_rotation_max": 0.0225,
+            "shuffled": 0.01625,
+            "recipient_mean": 0.020625
+          },
+          "mknn_peak": {
+            "depth_A": 0.5625,
+            "depth_B": 0.5625,
+            "n_cells": 64,
+            "max": 0.21749999999999997,
+            "undefined": false
+          },
+          "mknn_argmax": {
+            "layer_A": 7,
+            "layer_B": 6,
+            "value": 0.21749999999999997
+          }
+        },
+        "A->A": {
+          "direction": "A→A",
+          "within": true,
+          "selected": {
+            "layer_A": 1,
+            "layer_B": 1,
+            "val": 0.07625,
+            "test": 0.066875
+          },
+          "n_val": 1600,
+          "n_test": 1600,
+          "peak": {
+            "depth_A": 0.25,
+            "depth_B": 0.1875,
+            "n_cells": 4,
+            "max": 0.07625,
+            "undefined": false
+          },
+          "delta": {
+            "delta": 0.0625,
+            "donor_peak_depth": 0.25,
+            "recipient_peak_depth": 0.1875,
+            "lo": 0.0,
+            "hi": 0.34375,
+            "n_boot": 1000,
+            "n_boot_undefined": 0,
+            "n_facts": 1600,
+            "n_cells": 64
+          }
+        },
+        "B->B": {
+          "direction": "B→B",
+          "within": true,
+          "selected": {
+            "layer_A": 4,
+            "layer_B": 0,
+            "val": 0.059375,
+            "test": 0.0625
+          },
+          "n_val": 1600,
+          "n_test": 1600,
+          "peak": {
+            "depth_A": 0.4583333333333333,
+            "depth_B": 0.125,
+            "n_cells": 6,
+            "max": 0.059375,
+            "undefined": false
+          },
+          "delta": {
+            "delta": 0.3333333333333333,
+            "donor_peak_depth": 0.4583333333333333,
+            "recipient_peak_depth": 0.125,
+            "lo": 0.1875,
+            "hi": 0.75,
+            "n_boot": 1000,
+            "n_boot_undefined": 0,
+            "n_facts": 1600,
+            "n_cells": 64
+          }
+        }
+      },
+      "checks": {
+        "A->B": {
+          "delta_gt_0": true,
+          "best_write_layer": 0,
+          "reading_finished_layer_recipient": 6,
+          "write_at_or_before_reading_finished": true,
+          "best_read_layer": 0,
+          "completion_layer_donor": 4,
+          "read_at_or_after_completion": false
+        },
+        "B->A": {
+          "delta_gt_0": true,
+          "best_write_layer": 0,
+          "reading_finished_layer_recipient": 6,
+          "write_at_or_before_reading_finished": true,
+          "best_read_layer": 3,
+          "completion_layer_donor": 5,
+          "read_at_or_after_completion": false
+        }
+      }
+    }
+  },
+  "STOP": null,
+  "seconds": 230.9
+}

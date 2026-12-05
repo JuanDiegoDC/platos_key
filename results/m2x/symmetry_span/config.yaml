@@ -1,0 +1,3 @@
+step: m2x_cpu symmetry_span
+label: exploratory (after Milestone 2)
+sweep_root: results/m2x/span_sweep

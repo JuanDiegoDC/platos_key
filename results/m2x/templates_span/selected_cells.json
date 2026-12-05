@@ -1,0 +1,266 @@
+{
+  "qwen2.5-7b__to__mistral-7b-v0.3": {
+    "mknn_raw": [
+      19,
+      16
+    ],
+    "mknn_zscore": [
+      24,
+      22
+    ],
+    "cka_raw": [
+      10,
+      6
+    ],
+    "template_ii_lomo_donor_out": [
+      23,
+      10
+    ],
+    "template_ii_lomo_recipient_out": [
+      26,
+      12
+    ]
+  },
+  "qwen2.5-7b__to__gemma-2-9b": {
+    "mknn_raw": [
+      22,
+      28
+    ],
+    "mknn_zscore": [
+      25,
+      38
+    ],
+    "cka_raw": [
+      13,
+      12
+    ],
+    "template_ii_lomo_donor_out": [
+      23,
+      14
+    ],
+    "template_ii_lomo_recipient_out": [
+      26,
+      14
+    ]
+  },
+  "qwen2.5-7b__to__falcon3-7b": {
+    "mknn_raw": [
+      14,
+      12
+    ],
+    "mknn_zscore": [
+      26,
+      26
+    ],
+    "cka_raw": [
+      2,
+      0
+    ],
+    "template_ii_lomo_donor_out": [
+      23,
+      9
+    ],
+    "template_ii_lomo_recipient_out": [
+      26,
+      9
+    ]
+  },
+  "mistral-7b-v0.3__to__qwen2.5-7b": {
+    "mknn_raw": [
+      16,
+      19
+    ],
+    "mknn_zscore": [
+      22,
+      24
+    ],
+    "cka_raw": [
+      6,
+      10
+    ],
+    "template_ii_lomo_donor_out": [
+      30,
+      11
+    ],
+    "template_ii_lomo_recipient_out": [
+      26,
+      9
+    ]
+  },
+  "mistral-7b-v0.3__to__gemma-2-9b": {
+    "mknn_raw": [
+      18,
+      28
+    ],
+    "mknn_zscore": [
+      24,
+      36
+    ],
+    "cka_raw": [
+      18,
+      30
+    ],
+    "template_ii_lomo_donor_out": [
+      30,
+      18
+    ],
+    "template_ii_lomo_recipient_out": [
+      30,
+      14
+    ]
+  },
+  "mistral-7b-v0.3__to__falcon3-7b": {
+    "mknn_raw": [
+      6,
+      9
+    ],
+    "mknn_zscore": [
+      24,
+      23
+    ],
+    "cka_raw": [
+      2,
+      0
+    ],
+    "template_ii_lomo_donor_out": [
+      30,
+      11
+    ],
+    "template_ii_lomo_recipient_out": [
+      30,
+      9
+    ]
+  },
+  "gemma-2-9b__to__qwen2.5-7b": {
+    "mknn_raw": [
+      28,
+      22
+    ],
+    "mknn_zscore": [
+      38,
+      25
+    ],
+    "cka_raw": [
+      12,
+      13
+    ],
+    "template_ii_lomo_donor_out": [
+      40,
+      9
+    ],
+    "template_ii_lomo_recipient_out": [
+      34,
+      9
+    ]
+  },
+  "gemma-2-9b__to__mistral-7b-v0.3": {
+    "mknn_raw": [
+      28,
+      18
+    ],
+    "mknn_zscore": [
+      36,
+      24
+    ],
+    "cka_raw": [
+      30,
+      18
+    ],
+    "template_ii_lomo_donor_out": [
+      40,
+      10
+    ],
+    "template_ii_lomo_recipient_out": [
+      40,
+      12
+    ]
+  },
+  "gemma-2-9b__to__falcon3-7b": {
+    "mknn_raw": [
+      8,
+      7
+    ],
+    "mknn_zscore": [
+      34,
+      23
+    ],
+    "cka_raw": [
+      18,
+      25
+    ],
+    "template_ii_lomo_donor_out": [
+      40,
+      9
+    ],
+    "template_ii_lomo_recipient_out": [
+      40,
+      9
+    ]
+  },
+  "falcon3-7b__to__qwen2.5-7b": {
+    "mknn_raw": [
+      12,
+      14
+    ],
+    "mknn_zscore": [
+      26,
+      26
+    ],
+    "cka_raw": [
+      0,
+      2
+    ],
+    "template_ii_lomo_donor_out": [
+      26,
+      9
+    ],
+    "template_ii_lomo_recipient_out": [
+      23,
+      9
+    ]
+  },
+  "falcon3-7b__to__mistral-7b-v0.3": {
+    "mknn_raw": [
+      9,
+      6
+    ],
+    "mknn_zscore": [
+      23,
+      24
+    ],
+    "cka_raw": [
+      0,
+      2
+    ],
+    "template_ii_lomo_donor_out": [
+      26,
+      10
+    ],
+    "template_ii_lomo_recipient_out": [
+      26,
+      12
+    ]
+  },
+  "falcon3-7b__to__gemma-2-9b": {
+    "mknn_raw": [
+      7,
+      8
+    ],
+    "mknn_zscore": [
+      23,
+      34
+    ],
+    "cka_raw": [
+      25,
+      18
+    ],
+    "template_ii_lomo_donor_out": [
+      26,
+      14
+    ],
+    "template_ii_lomo_recipient_out": [
+      26,
+      14
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+qwen2.5-7b: train 987, val pairs 353, test pairs 354, grid 28x28
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:  73%|███████▎  | 249/339 [00:00<00:00, 2484.55it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 2640.65it/s]
+diagonal check layer 0: {'self_swap_acc': 0.07932011331444759, 'scale_map_acc': 0.07932011331444759, 'n': 353, 'identical_continuations': True, 'identical_outcomes': True}
+diagonal check layer 9: {'self_swap_acc': 0.37677053824362605, 'scale_map_acc': 0.37677053824362605, 'n': 353, 'identical_continuations': True, 'identical_outcomes': True}
+diagonal check layer 18: {'self_swap_acc': 0.26062322946175637, 'scale_map_acc': 0.26062322946175637, 'n': 353, 'identical_continuations': True, 'identical_outcomes': True}
+  cell 20/784 (read 19, write 0) val acc 0.006  67s
+  cell 40/784 (read 11, write 1) val acc 0.000  135s
+  cell 60/784 (read 3, write 2) val acc 0.003  203s
+  cell 80/784 (read 23, write 2) val acc 0.003  270s
+  cell 100/784 (read 15, write 3) val acc 0.153  339s
+  cell 120/784 (read 7, write 4) val acc 0.402  407s
+  cell 140/784 (read 27, write 4) val acc 0.020  476s
+  cell 160/784 (read 19, write 5) val acc 0.306  544s
+  cell 180/784 (read 11, write 6) val acc 0.405  612s
+  cell 200/784 (read 3, write 7) val acc 0.116  682s
+  cell 220/784 (read 23, write 7) val acc 0.195  752s
+  cell 240/784 (read 15, write 8) val acc 0.360  819s
+  cell 260/784 (read 7, write 9) val acc 0.286  886s
+  cell 280/784 (read 27, write 9) val acc 0.014  953s
+  cell 300/784 (read 19, write 10) val acc 0.326  1020s
+  cell 320/784 (read 11, write 11) val acc 0.371  1087s
+  cell 340/784 (read 3, write 12) val acc 0.096  1154s
+  cell 360/784 (read 23, write 12) val acc 0.178  1221s
+  cell 380/784 (read 15, write 13) val acc 0.317  1289s
+  cell 400/784 (read 7, write 14) val acc 0.229  1356s
+  cell 420/784 (read 27, write 14) val acc 0.011  1423s
+  cell 440/784 (read 19, write 15) val acc 0.263  1491s
+  cell 460/784 (read 11, write 16) val acc 0.263  1558s
+  cell 480/784 (read 3, write 17) val acc 0.054  1605s
+  cell 500/784 (read 23, write 17) val acc 0.133  1668s
+  cell 520/784 (read 15, write 18) val acc 0.232  1735s
+  cell 540/784 (read 7, write 19) val acc 0.079  1802s
+  cell 560/784 (read 27, write 19) val acc 0.014  1868s
+  cell 580/784 (read 19, write 20) val acc 0.167  1935s
+  cell 600/784 (read 11, write 21) val acc 0.034  2002s
+  cell 620/784 (read 3, write 22) val acc 0.000  2069s
+  cell 640/784 (read 23, write 22) val acc 0.020  2137s
+  cell 660/784 (read 15, write 23) val acc 0.000  2203s
+  cell 680/784 (read 7, write 24) val acc 0.000  2271s
+  cell 700/784 (read 27, write 24) val acc 0.000  2338s
+  cell 720/784 (read 19, write 25) val acc 0.000  2405s
+  cell 740/784 (read 11, write 26) val acc 0.000  2472s
+  cell 760/784 (read 3, write 27) val acc 0.000  2539s
+  cell 780/784 (read 23, write 27) val acc 0.000  2606s
+  cell 784/784 (read 27, write 27) val acc 0.000  2619s
+{'best_cell': {'read_layer': 8, 'write_layer': 6, 'read_depth': 0.32142857142857145, 'write_depth': 0.25, 'val_acc': 0.43909348441926344, 'test': {'mean': 0.4350282485875706, 'lo': 0.3870056497175141, 'hi': 0.4858757062146893, 'n': 354, 'n_boot': 1000}}, 'best_diagonal_cell': {'read_layer': 7, 'write_layer': 7, 'read_depth': 0.2857142857142857, 'write_depth': 0.2857142857142857, 'val_acc': 0.42209631728045327, 'test': {'mean': 0.4209039548022599, 'lo': 0.3700564971751412, 'hi': 0.4745762711864407, 'n': 354, 'n_boot': 1000}}, 'peak': {'depth_A': 0.34375, 'depth_B': 0.24330357142857145, 'n_cells': 16, 'max': 0.43909348441926344, 'undefined': False}}
+delta (read depth - write depth) +0.100 [+0.074, +0.132]

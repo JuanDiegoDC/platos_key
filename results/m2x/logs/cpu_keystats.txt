@@ -1,0 +1,12 @@
+qwen2.5-7b: 28 layers, 987 training keys, 19s
+mistral-7b-v0.3: 32 layers, 1563 training keys, 60s
+gemma-2-9b: 42 layers, 1490 training keys, 128s
+falcon3-7b: 28 layers, 966 training keys, 150s
+qwen2.5-7b: 28 layers, 987 training keys, 37s
+mistral-7b-v0.3: 32 layers, 1563 training keys, 83s
+gemma-2-9b: 42 layers, 1490 training keys, 132s
+falcon3-7b: 28 layers, 966 training keys, 168s
+qwen2.5-7b: 28 layers, 987 training keys, 56s
+mistral-7b-v0.3: 32 layers, 1563 training keys, 110s
+gemma-2-9b: 42 layers, 1490 training keys, 193s
+falcon3-7b: 28 layers, 966 training keys, 258s

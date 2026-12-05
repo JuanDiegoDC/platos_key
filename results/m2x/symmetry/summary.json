@@ -1,0 +1,47 @@
+{
+  "label": "exploratory (after Milestone 2)",
+  "pairs": {
+    "qwen2.5-7b|mistral-7b-v0.3": {
+      "distance_between_peaks": 0.4460060865304409,
+      "half_distance_bound": 0.22300304326522044,
+      "spearman_between_directions": -0.3701488147297232,
+      "bound_mean_rho": 0.5611823167519967,
+      "antisymmetric_rank_share": 0.6850744073648615
+    },
+    "qwen2.5-7b|gemma-2-9b": {
+      "distance_between_peaks": 0.53087654764011,
+      "half_distance_bound": 0.265438273820055,
+      "spearman_between_directions": -0.1705853339015627,
+      "bound_mean_rho": 0.6439777426660168,
+      "antisymmetric_rank_share": 0.5852926669507814
+    },
+    "qwen2.5-7b|falcon3-7b": {
+      "distance_between_peaks": 0.5857578381020259,
+      "half_distance_bound": 0.29287891905101293,
+      "spearman_between_directions": -0.13693851501181142,
+      "bound_mean_rho": 0.656909995733125,
+      "antisymmetric_rank_share": 0.5684692575059056
+    },
+    "mistral-7b-v0.3|gemma-2-9b": {
+      "distance_between_peaks": 0.4508380094553325,
+      "half_distance_bound": 0.22541900472766624,
+      "spearman_between_directions": -0.1291241600958807,
+      "bound_mean_rho": 0.6598772006608954,
+      "antisymmetric_rank_share": 0.5645620800479404
+    },
+    "mistral-7b-v0.3|falcon3-7b": {
+      "distance_between_peaks": 0.7908442206810626,
+      "half_distance_bound": 0.3954221103405313,
+      "spearman_between_directions": -0.32650706453855866,
+      "bound_mean_rho": 0.5802986022133094,
+      "antisymmetric_rank_share": 0.6632535322692794
+    },
+    "gemma-2-9b|falcon3-7b": {
+      "distance_between_peaks": 0.6626376107106555,
+      "half_distance_bound": 0.33131880535532776,
+      "spearman_between_directions": -0.19205806937734557,
+      "bound_mean_rho": 0.635587102851629,
+      "antisymmetric_rank_share": 0.5960290346886727
+    }
+  }
+}

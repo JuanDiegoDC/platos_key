@@ -1,0 +1,17 @@
+{
+  "label": "exploratory (after Milestone 2)",
+  "medians_included": {
+    "(i) mean, LOPO": 0.894359208277325,
+    "(ii) rank-1, LOPO": 0.895120623767637,
+    "(i) LOMO donor out": 0.8853933680907088,
+    "(i) LOMO recipient out": 0.8607385432196288,
+    "(ii) LOMO donor out": 0.8894661135016131,
+    "(ii) LOMO recipient out": 0.8615824326528961,
+    "(iii) matched depth": 0.054017766304120376,
+    "mkNN raw": 0.17082742597912837,
+    "mkNN z": 0.028157296974358585,
+    "CKA raw": -0.2056744167287245,
+    "CKA z": -0.1461624149430746,
+    "RPA": 0.3742542844343071
+  }
+}

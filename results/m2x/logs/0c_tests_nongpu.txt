@@ -1,0 +1,20 @@
+........................................................................ [ 11%]
+........................................................................ [ 23%]
+........................................................................ [ 34%]
+........................................................................ [ 46%]
+........................................................................ [ 57%]
+........................................................................ [ 69%]
+........................................................................ [ 80%]
+.......................................sss..........sss................. [ 92%]
+...............................................                          [100%]
+=============================== warnings summary ===============================
+tests/test_real_models.py:22
+  /root/platos_key/tests/test_real_models.py:22: PytestUnknownMarkWarning: Unknown pytest.mark.realmodel - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.realmodel
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_real_models.py:24: set PKT_REAL_MODEL_TESTS=1 to run real-model tests
+SKIPPED [3] tests/test_procrustes_fast.py:134: cached Milestone 1 keys not found (run step 03)
+SKIPPED [3] tests/test_procrustes_fast.py:222: cached Milestone 1 keys not found (run step 03)
+617 passed, 7 skipped, 1 deselected, 1 warning in 34.41s

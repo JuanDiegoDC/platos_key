@@ -1,0 +1,20 @@
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:  82%|████████▏ | 277/339 [00:00<00:00, 2763.22it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 2699.32it/s]
+
+[Qwen/Qwen2.5-7B] unpatched: [' Paris. It is located in the north', ' Dallas, Texas, and is a component', ' ______.\nA. Barack Obama\nB']
+.Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  65%|██████▌   | 190/291 [00:00<00:00, 1898.54it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 2153.08it/s]
+
+[mistralai/Mistral-7B-v0.3] unpatched: ['a city of many faces. It is', 'Dallas, Texas. It is the largest', 'Barack Hussein Obama Sr.']
+.Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:02<18:27,  2.39s/it]Loading weights:  27%|██▋       | 124/464 [00:02<00:05, 65.21it/s]Loading weights:  34%|███▍      | 157/464 [00:03<00:04, 66.08it/s]Loading weights:  38%|███▊      | 178/464 [00:03<00:04, 71.01it/s]Loading weights:  42%|████▏     | 195/464 [00:03<00:04, 63.67it/s]Loading weights:  45%|████▍     | 208/464 [00:03<00:04, 63.71it/s]Loading weights:  47%|████▋     | 219/464 [00:04<00:03, 67.44it/s]Loading weights:  49%|████▉     | 229/464 [00:04<00:03, 63.84it/s]Loading weights:  51%|█████▏    | 238/464 [00:04<00:03, 59.49it/s]Loading weights:  53%|█████▎    | 246/464 [00:04<00:03, 60.68it/s]Loading weights:  55%|█████▌    | 256/464 [00:04<00:03, 58.64it/s]Loading weights:  58%|█████▊    | 267/464 [00:04<00:03, 57.36it/s]Loading weights:  60%|█████▉    | 278/464 [00:05<00:02, 65.09it/s]Loading weights:  62%|██████▏   | 289/464 [00:05<00:02, 62.57it/s]Loading weights:  65%|██████▍   | 300/464 [00:05<00:02, 60.77it/s]Loading weights:  67%|██████▋   | 311/464 [00:05<00:02, 59.52it/s]Loading weights:  69%|██████▉   | 322/464 [00:05<00:02, 58.34it/s]Loading weights:  72%|███████▏  | 333/464 [00:06<00:02, 56.94it/s]Loading weights:  74%|███████▍  | 344/464 [00:06<00:01, 64.95it/s]Loading weights:  77%|███████▋  | 355/464 [00:06<00:01, 62.14it/s]Loading weights:  79%|███████▉  | 366/464 [00:06<00:01, 59.14it/s]Loading weights:  81%|████████▏ | 377/464 [00:06<00:01, 58.87it/s]Loading weights:  84%|████████▎ | 388/464 [00:06<00:01, 57.92it/s]Loading weights:  86%|████████▌ | 399/464 [00:07<00:01, 57.64it/s]Loading weights:  88%|████████▊ | 410/464 [00:07<00:00, 57.70it/s]Loading weights:  91%|█████████ | 421/464 [00:07<00:00, 64.04it/s]Loading weights:  93%|█████████▎| 432/464 [00:07<00:00, 62.62it/s]Loading weights:  95%|█████████▌| 443/464 [00:07<00:00, 59.98it/s]Loading weights:  98%|█████████▊| 454/464 [00:07<00:00, 58.83it/s]Loading weights: 100%|██████████| 464/464 [00:08<00:00, 57.98it/s]
+
+[google/gemma-2-9b] unpatched: [' a city of contrasts. It is a', ' Dallas, Texas. The company is the', ' Barack Obama Sr. He was born in']
+.Loading weights:   0%|          | 0/255 [00:00<?, ?it/s]Loading weights:  87%|████████▋ | 221/255 [00:00<00:00, 2208.43it/s]Loading weights: 100%|██████████| 255/255 [00:00<00:00, 2337.86it/s]
+
+[tiiuae/Falcon3-7B-Base] unpatched: [' Paris.\n\n#### Question 2', ' Dallas, Texas, and is the largest', ' Barack Obama.\n\n#### 1']
+.
+=============================== warnings summary ===============================
+tests/test_real_models.py:22
+  /root/platos_key/tests/test_real_models.py:22: PytestUnknownMarkWarning: Unknown pytest.mark.realmodel - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.realmodel
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 3 deselected, 1 warning in 47.92s

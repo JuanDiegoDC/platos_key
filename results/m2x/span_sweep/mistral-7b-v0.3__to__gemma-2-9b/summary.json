@@ -1,0 +1,54 @@
+{
+  "donor": "mistral-7b-v0.3",
+  "recipient": "gemma-2-9b",
+  "map": "span",
+  "label": "exploratory (after Milestone 2)",
+  "n_train": 1186,
+  "n_val_pairs": 421,
+  "n_test_pairs": 424,
+  "n_cells": 336,
+  "selected": {
+    "layer_A": 20,
+    "layer_B": 14,
+    "depth_A": 0.65625,
+    "depth_B": 0.35714285714285715,
+    "val_acc": 0.36104513064133015,
+    "test": {
+      "mean": 0.3490566037735849,
+      "lo": 0.30424528301886794,
+      "hi": 0.3938679245283019,
+      "n": 424,
+      "n_boot": 1000
+    }
+  },
+  "peak": {
+    "depth_A": 0.6229166666666667,
+    "depth_B": 0.35714285714285726,
+    "n_cells": 15,
+    "max": 0.36104513064133015,
+    "undefined": false
+  },
+  "delta": {
+    "delta": 0.2657738095238095,
+    "donor_peak_depth": 0.6229166666666667,
+    "recipient_peak_depth": 0.35714285714285715,
+    "lo": 0.18895089285714287,
+    "hi": 0.3572871572871573,
+    "n_boot": 1000,
+    "n_boot_undefined": 0,
+    "n_facts": 421,
+    "n_cells": 336
+  },
+  "m2_primary": {
+    "selected": [
+      20,
+      14
+    ],
+    "val_acc": 0.334916864608076,
+    "test": 0.3443396226415094,
+    "span_restricted_test_at_m2_cell": 0.3490566037735849,
+    "self_swap_reference_test": 0.5094339622641509,
+    "best_control_acc": 0.0047169811320754715
+  },
+  "sweep_seconds": 2029.9
+}

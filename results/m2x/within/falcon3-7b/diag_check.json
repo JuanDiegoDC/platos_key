@@ -1,0 +1,23 @@
+{
+  "0": {
+    "self_swap_acc": 0.16516516516516516,
+    "scale_map_acc": 0.16516516516516516,
+    "n": 333,
+    "identical_continuations": true,
+    "identical_outcomes": true
+  },
+  "9": {
+    "self_swap_acc": 0.4144144144144144,
+    "scale_map_acc": 0.4144144144144144,
+    "n": 333,
+    "identical_continuations": true,
+    "identical_outcomes": true
+  },
+  "18": {
+    "self_swap_acc": 0.26126126126126126,
+    "scale_map_acc": 0.26126126126126126,
+    "n": 333,
+    "identical_continuations": true,
+    "identical_outcomes": true
+  }
+}

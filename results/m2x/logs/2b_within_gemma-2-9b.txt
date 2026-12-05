@@ -1,0 +1,30 @@
+gemma-2-9b: train 1490, val pairs 507, test pairs 533, grid 21x21
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:02<20:50,  2.70s/it]Loading weights:  29%|██▊       | 133/464 [00:02<00:04, 66.57it/s]Loading weights:  45%|████▌     | 209/464 [00:04<00:04, 60.88it/s]Loading weights:  55%|█████▍    | 253/464 [00:04<00:03, 59.36it/s]Loading weights:  61%|██████    | 282/464 [00:05<00:03, 56.29it/s]Loading weights:  65%|██████▌   | 302/464 [00:05<00:02, 55.57it/s]Loading weights:  69%|██████▉   | 322/464 [00:06<00:02, 60.27it/s]Loading weights:  72%|███████▏  | 336/464 [00:06<00:02, 61.27it/s]Loading weights:  75%|███████▌  | 348/464 [00:06<00:02, 55.86it/s]Loading weights:  79%|███████▉  | 366/464 [00:07<00:01, 53.06it/s]Loading weights:  81%|████████▏ | 377/464 [00:07<00:01, 54.00it/s]Loading weights:  84%|████████▎ | 388/464 [00:07<00:01, 53.21it/s]Loading weights:  85%|████████▌ | 395/464 [00:07<00:01, 50.56it/s]Loading weights:  87%|████████▋ | 405/464 [00:07<00:01, 57.56it/s]Loading weights:  89%|████████▉ | 412/464 [00:08<00:01, 44.66it/s]Loading weights:  92%|█████████▏| 428/464 [00:08<00:00, 61.57it/s]Loading weights:  94%|█████████▍| 437/464 [00:08<00:00, 56.06it/s]Loading weights:  96%|█████████▌| 445/464 [00:08<00:00, 51.66it/s]Loading weights:  98%|█████████▊| 454/464 [00:08<00:00, 50.51it/s]Loading weights: 100%|██████████| 464/464 [00:08<00:00, 52.80it/s]
+diagonal check layer 0: {'self_swap_acc': 0.055226824457593686, 'scale_map_acc': 0.055226824457593686, 'n': 507, 'identical_continuations': True, 'identical_outcomes': True}
+diagonal check layer 14: {'self_swap_acc': 0.4181459566074951, 'scale_map_acc': 0.4181459566074951, 'n': 507, 'identical_continuations': True, 'identical_outcomes': True}
+diagonal check layer 28: {'self_swap_acc': 0.05325443786982249, 'scale_map_acc': 0.05325443786982249, 'n': 507, 'identical_continuations': True, 'identical_outcomes': True}
+  cell 20/441 (read 38, write 0) val acc 0.235  123s
+  cell 40/441 (read 36, write 2) val acc 0.373  246s
+  cell 60/441 (read 34, write 4) val acc 0.420  369s
+  cell 80/441 (read 32, write 6) val acc 0.389  492s
+  cell 100/441 (read 30, write 8) val acc 0.274  615s
+  cell 120/441 (read 28, write 10) val acc 0.288  738s
+  cell 140/441 (read 26, write 12) val acc 0.394  861s
+  cell 160/441 (read 24, write 14) val acc 0.406  985s
+  cell 180/441 (read 22, write 16) val acc 0.410  1108s
+  cell 200/441 (read 20, write 18) val acc 0.359  1231s
+  cell 220/441 (read 18, write 20) val acc 0.343  1352s
+  cell 240/441 (read 16, write 22) val acc 0.296  1477s
+  cell 260/441 (read 14, write 24) val acc 0.252  1595s
+  cell 280/441 (read 12, write 26) val acc 0.057  1688s
+  cell 300/441 (read 10, write 28) val acc 0.041  1790s
+  cell 320/441 (read 8, write 30) val acc 0.004  1883s
+  cell 340/441 (read 6, write 32) val acc 0.002  1983s
+  cell 360/441 (read 4, write 34) val acc 0.000  2075s
+  cell 380/441 (read 2, write 36) val acc 0.000  2173s
+  cell 400/441 (read 0, write 38) val acc 0.000  2272s
+  cell 420/441 (read 40, write 38) val acc 0.000  2368s
+  cell 440/441 (read 38, write 40) val acc 0.000  2459s
+  cell 441/441 (read 40, write 40) val acc 0.000  2463s
+{'best_cell': {'read_layer': 8, 'write_layer': 6, 'read_depth': 0.21428571428571427, 'write_depth': 0.16666666666666666, 'val_acc': 0.5424063116370809, 'test': {'mean': 0.5290806754221389, 'lo': 0.4896810506566604, 'hi': 0.5722326454033771, 'n': 533, 'n_boot': 1000}}, 'best_diagonal_cell': {'read_layer': 6, 'write_layer': 6, 'read_depth': 0.16666666666666666, 'write_depth': 0.16666666666666666, 'val_acc': 0.4812623274161736, 'test': {'mean': 0.48405253283302063, 'lo': 0.4427767354596623, 'hi': 0.525328330206379, 'n': 533, 'n_boot': 1000}}, 'peak': {'depth_A': 0.24603174603174602, 'depth_B': 0.12698412698412698, 'n_cells': 6, 'max': 0.5424063116370809, 'undefined': False}}
+delta (read depth - write depth) +0.119 [+0.082, +0.136]

@@ -1,0 +1,26 @@
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:  81%|████████  | 274/339 [00:00<00:00, 2738.91it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 2785.84it/s]
+mistral-7b-v0.3__to__qwen2.5-7b map=span: train 761, val pairs 276, test pairs 278, 448 cells
+  cell 20/448 (ℓA=6, ℓB=1) val acc 0.033  65s
+  cell 40/448 (ℓA=14, ℓB=2) val acc 0.029  119s
+  cell 60/448 (ℓA=22, ℓB=3) val acc 0.007  182s
+  cell 80/448 (ℓA=30, ℓB=4) val acc 0.004  246s
+  cell 100/448 (ℓA=6, ℓB=6) val acc 0.036  309s
+  cell 120/448 (ℓA=14, ℓB=7) val acc 0.025  373s
+  cell 140/448 (ℓA=22, ℓB=8) val acc 0.062  435s
+  cell 160/448 (ℓA=30, ℓB=9) val acc 0.051  496s
+  cell 180/448 (ℓA=6, ℓB=11) val acc 0.087  554s
+  cell 200/448 (ℓA=14, ℓB=12) val acc 0.072  612s
+  cell 220/448 (ℓA=22, ℓB=13) val acc 0.109  674s
+  cell 240/448 (ℓA=30, ℓB=14) val acc 0.091  739s
+  cell 260/448 (ℓA=6, ℓB=16) val acc 0.101  798s
+  cell 280/448 (ℓA=14, ℓB=17) val acc 0.105  857s
+  cell 300/448 (ℓA=22, ℓB=18) val acc 0.127  918s
+  cell 320/448 (ℓA=30, ℓB=19) val acc 0.101  977s
+  cell 340/448 (ℓA=6, ℓB=21) val acc 0.051  1036s
+  cell 360/448 (ℓA=14, ℓB=22) val acc 0.007  1097s
+  cell 380/448 (ℓA=22, ℓB=23) val acc 0.000  1155s
+  cell 400/448 (ℓA=30, ℓB=24) val acc 0.000  1214s
+  cell 420/448 (ℓA=6, ℓB=26) val acc 0.000  1273s
+  cell 440/448 (ℓA=14, ℓB=27) val acc 0.000  1332s
+  cell 448/448 (ℓA=30, ℓB=27) val acc 0.000  1356s
+mistral-7b-v0.3__to__qwen2.5-7b map=span: selected (8,17) val 0.134 test 0.104 [0.072, 0.140]; Milestone 2 primary: test 0.061

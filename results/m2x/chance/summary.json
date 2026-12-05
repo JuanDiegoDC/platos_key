@@ -1,0 +1,83 @@
+{
+  "label": "exploratory (after Milestone 2)",
+  "pairs": {
+    "falcon3-7b|gemma-2-9b": {
+      "n_test": 246,
+      "with_replacement_saved_column": 0.09788517146604579,
+      "without_replacement_test_facts": 0.03018295636426933,
+      "n_test_in_singleton_relations": 4,
+      "controls_definition_recomputed": 0.03162953738758973,
+      "controls_table_saved": {
+        "falcon3-7b__to__gemma-2-9b": 0.03162953738758973,
+        "gemma-2-9b__to__falcon3-7b": 0.03162953738758973
+      },
+      "controls_recomputed_matches_saved": true,
+      "diff_new_minus_controls_points": -0.14465810233204002
+    },
+    "falcon3-7b|mistral-7b-v0.3": {
+      "n_test": 252,
+      "with_replacement_saved_column": 0.10280529760405044,
+      "without_replacement_test_facts": 0.03268169409875552,
+      "n_test_in_singleton_relations": 2,
+      "controls_definition_recomputed": 0.03056015321328612,
+      "controls_table_saved": {
+        "falcon3-7b__to__mistral-7b-v0.3": 0.03056015321328612,
+        "mistral-7b-v0.3__to__falcon3-7b": 0.03056015321328612
+      },
+      "controls_recomputed_matches_saved": true,
+      "diff_new_minus_controls_points": 0.21215408854694007
+    },
+    "falcon3-7b|qwen2.5-7b": {
+      "n_test": 212,
+      "with_replacement_saved_column": 0.10547411939158237,
+      "without_replacement_test_facts": 0.031245350893238218,
+      "n_test_in_singleton_relations": 2,
+      "controls_definition_recomputed": 0.03292899903591069,
+      "controls_table_saved": {
+        "falcon3-7b__to__qwen2.5-7b": 0.03292899903591069,
+        "qwen2.5-7b__to__falcon3-7b": 0.03292899903591069
+      },
+      "controls_recomputed_matches_saved": true,
+      "diff_new_minus_controls_points": -0.1683648142672474
+    },
+    "gemma-2-9b|mistral-7b-v0.3": {
+      "n_test": 425,
+      "with_replacement_saved_column": 0.06626674014516563,
+      "without_replacement_test_facts": 0.0220458367628179,
+      "n_test_in_singleton_relations": 1,
+      "controls_definition_recomputed": 0.023095386610648718,
+      "controls_table_saved": {
+        "gemma-2-9b__to__mistral-7b-v0.3": 0.023095386610648718,
+        "mistral-7b-v0.3__to__gemma-2-9b": 0.023095386610648718
+      },
+      "controls_recomputed_matches_saved": true,
+      "diff_new_minus_controls_points": -0.10495498478308198
+    },
+    "gemma-2-9b|qwen2.5-7b": {
+      "n_test": 269,
+      "with_replacement_saved_column": 0.08746024263586245,
+      "without_replacement_test_facts": 0.025131812685304487,
+      "n_test_in_singleton_relations": 2,
+      "controls_definition_recomputed": 0.026626327725741993,
+      "controls_table_saved": {
+        "gemma-2-9b__to__qwen2.5-7b": 0.026626327725741993,
+        "qwen2.5-7b__to__gemma-2-9b": 0.026626327725741993
+      },
+      "controls_recomputed_matches_saved": true,
+      "diff_new_minus_controls_points": -0.14945150404375057
+    },
+    "mistral-7b-v0.3|qwen2.5-7b": {
+      "n_test": 279,
+      "with_replacement_saved_column": 0.08543501709885411,
+      "without_replacement_test_facts": 0.025322089847774804,
+      "n_test_in_singleton_relations": 1,
+      "controls_definition_recomputed": 0.027023617346628517,
+      "controls_table_saved": {
+        "mistral-7b-v0.3__to__qwen2.5-7b": 0.027023617346628517,
+        "qwen2.5-7b__to__mistral-7b-v0.3": 0.027023617346628517
+      },
+      "controls_recomputed_matches_saved": true,
+      "diff_new_minus_controls_points": -0.17015274988537132
+    }
+  }
+}

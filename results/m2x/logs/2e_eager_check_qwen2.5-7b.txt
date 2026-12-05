@@ -1,0 +1,33 @@
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 5132.40it/s]
+Traceback (most recent call last):
+  File "/root/platos_key/scripts/m2x_eager_check.py", line 46, in <module>
+    model, tok = load_model_and_tokenizer(entry["hf_id"], device="cuda", dtype=torch.bfloat16, attn_implementation=attn)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/platos_key/scripts/../src/pkt/models.py", line 47, in load_model_and_tokenizer
+    model.to(pick_device(device))
+  File "/root/platos_key/.venv/lib/python3.11/site-packages/transformers/modeling_utils.py", line 3789, in to
+    return super().to(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/platos_key/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1392, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/platos_key/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/root/platos_key/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/root/platos_key/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "/root/platos_key/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 966, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/root/platos_key/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1374, in convert
+    return t.to(
+           ^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 130.00 MiB. GPU 0 has a total capacity of 44.39 GiB of which 56.69 MiB is free. Process 12044 has 15.13 GiB memory in use. Process 12826 has 17.03 GiB memory in use. Including non-PyTorch memory, this process has 12.17 GiB memory in use. Of the allocated memory 11.65 GiB is allocated by PyTorch, and 101.45 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:  73%|███████▎  | 247/339 [00:00<00:00, 2463.81it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 2391.22it/s]
+qwen2.5-7b default_bs64: recall 0.989  11s
+qwen2.5-7b default_bs1: recall 0.983  76s
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:  62%|██████▏   | 209/339 [00:00<00:00, 2087.40it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 2354.72it/s]
+qwen2.5-7b eager_bs64: recall 0.845  84s
+qwen2.5-7b eager_bs1: recall 0.837  151s

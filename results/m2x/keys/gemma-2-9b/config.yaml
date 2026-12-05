@@ -1,0 +1,12 @@
+models_yaml: configs/models.yaml
+facts_run: results/m1_facts_v2
+recall_root: results/m2_recall
+batch_size: 16
+seed: 0
+cache_root: cache/keys
+out_root: results/m2_keys
+model: gemma-2-9b
+hf_id: google/gemma-2-9b
+all: false
+limit: null
+device: cuda

@@ -1,0 +1,54 @@
+{
+  "donor": "mistral-7b-v0.3",
+  "recipient": "falcon3-7b",
+  "map": "span",
+  "label": "exploratory (after Milestone 2)",
+  "n_train": 727,
+  "n_val_pairs": 250,
+  "n_test_pairs": 250,
+  "n_cells": 448,
+  "selected": {
+    "layer_A": 24,
+    "layer_B": 7,
+    "depth_A": 0.78125,
+    "depth_B": 0.2857142857142857,
+    "val_acc": 0.36,
+    "test": {
+      "mean": 0.292,
+      "lo": 0.232,
+      "hi": 0.348,
+      "n": 250,
+      "n_boot": 1000
+    }
+  },
+  "peak": {
+    "depth_A": 0.6770833333333334,
+    "depth_B": 0.2817460317460318,
+    "n_cells": 9,
+    "max": 0.36,
+    "undefined": false
+  },
+  "delta": {
+    "delta": 0.3953373015873016,
+    "donor_peak_depth": 0.6770833333333334,
+    "recipient_peak_depth": 0.28174603174603174,
+    "lo": 0.20974702380952379,
+    "hi": 0.517226746467818,
+    "n_boot": 1000,
+    "n_boot_undefined": 0,
+    "n_facts": 250,
+    "n_cells": 448
+  },
+  "m2_primary": {
+    "selected": [
+      24,
+      6
+    ],
+    "val_acc": 0.316,
+    "test": 0.264,
+    "span_restricted_test_at_m2_cell": 0.316,
+    "self_swap_reference_test": 0.516,
+    "best_control_acc": 0.012
+  },
+  "sweep_seconds": 1137.8
+}

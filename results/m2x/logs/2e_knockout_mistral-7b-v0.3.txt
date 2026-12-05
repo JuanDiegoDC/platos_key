@@ -1,0 +1,35 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 3615.46it/s]
+mistral-7b-v0.3: 548 validation facts, normal recall (eager, no blocking) 0.991
+  block last from layer 0: recall 0.509  24s
+  block last from layer 2: recall 0.502  36s
+  block last from layer 4: recall 0.526  48s
+  block last from layer 6: recall 0.566  59s
+  block last from layer 8: recall 0.591  70s
+  block last from layer 10: recall 0.620  80s
+  block last from layer 12: recall 0.635  90s
+  block last from layer 14: recall 0.641  100s
+  block last from layer 16: recall 0.766  109s
+  block last from layer 18: recall 0.774  117s
+  block last from layer 20: recall 0.938  125s
+  block last from layer 22: recall 0.969  133s
+  block last from layer 24: recall 0.969  140s
+  block last from layer 26: recall 0.978  147s
+  block last from layer 28: recall 0.969  153s
+  block last from layer 30: recall 0.985  159s
+  block all from layer 0: recall 0.002  172s
+  block all from layer 2: recall 0.002  184s
+  block all from layer 4: recall 0.026  196s
+  block all from layer 6: recall 0.106  207s
+  block all from layer 8: recall 0.142  218s
+  block all from layer 10: recall 0.239  228s
+  block all from layer 12: recall 0.248  238s
+  block all from layer 14: recall 0.232  248s
+  block all from layer 16: recall 0.487  257s
+  block all from layer 18: recall 0.480  266s
+  block all from layer 20: recall 0.739  274s
+  block all from layer 22: recall 0.832  282s
+  block all from layer 24: recall 0.916  289s
+  block all from layer 26: recall 0.943  296s
+  block all from layer 28: recall 0.958  302s
+  block all from layer 30: recall 0.964  308s
+reading finished: {'last': {'layer': 20, 'depth': 0.65625}, 'all': {'layer': 24, 'depth': 0.78125}}

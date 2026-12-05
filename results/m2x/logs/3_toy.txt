@@ -1,0 +1,36 @@
+seed 0 model A (d=128): {'steps': 1000, 'train_acc': 1.0, 'final_loss': 0.017590772360563278}  normal val acc 1.000  33s
+   probe [0.024, 0.027, 0.025, 0.026, 0.024, 0.022, 0.026, 0.024]
+   knockout [0.073, 0.117, 0.211, 0.31, 0.418, 0.627, 0.942, 1.0]
+   relation→name1 blocked at every layer: 0.099
+seed 0 model B (d=96): {'steps': 1000, 'train_acc': 1.0, 'final_loss': 0.043746210634708405}  normal val acc 1.000  64s
+   probe [0.02, 0.023, 0.025, 0.029, 0.028, 0.029, 0.029, 0.029]
+   knockout [0.073, 0.112, 0.184, 0.284, 0.446, 0.732, 0.927, 0.993]
+   relation→name1 blocked at every layer: 0.097
+seed 0 A→B: selected {'layer_A': 5, 'layer_B': 0, 'val': 0.0425, 'test': 0.031875}  peak (0.68, 0.12)  Δ +0.550 [+0.250, +0.875]  {'random_rotation': [0.018125, 0.02625, 0.019375, 0.014375, 0.019375], 'random_rotation_max': 0.02625, 'shuffled': 0.01875, 'recipient_mean': 0.021875}
+seed 0 B→A: selected {'layer_A': 6, 'layer_B': 0, 'val': 0.04125, 'test': 0.034375}  peak (0.69, 0.12)  Δ +0.562 [+0.125, +0.875]  {'random_rotation': [0.019375, 0.0175, 0.01625, 0.01875, 0.01625], 'random_rotation_max': 0.019375, 'shuffled': 0.02375, 'recipient_mean': 0.01375}
+seed 0 A→A: selected {'layer_A': 0, 'layer_B': 0, 'val': 0.068125, 'test': 0.065}  peak (0.33, 0.12)  Δ +0.208 [+0.000, +0.400]  
+seed 0 B→B: selected {'layer_A': 0, 'layer_B': 0, 'val': 0.074375, 'test': 0.0525}  peak (0.38, 0.12)  Δ +0.250 [+0.000, +0.438]  
+seed 1 model A (d=128): {'steps': 1000, 'train_acc': 1.0, 'final_loss': 0.017351198941469193}  normal val acc 1.000  109s
+   probe [0.031, 0.026, 0.025, 0.025, 0.029, 0.026, 0.029, 0.027]
+   knockout [0.071, 0.102, 0.156, 0.328, 0.542, 0.784, 0.954, 0.998]
+   relation→name1 blocked at every layer: 0.126
+seed 1 model B (d=96): {'steps': 1000, 'train_acc': 1.0, 'final_loss': 0.04014953225851059}  normal val acc 1.000  140s
+   probe [0.023, 0.022, 0.023, 0.025, 0.027, 0.026, 0.029, 0.03]
+   knockout [0.069, 0.101, 0.142, 0.301, 0.523, 0.766, 0.938, 0.983]
+   relation→name1 blocked at every layer: 0.117
+seed 1 A→B: selected {'layer_A': 7, 'layer_B': 0, 'val': 0.0325, 'test': 0.03375}  peak (0.69, 0.12)  Δ +0.562 [+0.083, +0.875]  {'random_rotation': [0.020625, 0.01625, 0.020625, 0.0175, 0.024375], 'random_rotation_max': 0.024375, 'shuffled': 0.018125, 'recipient_mean': 0.02125}
+seed 1 B→A: selected {'layer_A': 5, 'layer_B': 0, 'val': 0.0425, 'test': 0.034375}  peak (0.88, 0.12)  Δ +0.750 [+0.291, +0.875]  {'random_rotation': [0.0175, 0.0175, 0.01875, 0.021875, 0.02875], 'random_rotation_max': 0.02875, 'shuffled': 0.015625, 'recipient_mean': 0.016875}
+seed 1 A→A: selected {'layer_A': 1, 'layer_B': 0, 'val': 0.079375, 'test': 0.065}  peak (0.38, 0.12)  Δ +0.250 [+0.125, +0.438]  
+seed 1 B→B: selected {'layer_A': 2, 'layer_B': 0, 'val': 0.064375, 'test': 0.051875}  peak (0.44, 0.12)  Δ +0.312 [+0.125, +0.438]  
+seed 2 model A (d=128): {'steps': 1000, 'train_acc': 1.0, 'final_loss': 0.017289012670516968}  normal val acc 1.000  186s
+   probe [0.018, 0.019, 0.021, 0.024, 0.028, 0.026, 0.03, 0.026]
+   knockout [0.097, 0.126, 0.167, 0.332, 0.594, 0.842, 0.962, 0.999]
+   relation→name1 blocked at every layer: 0.124
+seed 2 model B (d=96): {'steps': 1000, 'train_acc': 1.0, 'final_loss': 0.04233153909444809}  normal val acc 1.000  217s
+   probe [0.018, 0.018, 0.019, 0.021, 0.023, 0.029, 0.027, 0.03]
+   knockout [0.077, 0.104, 0.199, 0.287, 0.481, 0.721, 0.914, 0.986]
+   relation→name1 blocked at every layer: 0.107
+seed 2 A→B: selected {'layer_A': 0, 'layer_B': 0, 'val': 0.04, 'test': 0.02875}  peak (0.54, 0.12)  Δ +0.411 [+0.000, +0.875]  {'random_rotation': [0.015625, 0.0175, 0.018125, 0.01375, 0.02375], 'random_rotation_max': 0.02375, 'shuffled': 0.01875, 'recipient_mean': 0.021875}
+seed 2 B→A: selected {'layer_A': 3, 'layer_B': 0, 'val': 0.040625, 'test': 0.036875}  peak (0.75, 0.12)  Δ +0.625 [+0.062, +0.812]  {'random_rotation': [0.02, 0.0225, 0.020625, 0.01625, 0.021875], 'random_rotation_max': 0.0225, 'shuffled': 0.01625, 'recipient_mean': 0.020625}
+seed 2 A→A: selected {'layer_A': 1, 'layer_B': 1, 'val': 0.07625, 'test': 0.066875}  peak (0.25, 0.19)  Δ +0.062 [+0.000, +0.344]  
+seed 2 B→B: selected {'layer_A': 4, 'layer_B': 0, 'val': 0.059375, 'test': 0.0625}  peak (0.46, 0.12)  Δ +0.333 [+0.188, +0.750]  

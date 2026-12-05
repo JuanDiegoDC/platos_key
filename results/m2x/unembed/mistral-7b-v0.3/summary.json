@@ -1,0 +1,9 @@
+{
+  "model": "mistral-7b-v0.3",
+  "n_facts": 9032,
+  "n_unique_first_tokens": 1023,
+  "d": 4096,
+  "n_relation_token_collisions": 425,
+  "share_facts_with_colliding_first_token": 0.22774579273693535,
+  "seconds": 3.0
+}

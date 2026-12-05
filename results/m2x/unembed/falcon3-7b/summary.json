@@ -1,0 +1,9 @@
+{
+  "model": "falcon3-7b",
+  "n_facts": 9032,
+  "n_unique_first_tokens": 1557,
+  "d": 3072,
+  "n_relation_token_collisions": 355,
+  "share_facts_with_colliding_first_token": 0.16530115146147034,
+  "seconds": 4.2
+}

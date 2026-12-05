@@ -1,0 +1,318 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 3494.11it/s]
+qwen2.5-7b__to__mistral-7b-v0.3 val_selected (27,10): primary 0.237  span-restricted 0.245
+qwen2.5-7b__to__mistral-7b-v0.3 mknn_raw (19,16): primary 0.000  span-restricted 0.000
+qwen2.5-7b__to__mistral-7b-v0.3 mknn_zscore (24,22): primary 0.000  span-restricted 0.000
+qwen2.5-7b__to__mistral-7b-v0.3 cka_raw (10,6): primary 0.000  span-restricted 0.000
+qwen2.5-7b__to__mistral-7b-v0.3 template_ii_lomo_donor_out (23,10): primary 0.018  span-restricted 0.014
+qwen2.5-7b__to__mistral-7b-v0.3 template_ii_lomo_recipient_out (26,12): primary 0.237  span-restricted 0.245
+gemma-2-9b__to__mistral-7b-v0.3 val_selected (32,10): primary 0.316  span-restricted 0.330
+gemma-2-9b__to__mistral-7b-v0.3 mknn_raw (28,18): primary 0.007  span-restricted 0.007
+gemma-2-9b__to__mistral-7b-v0.3 mknn_zscore (36,24): primary 0.000  span-restricted 0.000
+gemma-2-9b__to__mistral-7b-v0.3 cka_raw (30,18): primary 0.012  span-restricted 0.009
+gemma-2-9b__to__mistral-7b-v0.3 template_ii_lomo_donor_out (40,10): primary 0.300  span-restricted 0.309
+gemma-2-9b__to__mistral-7b-v0.3 template_ii_lomo_recipient_out (40,12): primary 0.264  span-restricted 0.288
+falcon3-7b__to__mistral-7b-v0.3 val_selected (26,12): primary 0.244  span-restricted 0.252
+falcon3-7b__to__mistral-7b-v0.3 mknn_raw (9,6): primary 0.084  span-restricted 0.084
+falcon3-7b__to__mistral-7b-v0.3 mknn_zscore (23,24): primary 0.000  span-restricted 0.000
+falcon3-7b__to__mistral-7b-v0.3 cka_raw (0,2): primary 0.052  span-restricted 0.068
+falcon3-7b__to__mistral-7b-v0.3 template_ii_lomo_donor_out (26,10): primary 0.244  span-restricted 0.264
+falcon3-7b__to__mistral-7b-v0.3 template_ii_lomo_recipient_out (26,12): primary 0.244  span-restricted 0.252
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:02<16:11,  2.10s/it]Loading weights:  26%|██▋       | 122/464 [00:02<00:04, 77.40it/s]Loading weights:  41%|████▏     | 192/464 [00:03<00:04, 65.08it/s]Loading weights:  50%|█████     | 233/464 [00:04<00:03, 68.45it/s]Loading weights:  56%|█████▋    | 261/464 [00:04<00:03, 63.20it/s]Loading weights:  61%|██████    | 281/464 [00:04<00:02, 63.12it/s]Loading weights:  64%|██████▍   | 296/464 [00:05<00:02, 65.05it/s]Loading weights:  67%|██████▋   | 309/464 [00:05<00:02, 65.24it/s]Loading weights:  69%|██████▉   | 320/464 [00:05<00:02, 63.59it/s]Loading weights:  71%|███████   | 330/464 [00:05<00:02, 66.19it/s]Loading weights:  73%|███████▎  | 339/464 [00:05<00:02, 61.35it/s]Loading weights:  75%|███████▍  | 347/464 [00:05<00:02, 56.13it/s]Loading weights:  77%|███████▋  | 355/464 [00:06<00:02, 52.72it/s]Loading weights:  79%|███████▉  | 366/464 [00:06<00:01, 53.29it/s]Loading weights:  81%|████████▏ | 377/464 [00:06<00:01, 54.02it/s]Loading weights:  84%|████████▎ | 388/464 [00:06<00:01, 61.21it/s]Loading weights:  86%|████████▌ | 399/464 [00:06<00:01, 59.49it/s]Loading weights:  88%|████████▊ | 410/464 [00:07<00:00, 58.28it/s]Loading weights:  91%|█████████ | 421/464 [00:07<00:00, 57.45it/s]Loading weights:  93%|█████████▎| 432/464 [00:07<00:00, 57.02it/s]Loading weights:  95%|█████████▌| 443/464 [00:07<00:00, 57.09it/s]Loading weights:  98%|█████████▊| 454/464 [00:07<00:00, 56.14it/s]Loading weights: 100%|██████████| 464/464 [00:07<00:00, 58.84it/s]
+qwen2.5-7b__to__gemma-2-9b val_selected (26,16): primary 0.277  span-restricted 0.277
+qwen2.5-7b__to__gemma-2-9b mknn_raw (22,28): primary 0.004  span-restricted 0.004
+qwen2.5-7b__to__gemma-2-9b mknn_zscore (25,38): primary 0.000  span-restricted 0.000
+qwen2.5-7b__to__gemma-2-9b cka_raw (13,12): primary 0.000  span-restricted 0.000
+qwen2.5-7b__to__gemma-2-9b template_ii_lomo_donor_out (23,14): primary 0.052  span-restricted 0.049
+qwen2.5-7b__to__gemma-2-9b template_ii_lomo_recipient_out (26,14): primary 0.266  span-restricted 0.266
+mistral-7b-v0.3__to__gemma-2-9b val_selected (20,14): primary 0.344  span-restricted 0.349
+mistral-7b-v0.3__to__gemma-2-9b mknn_raw (18,28): primary 0.024  span-restricted 0.026
+mistral-7b-v0.3__to__gemma-2-9b mknn_zscore (24,36): primary 0.000  span-restricted 0.000
+mistral-7b-v0.3__to__gemma-2-9b cka_raw (18,30): primary 0.002  span-restricted 0.002
+mistral-7b-v0.3__to__gemma-2-9b template_ii_lomo_donor_out (30,16): primary 0.264  span-restricted 0.262
+mistral-7b-v0.3__to__gemma-2-9b template_ii_lomo_recipient_out (30,14): primary 0.267  span-restricted 0.271
+falcon3-7b__to__gemma-2-9b val_selected (23,16): primary 0.331  span-restricted 0.343
+falcon3-7b__to__gemma-2-9b mknn_raw (7,8): primary 0.103  span-restricted 0.091
+falcon3-7b__to__gemma-2-9b mknn_zscore (23,34): primary 0.000  span-restricted 0.000
+falcon3-7b__to__gemma-2-9b cka_raw (25,18): primary 0.298  span-restricted 0.293
+falcon3-7b__to__gemma-2-9b template_ii_lomo_donor_out (26,14): primary 0.302  span-restricted 0.298
+falcon3-7b__to__gemma-2-9b template_ii_lomo_recipient_out (26,14): primary 0.302  span-restricted 0.298
+Loading weights:   0%|          | 0/255 [00:00<?, ?it/s]Loading weights:  84%|████████▎ | 213/255 [00:00<00:00, 2108.01it/s]Loading weights: 100%|██████████| 255/255 [00:00<00:00, 2260.52it/s]
+qwen2.5-7b__to__falcon3-7b val_selected (25,9): primary 0.352  span-restricted 0.352
+qwen2.5-7b__to__falcon3-7b mknn_raw (14,12): primary 0.090  span-restricted 0.090
+qwen2.5-7b__to__falcon3-7b mknn_zscore (26,26): primary 0.000  span-restricted 0.000
+qwen2.5-7b__to__falcon3-7b cka_raw (2,0): primary 0.062  span-restricted 0.057
+qwen2.5-7b__to__falcon3-7b template_ii_lomo_donor_out (23,9): primary 0.267  span-restricted 0.267
+qwen2.5-7b__to__falcon3-7b template_ii_lomo_recipient_out (26,9): primary 0.252  span-restricted 0.295
+mistral-7b-v0.3__to__falcon3-7b val_selected (24,6): primary 0.264  span-restricted 0.316
+mistral-7b-v0.3__to__falcon3-7b mknn_raw (6,9): primary 0.208  span-restricted 0.268
+mistral-7b-v0.3__to__falcon3-7b mknn_zscore (24,23): primary 0.000  span-restricted 0.000
+mistral-7b-v0.3__to__falcon3-7b cka_raw (2,0): primary 0.040  span-restricted 0.044
+mistral-7b-v0.3__to__falcon3-7b template_ii_lomo_donor_out (30,11): primary 0.168  span-restricted 0.188
+mistral-7b-v0.3__to__falcon3-7b template_ii_lomo_recipient_out (30,9): primary 0.172  span-restricted 0.204
+gemma-2-9b__to__falcon3-7b val_selected (32,6): primary 0.347  span-restricted 0.388
+gemma-2-9b__to__falcon3-7b mknn_raw (8,7): primary 0.281  span-restricted 0.372
+gemma-2-9b__to__falcon3-7b mknn_zscore (34,23): primary 0.000  span-restricted 0.000
+gemma-2-9b__to__falcon3-7b cka_raw (18,25): primary 0.000  span-restricted 0.000
+gemma-2-9b__to__falcon3-7b template_ii_lomo_donor_out (40,9): primary 0.244  span-restricted 0.273
+gemma-2-9b__to__falcon3-7b template_ii_lomo_recipient_out (40,9): primary 0.244  span-restricted 0.273
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 4453.35it/s]
+mistral-7b-v0.3__to__qwen2.5-7b val_selected (20,18): primary 0.061  span-restricted 0.083
+mistral-7b-v0.3__to__qwen2.5-7b mknn_raw (16,19): primary 0.076  span-restricted 0.108
+mistral-7b-v0.3__to__qwen2.5-7b mknn_zscore (22,24): primary 0.000  span-restricted 0.000
+mistral-7b-v0.3__to__qwen2.5-7b cka_raw (6,10): primary 0.029  span-restricted 0.058
+mistral-7b-v0.3__to__qwen2.5-7b template_ii_lomo_donor_out (30,11): primary 0.032  span-restricted 0.061
+mistral-7b-v0.3__to__qwen2.5-7b template_ii_lomo_recipient_out (26,9): primary 0.032  span-restricted 0.061
+gemma-2-9b__to__qwen2.5-7b val_selected (24,16): primary 0.139  span-restricted 0.150
+gemma-2-9b__to__qwen2.5-7b mknn_raw (28,22): primary 0.004  span-restricted 0.004
+gemma-2-9b__to__qwen2.5-7b mknn_zscore (38,25): primary 0.000  span-restricted 0.000
+gemma-2-9b__to__qwen2.5-7b cka_raw (12,13): primary 0.052  span-restricted 0.124
+gemma-2-9b__to__qwen2.5-7b template_ii_lomo_donor_out (40,9): primary 0.041  span-restricted 0.079
+gemma-2-9b__to__qwen2.5-7b template_ii_lomo_recipient_out (34,9): primary 0.034  span-restricted 0.067
+falcon3-7b__to__qwen2.5-7b val_selected (21,14): primary 0.114  span-restricted 0.138
+falcon3-7b__to__qwen2.5-7b mknn_raw (12,14): primary 0.090  span-restricted 0.124
+falcon3-7b__to__qwen2.5-7b mknn_zscore (26,26): primary 0.000  span-restricted 0.000
+falcon3-7b__to__qwen2.5-7b cka_raw (0,2): primary 0.024  span-restricted 0.048
+falcon3-7b__to__qwen2.5-7b template_ii_lomo_donor_out (26,9): primary 0.038  span-restricted 0.081
+falcon3-7b__to__qwen2.5-7b template_ii_lomo_recipient_out (23,9): primary 0.062  span-restricted 0.090
+{
+ "qwen2.5-7b__to__mistral-7b-v0.3": {
+  "selected": [
+   27,
+   10
+  ],
+  "saved_m2": {
+   "primary": 0.23741007194244604,
+   "span_restricted": 0.2446043165467626
+  },
+  "this_machine": {
+   "primary": 0.23741007194244604,
+   "span_restricted": 0.2446043165467626
+  },
+  "diff_points": {
+   "primary": 0.0,
+   "span_restricted": 0.0
+  },
+  "primary_per_fact_agreement_with_saved": 1.0,
+  "n_test": 278
+ },
+ "gemma-2-9b__to__mistral-7b-v0.3": {
+  "selected": [
+   32,
+   10
+  ],
+  "saved_m2": {
+   "primary": 0.3160377358490566,
+   "span_restricted": 0.330188679245283
+  },
+  "this_machine": {
+   "primary": 0.3160377358490566,
+   "span_restricted": 0.330188679245283
+  },
+  "diff_points": {
+   "primary": 0.0,
+   "span_restricted": 0.0
+  },
+  "primary_per_fact_agreement_with_saved": 1.0,
+  "n_test": 424
+ },
+ "falcon3-7b__to__mistral-7b-v0.3": {
+  "selected": [
+   26,
+   12
+  ],
+  "saved_m2": {
+   "primary": 0.244,
+   "span_restricted": 0.252
+  },
+  "this_machine": {
+   "primary": 0.244,
+   "span_restricted": 0.252
+  },
+  "diff_points": {
+   "primary": 0.0,
+   "span_restricted": 0.0
+  },
+  "primary_per_fact_agreement_with_saved": 1.0,
+  "n_test": 250
+ },
+ "qwen2.5-7b__to__gemma-2-9b": {
+  "selected": [
+   26,
+   16
+  ],
+  "saved_m2": {
+   "primary": 0.27715355805243447,
+   "span_restricted": 0.27715355805243447
+  },
+  "this_machine": {
+   "primary": 0.27715355805243447,
+   "span_restricted": 0.27715355805243447
+  },
+  "diff_points": {
+   "primary": 0.0,
+   "span_restricted": 0.0
+  },
+  "primary_per_fact_agreement_with_saved": 1.0,
+  "n_test": 267
+ },
+ "mistral-7b-v0.3__to__gemma-2-9b": {
+  "selected": [
+   20,
+   14
+  ],
+  "saved_m2": {
+   "primary": 0.3443396226415094,
+   "span_restricted": 0.3490566037735849
+  },
+  "this_machine": {
+   "primary": 0.3443396226415094,
+   "span_restricted": 0.3490566037735849
+  },
+  "diff_points": {
+   "primary": 0.0,
+   "span_restricted": 0.0
+  },
+  "primary_per_fact_agreement_with_saved": 1.0,
+  "n_test": 424
+ },
+ "falcon3-7b__to__gemma-2-9b": {
+  "selected": [
+   23,
+   16
+  ],
+  "saved_m2": {
+   "primary": 0.3305785123966942,
+   "span_restricted": 0.34297520661157027
+  },
+  "this_machine": {
+   "primary": 0.3305785123966942,
+   "span_restricted": 0.34297520661157027
+  },
+  "diff_points": {
+   "primary": 0.0,
+   "span_restricted": 0.0
+  },
+  "primary_per_fact_agreement_with_saved": 1.0,
+  "n_test": 242
+ },
+ "qwen2.5-7b__to__falcon3-7b": {
+  "selected": [
+   25,
+   9
+  ],
+  "saved_m2": {
+   "primary": 0.3523809523809524,
+   "span_restricted": 0.3523809523809524
+  },
+  "this_machine": {
+   "primary": 0.3523809523809524,
+   "span_restricted": 0.3523809523809524
+  },
+  "diff_points": {
+   "primary": 0.0,
+   "span_restricted": 0.0
+  },
+  "primary_per_fact_agreement_with_saved": 1.0,
+  "n_test": 210
+ },
+ "mistral-7b-v0.3__to__falcon3-7b": {
+  "selected": [
+   24,
+   6
+  ],
+  "saved_m2": {
+   "primary": 0.264,
+   "span_restricted": 0.316
+  },
+  "this_machine": {
+   "primary": 0.264,
+   "span_restricted": 0.316
+  },
+  "diff_points": {
+   "primary": 0.0,
+   "span_restricted": 0.0
+  },
+  "primary_per_fact_agreement_with_saved": 1.0,
+  "n_test": 250
+ },
+ "gemma-2-9b__to__falcon3-7b": {
+  "selected": [
+   32,
+   6
+  ],
+  "saved_m2": {
+   "primary": 0.34710743801652894,
+   "span_restricted": 0.3884297520661157
+  },
+  "this_machine": {
+   "primary": 0.34710743801652894,
+   "span_restricted": 0.3884297520661157
+  },
+  "diff_points": {
+   "primary": 0.0,
+   "span_restricted": 0.0
+  },
+  "primary_per_fact_agreement_with_saved": 1.0,
+  "n_test": 242
+ },
+ "mistral-7b-v0.3__to__qwen2.5-7b": {
+  "selected": [
+   20,
+   18
+  ],
+  "saved_m2": {
+   "primary": 0.06115107913669065,
+   "span_restricted": 0.08273381294964029
+  },
+  "this_machine": {
+   "primary": 0.06115107913669065,
+   "span_restricted": 0.08273381294964029
+  },
+  "diff_points": {
+   "primary": 0.0,
+   "span_restricted": 0.0
+  },
+  "primary_per_fact_agreement_with_saved": 1.0,
+  "n_test": 278
+ },
+ "gemma-2-9b__to__qwen2.5-7b": {
+  "selected": [
+   24,
+   16
+  ],
+  "saved_m2": {
+   "primary": 0.13857677902621723,
+   "span_restricted": 0.149812734082397
+  },
+  "this_machine": {
+   "primary": 0.13857677902621723,
+   "span_restricted": 0.149812734082397
+  },
+  "diff_points": {
+   "primary": 0.0,
+   "span_restricted": 0.0
+  },
+  "primary_per_fact_agreement_with_saved": 1.0,
+  "n_test": 267
+ },
+ "falcon3-7b__to__qwen2.5-7b": {
+  "selected": [
+   21,
+   14
+  ],
+  "saved_m2": {
+   "primary": 0.11428571428571428,
+   "span_restricted": 0.1380952380952381
+  },
+  "this_machine": {
+   "primary": 0.11428571428571428,
+   "span_restricted": 0.1380952380952381
+  },
+  "diff_points": {
+   "primary": 0.0,
+   "span_restricted": 0.0
+  },
+  "primary_per_fact_agreement_with_saved": 1.0,
+  "n_test": 210
+ }
+}

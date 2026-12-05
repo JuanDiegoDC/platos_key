@@ -1,0 +1,18 @@
+{
+  "per_step_seconds": {
+    "0c": 86,
+    "0d": 180,
+    "0e": 82,
+    "cpu_step1": 69,
+    "cpu_keystats": 585,
+    "2c": 5724,
+    "2b": 8891,
+    "2e": 1662,
+    "3": 234,
+    "2d": 19377,
+    "2a": 571,
+    "cpu_step1_span": 14
+  },
+  "sum_seconds": 37475,
+  "gpu_busy_wall_seconds": 18982.0
+}

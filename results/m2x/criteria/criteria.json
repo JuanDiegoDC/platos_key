@@ -1,0 +1,839 @@
+{
+  "label": "exploratory (after Milestone 2)",
+  "note": "controls and the self-swap reference are the saved Milestone 2 values (they do not depend on the completion); only the transfer value changes with the map",
+  "per_pair": {
+    "qwen2.5-7b__to__mistral-7b-v0.3": {
+      "transfer": {
+        "primary (seed 0)": 0.23741007194244604,
+        "span-restricted": 0.2446043165467626,
+        "completion seed 1": 0.2446043165467626,
+        "completion seed 2": 0.24820143884892087,
+        "completion seed 3": 0.2517985611510791,
+        "completion seed 4": 0.2302158273381295,
+        "completion seed 5": 0.2446043165467626
+      },
+      "criteria": {
+        "primary (seed 0)": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 1": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 2": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 3": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 4": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 5": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "span-restricted": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        }
+      },
+      "self_swap_reference_test": 0.42805755395683454,
+      "half_self_swap": 0.21402877697841727,
+      "best_control_acc": 0.01079136690647482,
+      "ten_x_best_control": 0.10791366906474821,
+      "changes_vs_primary": []
+    },
+    "qwen2.5-7b__to__gemma-2-9b": {
+      "transfer": {
+        "primary (seed 0)": 0.27715355805243447,
+        "span-restricted": 0.27715355805243447,
+        "completion seed 1": 0.2546816479400749,
+        "completion seed 2": 0.2546816479400749,
+        "completion seed 3": 0.2546816479400749,
+        "completion seed 4": 0.26217228464419473,
+        "completion seed 5": 0.2696629213483146
+      },
+      "criteria": {
+        "primary (seed 0)": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 1": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 2": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 3": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 4": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 5": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "span-restricted": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        }
+      },
+      "self_swap_reference_test": 0.5093632958801498,
+      "half_self_swap": 0.2546816479400749,
+      "best_control_acc": 0.00749063670411985,
+      "ten_x_best_control": 0.0749063670411985,
+      "changes_vs_primary": []
+    },
+    "qwen2.5-7b__to__falcon3-7b": {
+      "transfer": {
+        "primary (seed 0)": 0.3523809523809524,
+        "span-restricted": 0.3523809523809524,
+        "completion seed 1": 0.3380952380952381,
+        "completion seed 2": 0.3333333333333333,
+        "completion seed 3": 0.3333333333333333,
+        "completion seed 4": 0.3380952380952381,
+        "completion seed 5": 0.319047619047619
+      },
+      "criteria": {
+        "primary (seed 0)": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 1": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 2": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 3": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 4": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 5": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "span-restricted": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        }
+      },
+      "self_swap_reference_test": 0.43333333333333335,
+      "half_self_swap": 0.21666666666666667,
+      "best_control_acc": 0.014285714285714285,
+      "ten_x_best_control": 0.14285714285714285,
+      "changes_vs_primary": []
+    },
+    "mistral-7b-v0.3__to__qwen2.5-7b": {
+      "transfer": {
+        "primary (seed 0)": 0.06115107913669065,
+        "span-restricted": 0.08273381294964029,
+        "completion seed 1": 0.06115107913669065,
+        "completion seed 2": 0.0683453237410072,
+        "completion seed 3": 0.05755395683453238,
+        "completion seed 4": 0.06474820143884892,
+        "completion seed 5": 0.06474820143884892
+      },
+      "criteria": {
+        "primary (seed 0)": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": false,
+          "pass": false
+        },
+        "completion seed 1": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": false,
+          "pass": false
+        },
+        "completion seed 2": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": false,
+          "pass": false
+        },
+        "completion seed 3": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": false,
+          "pass": false
+        },
+        "completion seed 4": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": false,
+          "pass": false
+        },
+        "completion seed 5": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": false,
+          "pass": false
+        },
+        "span-restricted": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": false,
+          "pass": false
+        }
+      },
+      "self_swap_reference_test": 0.37050359712230213,
+      "half_self_swap": 0.18525179856115107,
+      "best_control_acc": 0.0035971223021582736,
+      "ten_x_best_control": 0.03597122302158273,
+      "changes_vs_primary": []
+    },
+    "mistral-7b-v0.3__to__gemma-2-9b": {
+      "transfer": {
+        "primary (seed 0)": 0.3443396226415094,
+        "span-restricted": 0.3490566037735849,
+        "completion seed 1": 0.3466981132075472,
+        "completion seed 2": 0.3443396226415094,
+        "completion seed 3": 0.3443396226415094,
+        "completion seed 4": 0.33254716981132076,
+        "completion seed 5": 0.36556603773584906
+      },
+      "criteria": {
+        "primary (seed 0)": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 1": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 2": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 3": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 4": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 5": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "span-restricted": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        }
+      },
+      "self_swap_reference_test": 0.5094339622641509,
+      "half_self_swap": 0.25471698113207547,
+      "best_control_acc": 0.0047169811320754715,
+      "ten_x_best_control": 0.04716981132075471,
+      "changes_vs_primary": []
+    },
+    "mistral-7b-v0.3__to__falcon3-7b": {
+      "transfer": {
+        "primary (seed 0)": 0.264,
+        "span-restricted": 0.316,
+        "completion seed 1": 0.264,
+        "completion seed 2": 0.264,
+        "completion seed 3": 0.256,
+        "completion seed 4": 0.264,
+        "completion seed 5": 0.264
+      },
+      "criteria": {
+        "primary (seed 0)": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 1": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 2": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 3": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": false,
+          "pass": false
+        },
+        "completion seed 4": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 5": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "span-restricted": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        }
+      },
+      "self_swap_reference_test": 0.516,
+      "half_self_swap": 0.258,
+      "best_control_acc": 0.012,
+      "ten_x_best_control": 0.12,
+      "changes_vs_primary": [
+        "completion seed 3"
+      ]
+    },
+    "gemma-2-9b__to__qwen2.5-7b": {
+      "transfer": {
+        "primary (seed 0)": 0.13857677902621723,
+        "span-restricted": 0.149812734082397,
+        "completion seed 1": 0.10861423220973783,
+        "completion seed 2": 0.12359550561797752,
+        "completion seed 3": 0.12359550561797752,
+        "completion seed 4": 0.11610486891385768,
+        "completion seed 5": 0.1198501872659176
+      },
+      "criteria": {
+        "primary (seed 0)": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": false,
+          "pass": false
+        },
+        "completion seed 1": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": false,
+          "pass": false
+        },
+        "completion seed 2": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": false,
+          "pass": false
+        },
+        "completion seed 3": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": false,
+          "pass": false
+        },
+        "completion seed 4": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": false,
+          "pass": false
+        },
+        "completion seed 5": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": false,
+          "pass": false
+        },
+        "span-restricted": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": false,
+          "pass": false
+        }
+      },
+      "self_swap_reference_test": 0.4606741573033708,
+      "half_self_swap": 0.2303370786516854,
+      "best_control_acc": 0.003745318352059925,
+      "ten_x_best_control": 0.03745318352059925,
+      "changes_vs_primary": []
+    },
+    "gemma-2-9b__to__mistral-7b-v0.3": {
+      "transfer": {
+        "primary (seed 0)": 0.3160377358490566,
+        "span-restricted": 0.330188679245283,
+        "completion seed 1": 0.3278301886792453,
+        "completion seed 2": 0.3278301886792453,
+        "completion seed 3": 0.32075471698113206,
+        "completion seed 4": 0.31839622641509435,
+        "completion seed 5": 0.3136792452830189
+      },
+      "criteria": {
+        "primary (seed 0)": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 1": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 2": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 3": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 4": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 5": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "span-restricted": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        }
+      },
+      "self_swap_reference_test": 0.4080188679245283,
+      "half_self_swap": 0.20400943396226415,
+      "best_control_acc": 0.01179245283018868,
+      "ten_x_best_control": 0.1179245283018868,
+      "changes_vs_primary": []
+    },
+    "gemma-2-9b__to__falcon3-7b": {
+      "transfer": {
+        "primary (seed 0)": 0.34710743801652894,
+        "span-restricted": 0.3884297520661157,
+        "completion seed 1": 0.32644628099173556,
+        "completion seed 2": 0.33884297520661155,
+        "completion seed 3": 0.35537190082644626,
+        "completion seed 4": 0.33884297520661155,
+        "completion seed 5": 0.35537190082644626
+      },
+      "criteria": {
+        "primary (seed 0)": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 1": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 2": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 3": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 4": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 5": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "span-restricted": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        }
+      },
+      "self_swap_reference_test": 0.5165289256198347,
+      "half_self_swap": 0.25826446280991733,
+      "best_control_acc": 0.008264462809917356,
+      "ten_x_best_control": 0.08264462809917356,
+      "changes_vs_primary": []
+    },
+    "falcon3-7b__to__qwen2.5-7b": {
+      "transfer": {
+        "primary (seed 0)": 0.11428571428571428,
+        "span-restricted": 0.1380952380952381,
+        "completion seed 1": 0.10476190476190476,
+        "completion seed 2": 0.1,
+        "completion seed 3": 0.1,
+        "completion seed 4": 0.1,
+        "completion seed 5": 0.11428571428571428
+      },
+      "criteria": {
+        "primary (seed 0)": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": false,
+          "pass": false
+        },
+        "completion seed 1": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": false,
+          "pass": false
+        },
+        "completion seed 2": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": false,
+          "pass": false
+        },
+        "completion seed 3": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": false,
+          "pass": false
+        },
+        "completion seed 4": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": false,
+          "pass": false
+        },
+        "completion seed 5": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": false,
+          "pass": false
+        },
+        "span-restricted": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": false,
+          "pass": false
+        }
+      },
+      "self_swap_reference_test": 0.4,
+      "half_self_swap": 0.2,
+      "best_control_acc": 0.004761904761904762,
+      "ten_x_best_control": 0.04761904761904762,
+      "changes_vs_primary": []
+    },
+    "falcon3-7b__to__mistral-7b-v0.3": {
+      "transfer": {
+        "primary (seed 0)": 0.244,
+        "span-restricted": 0.252,
+        "completion seed 1": 0.26,
+        "completion seed 2": 0.24,
+        "completion seed 3": 0.26,
+        "completion seed 4": 0.26,
+        "completion seed 5": 0.232
+      },
+      "criteria": {
+        "primary (seed 0)": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 1": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 2": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 3": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 4": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 5": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "span-restricted": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        }
+      },
+      "self_swap_reference_test": 0.452,
+      "half_self_swap": 0.226,
+      "best_control_acc": 0.012,
+      "ten_x_best_control": 0.12,
+      "changes_vs_primary": []
+    },
+    "falcon3-7b__to__gemma-2-9b": {
+      "transfer": {
+        "primary (seed 0)": 0.3305785123966942,
+        "span-restricted": 0.34297520661157027,
+        "completion seed 1": 0.34710743801652894,
+        "completion seed 2": 0.33884297520661155,
+        "completion seed 3": 0.34297520661157027,
+        "completion seed 4": 0.32644628099173556,
+        "completion seed 5": 0.33884297520661155
+      },
+      "criteria": {
+        "primary (seed 0)": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 1": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 2": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 3": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 4": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "completion seed 5": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        },
+        "span-restricted": {
+          "transfer_gt_0": true,
+          "transfer_ge_10x_best_control": true,
+          "transfer_ge_half_self_swap": true,
+          "pass": true
+        }
+      },
+      "self_swap_reference_test": 0.5082644628099173,
+      "half_self_swap": 0.25413223140495866,
+      "best_control_acc": 0.004132231404958678,
+      "ten_x_best_control": 0.04132231404958678,
+      "changes_vs_primary": []
+    }
+  },
+  "gate1b": {
+    "primary (seed 0)": {
+      "n_pass": 9,
+      "pass": true,
+      "passing": [
+        "qwen2.5-7b__to__mistral-7b-v0.3",
+        "qwen2.5-7b__to__gemma-2-9b",
+        "qwen2.5-7b__to__falcon3-7b",
+        "mistral-7b-v0.3__to__gemma-2-9b",
+        "mistral-7b-v0.3__to__falcon3-7b",
+        "gemma-2-9b__to__mistral-7b-v0.3",
+        "gemma-2-9b__to__falcon3-7b",
+        "falcon3-7b__to__mistral-7b-v0.3",
+        "falcon3-7b__to__gemma-2-9b"
+      ]
+    },
+    "completion seed 1": {
+      "n_pass": 9,
+      "pass": true,
+      "passing": [
+        "qwen2.5-7b__to__mistral-7b-v0.3",
+        "qwen2.5-7b__to__gemma-2-9b",
+        "qwen2.5-7b__to__falcon3-7b",
+        "mistral-7b-v0.3__to__gemma-2-9b",
+        "mistral-7b-v0.3__to__falcon3-7b",
+        "gemma-2-9b__to__mistral-7b-v0.3",
+        "gemma-2-9b__to__falcon3-7b",
+        "falcon3-7b__to__mistral-7b-v0.3",
+        "falcon3-7b__to__gemma-2-9b"
+      ]
+    },
+    "completion seed 2": {
+      "n_pass": 9,
+      "pass": true,
+      "passing": [
+        "qwen2.5-7b__to__mistral-7b-v0.3",
+        "qwen2.5-7b__to__gemma-2-9b",
+        "qwen2.5-7b__to__falcon3-7b",
+        "mistral-7b-v0.3__to__gemma-2-9b",
+        "mistral-7b-v0.3__to__falcon3-7b",
+        "gemma-2-9b__to__mistral-7b-v0.3",
+        "gemma-2-9b__to__falcon3-7b",
+        "falcon3-7b__to__mistral-7b-v0.3",
+        "falcon3-7b__to__gemma-2-9b"
+      ]
+    },
+    "completion seed 3": {
+      "n_pass": 8,
+      "pass": true,
+      "passing": [
+        "qwen2.5-7b__to__mistral-7b-v0.3",
+        "qwen2.5-7b__to__gemma-2-9b",
+        "qwen2.5-7b__to__falcon3-7b",
+        "mistral-7b-v0.3__to__gemma-2-9b",
+        "gemma-2-9b__to__mistral-7b-v0.3",
+        "gemma-2-9b__to__falcon3-7b",
+        "falcon3-7b__to__mistral-7b-v0.3",
+        "falcon3-7b__to__gemma-2-9b"
+      ]
+    },
+    "completion seed 4": {
+      "n_pass": 9,
+      "pass": true,
+      "passing": [
+        "qwen2.5-7b__to__mistral-7b-v0.3",
+        "qwen2.5-7b__to__gemma-2-9b",
+        "qwen2.5-7b__to__falcon3-7b",
+        "mistral-7b-v0.3__to__gemma-2-9b",
+        "mistral-7b-v0.3__to__falcon3-7b",
+        "gemma-2-9b__to__mistral-7b-v0.3",
+        "gemma-2-9b__to__falcon3-7b",
+        "falcon3-7b__to__mistral-7b-v0.3",
+        "falcon3-7b__to__gemma-2-9b"
+      ]
+    },
+    "completion seed 5": {
+      "n_pass": 9,
+      "pass": true,
+      "passing": [
+        "qwen2.5-7b__to__mistral-7b-v0.3",
+        "qwen2.5-7b__to__gemma-2-9b",
+        "qwen2.5-7b__to__falcon3-7b",
+        "mistral-7b-v0.3__to__gemma-2-9b",
+        "mistral-7b-v0.3__to__falcon3-7b",
+        "gemma-2-9b__to__mistral-7b-v0.3",
+        "gemma-2-9b__to__falcon3-7b",
+        "falcon3-7b__to__mistral-7b-v0.3",
+        "falcon3-7b__to__gemma-2-9b"
+      ]
+    },
+    "span-restricted": {
+      "n_pass": 9,
+      "pass": true,
+      "passing": [
+        "qwen2.5-7b__to__mistral-7b-v0.3",
+        "qwen2.5-7b__to__gemma-2-9b",
+        "qwen2.5-7b__to__falcon3-7b",
+        "mistral-7b-v0.3__to__gemma-2-9b",
+        "mistral-7b-v0.3__to__falcon3-7b",
+        "gemma-2-9b__to__mistral-7b-v0.3",
+        "gemma-2-9b__to__falcon3-7b",
+        "falcon3-7b__to__mistral-7b-v0.3",
+        "falcon3-7b__to__gemma-2-9b"
+      ]
+    }
+  },
+  "pairs_that_change": {
+    "mistral-7b-v0.3__to__falcon3-7b": [
+      "completion seed 3"
+    ]
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "model": "falcon3-7b",
+  "label": "exploratory (after Milestone 2)",
+  "n_layers": 28,
+  "grid": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+  ],
+  "n_train": 966,
+  "n_val_pairs": 333,
+  "n_test_pairs": 343,
+  "best_cell": {
+    "read_layer": 5,
+    "write_layer": 2,
+    "read_depth": 0.21428571428571427,
+    "write_depth": 0.10714285714285714,
+    "val_acc": 0.48348348348348347,
+    "test": {
+      "mean": 0.4606413994169096,
+      "lo": 0.4110787172011662,
+      "hi": 0.5102040816326531,
+      "n": 343,
+      "n_boot": 1000
+    }
+  },
+  "best_diagonal_cell": {
+    "read_layer": 4,
+    "write_layer": 4,
+    "read_depth": 0.17857142857142858,
+    "write_depth": 0.17857142857142858,
+    "val_acc": 0.4744744744744745,
+    "test": {
+      "mean": 0.43731778425655976,
+      "lo": 0.3848396501457726,
+      "hi": 0.4897959183673469,
+      "n": 343,
+      "n_boot": 1000
+    }
+  },
+  "best_off_diagonal_cell": {
+    "read_layer": 5,
+    "write_layer": 2,
+    "read_depth": 0.21428571428571427,
+    "write_depth": 0.10714285714285714,
+    "val_acc": 0.48348348348348347,
+    "test": {
+      "mean": 0.4606413994169096,
+      "lo": 0.4110787172011662,
+      "hi": 0.5102040816326531,
+      "n": 343,
+      "n_boot": 1000
+    }
+  },
+  "peak": {
+    "depth_A": 0.31462585034013607,
+    "depth_B": 0.19982993197278912,
+    "n_cells": 42,
+    "max": 0.48348348348348347,
+    "undefined": false
+  },
+  "delta": {
+    "delta": 0.1147959183673469,
+    "donor_peak_depth": 0.314625850340136,
+    "recipient_peak_depth": 0.19982993197278912,
+    "lo": 0.06722478991596637,
+    "hi": 0.16905152224824363,
+    "n_boot": 1000,
+    "n_boot_undefined": 0,
+    "n_facts": 333,
+    "n_cells": 784
+  },
+  "diag_check": {
+    "0": {
+      "self_swap_acc": 0.16516516516516516,
+      "scale_map_acc": 0.16516516516516516,
+      "n": 333,
+      "identical_continuations": true,
+      "identical_outcomes": true
+    },
+    "9": {
+      "self_swap_acc": 0.4144144144144144,
+      "scale_map_acc": 0.4144144144144144,
+      "n": 333,
+      "identical_continuations": true,
+      "identical_outcomes": true
+    },
+    "18": {
+      "self_swap_acc": 0.26126126126126126,
+      "scale_map_acc": 0.26126126126126126,
+      "n": 333,
+      "identical_continuations": true,
+      "identical_outcomes": true
+    }
+  },
+  "sweep_seconds": 2269.0,
+  "n_cells": 784
+}

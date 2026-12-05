@@ -1,0 +1,25 @@
+{
+  "label": "exploratory (after Milestone 2)",
+  "models": {
+    "qwen2.5-7b": {
+      "completion_layer": 9,
+      "completion_depth": 0.35714285714285715,
+      "max": 0.6366197183098592
+    },
+    "mistral-7b-v0.3": {
+      "completion_layer": 18,
+      "completion_depth": 0.59375,
+      "max": 0.5255474452554745
+    },
+    "gemma-2-9b": {
+      "completion_layer": 8,
+      "completion_depth": 0.21428571428571427,
+      "max": 0.5886939571150097
+    },
+    "falcon3-7b": {
+      "completion_layer": 4,
+      "completion_depth": 0.17857142857142858,
+      "max": 0.625
+    }
+  }
+}

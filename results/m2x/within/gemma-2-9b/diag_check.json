@@ -1,0 +1,23 @@
+{
+  "0": {
+    "self_swap_acc": 0.055226824457593686,
+    "scale_map_acc": 0.055226824457593686,
+    "n": 507,
+    "identical_continuations": true,
+    "identical_outcomes": true
+  },
+  "14": {
+    "self_swap_acc": 0.4181459566074951,
+    "scale_map_acc": 0.4181459566074951,
+    "n": 507,
+    "identical_continuations": true,
+    "identical_outcomes": true
+  },
+  "28": {
+    "self_swap_acc": 0.05325443786982249,
+    "scale_map_acc": 0.05325443786982249,
+    "n": 507,
+    "identical_continuations": true,
+    "identical_outcomes": true
+  }
+}

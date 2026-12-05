@@ -1,0 +1,33 @@
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:  59%|█████▊    | 199/339 [00:00<00:00, 1980.59it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 2208.35it/s]
+gemma-2-9b__to__qwen2.5-7b map=span: train 735, val pairs 257, test pairs 267, 588 cells
+  cell 20/588 (ℓA=38, ℓB=0) val acc 0.047  65s
+  cell 40/588 (ℓA=36, ℓB=1) val acc 0.043  125s
+  cell 60/588 (ℓA=34, ℓB=2) val acc 0.082  185s
+  cell 80/588 (ℓA=32, ℓB=3) val acc 0.023  244s
+  cell 100/588 (ℓA=30, ℓB=4) val acc 0.023  303s
+  cell 120/588 (ℓA=28, ℓB=5) val acc 0.023  363s
+  cell 140/588 (ℓA=26, ℓB=6) val acc 0.027  411s
+  cell 160/588 (ℓA=24, ℓB=7) val acc 0.051  469s
+  cell 180/588 (ℓA=22, ℓB=8) val acc 0.070  527s
+  cell 200/588 (ℓA=20, ℓB=9) val acc 0.070  587s
+  cell 220/588 (ℓA=18, ℓB=10) val acc 0.074  643s
+  cell 240/588 (ℓA=16, ℓB=11) val acc 0.066  702s
+  cell 260/588 (ℓA=14, ℓB=12) val acc 0.074  760s
+  cell 280/588 (ℓA=12, ℓB=13) val acc 0.093  819s
+  cell 300/588 (ℓA=10, ℓB=14) val acc 0.086  878s
+  cell 320/588 (ℓA=8, ℓB=15) val acc 0.074  938s
+  cell 340/588 (ℓA=6, ℓB=16) val acc 0.054  998s
+  cell 360/588 (ℓA=4, ℓB=17) val acc 0.047  1057s
+  cell 380/588 (ℓA=2, ℓB=18) val acc 0.019  1117s
+  cell 400/588 (ℓA=0, ℓB=19) val acc 0.012  1177s
+  cell 420/588 (ℓA=40, ℓB=19) val acc 0.082  1236s
+  cell 440/588 (ℓA=38, ℓB=20) val acc 0.058  1296s
+  cell 460/588 (ℓA=36, ℓB=21) val acc 0.035  1357s
+  cell 480/588 (ℓA=34, ℓB=22) val acc 0.008  1417s
+  cell 500/588 (ℓA=32, ℓB=23) val acc 0.000  1477s
+  cell 520/588 (ℓA=30, ℓB=24) val acc 0.000  1538s
+  cell 540/588 (ℓA=28, ℓB=25) val acc 0.000  1598s
+  cell 560/588 (ℓA=26, ℓB=26) val acc 0.000  1658s
+  cell 580/588 (ℓA=24, ℓB=27) val acc 0.000  1718s
+  cell 588/588 (ℓA=40, ℓB=27) val acc 0.000  1742s
+gemma-2-9b__to__qwen2.5-7b map=span: selected (24,14) val 0.152 test 0.157 [0.116, 0.199]; Milestone 2 primary: test 0.139

@@ -1,0 +1,53 @@
+{
+  "git": {
+    "commit": "8cc4bf7950d4a16c9ac7243cb6cba717bdd383f5",
+    "dirty": false
+  },
+  "packages": {
+    "torch": "2.15.0",
+    "transformers": "5.24.1",
+    "tokenizers": "0.23.3",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "pyarrow": "26.0.1",
+    "safetensors": "0.8.0",
+    "accelerate": "1.16.0",
+    "scipy": "1.17.1"
+  },
+  "python": "3.11.18 (main, Nov 11 2026, 00:16:37) [Clang 23.1.3 ]",
+  "platform": "Linux-5.15.0-186-generic-x86_64-with-glibc2.39",
+  "device": {
+    "cuda": true,
+    "mps": false,
+    "gpu_name": "NVIDIA L40S",
+    "gpu_mem_gb": 47.7
+  },
+  "seed": 0,
+  "argv": [
+    "scripts/m2x_sweep_variant.py",
+    "--donor",
+    "gemma-2-9b",
+    "--recipient",
+    "mistral-7b-v0.3",
+    "--map",
+    "span",
+    "--out-root",
+    "results/m2x/span_sweep",
+    "--resume"
+  ],
+  "started_at": "2026-12-05T01:11:40+0000",
+  "runtime": {
+    "batch_size": 64,
+    "dtype": "torch.bfloat16",
+    "attn_implementation": "sdpa",
+    "padding_side": "left",
+    "pad_token": "</s>",
+    "device": "cuda:0",
+    "gpu_name": "NVIDIA L40S",
+    "model_class": "MistralForCausalLM",
+    "n_layers": 32,
+    "hidden_size": 4096
+  },
+  "elapsed_seconds": 1630.9,
+  "finished_at": "2026-12-05T01:38:51+0000"
+}

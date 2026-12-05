@@ -1,0 +1,33 @@
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:02<17:54,  2.32s/it]Loading weights:  27%|██▋       | 124/464 [00:02<00:05, 67.71it/s]Loading weights:  34%|███▍      | 160/464 [00:03<00:04, 66.06it/s]Loading weights:  39%|███▉      | 183/464 [00:03<00:04, 67.11it/s]Loading weights:  43%|████▎     | 200/464 [00:03<00:03, 70.34it/s]Loading weights:  46%|████▌     | 214/464 [00:03<00:03, 63.68it/s]Loading weights:  48%|████▊     | 225/464 [00:04<00:03, 63.04it/s]Loading weights:  51%|█████     | 235/464 [00:04<00:03, 60.85it/s]Loading weights:  53%|█████▎    | 245/464 [00:04<00:03, 58.32it/s]Loading weights:  55%|█████▌    | 256/464 [00:04<00:03, 63.77it/s]Loading weights:  58%|█████▊    | 267/464 [00:04<00:03, 61.27it/s]Loading weights:  60%|█████▉    | 278/464 [00:05<00:03, 60.58it/s]Loading weights:  62%|██████▏   | 289/464 [00:05<00:03, 50.62it/s]Loading weights:  65%|██████▌   | 302/464 [00:05<00:02, 56.77it/s]Loading weights:  67%|██████▋   | 311/464 [00:05<00:02, 60.59it/s]Loading weights:  69%|██████▉   | 322/464 [00:05<00:02, 59.08it/s]Loading weights:  72%|███████▏  | 333/464 [00:05<00:01, 66.44it/s]Loading weights:  74%|███████▍  | 344/464 [00:06<00:01, 63.78it/s]Loading weights:  77%|███████▋  | 355/464 [00:06<00:01, 57.49it/s]Loading weights:  79%|███████▉  | 366/464 [00:06<00:01, 59.81it/s]Loading weights:  81%|████████▏ | 377/464 [00:06<00:01, 60.11it/s]Loading weights:  84%|████████▎ | 388/464 [00:06<00:01, 58.25it/s]Loading weights:  86%|████████▌ | 399/464 [00:07<00:01, 57.29it/s]Loading weights:  88%|████████▊ | 410/464 [00:07<00:00, 63.69it/s]Loading weights:  91%|█████████ | 421/464 [00:07<00:00, 62.50it/s]Loading weights:  92%|█████████▏| 428/464 [00:07<00:00, 63.81it/s]Loading weights:  94%|█████████▍| 435/464 [00:07<00:00, 52.09it/s]Loading weights:  95%|█████████▌| 443/464 [00:07<00:00, 57.27it/s]Loading weights:  98%|█████████▊| 454/464 [00:08<00:00, 57.23it/s]Loading weights: 100%|██████████| 464/464 [00:08<00:00, 57.83it/s]
+qwen2.5-7b__to__gemma-2-9b map=span: train 735, val pairs 257, test pairs 267, 588 cells
+  cell 20/588 (ℓA=19, ℓB=0) val acc 0.008  84s
+  cell 40/588 (ℓA=11, ℓB=2) val acc 0.004  163s
+  cell 60/588 (ℓA=3, ℓB=4) val acc 0.012  245s
+  cell 80/588 (ℓA=23, ℓB=4) val acc 0.012  322s
+  cell 100/588 (ℓA=15, ℓB=6) val acc 0.004  399s
+  cell 120/588 (ℓA=7, ℓB=8) val acc 0.004  479s
+  cell 140/588 (ℓA=27, ℓB=8) val acc 0.171  553s
+  cell 160/588 (ℓA=19, ℓB=10) val acc 0.008  631s
+  cell 180/588 (ℓA=11, ℓB=12) val acc 0.008  706s
+  cell 200/588 (ℓA=3, ℓB=14) val acc 0.004  782s
+  cell 220/588 (ℓA=23, ℓB=14) val acc 0.058  858s
+  cell 240/588 (ℓA=15, ℓB=16) val acc 0.016  936s
+  cell 260/588 (ℓA=7, ℓB=18) val acc 0.012  1012s
+  cell 280/588 (ℓA=27, ℓB=18) val acc 0.202  1089s
+  cell 300/588 (ℓA=19, ℓB=20) val acc 0.023  1165s
+  cell 320/588 (ℓA=11, ℓB=22) val acc 0.012  1242s
+  cell 340/588 (ℓA=3, ℓB=24) val acc 0.008  1318s
+  cell 360/588 (ℓA=23, ℓB=24) val acc 0.016  1395s
+  cell 380/588 (ℓA=15, ℓB=26) val acc 0.000  1471s
+  cell 400/588 (ℓA=7, ℓB=28) val acc 0.000  1548s
+  cell 420/588 (ℓA=27, ℓB=28) val acc 0.023  1627s
+  cell 440/588 (ℓA=19, ℓB=30) val acc 0.000  1704s
+  cell 460/588 (ℓA=11, ℓB=32) val acc 0.000  1780s
+  cell 480/588 (ℓA=3, ℓB=34) val acc 0.000  1857s
+  cell 500/588 (ℓA=23, ℓB=34) val acc 0.000  1936s
+  cell 520/588 (ℓA=15, ℓB=36) val acc 0.000  2018s
+  cell 540/588 (ℓA=7, ℓB=38) val acc 0.000  2094s
+  cell 560/588 (ℓA=27, ℓB=38) val acc 0.000  2170s
+  cell 580/588 (ℓA=19, ℓB=40) val acc 0.000  2245s
+  cell 588/588 (ℓA=27, ℓB=40) val acc 0.000  2276s
+qwen2.5-7b__to__gemma-2-9b map=span: selected (26,16) val 0.272 test 0.277 [0.221, 0.333]; Milestone 2 primary: test 0.277

@@ -1,0 +1,18 @@
+step: toy/transformer_toy.py
+label: exploratory (after Milestone 2)
+seeds:
+- 0
+- 1
+- 2
+n_subjects: 2000
+n_pieces: 200
+n_relations: 4
+n_answers: 50
+n_layers: 8
+n_heads: 4
+widths:
+  A: 128
+  B: 96
+optimizer: AdamW lr 1e-3 (one-cycle), weight decay 0.01, batch 1024
+max_steps: 40000
+device: cuda

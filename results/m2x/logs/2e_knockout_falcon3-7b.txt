@@ -1,0 +1,59 @@
+Loading weights:   0%|          | 0/255 [00:00<?, ?it/s]Loading weights: 100%|██████████| 255/255 [00:00<00:00, 2719.03it/s]
+falcon3-7b: 336 validation facts, normal recall (eager, no blocking) 0.991
+  block last from layer 0: recall 0.363  15s
+  block last from layer 1: recall 0.390  23s
+  block last from layer 2: recall 0.432  30s
+  block last from layer 3: recall 0.432  37s
+  block last from layer 4: recall 0.455  43s
+  block last from layer 5: recall 0.476  50s
+  block last from layer 6: recall 0.494  56s
+  block last from layer 7: recall 0.497  63s
+  block last from layer 8: recall 0.500  69s
+  block last from layer 9: recall 0.521  75s
+  block last from layer 10: recall 0.539  81s
+  block last from layer 11: recall 0.554  86s
+  block last from layer 12: recall 0.554  92s
+  block last from layer 13: recall 0.557  97s
+  block last from layer 14: recall 0.539  103s
+  block last from layer 15: recall 0.548  108s
+  block last from layer 16: recall 0.554  113s
+  block last from layer 17: recall 0.551  118s
+  block last from layer 18: recall 0.554  123s
+  block last from layer 19: recall 0.551  127s
+  block last from layer 20: recall 0.631  132s
+  block last from layer 21: recall 0.640  136s
+  block last from layer 22: recall 0.637  141s
+  block last from layer 23: recall 0.896  145s
+  block last from layer 24: recall 0.973  149s
+  block last from layer 25: recall 0.991  153s
+  block last from layer 26: recall 0.991  156s
+  block last from layer 27: recall 0.994  160s
+  block all from layer 0: recall 0.000  167s
+  block all from layer 1: recall 0.003  174s
+  block all from layer 2: recall 0.000  181s
+  block all from layer 3: recall 0.000  188s
+  block all from layer 4: recall 0.003  195s
+  block all from layer 5: recall 0.003  201s
+  block all from layer 6: recall 0.003  208s
+  block all from layer 7: recall 0.012  214s
+  block all from layer 8: recall 0.012  220s
+  block all from layer 9: recall 0.027  226s
+  block all from layer 10: recall 0.051  232s
+  block all from layer 11: recall 0.101  238s
+  block all from layer 12: recall 0.155  244s
+  block all from layer 13: recall 0.167  249s
+  block all from layer 14: recall 0.164  254s
+  block all from layer 15: recall 0.182  260s
+  block all from layer 16: recall 0.220  265s
+  block all from layer 17: recall 0.232  270s
+  block all from layer 18: recall 0.241  275s
+  block all from layer 19: recall 0.232  279s
+  block all from layer 20: recall 0.366  284s
+  block all from layer 21: recall 0.390  288s
+  block all from layer 22: recall 0.405  293s
+  block all from layer 23: recall 0.756  297s
+  block all from layer 24: recall 0.827  301s
+  block all from layer 25: recall 0.899  305s
+  block all from layer 26: recall 0.923  308s
+  block all from layer 27: recall 0.964  312s
+reading finished: {'last': {'layer': 23, 'depth': 0.8571428571428571}, 'all': {'layer': 25, 'depth': 0.9285714285714286}}

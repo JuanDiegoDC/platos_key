@@ -1,0 +1,13 @@
+{
+  "model": "qwen2.5-7b",
+  "label": "exploratory (after Milestone 2)",
+  "n_val_facts": 355,
+  "batch_size": 64,
+  "recall": {
+    "default_bs64": 0.9887323943661972,
+    "default_bs1": 0.9830985915492958,
+    "eager_bs64": 0.8450704225352113,
+    "eager_bs1": 0.8366197183098592
+  },
+  "seconds": 151.0
+}

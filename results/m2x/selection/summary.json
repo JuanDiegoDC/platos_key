@@ -1,0 +1,246 @@
+{
+  "label": "exploratory (after Milestone 2)",
+  "per_pair": {
+    "qwen2.5-7b__to__mistral-7b-v0.3": {
+      "selected": [
+        27,
+        10
+      ],
+      "saved_m2": {
+        "primary": 0.23741007194244604,
+        "span_restricted": 0.2446043165467626
+      },
+      "this_machine": {
+        "primary": 0.23741007194244604,
+        "span_restricted": 0.2446043165467626
+      },
+      "diff_points": {
+        "primary": 0.0,
+        "span_restricted": 0.0
+      },
+      "primary_per_fact_agreement_with_saved": 1.0,
+      "n_test": 278
+    },
+    "gemma-2-9b__to__mistral-7b-v0.3": {
+      "selected": [
+        32,
+        10
+      ],
+      "saved_m2": {
+        "primary": 0.3160377358490566,
+        "span_restricted": 0.330188679245283
+      },
+      "this_machine": {
+        "primary": 0.3160377358490566,
+        "span_restricted": 0.330188679245283
+      },
+      "diff_points": {
+        "primary": 0.0,
+        "span_restricted": 0.0
+      },
+      "primary_per_fact_agreement_with_saved": 1.0,
+      "n_test": 424
+    },
+    "falcon3-7b__to__mistral-7b-v0.3": {
+      "selected": [
+        26,
+        12
+      ],
+      "saved_m2": {
+        "primary": 0.244,
+        "span_restricted": 0.252
+      },
+      "this_machine": {
+        "primary": 0.244,
+        "span_restricted": 0.252
+      },
+      "diff_points": {
+        "primary": 0.0,
+        "span_restricted": 0.0
+      },
+      "primary_per_fact_agreement_with_saved": 1.0,
+      "n_test": 250
+    },
+    "qwen2.5-7b__to__gemma-2-9b": {
+      "selected": [
+        26,
+        16
+      ],
+      "saved_m2": {
+        "primary": 0.27715355805243447,
+        "span_restricted": 0.27715355805243447
+      },
+      "this_machine": {
+        "primary": 0.27715355805243447,
+        "span_restricted": 0.27715355805243447
+      },
+      "diff_points": {
+        "primary": 0.0,
+        "span_restricted": 0.0
+      },
+      "primary_per_fact_agreement_with_saved": 1.0,
+      "n_test": 267
+    },
+    "mistral-7b-v0.3__to__gemma-2-9b": {
+      "selected": [
+        20,
+        14
+      ],
+      "saved_m2": {
+        "primary": 0.3443396226415094,
+        "span_restricted": 0.3490566037735849
+      },
+      "this_machine": {
+        "primary": 0.3443396226415094,
+        "span_restricted": 0.3490566037735849
+      },
+      "diff_points": {
+        "primary": 0.0,
+        "span_restricted": 0.0
+      },
+      "primary_per_fact_agreement_with_saved": 1.0,
+      "n_test": 424
+    },
+    "falcon3-7b__to__gemma-2-9b": {
+      "selected": [
+        23,
+        16
+      ],
+      "saved_m2": {
+        "primary": 0.3305785123966942,
+        "span_restricted": 0.34297520661157027
+      },
+      "this_machine": {
+        "primary": 0.3305785123966942,
+        "span_restricted": 0.34297520661157027
+      },
+      "diff_points": {
+        "primary": 0.0,
+        "span_restricted": 0.0
+      },
+      "primary_per_fact_agreement_with_saved": 1.0,
+      "n_test": 242
+    },
+    "qwen2.5-7b__to__falcon3-7b": {
+      "selected": [
+        25,
+        9
+      ],
+      "saved_m2": {
+        "primary": 0.3523809523809524,
+        "span_restricted": 0.3523809523809524
+      },
+      "this_machine": {
+        "primary": 0.3523809523809524,
+        "span_restricted": 0.3523809523809524
+      },
+      "diff_points": {
+        "primary": 0.0,
+        "span_restricted": 0.0
+      },
+      "primary_per_fact_agreement_with_saved": 1.0,
+      "n_test": 210
+    },
+    "mistral-7b-v0.3__to__falcon3-7b": {
+      "selected": [
+        24,
+        6
+      ],
+      "saved_m2": {
+        "primary": 0.264,
+        "span_restricted": 0.316
+      },
+      "this_machine": {
+        "primary": 0.264,
+        "span_restricted": 0.316
+      },
+      "diff_points": {
+        "primary": 0.0,
+        "span_restricted": 0.0
+      },
+      "primary_per_fact_agreement_with_saved": 1.0,
+      "n_test": 250
+    },
+    "gemma-2-9b__to__falcon3-7b": {
+      "selected": [
+        32,
+        6
+      ],
+      "saved_m2": {
+        "primary": 0.34710743801652894,
+        "span_restricted": 0.3884297520661157
+      },
+      "this_machine": {
+        "primary": 0.34710743801652894,
+        "span_restricted": 0.3884297520661157
+      },
+      "diff_points": {
+        "primary": 0.0,
+        "span_restricted": 0.0
+      },
+      "primary_per_fact_agreement_with_saved": 1.0,
+      "n_test": 242
+    },
+    "mistral-7b-v0.3__to__qwen2.5-7b": {
+      "selected": [
+        20,
+        18
+      ],
+      "saved_m2": {
+        "primary": 0.06115107913669065,
+        "span_restricted": 0.08273381294964029
+      },
+      "this_machine": {
+        "primary": 0.06115107913669065,
+        "span_restricted": 0.08273381294964029
+      },
+      "diff_points": {
+        "primary": 0.0,
+        "span_restricted": 0.0
+      },
+      "primary_per_fact_agreement_with_saved": 1.0,
+      "n_test": 278
+    },
+    "gemma-2-9b__to__qwen2.5-7b": {
+      "selected": [
+        24,
+        16
+      ],
+      "saved_m2": {
+        "primary": 0.13857677902621723,
+        "span_restricted": 0.149812734082397
+      },
+      "this_machine": {
+        "primary": 0.13857677902621723,
+        "span_restricted": 0.149812734082397
+      },
+      "diff_points": {
+        "primary": 0.0,
+        "span_restricted": 0.0
+      },
+      "primary_per_fact_agreement_with_saved": 1.0,
+      "n_test": 267
+    },
+    "falcon3-7b__to__qwen2.5-7b": {
+      "selected": [
+        21,
+        14
+      ],
+      "saved_m2": {
+        "primary": 0.11428571428571428,
+        "span_restricted": 0.1380952380952381
+      },
+      "this_machine": {
+        "primary": 0.11428571428571428,
+        "span_restricted": 0.1380952380952381
+      },
+      "diff_points": {
+        "primary": 0.0,
+        "span_restricted": 0.0
+      },
+      "primary_per_fact_agreement_with_saved": 1.0,
+      "n_test": 210
+    }
+  },
+  "seconds": 566.2
+}

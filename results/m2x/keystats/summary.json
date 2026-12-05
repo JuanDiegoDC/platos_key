@@ -1,0 +1,10 @@
+{
+  "label": "exploratory (after Milestone 2)",
+  "models": [
+    "qwen2.5-7b",
+    "mistral-7b-v0.3",
+    "gemma-2-9b",
+    "falcon3-7b"
+  ],
+  "seconds": 258.2
+}

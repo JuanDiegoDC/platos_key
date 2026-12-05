@@ -1,0 +1,45 @@
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:02<17:53,  2.32s/it]Loading weights:  29%|██▉       | 135/464 [00:02<00:04, 70.94it/s]Loading weights:  35%|███▌      | 164/464 [00:02<00:04, 74.77it/s]Loading weights:  40%|███▉      | 184/464 [00:03<00:04, 68.88it/s]Loading weights:  43%|████▎     | 198/464 [00:03<00:03, 69.64it/s]Loading weights:  45%|████▌     | 210/464 [00:03<00:03, 68.24it/s]Loading weights:  47%|████▋     | 220/464 [00:03<00:03, 70.09it/s]Loading weights:  50%|████▉     | 230/464 [00:03<00:03, 66.07it/s]Loading weights:  51%|█████▏    | 238/464 [00:04<00:03, 58.81it/s]Loading weights:  53%|█████▎    | 245/464 [00:04<00:03, 59.29it/s]Loading weights:  55%|█████▌    | 256/464 [00:04<00:03, 58.60it/s]Loading weights:  58%|█████▊    | 267/464 [00:04<00:03, 59.39it/s]Loading weights:  59%|█████▉    | 274/464 [00:04<00:03, 60.73it/s]Loading weights:  62%|██████▏   | 289/464 [00:05<00:03, 56.46it/s]Loading weights:  65%|██████▍   | 300/464 [00:05<00:02, 64.02it/s]Loading weights:  67%|██████▋   | 311/464 [00:05<00:02, 60.38it/s]Loading weights:  69%|██████▉   | 322/464 [00:05<00:02, 68.75it/s]Loading weights:  72%|███████▏  | 333/464 [00:05<00:02, 56.51it/s]Loading weights:  74%|███████▍  | 344/464 [00:05<00:01, 63.28it/s]Loading weights:  77%|███████▋  | 355/464 [00:06<00:01, 61.10it/s]Loading weights:  78%|███████▊  | 363/464 [00:06<00:01, 64.70it/s]Loading weights:  80%|███████▉  | 371/464 [00:06<00:01, 55.80it/s]Loading weights:  81%|████████▏ | 378/464 [00:06<00:01, 49.04it/s]Loading weights:  84%|████████▎ | 388/464 [00:06<00:01, 58.31it/s]Loading weights:  85%|████████▌ | 395/464 [00:06<00:01, 52.35it/s]Loading weights:  86%|████████▋ | 401/464 [00:07<00:01, 43.79it/s]Loading weights:  91%|█████████ | 421/464 [00:07<00:00, 53.67it/s]Loading weights:  92%|█████████▏| 427/464 [00:07<00:00, 54.70it/s]Loading weights:  93%|█████████▎| 433/464 [00:07<00:00, 55.37it/s]Loading weights:  95%|█████████▍| 440/464 [00:07<00:00, 57.95it/s]Loading weights:  96%|█████████▌| 446/464 [00:07<00:00, 46.08it/s]Loading weights:  98%|█████████▊| 454/464 [00:08<00:00, 46.38it/s]Loading weights: 100%|██████████| 464/464 [00:08<00:00, 57.30it/s]
+gemma-2-9b: 513 validation facts, normal recall (eager, no blocking) 0.988
+  block last from layer 0: recall 0.411  32s
+  block last from layer 2: recall 0.419  48s
+  block last from layer 4: recall 0.419  64s
+  block last from layer 6: recall 0.444  79s
+  block last from layer 8: recall 0.493  93s
+  block last from layer 10: recall 0.550  108s
+  block last from layer 12: recall 0.585  122s
+  block last from layer 14: recall 0.593  136s
+  block last from layer 16: recall 0.612  149s
+  block last from layer 18: recall 0.616  161s
+  block last from layer 20: recall 0.634  173s
+  block last from layer 22: recall 0.671  183s
+  block last from layer 24: recall 0.676  187s
+  block last from layer 26: recall 0.795  191s
+  block last from layer 28: recall 0.811  195s
+  block last from layer 30: recall 0.883  200s
+  block last from layer 32: recall 0.916  209s
+  block last from layer 34: recall 0.938  218s
+  block last from layer 36: recall 0.969  226s
+  block last from layer 38: recall 0.967  234s
+  block last from layer 40: recall 0.982  242s
+  block all from layer 0: recall 0.000  258s
+  block all from layer 2: recall 0.000  273s
+  block all from layer 4: recall 0.000  288s
+  block all from layer 6: recall 0.027  303s
+  block all from layer 8: recall 0.105  317s
+  block all from layer 10: recall 0.306  331s
+  block all from layer 12: recall 0.326  344s
+  block all from layer 14: recall 0.324  357s
+  block all from layer 16: recall 0.355  370s
+  block all from layer 18: recall 0.370  382s
+  block all from layer 20: recall 0.392  393s
+  block all from layer 22: recall 0.478  405s
+  block all from layer 24: recall 0.474  415s
+  block all from layer 26: recall 0.686  426s
+  block all from layer 28: recall 0.719  436s
+  block all from layer 30: recall 0.815  445s
+  block all from layer 32: recall 0.858  455s
+  block all from layer 34: recall 0.891  463s
+  block all from layer 36: recall 0.938  471s
+  block all from layer 38: recall 0.965  479s
+  block all from layer 40: recall 0.971  487s
+reading finished: {'last': {'layer': 32, 'depth': 0.7857142857142857}, 'all': {'layer': 34, 'depth': 0.8333333333333334}}

@@ -1,0 +1,36 @@
+{
+  "model": "mistral-7b-v0.3",
+  "label": "exploratory (after Milestone 2)",
+  "n_layers": 32,
+  "grid": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30
+  ],
+  "n_val_facts": 548,
+  "normal_recall_eager": 0.9908759124087592,
+  "reading_finished": {
+    "last": {
+      "layer": 20,
+      "depth": 0.65625
+    },
+    "all": {
+      "layer": 24,
+      "depth": 0.78125
+    }
+  },
+  "seconds": 308.2
+}

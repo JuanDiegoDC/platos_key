@@ -102,6 +102,14 @@ class VariantFitter:
         self._full: dict[tuple[str, int], SpanFactor] = {}
         self._kept: dict[tuple[str, int, bytes], SpanFactor] = {}
         self._lB: int | None = None
+        self._span_memo: tuple | None = None  # ((ℓA, ℓB), map, info) of the last span-restricted fit
+
+    def _span(self, lA: int, lB: int) -> tuple[LinearMap, dict]:
+        """Span-restricted fit on all training keys; the last cell's result is kept (variants share it)."""
+        if self._span_memo is None or self._span_memo[0] != (lA, lB):
+            m, info = fit_procrustes_span_restricted_factored(self._full[("A", lA)], self._full[("B", lB)])
+            self._span_memo = ((lA, lB), m, info)
+        return self._span_memo[1], dict(self._span_memo[2])
 
     def _layer(self, side: str, layer: int) -> None:
         if (side, layer) in self._K:
@@ -136,9 +144,8 @@ class VariantFitter:
             raise ValueError(f"unknown variant {variant!r}")
         self._layer("B", lB)
         self._layer("A", lA)
-        fa, fb = self._full[("A", lA)], self._full[("B", lB)]
         if variant in ("span", "B"):
-            m, info = fit_procrustes_span_restricted_factored(fa, fb)
+            m, info = self._span(lA, lB)
             if variant == "B":
                 s = self._med[("B", lB)] / self._med[("A", lA)]
                 return with_scale(m, s), {**info, "s_frobenius": float(m.s)}
@@ -147,7 +154,7 @@ class VariantFitter:
         extra = {"n_excluded": int((~keep).sum()), "excluded_rows": np.flatnonzero(~keep).tolist(),
                  "n_train_kept": int(keep.sum()), "same_as_span_restricted": bool(keep.all())}
         if keep.all():
-            m, info = fit_procrustes_span_restricted_factored(fa, fb)
+            m, info = self._span(lA, lB)
         else:
             m, info = fit_procrustes_span_restricted_factored(self._kept_factor("A", lA, keep), self._kept_factor("B", lB, keep))
         return m, {**info, **extra}

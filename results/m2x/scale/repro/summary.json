@@ -1,0 +1,37 @@
+{
+  "label": "exploratory (after Milestone 2)",
+  "per_pair": {
+    "mistral-7b-v0.3__to__gemma-2-9b": {
+      "selected": [
+        20,
+        14
+      ],
+      "saved_m2": {
+        "primary": 0.3443396226415094,
+        "span_restricted": 0.3490566037735849
+      },
+      "this_machine": {
+        "primary": 0.3443396226415094,
+        "span_restricted": 0.3490566037735849
+      },
+      "diff_points": {
+        "primary": 0.0,
+        "span_restricted": 0.0
+      },
+      "primary_per_fact_agreement_with_saved": 1.0,
+      "n_test": 424,
+      "random_rotation": {
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0023584905660377358,
+          0.0
+        ],
+        "max": 0.0023584905660377358,
+        "saved_m2_max": 0.0023584905660377358
+      }
+    }
+  },
+  "seconds": 56.1
+}

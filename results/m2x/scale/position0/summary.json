@@ -1,0 +1,81 @@
+{
+  "label": "exploratory (after Milestone 2)",
+  "per_model": {
+    "qwen2.5-7b": {
+      "n_facts": 1698,
+      "n_position_0": 10,
+      "share": 0.005889281507656066,
+      "by_split": {
+        "train": {
+          "n": 987,
+          "n_position_0": 9
+        },
+        "val": {
+          "n": 355,
+          "n_position_0": 0
+        },
+        "test": {
+          "n": 356,
+          "n_position_0": 1
+        }
+      }
+    },
+    "mistral-7b-v0.3": {
+      "n_facts": 2675,
+      "n_position_0": 0,
+      "share": 0.0,
+      "by_split": {
+        "train": {
+          "n": 1563,
+          "n_position_0": 0
+        },
+        "val": {
+          "n": 548,
+          "n_position_0": 0
+        },
+        "test": {
+          "n": 564,
+          "n_position_0": 0
+        }
+      }
+    },
+    "gemma-2-9b": {
+      "n_facts": 2536,
+      "n_position_0": 0,
+      "share": 0.0,
+      "by_split": {
+        "train": {
+          "n": 1490,
+          "n_position_0": 0
+        },
+        "val": {
+          "n": 513,
+          "n_position_0": 0
+        },
+        "test": {
+          "n": 533,
+          "n_position_0": 0
+        }
+      }
+    },
+    "falcon3-7b": {
+      "n_facts": 1647,
+      "n_position_0": 16,
+      "share": 0.009714632665452338,
+      "by_split": {
+        "train": {
+          "n": 966,
+          "n_position_0": 10
+        },
+        "val": {
+          "n": 336,
+          "n_position_0": 2
+        },
+        "test": {
+          "n": 345,
+          "n_position_0": 4
+        }
+      }
+    }
+  }
+}

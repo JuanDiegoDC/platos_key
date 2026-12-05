@@ -1,0 +1,1501 @@
+{
+  "label": "exploratory (after Milestone 2)",
+  "definition": "position 0 = the last subject token is the first token of the model's unpadded sequence (key index of step 03); facts = primary facts the model recalls",
+  "per_model": {
+    "qwen2.5-7b": {
+      "n_facts": 1698,
+      "n_position_0": 10,
+      "share": 0.005889281507656066,
+      "by_split": {
+        "train": {
+          "n": 987,
+          "n_position_0": 9
+        },
+        "val": {
+          "n": 355,
+          "n_position_0": 0
+        },
+        "test": {
+          "n": 356,
+          "n_position_0": 1
+        }
+      },
+      "by_relation": {
+        "cf_capital": {
+          "n": 56,
+          "n_position_0": 1,
+          "train": 1,
+          "val": 0,
+          "test": 0
+        },
+        "cf_country": {
+          "n": 3,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_country_of_citizenship": {
+          "n": 313,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_headquarters_location": {
+          "n": 41,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_located_in_admin_entity": {
+          "n": 25,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_location": {
+          "n": 52,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_location_of_formation": {
+          "n": 6,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_named_after": {
+          "n": 5,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_place_of_birth": {
+          "n": 37,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_place_of_death": {
+          "n": 35,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "company_hq": {
+          "n": 312,
+          "n_position_0": 2,
+          "train": 1,
+          "val": 0,
+          "test": 1
+        },
+        "country_capital_city": {
+          "n": 20,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "country_largest_city": {
+          "n": 11,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "food_from_country": {
+          "n": 7,
+          "n_position_0": 1,
+          "train": 1,
+          "val": 0,
+          "test": 0
+        },
+        "landmark_in_country": {
+          "n": 542,
+          "n_position_0": 1,
+          "train": 1,
+          "val": 0,
+          "test": 0
+        },
+        "person_father": {
+          "n": 109,
+          "n_position_0": 2,
+          "train": 2,
+          "val": 0,
+          "test": 0
+        },
+        "person_mother": {
+          "n": 60,
+          "n_position_0": 2,
+          "train": 2,
+          "val": 0,
+          "test": 0
+        },
+        "person_university": {
+          "n": 8,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "pokemon_evolutions": {
+          "n": 28,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "superhero_archnemesis": {
+          "n": 2,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "superhero_person": {
+          "n": 26,
+          "n_position_0": 1,
+          "train": 1,
+          "val": 0,
+          "test": 0
+        }
+      },
+      "subjects_position_0": [
+        ".af",
+        "Apollo",
+        "Apollo",
+        "BP",
+        "Batman",
+        "Batman",
+        "Batman",
+        "Israel",
+        "Nintendo",
+        "Pizza"
+      ]
+    },
+    "mistral-7b-v0.3": {
+      "n_facts": 2675,
+      "n_position_0": 0,
+      "share": 0.0,
+      "by_split": {
+        "train": {
+          "n": 1563,
+          "n_position_0": 0
+        },
+        "val": {
+          "n": 548,
+          "n_position_0": 0
+        },
+        "test": {
+          "n": 564,
+          "n_position_0": 0
+        }
+      },
+      "by_relation": {
+        "cf_capital": {
+          "n": 45,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_country": {
+          "n": 3,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_country_of_citizenship": {
+          "n": 536,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_headquarters_location": {
+          "n": 39,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_located_in_admin_entity": {
+          "n": 33,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_location": {
+          "n": 72,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_location_of_formation": {
+          "n": 32,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_named_after": {
+          "n": 4,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_place_of_birth": {
+          "n": 135,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_place_of_death": {
+          "n": 64,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "company_hq": {
+          "n": 447,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "country_capital_city": {
+          "n": 10,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "country_largest_city": {
+          "n": 22,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "food_from_country": {
+          "n": 16,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "landmark_in_country": {
+          "n": 491,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "person_band_lead_singer": {
+          "n": 7,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "person_father": {
+          "n": 386,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "person_mother": {
+          "n": 226,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "person_university": {
+          "n": 15,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "pokemon_evolutions": {
+          "n": 38,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "superhero_archnemesis": {
+          "n": 16,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "superhero_person": {
+          "n": 38,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        }
+      },
+      "subjects_position_0": []
+    },
+    "gemma-2-9b": {
+      "n_facts": 2536,
+      "n_position_0": 0,
+      "share": 0.0,
+      "by_split": {
+        "train": {
+          "n": 1490,
+          "n_position_0": 0
+        },
+        "val": {
+          "n": 513,
+          "n_position_0": 0
+        },
+        "test": {
+          "n": 533,
+          "n_position_0": 0
+        }
+      },
+      "by_relation": {
+        "cf_capital": {
+          "n": 43,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_country": {
+          "n": 4,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_country_of_citizenship": {
+          "n": 477,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_headquarters_location": {
+          "n": 36,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_located_in_admin_entity": {
+          "n": 20,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_location": {
+          "n": 60,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_location_of_formation": {
+          "n": 20,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_named_after": {
+          "n": 3,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_place_of_birth": {
+          "n": 122,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_place_of_death": {
+          "n": 57,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "company_hq": {
+          "n": 438,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "country_capital_city": {
+          "n": 7,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "country_largest_city": {
+          "n": 21,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "food_from_country": {
+          "n": 12,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "landmark_in_country": {
+          "n": 519,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "person_band_lead_singer": {
+          "n": 10,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "person_father": {
+          "n": 365,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "person_mother": {
+          "n": 231,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "person_university": {
+          "n": 15,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "pokemon_evolutions": {
+          "n": 40,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "superhero_archnemesis": {
+          "n": 12,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "superhero_person": {
+          "n": 24,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        }
+      },
+      "subjects_position_0": []
+    },
+    "falcon3-7b": {
+      "n_facts": 1647,
+      "n_position_0": 16,
+      "share": 0.009714632665452338,
+      "by_split": {
+        "train": {
+          "n": 966,
+          "n_position_0": 10
+        },
+        "val": {
+          "n": 336,
+          "n_position_0": 2
+        },
+        "test": {
+          "n": 345,
+          "n_position_0": 4
+        }
+      },
+      "by_relation": {
+        "cf_capital": {
+          "n": 73,
+          "n_position_0": 6,
+          "train": 4,
+          "val": 1,
+          "test": 1
+        },
+        "cf_country": {
+          "n": 3,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_country_of_citizenship": {
+          "n": 319,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_headquarters_location": {
+          "n": 34,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_located_in_admin_entity": {
+          "n": 32,
+          "n_position_0": 1,
+          "train": 1,
+          "val": 0,
+          "test": 0
+        },
+        "cf_location": {
+          "n": 51,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_location_of_formation": {
+          "n": 2,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_named_after": {
+          "n": 4,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_place_of_birth": {
+          "n": 52,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cf_place_of_death": {
+          "n": 53,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "company_hq": {
+          "n": 225,
+          "n_position_0": 3,
+          "train": 2,
+          "val": 1,
+          "test": 0
+        },
+        "country_capital_city": {
+          "n": 21,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "country_largest_city": {
+          "n": 24,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "food_from_country": {
+          "n": 8,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "landmark_in_country": {
+          "n": 416,
+          "n_position_0": 1,
+          "train": 0,
+          "val": 0,
+          "test": 1
+        },
+        "person_band_lead_singer": {
+          "n": 6,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "person_father": {
+          "n": 193,
+          "n_position_0": 2,
+          "train": 2,
+          "val": 0,
+          "test": 0
+        },
+        "person_mother": {
+          "n": 95,
+          "n_position_0": 1,
+          "train": 0,
+          "val": 0,
+          "test": 1
+        },
+        "person_university": {
+          "n": 6,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "pokemon_evolutions": {
+          "n": 6,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "superhero_archnemesis": {
+          "n": 10,
+          "n_position_0": 0,
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "superhero_person": {
+          "n": 14,
+          "n_position_0": 2,
+          "train": 1,
+          "val": 0,
+          "test": 1
+        }
+      },
+      "subjects_position_0": [
+        "Batman",
+        "Batman",
+        "Belgium",
+        "EMI",
+        "Hawaii",
+        "Israel",
+        "Jamaica",
+        "Moses",
+        "Nintendo",
+        "Portugal",
+        "Quebec",
+        "Samsung",
+        "Scotland",
+        "Superman",
+        "Superman",
+        "WWE"
+      ]
+    }
+  },
+  "per_pair": {
+    "qwen2.5-7b__to__mistral-7b-v0.3": {
+      "primary": {
+        "selected": [
+          27,
+          10
+        ],
+        "all": {
+          "n": 278,
+          "n_success": 66,
+          "acc": 0.23741007194244604
+        },
+        "donor_position_0": {
+          "n": 1,
+          "n_success": 0,
+          "acc": 0.0
+        },
+        "donor_other": {
+          "n": 277,
+          "n_success": 66,
+          "acc": 0.23826714801444043
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 278,
+          "n_success": 66,
+          "acc": 0.23741007194244604
+        }
+      },
+      "span": {
+        "selected": [
+          27,
+          10
+        ],
+        "all": {
+          "n": 278,
+          "n_success": 68,
+          "acc": 0.2446043165467626
+        },
+        "donor_position_0": {
+          "n": 1,
+          "n_success": 0,
+          "acc": 0.0
+        },
+        "donor_other": {
+          "n": 277,
+          "n_success": 68,
+          "acc": 0.24548736462093862
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 278,
+          "n_success": 68,
+          "acc": 0.2446043165467626
+        }
+      }
+    },
+    "qwen2.5-7b__to__gemma-2-9b": {
+      "primary": {
+        "selected": [
+          26,
+          16
+        ],
+        "all": {
+          "n": 267,
+          "n_success": 74,
+          "acc": 0.27715355805243447
+        },
+        "donor_position_0": {
+          "n": 1,
+          "n_success": 0,
+          "acc": 0.0
+        },
+        "donor_other": {
+          "n": 266,
+          "n_success": 74,
+          "acc": 0.2781954887218045
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 267,
+          "n_success": 74,
+          "acc": 0.27715355805243447
+        }
+      },
+      "span": {
+        "selected": [
+          26,
+          16
+        ],
+        "all": {
+          "n": 267,
+          "n_success": 74,
+          "acc": 0.27715355805243447
+        },
+        "donor_position_0": {
+          "n": 1,
+          "n_success": 0,
+          "acc": 0.0
+        },
+        "donor_other": {
+          "n": 266,
+          "n_success": 74,
+          "acc": 0.2781954887218045
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 267,
+          "n_success": 74,
+          "acc": 0.27715355805243447
+        }
+      }
+    },
+    "qwen2.5-7b__to__falcon3-7b": {
+      "primary": {
+        "selected": [
+          25,
+          9
+        ],
+        "all": {
+          "n": 210,
+          "n_success": 74,
+          "acc": 0.3523809523809524
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 210,
+          "n_success": 74,
+          "acc": 0.3523809523809524
+        },
+        "recipient_position_0": {
+          "n": 2,
+          "n_success": 0,
+          "acc": 0.0
+        },
+        "recipient_other": {
+          "n": 208,
+          "n_success": 74,
+          "acc": 0.3557692307692308
+        }
+      },
+      "span": {
+        "selected": [
+          26,
+          6
+        ],
+        "all": {
+          "n": 210,
+          "n_success": 68,
+          "acc": 0.3238095238095238
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 210,
+          "n_success": 68,
+          "acc": 0.3238095238095238
+        },
+        "recipient_position_0": {
+          "n": 2,
+          "n_success": 0,
+          "acc": 0.0
+        },
+        "recipient_other": {
+          "n": 208,
+          "n_success": 68,
+          "acc": 0.3269230769230769
+        }
+      }
+    },
+    "mistral-7b-v0.3__to__qwen2.5-7b": {
+      "primary": {
+        "selected": [
+          20,
+          18
+        ],
+        "all": {
+          "n": 278,
+          "n_success": 17,
+          "acc": 0.06115107913669065
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 278,
+          "n_success": 17,
+          "acc": 0.06115107913669065
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 278,
+          "n_success": 17,
+          "acc": 0.06115107913669065
+        }
+      },
+      "span": {
+        "selected": [
+          8,
+          17
+        ],
+        "all": {
+          "n": 278,
+          "n_success": 29,
+          "acc": 0.10431654676258993
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 278,
+          "n_success": 29,
+          "acc": 0.10431654676258993
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 278,
+          "n_success": 29,
+          "acc": 0.10431654676258993
+        }
+      }
+    },
+    "mistral-7b-v0.3__to__gemma-2-9b": {
+      "primary": {
+        "selected": [
+          20,
+          14
+        ],
+        "all": {
+          "n": 424,
+          "n_success": 146,
+          "acc": 0.3443396226415094
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 424,
+          "n_success": 146,
+          "acc": 0.3443396226415094
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 424,
+          "n_success": 146,
+          "acc": 0.3443396226415094
+        }
+      },
+      "span": {
+        "selected": [
+          20,
+          14
+        ],
+        "all": {
+          "n": 424,
+          "n_success": 148,
+          "acc": 0.3490566037735849
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 424,
+          "n_success": 148,
+          "acc": 0.3490566037735849
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 424,
+          "n_success": 148,
+          "acc": 0.3490566037735849
+        }
+      }
+    },
+    "mistral-7b-v0.3__to__falcon3-7b": {
+      "primary": {
+        "selected": [
+          24,
+          6
+        ],
+        "all": {
+          "n": 250,
+          "n_success": 66,
+          "acc": 0.264
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 250,
+          "n_success": 66,
+          "acc": 0.264
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 250,
+          "n_success": 66,
+          "acc": 0.264
+        }
+      },
+      "span": {
+        "selected": [
+          24,
+          7
+        ],
+        "all": {
+          "n": 250,
+          "n_success": 73,
+          "acc": 0.292
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 250,
+          "n_success": 73,
+          "acc": 0.292
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 250,
+          "n_success": 73,
+          "acc": 0.292
+        }
+      }
+    },
+    "gemma-2-9b__to__qwen2.5-7b": {
+      "primary": {
+        "selected": [
+          24,
+          16
+        ],
+        "all": {
+          "n": 267,
+          "n_success": 37,
+          "acc": 0.13857677902621723
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 267,
+          "n_success": 37,
+          "acc": 0.13857677902621723
+        },
+        "recipient_position_0": {
+          "n": 3,
+          "n_success": 0,
+          "acc": 0.0
+        },
+        "recipient_other": {
+          "n": 264,
+          "n_success": 37,
+          "acc": 0.14015151515151514
+        }
+      },
+      "span": {
+        "selected": [
+          24,
+          14
+        ],
+        "all": {
+          "n": 267,
+          "n_success": 42,
+          "acc": 0.15730337078651685
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 267,
+          "n_success": 42,
+          "acc": 0.15730337078651685
+        },
+        "recipient_position_0": {
+          "n": 3,
+          "n_success": 0,
+          "acc": 0.0
+        },
+        "recipient_other": {
+          "n": 264,
+          "n_success": 42,
+          "acc": 0.1590909090909091
+        }
+      }
+    },
+    "gemma-2-9b__to__mistral-7b-v0.3": {
+      "primary": {
+        "selected": [
+          32,
+          10
+        ],
+        "all": {
+          "n": 424,
+          "n_success": 134,
+          "acc": 0.3160377358490566
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 424,
+          "n_success": 134,
+          "acc": 0.3160377358490566
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 424,
+          "n_success": 134,
+          "acc": 0.3160377358490566
+        }
+      },
+      "span": {
+        "selected": [
+          32,
+          10
+        ],
+        "all": {
+          "n": 424,
+          "n_success": 140,
+          "acc": 0.330188679245283
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 424,
+          "n_success": 140,
+          "acc": 0.330188679245283
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 424,
+          "n_success": 140,
+          "acc": 0.330188679245283
+        }
+      }
+    },
+    "gemma-2-9b__to__falcon3-7b": {
+      "primary": {
+        "selected": [
+          32,
+          6
+        ],
+        "all": {
+          "n": 242,
+          "n_success": 84,
+          "acc": 0.34710743801652894
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 242,
+          "n_success": 84,
+          "acc": 0.34710743801652894
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 242,
+          "n_success": 84,
+          "acc": 0.34710743801652894
+        }
+      },
+      "span": {
+        "selected": [
+          34,
+          6
+        ],
+        "all": {
+          "n": 242,
+          "n_success": 94,
+          "acc": 0.3884297520661157
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 242,
+          "n_success": 94,
+          "acc": 0.3884297520661157
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 242,
+          "n_success": 94,
+          "acc": 0.3884297520661157
+        }
+      }
+    },
+    "falcon3-7b__to__qwen2.5-7b": {
+      "primary": {
+        "selected": [
+          21,
+          14
+        ],
+        "all": {
+          "n": 210,
+          "n_success": 24,
+          "acc": 0.11428571428571428
+        },
+        "donor_position_0": {
+          "n": 2,
+          "n_success": 0,
+          "acc": 0.0
+        },
+        "donor_other": {
+          "n": 208,
+          "n_success": 24,
+          "acc": 0.11538461538461539
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 210,
+          "n_success": 24,
+          "acc": 0.11428571428571428
+        }
+      },
+      "span": {
+        "selected": [
+          4,
+          7
+        ],
+        "all": {
+          "n": 210,
+          "n_success": 27,
+          "acc": 0.12857142857142856
+        },
+        "donor_position_0": {
+          "n": 2,
+          "n_success": 0,
+          "acc": 0.0
+        },
+        "donor_other": {
+          "n": 208,
+          "n_success": 27,
+          "acc": 0.12980769230769232
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 210,
+          "n_success": 27,
+          "acc": 0.12857142857142856
+        }
+      }
+    },
+    "falcon3-7b__to__mistral-7b-v0.3": {
+      "primary": {
+        "selected": [
+          26,
+          12
+        ],
+        "all": {
+          "n": 250,
+          "n_success": 61,
+          "acc": 0.244
+        },
+        "donor_position_0": {
+          "n": 2,
+          "n_success": 0,
+          "acc": 0.0
+        },
+        "donor_other": {
+          "n": 248,
+          "n_success": 61,
+          "acc": 0.24596774193548387
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 250,
+          "n_success": 61,
+          "acc": 0.244
+        }
+      },
+      "span": {
+        "selected": [
+          26,
+          12
+        ],
+        "all": {
+          "n": 250,
+          "n_success": 63,
+          "acc": 0.252
+        },
+        "donor_position_0": {
+          "n": 2,
+          "n_success": 0,
+          "acc": 0.0
+        },
+        "donor_other": {
+          "n": 248,
+          "n_success": 63,
+          "acc": 0.2540322580645161
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 250,
+          "n_success": 63,
+          "acc": 0.252
+        }
+      }
+    },
+    "falcon3-7b__to__gemma-2-9b": {
+      "primary": {
+        "selected": [
+          23,
+          16
+        ],
+        "all": {
+          "n": 242,
+          "n_success": 80,
+          "acc": 0.3305785123966942
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 242,
+          "n_success": 80,
+          "acc": 0.3305785123966942
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 242,
+          "n_success": 80,
+          "acc": 0.3305785123966942
+        }
+      },
+      "span": {
+        "selected": [
+          23,
+          16
+        ],
+        "all": {
+          "n": 242,
+          "n_success": 83,
+          "acc": 0.34297520661157027
+        },
+        "donor_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "donor_other": {
+          "n": 242,
+          "n_success": 83,
+          "acc": 0.34297520661157027
+        },
+        "recipient_position_0": {
+          "n": 0,
+          "n_success": 0,
+          "acc": null
+        },
+        "recipient_other": {
+          "n": 242,
+          "n_success": 83,
+          "acc": 0.34297520661157027
+        }
+      }
+    }
+  }
+}

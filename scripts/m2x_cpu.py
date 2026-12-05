@@ -53,7 +53,13 @@ def pairs() -> list[str]:
     return milestone2_pair_names()
 
 
+INCLUDED_OVERRIDE: list[str] | None = None  # Block G: pairs meeting the criteria under another map
+
+
 def included() -> list[str]:
+    """Included pairs of Milestone 2 (Gate 1b file), unless another list was set (--included-json, Block G)."""
+    if INCLUDED_OVERRIDE is not None:
+        return list(INCLUDED_OVERRIDE)
     return rj(GATE)["included"]["included"]
 
 
@@ -298,8 +304,8 @@ def symmetry_figures(run, out: dict, transfer_of) -> None:
         plt.close(fig)
 
 
-def cmd_symmetry(out_root: str, sweep_root: str | None = None, name: str = "symmetry") -> None:
-    tag = "primary map, Milestone 2 validation surfaces" if sweep_root is None else "span-restricted map, validation surfaces (step 2d)"
+def cmd_symmetry(out_root: str, sweep_root: str | None = None, name: str = "symmetry", tag: str | None = None) -> None:
+    tag = tag or ("primary map, Milestone 2 validation surfaces" if sweep_root is None else "span-restricted map, validation surfaces (step 2d)")
     transfer_of = (lambda p: transfer(p)) if sweep_root is None else (lambda p: transfer(p, sweep_root))
     run = new_run(out_root, name, {"sweep_root": sweep_root or SWEEP})
     out = symmetry_tables(transfer_of, tag)
@@ -428,7 +434,7 @@ def cmd_templates(out_root: str, sweep_root: str | None = None, name: str = "tem
         L.append(f"| {short(p)} | {c(r['val_selected'])} | {c(r['lopo']['mean']['cell'])} | {c(r['lopo']['rank1']['cell'])} | "
                  f"{c(r['lomo_donor_out']['rank1']['cell'])} | {c(r['lomo_recipient_out']['rank1']['cell'])} | {c(r['matched_depth']['cell'])} | "
                  f"{c(r['scores']['mknn/raw']['cell'])} | {c(r['scores']['mknn/zscore']['cell'])} | {c(r['scores']['cka/raw']['cell'])} |")
-    L += ["", "## Milestone 1 pairs (exploratory sweeps), templates fitted on all nine included Milestone 2 pairs", "",
+    L += ["", f"## Milestone 1 pairs (exploratory sweeps), templates fitted on all {len(inc)} included Milestone 2 pairs", "",
           "| pair | grid max depth (A, B) | (i) mean | (ii) rank-1 | (iii) matched depth | mkNN raw | mkNN z | CKA raw | CKA z | RPA | cell (ii) / validation-selected |",
           "|---|---|---|---|---|---|---|---|---|---|---|"]
     for p, r in m1.items():
@@ -591,13 +597,17 @@ if __name__ == "__main__":
     ap.add_argument("--out-root", default="results/m2x")
     ap.add_argument("--sweep-root", default=None, help="symmetry/templates on another set of surfaces (step 2d)")
     ap.add_argument("--name", default=None, help="output directory name (with --sweep-root)")
+    ap.add_argument("--included-json", default=None, help="JSON list of pairs to use as the included pairs (Block G)")
+    ap.add_argument("--tag", default=None, help="description of the surfaces, for titles (symmetry)")
     a = ap.parse_args()
+    if a.included_json:
+        INCLUDED_OVERRIDE = rj(a.included_json)
     if a.command in ("criteria", "all"):
         cmd_criteria(a.out_root)
     if a.command in ("chance", "all"):
         cmd_chance(a.out_root)
     if a.command in ("symmetry", "all"):
-        cmd_symmetry(a.out_root, a.sweep_root, a.name or "symmetry")
+        cmd_symmetry(a.out_root, a.sweep_root, a.name or "symmetry", a.tag)
     if a.command in ("templates", "all"):
         cmd_templates(a.out_root, a.sweep_root, a.name or "templates")
     if a.command in ("p5relation", "all"):

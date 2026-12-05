@@ -214,9 +214,9 @@ def main() -> None:
             f"**{pct(float(np.median(med[k]['primary'])))} / {pct(float(np.median(med[k]['span_restricted'])))}**" if med[k]["primary"] else "–" for k in order) + " |")
         gaps = {k: [] for k in order[1:]}
         for pair in inc:
-            base = c[(c.pair == pair) & (c.cell == "val_selected") & (c.map == "primary")]["acc"].iloc[0]
+            base = c[(c.pair == pair) & (c.cell == "val_selected") & (c["map"] == "primary")]["acc"].iloc[0]
             for k in order[1:]:
-                g = c[(c.pair == pair) & (c.cell == k) & (c.map == "primary")]
+                g = c[(c.pair == pair) & (c.cell == k) & (c["map"] == "primary")]
                 if not g.empty:
                     gaps[k].append(abs(g["acc"].iloc[0] - base) <= 0.05)
         L += ["", "Included pairs whose primary-map test transfer at the rule's cell is within 5 points of the validation-selected cell: "

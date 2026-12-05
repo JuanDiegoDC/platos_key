@@ -1,36 +1,0 @@
-Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:01<14:42,  1.91s/it]Loading weights:  24%|██▍       | 113/464 [00:02<00:04, 78.30it/s]Loading weights:  38%|███▊      | 176/464 [00:02<00:03, 73.64it/s]Loading weights:  46%|████▌     | 214/464 [00:03<00:03, 67.24it/s]Loading weights:  52%|█████▏    | 239/464 [00:04<00:03, 66.92it/s]Loading weights:  56%|█████▌    | 258/464 [00:04<00:03, 65.49it/s]Loading weights:  59%|█████▉    | 273/464 [00:04<00:02, 66.96it/s]Loading weights:  61%|██████▏   | 285/464 [00:04<00:02, 66.45it/s]Loading weights:  64%|██████▍   | 296/464 [00:04<00:02, 64.89it/s]Loading weights:  66%|██████▌   | 305/464 [00:05<00:02, 66.18it/s]Loading weights:  68%|██████▊   | 314/464 [00:05<00:02, 61.48it/s]Loading weights:  69%|██████▉   | 322/464 [00:05<00:02, 62.29it/s]Loading weights:  72%|███████▏  | 333/464 [00:05<00:02, 52.91it/s]Loading weights:  75%|███████▌  | 349/464 [00:05<00:01, 70.26it/s]Loading weights:  77%|███████▋  | 359/464 [00:05<00:01, 64.74it/s]Loading weights:  79%|███████▉  | 367/464 [00:06<00:01, 58.21it/s]Loading weights:  81%|████████▏ | 377/464 [00:06<00:01, 55.80it/s]Loading weights:  84%|████████▎ | 388/464 [00:06<00:01, 62.80it/s]Loading weights:  86%|████████▌ | 399/464 [00:06<00:01, 62.53it/s]Loading weights:  88%|████████▊ | 410/464 [00:06<00:00, 67.98it/s]Loading weights:  91%|█████████ | 421/464 [00:06<00:00, 64.43it/s]Loading weights:  93%|█████████▎| 432/464 [00:07<00:00, 62.29it/s]Loading weights:  95%|█████████▌| 443/464 [00:07<00:00, 60.44it/s]Loading weights:  98%|█████████▊| 454/464 [00:07<00:00, 66.67it/s]Loading weights: 100%|██████████| 464/464 [00:07<00:00, 61.89it/s]
-mistral-7b-v0.3__to__gemma-2-9b val_selected (20,14): primary 0.344  span-restricted 0.349
-mistral-7b-v0.3__to__gemma-2-9b random-rotation control: [0.0, 0.0, 0.0, 0.0023584905660377358, 0.0]
-{
- "mistral-7b-v0.3__to__gemma-2-9b": {
-  "selected": [
-   20,
-   14
-  ],
-  "saved_m2": {
-   "primary": 0.3443396226415094,
-   "span_restricted": 0.3490566037735849
-  },
-  "this_machine": {
-   "primary": 0.3443396226415094,
-   "span_restricted": 0.3490566037735849
-  },
-  "diff_points": {
-   "primary": 0.0,
-   "span_restricted": 0.0
-  },
-  "primary_per_fact_agreement_with_saved": 1.0,
-  "n_test": 424,
-  "random_rotation": {
-   "per_seed": [
-    0.0,
-    0.0,
-    0.0,
-    0.0023584905660377358,
-    0.0
-   ],
-   "max": 0.0023584905660377358,
-   "saved_m2_max": 0.0023584905660377358
-  }
- }
-}

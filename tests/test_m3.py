@@ -57,3 +57,65 @@ def test_template_sha256_is_of_the_values():
     assert m3.template_sha256(T) != m3.template_sha256(T.T)
     with pytest.raises(ValueError):
         m3.template_sha256(T[:5])
+
+
+def _keys(n=40, dA=12, dB=10, seed=0, outliers=()):
+    rng = np.random.default_rng(seed)
+    KA, KB = rng.standard_normal((n, dA)), rng.standard_normal((n, dB))
+    for i in outliers:
+        KA[i] *= 50.0
+    return KA, KB
+
+
+def test_shuffled_control_has_map_A_means_and_scale_and_a_different_rotation():
+    from pkt.scale import fit_outlier_excluded
+
+    KA, KB = _keys(outliers=(3, 17))
+    mA, info = fit_outlier_excluded(KA, KB)
+    assert info["n_excluded"] == 2
+    m, sinfo = m3.fit_shuffled_map_A(KA, KB, mA, seed=0)
+    assert sinfo["n_train_kept"] == 38
+    assert (m.mu_A == mA.mu_A).all() and (m.mu_B == mA.mu_B).all() and m.s == mA.s
+    assert not np.allclose(m.W, mA.W)
+    m2, _ = m3.fit_shuffled_map_A(KA, KB, mA, seed=0)
+    np.testing.assert_allclose(m2.W, m.W)
+
+
+def test_shuffled_control_without_outliers_is_the_block_g_control():
+    # no key excluded: the same permutation and fit as Block G (commit 53f163a): variant A fitted on permuted donor rows
+    from pkt.scale import fit_outlier_excluded
+
+    KA, KB = _keys()
+    mA, _ = fit_outlier_excluded(KA, KB)
+    m, _ = m3.fit_shuffled_map_A(KA, KB, mA, seed=0)
+    perm = np.random.default_rng(0).permutation(len(KA))
+    ref, _ = fit_outlier_excluded(KA[perm], KB)
+    np.testing.assert_allclose(m.W, ref.W, atol=1e-10)
+
+
+def test_shuffled_control_refuses_a_map_fitted_on_other_keys():
+    from pkt.scale import fit_outlier_excluded
+
+    KA, KB = _keys()
+    mA, _ = fit_outlier_excluded(KA + 1.0, KB)
+    with pytest.raises(RuntimeError):
+        m3.fit_shuffled_map_A(KA, KB, mA, seed=0)
+
+
+def test_milestone3_pairs():
+    names = m3.milestone3_pair_names()
+    assert len(names) == 12 and len(set(names)) == 12
+    assert names[0] == "llama-3.1-8b__to__olmo-2-7b"
+
+
+def test_load_template_checks_the_hash(tmp_path):
+    import json
+
+    T = m3.load_template()
+    assert T.shape == (10, 10)
+    assert m3.template_sha256(T) == "94a2a4c7c56ce1088cd678b57a01639c559fdd3bb139a09abc683ff4aa28e8fa"
+    d = json.load(open("results/m3_template/template.json"))
+    d["T"][0][0] += 1e-9
+    json.dump(d, open(tmp_path / "t.json", "w"))
+    with pytest.raises(ValueError):
+        m3.load_template(str(tmp_path / "t.json"))

@@ -1,0 +1,8 @@
+# Milestone 3 (Registration 3, https://osf.io/d37us). scripts/02_recall_filter.py, one run per model (--model <short>):
+# llama-3.1-8b, olmo-2-7b, deepseek-7b, qwen3-8b. Same facts, decoding and matching as Milestones 1 and 2.
+models_yaml: configs/models.yaml
+facts_run: results/m1_facts_v2      # LRE + CounterFact, facts.parquet sha256 5e1c225f... (Registration 3, Section 4)
+max_new_tokens: 8
+batch_size: 32
+seed: 0
+out_root: results/m3_recall         # pair_counts.{json,md} are written here by steps 02 and 02b

@@ -1,0 +1,8 @@
+# Milestone 3 (Registration 3). scripts/03_extract_keys.py, one run per model (--model <short>).
+models_yaml: configs/models.yaml
+facts_run: results/m1_facts_v2
+recall_root: results/m3_recall        # extract keys only for facts this model recalls
+batch_size: 16
+seed: 0
+cache_root: cache/keys
+out_root: results/m3_keys

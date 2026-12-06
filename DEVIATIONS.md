@@ -239,3 +239,44 @@ The assertions are unchanged.
 
 **When.** Before any Milestone 3 model was loaded. **Affects.** DeepSeek's recalled facts (at most 24 primary facts
 fewer). No threshold or decision rule.
+
+## 2026-12-06 — Milestone 3: implementation choices not fixed by Registration 3 (before recall, keys or any sweep)
+
+**What.** Registration 3 (https://osf.io/d37us) fixes the hypotheses, maps, template and thresholds and leaves the
+details below open. Each takes the stricter or the least-changed reading, and was fixed before any recall, key or
+transfer was computed on a Milestone 3 model. None changes data, prompts, matching, splits, grid, maps, template,
+thresholds or decision rules.
+
+- **Sweep (`scripts/m3_sweep.py`).** Every validation cell, test run and control is a standard run with batch 64
+  (step 04's protocol). Block G's stacked batches are not used. In a cell where map A drops no training fact, A and
+  F are the same map, so the cell is run once and its outcomes stored for both.
+- **Shuffled-correspondence control "with map A's means and scale".** The training facts map A keeps at its selected
+  cell are the fitting set; their donor rows are permuted (numpy `default_rng(0).permutation`) and the
+  span-restricted rotation is fitted on the broken correspondences. Means and scale are then exactly map A's.
+  (Block G re-applied the exclusion rule after permuting all rows, which moves the means and scale slightly when a
+  fact is dropped; with no fact dropped the two are the same computation.)
+- **Random-map control:** `random_rotation_map(map A, seeds 0–4)`; **recipient mean:** map A's μ_B; **self-swap
+  reference:** test accuracy at the recipient layer with the best validation self-swap (as in Milestone 2);
+  **chance rate:** `pkt.evaluate.same_relation_chance_rate` (without replacement, weighted by test facts);
+  **seeded-completion map:** Registration 2's primary map (all training facts, completion seed 0, GPU) at map A's
+  selected cell; **noise floor:** map A's test run repeated at batch size 1.
+- **Included pairs:** per-pair criteria under map A and at least 200 shared test facts (as in Milestone 2).
+- **H1.** Peak and Δ from map A's validation outcomes with `pkt.surfaces.p5_delta` (Milestone 2's P5 code).
+- **H2.** ρ_T: T on the pair's grid against map A's validation surface. Similarity on all of the pair's validation
+  facts; z-score statistics from the pair's training keys of that model and layer (as in Registration 2's P1). An
+  undefined ρ fails the criterion it enters and is counted. Thresholds are inclusive.
+- **H3.** Test transfer under map A at the template-selected cell is computed inside the sweep script (the cell
+  depends only on the frozen T and the grid). "Within 5 percentage points" is an absolute difference of at most
+  5.0 points in either direction. The ratio is template-cell transfer over validation-cell transfer.
+- **H4.** A direction's peak is its peak-region centroid (H1's). On the plane (X depth, Y depth), X→Y's peak is
+  (donor depth, recipient depth) and Y→X's is (recipient depth, donor depth). A similarity score's miss is the mean
+  distance from its own peak-region centroid (cells at least 90% of its maximum) to the two transfer peaks.
+- **H5.** A model's "training facts" are the primary facts it recalls in the train split. Position 0 is read from
+  the key index of step 03 (last subject token at index 0 of the unpadded sequence). (a) is judged on **every**
+  position-0 training key (the smallest of their norms against 10× the median norm of all the model's training
+  keys at that layer), at more than half of the model's grid layers; the median position-0 norm is reported
+  alongside. (b) and (c) run over included pairs (Section 6 of Registration 3 leaves other pairs out of H1–H5);
+  the same medians over all 12 pairs are reported alongside. Gains are in percentage points of test transfer, map A
+  minus map F, each at its own validation-selected cell.
+
+**Affects.** How Gate 1c and H1–H5 are computed. No threshold changes.

@@ -46,6 +46,18 @@ def template_sha256(T: np.ndarray) -> str:
     return hashlib.sha256(np.ascontiguousarray(T, dtype="<f8").tobytes()).hexdigest()
 
 
+def load_template(path: str = "results/m3_template/template.json") -> np.ndarray:
+    """The frozen T from its committed JSON; fails if the values do not hash to the recorded sha256."""
+    import json
+
+    with open(path, encoding="utf-8") as f:
+        d = json.load(f)
+    T = np.array(d["T"], dtype=np.float64)
+    if template_sha256(T) != d["T_sha256_le_float64_c_order"]:
+        raise ValueError(f"{path}: T does not match its recorded sha256")
+    return T
+
+
 def template_surface(T: np.ndarray, n_layers_A: int, n_layers_B: int, layers_A: list[int] | None = None,
                      layers_B: list[int] | None = None) -> pd.DataFrame:
     """Step 5: T at every cell of a pair's grid (default: Registration 2's full-depth grid), by bilinear
@@ -64,3 +76,46 @@ def template_cell(surface: pd.DataFrame) -> tuple[int, int]:
     g = surface.sort_values(["layer_A", "layer_B"]).reset_index(drop=True)
     row = g[g["value"] == g["value"].max()].iloc[0]
     return int(row["layer_A"]), int(row["layer_B"])
+
+
+# -------------------------------------------------------------------------------------------------
+# Pairs, map A's shuffled-correspondence control
+# -------------------------------------------------------------------------------------------------
+
+MAP_DIRS = {"A": "A_outlier_excluded", "F": "F_span_frobenius"}  # map -> results/m3_sweep/<directory>
+
+
+def milestone3_models(models_yaml: str = "configs/models.yaml") -> list[str]:
+    import yaml
+
+    with open(models_yaml, encoding="utf-8") as f:
+        return [m["short"] for m in yaml.safe_load(f)["milestone_3"]]
+
+
+def milestone3_pair_names(models_yaml: str = "configs/models.yaml") -> list[str]:
+    """The 12 directed pairs among the Milestone 3 models, "<donor>__to__<recipient>" (configs/models.yaml order)."""
+    shorts = milestone3_models(models_yaml)
+    return [f"{d}__to__{r}" for d in shorts for r in shorts if d != r]
+
+
+def fit_shuffled_map_A(K_A: np.ndarray, K_B: np.ndarray, map_A, seed: int, device: str | None = None):
+    """Shuffled-correspondence control with map A's means and scale (Registration 3, Section 4).
+
+    The training facts map A keeps at this cell (pkt.scale.keep_mask) are the fitting set. Their donor rows are
+    permuted (numpy default_rng(seed).permutation, as pkt.maps.fit_shuffled_procrustes) and the span-restricted
+    rotation is fitted on the broken correspondences. Permuting rows within the kept set leaves both means and
+    both centred Frobenius norms unchanged, so the control has map A's means and scale; they are checked and then
+    taken from map A itself, so they are identical to the last bit. Returns (LinearMap, info).
+    """
+    from pkt.maps import LinearMap, fit_procrustes_span_restricted
+    from pkt.scale import keep_mask
+
+    K_A, K_B = np.asarray(K_A, dtype=np.float64), np.asarray(K_B, dtype=np.float64)
+    keep = keep_mask(K_A, K_B)
+    KA_k, KB_k = K_A[keep], K_B[keep]
+    perm = np.random.default_rng(seed).permutation(len(KA_k))
+    m, info = fit_procrustes_span_restricted(KA_k[perm], KB_k, device=device)
+    if not (np.allclose(m.mu_A, map_A.mu_A, rtol=1e-9, atol=1e-9) and np.allclose(m.mu_B, map_A.mu_B, rtol=1e-9, atol=1e-9)
+            and np.isclose(m.s, map_A.s, rtol=1e-9)):
+        raise RuntimeError("the shuffled control's means or scale differ from map A's; was map_A fitted on these keys?")
+    return LinearMap(mu_A=map_A.mu_A, mu_B=map_A.mu_B, W=m.W, s=float(map_A.s)), {**info, "n_train_kept": int(keep.sum())}

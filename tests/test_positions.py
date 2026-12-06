@@ -82,6 +82,22 @@ def _nfc(s: str) -> str:
     return unicodedata.normalize("NFC", s)
 
 
+def _text_up_to(tok, prompt: str, enc, pos: int) -> tuple[str, str]:
+    """Text spelled by the tokens up to and including `pos`, and up to but excluding it (NFC).
+
+    Normally the decoded ids. Some tokenizers cannot decode their own ids for a few characters:
+    deepseek-llm-7b-base stores 13 accented letters (ö, ü, ú, ...) as added tokens that its ByteLevel decoder turns
+    into U+FFFD (DEVIATIONS.md 2026-12-06). When the decoded text holds U+FFFD, the text is rebuilt from the
+    character offsets instead (the quantity positions are computed from)."""
+    ids, offs = enc["input_ids"], enc["offset_mapping"]
+    with_pos = tok.decode(ids[: pos + 1], skip_special_tokens=True)
+    without_pos = tok.decode(ids[:pos], skip_special_tokens=True)
+    if "\ufffd" in with_pos and "\ufffd" not in prompt:
+        ends = [e for s, e in offs[:pos] if e > s]
+        with_pos, without_pos = prompt[: offs[pos][1]], prompt[: max(ends)] if ends else ""
+    return _nfc(with_pos), _nfc(without_pos)
+
+
 @pytest.mark.hf
 @pytest.mark.parametrize("template", TEMPLATES)
 @pytest.mark.parametrize("subject", TRICKY_SUBJECTS)
@@ -94,8 +110,7 @@ def test_real_tokenizer_position_decodes_to_subject(m1_tokenizer, template, subj
     enc = tok(prompt, return_offsets_mapping=True)
     pos = last_subject_token_index(enc["offset_mapping"], start, end)
     ids = enc["input_ids"]
-    with_pos = _nfc(tok.decode(ids[: pos + 1], skip_special_tokens=True))
-    without_pos = _nfc(tok.decode(ids[:pos], skip_special_tokens=True))
+    with_pos, without_pos = _text_up_to(tok, prompt, enc, pos)
     # Decoding up to and including the chosen token spells the whole subject (the token may also carry
     # the subject's trailing character merged with what follows, so compare on a prefix-cleaned basis).
     assert _nfc(subject) in with_pos, (name, prompt, pos, with_pos)
@@ -185,8 +200,7 @@ def test_real_tokenizer_positions_on_counterfact_prompts(m1_tokenizer):
         enc = tok(f.prompt, return_offsets_mapping=True)
         pos = last_subject_token_index(enc["offset_mapping"], f.subj_start, f.subj_end)
         ids = enc["input_ids"]
-        with_pos = _nfc(tok.decode(ids[: pos + 1], skip_special_tokens=True))
-        without_pos = _nfc(tok.decode(ids[:pos], skip_special_tokens=True))
+        with_pos, without_pos = _text_up_to(tok, f.prompt, enc, pos)
         if _nfc(f.subject) not in with_pos or without_pos.endswith(_nfc(f.subject)):
             failures.append((f.prompt, pos, with_pos))
     assert not failures, (name, len(failures), failures[:5])

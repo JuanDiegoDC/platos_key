@@ -23,14 +23,18 @@ def milestone2_model_ids() -> list[str]:
     return [m["hf_id"] for m in _models_yaml()["milestone_2"]]
 
 
+def milestone3_model_ids() -> list[str]:
+    return [m["hf_id"] for m in _models_yaml()["milestone_3"]]
+
+
 def attn_implementations() -> dict[str, str]:
     """hf_id -> attn_implementation for the models that need one (Gemma-2: eager), from configs/models.yaml."""
     return {m["hf_id"]: m["attn_implementation"] for g in _models_yaml().values() for m in g if "attn_implementation" in m}
 
 
 def position_test_model_ids() -> list[str]:
-    """Tokenizers checked by the position tests: every Milestone 1 and Milestone 2 model."""
-    return milestone1_model_ids() + milestone2_model_ids()
+    """Tokenizers checked by the position tests: every Milestone 1, 2 and 3 model."""
+    return milestone1_model_ids() + milestone2_model_ids() + milestone3_model_ids()
 
 
 def hub_skip(exc: Exception, what: str) -> None:

@@ -17,7 +17,7 @@ from pkt.keys import extract_keys, to_float16_checked
 from pkt.models import get_decoder_blocks, load_model_and_tokenizer
 from pkt.patching import PatchSpec, greedy_generate
 from pkt.positions import encode_batch
-from conftest import attn_implementations, hub_skip, milestone1_model_ids, milestone2_model_ids
+from conftest import attn_implementations, hub_skip, milestone1_model_ids, milestone2_model_ids, milestone3_model_ids
 
 pytestmark = pytest.mark.realmodel
 if not os.environ.get("PKT_REAL_MODEL_TESTS"):
@@ -30,7 +30,7 @@ PROMPTS = [
 ]
 
 
-REAL_MODELS = milestone1_model_ids() + milestone2_model_ids()
+REAL_MODELS = milestone1_model_ids() + milestone2_model_ids() + milestone3_model_ids()
 ATTN = attn_implementations()  # Gemma-2 must run with eager attention (CLAUDE.md)
 assert ATTN.get("google/gemma-2-9b") == "eager"
 
@@ -45,7 +45,7 @@ def _device() -> str:
 @pytest.fixture(scope="module", params=REAL_MODELS)
 def real_model(request):
     device = _device()
-    big = request.param in milestone2_model_ids()  # 7-9B models: 15-18 GB in bf16
+    big = request.param in milestone2_model_ids() + milestone3_model_ids()  # 7-9B models: 15-18 GB in bf16
     if big and device != "cuda" and not os.environ.get("PKT_REAL_MODEL_GEMMA_CPU"):
         pytest.skip("7-9B real-model checks run on CUDA (set PKT_REAL_MODEL_GEMMA_CPU=1 to force CPU)")
     try:

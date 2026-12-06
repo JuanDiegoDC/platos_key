@@ -215,3 +215,27 @@ after seeing which parts of H5 it makes testable; that is the less conservative 
 
 **Affects.** H5 (which models are affected; part (c) untestable). No data, prompt, map, grid, threshold or decision
 rule changes.
+
+## 2026-12-06 — Milestone 3: DeepSeek-LLM-7B-base cannot decode 13 accented letters (no change to the plan)
+
+**What was found.** The tokenizer file of deepseek-ai/deepseek-llm-7b-base stores 13 accented letters
+(ø ö ú ÿ õ ÷ û ý À ù Á þ ü) as added tokens, and its own ByteLevel decoder turns each of them into U+FFFD when ids
+are decoded (the same with the `tokenizers` library alone, so it is the model's file, not the loader). Encoding and
+character offsets are correct, so prompts and last-subject-token positions are unaffected. Found by the position
+tests, before any model was loaded.
+
+**Effect.** The recall filter and the transfer criterion match the decoded continuation against the answer. For
+DeepSeek, an answer that contains one of these letters can never match: 24 of the 9,032 primary facts (21 train,
+3 validation, 0 test; nearly all in `person_father`), 25 of all 11,684. These facts cannot count as recalled by
+DeepSeek, so they drop out of its six pairs through the registered recall filter. No fact can be wrongly counted as
+recalled or transferred.
+
+**What Milestone 3 does.** Nothing changes: the same decoding and matching for every model, as registered. Repairing
+the decoder for one model would change the recall filter for that model only.
+
+**Tests.** `tests/test_positions.py` checks positions by decoding the ids; where the decoded text holds U+FFFD that
+the prompt does not, it now rebuilds the text from the character offsets (the quantity the positions come from).
+The assertions are unchanged.
+
+**When.** Before any Milestone 3 model was loaded. **Affects.** DeepSeek's recalled facts (at most 24 primary facts
+fewer). No threshold or decision rule.

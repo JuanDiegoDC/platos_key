@@ -21,3 +21,13 @@ milestone_2:
     attn_implementation: eager
   - hf_id: tiiuae/Falcon3-7B-Base
     short: falcon3-7b
+milestone_3:   # Registration 3 (https://osf.io/d37us), Section 4. Default attention unless the identity-patch check fails.
+  - hf_id: meta-llama/Llama-3.1-8B
+    short: llama-3.1-8b
+    gated: true
+  - hf_id: allenai/OLMo-2-1124-7B        # float32 weights, loaded in bfloat16 like the others
+    short: olmo-2-7b
+  - hf_id: deepseek-ai/deepseek-llm-7b-base
+    short: deepseek-7b
+  - hf_id: Qwen/Qwen3-8B-Base
+    short: qwen3-8b

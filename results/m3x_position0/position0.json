@@ -1,0 +1,335 @@
+{
+  "label": "exploratory (after Milestone 3)",
+  "per_model": {
+    "llama-3.1-8b": {
+      "n_recalled_primary": 2988,
+      "by_split": {
+        "train": {
+          "n": 1735,
+          "n_position_0": 0
+        },
+        "val": {
+          "n": 619,
+          "n_position_0": 0
+        },
+        "test": {
+          "n": 634,
+          "n_position_0": 0
+        }
+      },
+      "n_train": 1735,
+      "position_0_training_facts": []
+    },
+    "olmo-2-7b": {
+      "n_recalled_primary": 2007,
+      "by_split": {
+        "train": {
+          "n": 1170,
+          "n_position_0": 8
+        },
+        "val": {
+          "n": 418,
+          "n_position_0": 0
+        },
+        "test": {
+          "n": 419,
+          "n_position_0": 2
+        }
+      },
+      "n_train": 1170,
+      "position_0_training_facts": [
+        {
+          "fact_id": "cf_capital::Scotland",
+          "relation": "cf_capital",
+          "subject": "Scotland"
+        },
+        {
+          "fact_id": "cf_capital::Israel",
+          "relation": "cf_capital",
+          "subject": "Israel"
+        },
+        {
+          "fact_id": "food_from_country::Pizza",
+          "relation": "food_from_country",
+          "subject": "Pizza"
+        },
+        {
+          "fact_id": "landmark_in_country::Registro",
+          "relation": "landmark_in_country",
+          "subject": "Registro"
+        },
+        {
+          "fact_id": "person_father::Batman",
+          "relation": "person_father",
+          "subject": "Batman"
+        },
+        {
+          "fact_id": "person_father::Apollo",
+          "relation": "person_father",
+          "subject": "Apollo"
+        },
+        {
+          "fact_id": "person_mother::Apollo",
+          "relation": "person_mother",
+          "subject": "Apollo"
+        },
+        {
+          "fact_id": "superhero_person::Batman",
+          "relation": "superhero_person",
+          "subject": "Batman"
+        }
+      ]
+    },
+    "deepseek-7b": {
+      "n_recalled_primary": 1868,
+      "by_split": {
+        "train": {
+          "n": 1075,
+          "n_position_0": 3
+        },
+        "val": {
+          "n": 409,
+          "n_position_0": 0
+        },
+        "test": {
+          "n": 384,
+          "n_position_0": 0
+        }
+      },
+      "n_train": 1075,
+      "position_0_training_facts": [
+        {
+          "fact_id": "cf_capital::Portugal",
+          "relation": "cf_capital",
+          "subject": "Portugal"
+        },
+        {
+          "fact_id": "cf_capital::Israel",
+          "relation": "cf_capital",
+          "subject": "Israel"
+        },
+        {
+          "fact_id": "landmark_in_country::Olot",
+          "relation": "landmark_in_country",
+          "subject": "Olot"
+        }
+      ]
+    },
+    "qwen3-8b": {
+      "n_recalled_primary": 1639,
+      "by_split": {
+        "train": {
+          "n": 953,
+          "n_position_0": 10
+        },
+        "val": {
+          "n": 352,
+          "n_position_0": 0
+        },
+        "test": {
+          "n": 334,
+          "n_position_0": 1
+        }
+      },
+      "n_train": 953,
+      "position_0_training_facts": [
+        {
+          "fact_id": "cf_capital::Scotland",
+          "relation": "cf_capital",
+          "subject": "Scotland"
+        },
+        {
+          "fact_id": "cf_capital::Israel",
+          "relation": "cf_capital",
+          "subject": "Israel"
+        },
+        {
+          "fact_id": "company_hq::BP",
+          "relation": "company_hq",
+          "subject": "BP"
+        },
+        {
+          "fact_id": "food_from_country::Pizza",
+          "relation": "food_from_country",
+          "subject": "Pizza"
+        },
+        {
+          "fact_id": "person_father::Batman",
+          "relation": "person_father",
+          "subject": "Batman"
+        },
+        {
+          "fact_id": "person_father::Prince",
+          "relation": "person_father",
+          "subject": "Prince"
+        },
+        {
+          "fact_id": "person_father::Apollo",
+          "relation": "person_father",
+          "subject": "Apollo"
+        },
+        {
+          "fact_id": "person_mother::Batman",
+          "relation": "person_mother",
+          "subject": "Batman"
+        },
+        {
+          "fact_id": "person_mother::Apollo",
+          "relation": "person_mother",
+          "subject": "Apollo"
+        },
+        {
+          "fact_id": "superhero_person::Batman",
+          "relation": "superhero_person",
+          "subject": "Batman"
+        }
+      ]
+    }
+  },
+  "per_pair": [
+    {
+      "pair": "llama-3.1-8b__to__olmo-2-7b",
+      "layer_A": 20,
+      "layer_B": 8,
+      "n_train": 938,
+      "n_dropped": 0,
+      "n_dropped_donor_side": 0,
+      "n_dropped_recipient_side": 0,
+      "n_dropped_position_0": 0,
+      "n_position_0_train_donor": 0,
+      "n_position_0_train_recipient": 5
+    },
+    {
+      "pair": "llama-3.1-8b__to__deepseek-7b",
+      "layer_A": 20,
+      "layer_B": 8,
+      "n_train": 907,
+      "n_dropped": 3,
+      "n_dropped_donor_side": 0,
+      "n_dropped_recipient_side": 3,
+      "n_dropped_position_0": 2,
+      "n_position_0_train_donor": 0,
+      "n_position_0_train_recipient": 2
+    },
+    {
+      "pair": "llama-3.1-8b__to__qwen3-8b",
+      "layer_A": 20,
+      "layer_B": 14,
+      "n_train": 795,
+      "n_dropped": 7,
+      "n_dropped_donor_side": 0,
+      "n_dropped_recipient_side": 7,
+      "n_dropped_position_0": 7,
+      "n_position_0_train_donor": 0,
+      "n_position_0_train_recipient": 7
+    },
+    {
+      "pair": "olmo-2-7b__to__llama-3.1-8b",
+      "layer_A": 22,
+      "layer_B": 10,
+      "n_train": 938,
+      "n_dropped": 0,
+      "n_dropped_donor_side": 0,
+      "n_dropped_recipient_side": 0,
+      "n_dropped_position_0": 0,
+      "n_position_0_train_donor": 5,
+      "n_position_0_train_recipient": 0
+    },
+    {
+      "pair": "olmo-2-7b__to__deepseek-7b",
+      "layer_A": 24,
+      "layer_B": 10,
+      "n_train": 771,
+      "n_dropped": 4,
+      "n_dropped_donor_side": 0,
+      "n_dropped_recipient_side": 4,
+      "n_dropped_position_0": 3,
+      "n_position_0_train_donor": 3,
+      "n_position_0_train_recipient": 3
+    },
+    {
+      "pair": "olmo-2-7b__to__qwen3-8b",
+      "layer_A": 20,
+      "layer_B": 14,
+      "n_train": 693,
+      "n_dropped": 7,
+      "n_dropped_donor_side": 0,
+      "n_dropped_recipient_side": 7,
+      "n_dropped_position_0": 7,
+      "n_position_0_train_donor": 7,
+      "n_position_0_train_recipient": 7
+    },
+    {
+      "pair": "deepseek-7b__to__llama-3.1-8b",
+      "layer_A": 18,
+      "layer_B": 10,
+      "n_train": 907,
+      "n_dropped": 3,
+      "n_dropped_donor_side": 3,
+      "n_dropped_recipient_side": 0,
+      "n_dropped_position_0": 2,
+      "n_position_0_train_donor": 2,
+      "n_position_0_train_recipient": 0
+    },
+    {
+      "pair": "deepseek-7b__to__olmo-2-7b",
+      "layer_A": 24,
+      "layer_B": 8,
+      "n_train": 771,
+      "n_dropped": 4,
+      "n_dropped_donor_side": 4,
+      "n_dropped_recipient_side": 0,
+      "n_dropped_position_0": 3,
+      "n_position_0_train_donor": 3,
+      "n_position_0_train_recipient": 3
+    },
+    {
+      "pair": "deepseek-7b__to__qwen3-8b",
+      "layer_A": 22,
+      "layer_B": 16,
+      "n_train": 647,
+      "n_dropped": 6,
+      "n_dropped_donor_side": 3,
+      "n_dropped_recipient_side": 4,
+      "n_dropped_position_0": 6,
+      "n_position_0_train_donor": 3,
+      "n_position_0_train_recipient": 4
+    },
+    {
+      "pair": "qwen3-8b__to__llama-3.1-8b",
+      "layer_A": 32,
+      "layer_B": 10,
+      "n_train": 795,
+      "n_dropped": 7,
+      "n_dropped_donor_side": 7,
+      "n_dropped_recipient_side": 0,
+      "n_dropped_position_0": 7,
+      "n_position_0_train_donor": 7,
+      "n_position_0_train_recipient": 0
+    },
+    {
+      "pair": "qwen3-8b__to__olmo-2-7b",
+      "layer_A": 30,
+      "layer_B": 8,
+      "n_train": 693,
+      "n_dropped": 7,
+      "n_dropped_donor_side": 7,
+      "n_dropped_recipient_side": 0,
+      "n_dropped_position_0": 7,
+      "n_position_0_train_donor": 7,
+      "n_position_0_train_recipient": 7
+    },
+    {
+      "pair": "qwen3-8b__to__deepseek-7b",
+      "layer_A": 30,
+      "layer_B": 10,
+      "n_train": 647,
+      "n_dropped": 6,
+      "n_dropped_donor_side": 4,
+      "n_dropped_recipient_side": 3,
+      "n_dropped_position_0": 6,
+      "n_position_0_train_donor": 4,
+      "n_position_0_train_recipient": 3
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+pair,layer_A,layer_B,fact_id,subject,relation,triggered_by,triggering_model,position_donor,position_recipient,norm_ratio_donor,norm_ratio_recipient,triggering_key_at_position_0
+llama-3.1-8b__to__deepseek-7b,20,8,cf_capital::Portugal,Portugal,cf_capital,recipient,deepseek-7b,2,0,1.054090280372951,53.63772898790451,True
+llama-3.1-8b__to__deepseek-7b,20,8,"cf_headquarters_location::Lancaster Newspapers, Inc.","Lancaster Newspapers, Inc.",cf_headquarters_location,recipient,deepseek-7b,10,9,0.9868749128276246,74.08728394056953,False
+llama-3.1-8b__to__deepseek-7b,20,8,landmark_in_country::Olot,Olot,landmark_in_country,recipient,deepseek-7b,2,0,0.9745901240311662,52.41862902816822,True
+llama-3.1-8b__to__qwen3-8b,20,14,company_hq::BP,BP,company_hq,recipient,qwen3-8b,1,0,1.0096881675097469,99.24393337314997,True
+llama-3.1-8b__to__qwen3-8b,20,14,food_from_country::Pizza,Pizza,food_from_country,recipient,qwen3-8b,1,0,1.03620890437379,102.60739179257637,True
+llama-3.1-8b__to__qwen3-8b,20,14,person_father::Batman,Batman,person_father,recipient,qwen3-8b,1,0,1.0260076864543781,108.63914679821714,True
+llama-3.1-8b__to__qwen3-8b,20,14,person_father::Apollo,Apollo,person_father,recipient,qwen3-8b,1,0,0.9922462626501575,97.92005592881502,True
+llama-3.1-8b__to__qwen3-8b,20,14,person_mother::Batman,Batman,person_mother,recipient,qwen3-8b,1,0,1.0260076864543781,108.63914679821714,True
+llama-3.1-8b__to__qwen3-8b,20,14,person_mother::Apollo,Apollo,person_mother,recipient,qwen3-8b,1,0,0.9922462626501575,97.92005592881502,True
+llama-3.1-8b__to__qwen3-8b,20,14,superhero_person::Batman,Batman,superhero_person,recipient,qwen3-8b,1,0,1.0263819642481122,107.28571084020672,True
+olmo-2-7b__to__deepseek-7b,24,10,cf_capital::Portugal,Portugal,cf_capital,recipient,deepseek-7b,1,0,0.8523898409815618,41.92582910345584,True
+olmo-2-7b__to__deepseek-7b,24,10,cf_capital::Israel,Israel,cf_capital,recipient,deepseek-7b,0,0,0.22059218905425212,39.1120549287294,True
+olmo-2-7b__to__deepseek-7b,24,10,"cf_headquarters_location::Lancaster Newspapers, Inc.","Lancaster Newspapers, Inc.",cf_headquarters_location,recipient,deepseek-7b,9,9,0.8835778472117075,57.89966496753394,False
+olmo-2-7b__to__deepseek-7b,24,10,landmark_in_country::Olot,Olot,landmark_in_country,recipient,deepseek-7b,1,0,0.9426844895640253,40.97287886439521,True
+olmo-2-7b__to__qwen3-8b,20,14,cf_capital::Scotland,Scotland,cf_capital,recipient,qwen3-8b,0,0,0.25693033442462876,106.63563181564152,True
+olmo-2-7b__to__qwen3-8b,20,14,cf_capital::Israel,Israel,cf_capital,recipient,qwen3-8b,0,0,0.2541437752976933,106.63782403159331,True
+olmo-2-7b__to__qwen3-8b,20,14,food_from_country::Pizza,Pizza,food_from_country,recipient,qwen3-8b,0,0,0.25462337154913484,102.63661373646305,True
+olmo-2-7b__to__qwen3-8b,20,14,person_father::Batman,Batman,person_father,recipient,qwen3-8b,0,0,0.26300621737704377,108.67008654823098,True
+olmo-2-7b__to__qwen3-8b,20,14,person_father::Apollo,Apollo,person_father,recipient,qwen3-8b,0,0,0.26846112907554026,97.94794294874353,True
+olmo-2-7b__to__qwen3-8b,20,14,person_mother::Apollo,Apollo,person_mother,recipient,qwen3-8b,0,0,0.26846112907554026,97.94794294874353,True
+olmo-2-7b__to__qwen3-8b,20,14,superhero_person::Batman,Batman,superhero_person,recipient,qwen3-8b,0,0,0.2621751278364224,107.3162651401187,True
+deepseek-7b__to__llama-3.1-8b,18,10,cf_capital::Portugal,Portugal,cf_capital,donor,deepseek-7b,0,2,19.412364261368154,1.0443565758120366,True
+deepseek-7b__to__llama-3.1-8b,18,10,"cf_headquarters_location::Lancaster Newspapers, Inc.","Lancaster Newspapers, Inc.",cf_headquarters_location,donor,deepseek-7b,9,10,26.791587612533323,0.8781184699676136,False
+deepseek-7b__to__llama-3.1-8b,18,10,landmark_in_country::Olot,Olot,landmark_in_country,donor,deepseek-7b,0,2,18.971178495280046,1.037398278540137,True
+deepseek-7b__to__olmo-2-7b,24,8,cf_capital::Portugal,Portugal,cf_capital,donor,deepseek-7b,0,1,8.700463152917294,1.0194200280582926,True
+deepseek-7b__to__olmo-2-7b,24,8,cf_capital::Israel,Israel,cf_capital,donor,deepseek-7b,0,0,8.116485755589881,0.37214369632453037,True
+deepseek-7b__to__olmo-2-7b,24,8,"cf_headquarters_location::Lancaster Newspapers, Inc.","Lancaster Newspapers, Inc.",cf_headquarters_location,donor,deepseek-7b,9,9,12.005238935586437,0.6654158854978373,False
+deepseek-7b__to__olmo-2-7b,24,8,landmark_in_country::Olot,Olot,landmark_in_country,donor,deepseek-7b,0,1,8.502983930208043,1.0103257274989597,True
+deepseek-7b__to__qwen3-8b,22,16,cf_capital::Portugal,Portugal,cf_capital,donor,deepseek-7b,0,1,11.257722709934491,1.0773965200252014,True
+deepseek-7b__to__qwen3-8b,22,16,cf_capital::Israel,Israel,cf_capital,both,deepseek-7b and qwen3-8b,0,0,10.50184891523043,98.45759949231399,True
+deepseek-7b__to__qwen3-8b,22,16,landmark_in_country::Olot,Olot,landmark_in_country,donor,deepseek-7b,0,1,11.001945897151296,0.9801110733991275,True
+deepseek-7b__to__qwen3-8b,22,16,person_father::Batman,Batman,person_father,recipient,qwen3-8b,1,0,1.0159074077273347,100.24312150877171,True
+deepseek-7b__to__qwen3-8b,22,16,person_mother::Batman,Batman,person_mother,recipient,qwen3-8b,1,0,1.0159074077273347,100.24312150877171,True
+deepseek-7b__to__qwen3-8b,22,16,superhero_person::Batman,Batman,superhero_person,recipient,qwen3-8b,1,0,1.0155161460406628,99.0445533697614,True
+qwen3-8b__to__llama-3.1-8b,32,10,company_hq::BP,BP,company_hq,donor,qwen3-8b,0,1,11.456473386323276,1.066822066669329,True
+qwen3-8b__to__llama-3.1-8b,32,10,food_from_country::Pizza,Pizza,food_from_country,donor,qwen3-8b,0,1,11.827676436732055,1.078947190544602,True
+qwen3-8b__to__llama-3.1-8b,32,10,person_father::Batman,Batman,person_father,donor,qwen3-8b,0,1,12.491731054852067,1.0670188256843864,True
+qwen3-8b__to__llama-3.1-8b,32,10,person_father::Apollo,Apollo,person_father,donor,qwen3-8b,0,1,11.310222426109643,1.0325093244640253,True
+qwen3-8b__to__llama-3.1-8b,32,10,person_mother::Batman,Batman,person_mother,donor,qwen3-8b,0,1,12.491731054852067,1.0670188256843864,True
+qwen3-8b__to__llama-3.1-8b,32,10,person_mother::Apollo,Apollo,person_mother,donor,qwen3-8b,0,1,11.310222426109643,1.0325093244640253,True
+qwen3-8b__to__llama-3.1-8b,32,10,superhero_person::Batman,Batman,superhero_person,donor,qwen3-8b,0,1,12.342414551915237,1.0679898318026342,True
+qwen3-8b__to__olmo-2-7b,30,8,cf_capital::Scotland,Scotland,cf_capital,donor,qwen3-8b,0,0,16.274316826553523,0.4123309750318398,True
+qwen3-8b__to__olmo-2-7b,30,8,cf_capital::Israel,Israel,cf_capital,donor,qwen3-8b,0,0,16.274573018674026,0.37316020748478046,True
+qwen3-8b__to__olmo-2-7b,30,8,food_from_country::Pizza,Pizza,food_from_country,donor,qwen3-8b,0,0,15.688653553220243,0.4196389916676584,True
+qwen3-8b__to__olmo-2-7b,30,8,person_father::Batman,Batman,person_father,donor,qwen3-8b,0,0,16.56951426779145,0.4497685218268079,True
+qwen3-8b__to__olmo-2-7b,30,8,person_father::Apollo,Apollo,person_father,donor,qwen3-8b,0,0,15.002286004479373,0.4502674745367561,True
+qwen3-8b__to__olmo-2-7b,30,8,person_mother::Apollo,Apollo,person_mother,donor,qwen3-8b,0,0,15.002286004479373,0.4502674745367561,True
+qwen3-8b__to__olmo-2-7b,30,8,superhero_person::Batman,Batman,superhero_person,donor,qwen3-8b,0,0,16.371427297565003,0.4494358117703821,True
+qwen3-8b__to__deepseek-7b,30,10,cf_capital::Portugal,Portugal,cf_capital,recipient,deepseek-7b,1,0,0.9957134103471235,41.86587352652529,True
+qwen3-8b__to__deepseek-7b,30,10,cf_capital::Israel,Israel,cf_capital,both,qwen3-8b and deepseek-7b,0,0,16.241859193928324,39.05612315902236,True
+qwen3-8b__to__deepseek-7b,30,10,landmark_in_country::Olot,Olot,landmark_in_country,recipient,deepseek-7b,1,0,0.9477903097892109,40.91428604361262,True
+qwen3-8b__to__deepseek-7b,30,10,person_father::Batman,Batman,person_father,donor,qwen3-8b,0,1,16.536207576104,1.1560922197771593,True
+qwen3-8b__to__deepseek-7b,30,10,person_mother::Batman,Batman,person_mother,donor,qwen3-8b,0,1,16.536207576104,1.1560922197771593,True
+qwen3-8b__to__deepseek-7b,30,10,superhero_person::Batman,Batman,superhero_person,donor,qwen3-8b,0,1,16.33851878421507,1.1563977249437323,True

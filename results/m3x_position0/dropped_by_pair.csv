@@ -1,0 +1,13 @@
+pair,layer_A,layer_B,n_train,n_dropped,n_dropped_donor_side,n_dropped_recipient_side,n_dropped_position_0,n_position_0_train_donor,n_position_0_train_recipient
+llama-3.1-8b__to__olmo-2-7b,20,8,938,0,0,0,0,0,5
+llama-3.1-8b__to__deepseek-7b,20,8,907,3,0,3,2,0,2
+llama-3.1-8b__to__qwen3-8b,20,14,795,7,0,7,7,0,7
+olmo-2-7b__to__llama-3.1-8b,22,10,938,0,0,0,0,5,0
+olmo-2-7b__to__deepseek-7b,24,10,771,4,0,4,3,3,3
+olmo-2-7b__to__qwen3-8b,20,14,693,7,0,7,7,7,7
+deepseek-7b__to__llama-3.1-8b,18,10,907,3,3,0,2,2,0
+deepseek-7b__to__olmo-2-7b,24,8,771,4,4,0,3,3,3
+deepseek-7b__to__qwen3-8b,22,16,647,6,3,4,6,3,4
+qwen3-8b__to__llama-3.1-8b,32,10,795,7,7,0,7,7,0
+qwen3-8b__to__olmo-2-7b,30,8,693,7,7,0,7,7,7
+qwen3-8b__to__deepseek-7b,30,10,647,6,4,3,6,4,3

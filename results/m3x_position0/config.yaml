@@ -1,0 +1,4 @@
+step: m3x_cpu position0
+label: exploratory (after Milestone 3)
+config: configs/m3_sweep.yaml
+cache_root: cache/keys

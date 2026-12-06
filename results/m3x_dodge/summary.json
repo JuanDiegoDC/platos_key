@@ -1,0 +1,53 @@
+{
+  "label": "exploratory (after Milestone 3)",
+  "n_pairs": 24,
+  "useful_share": 0.5,
+  "well_above_one": 1.5,
+  "donor_only": {
+    "pairs": [
+      "qwen2.5-7b__to__mistral-7b-v0.3",
+      "qwen2.5-7b__to__gemma-2-9b",
+      "falcon3-7b__to__mistral-7b-v0.3",
+      "deepseek-7b__to__llama-3.1-8b",
+      "deepseek-7b__to__olmo-2-7b",
+      "qwen3-8b__to__llama-3.1-8b",
+      "qwen3-8b__to__olmo-2-7b"
+    ],
+    "n": 7,
+    "n_F_cell_lower_donor_inflation": 6,
+    "pairs_not_lower": [
+      "deepseek-7b__to__olmo-2-7b"
+    ],
+    "n_F_donor_layer_later": 6,
+    "n_F_cell_donor_inflation_is_1": 4,
+    "median_donor_inflation_at_A_cell": 2.1406648516476654,
+    "median_donor_inflation_at_F_cell": 1.0,
+    "n_with_a_useful_cell_without_flagged_donor_keys": 5
+  },
+  "recipient_flagged": {
+    "pairs": [
+      "qwen2.5-7b__to__falcon3-7b",
+      "mistral-7b-v0.3__to__qwen2.5-7b",
+      "mistral-7b-v0.3__to__falcon3-7b",
+      "gemma-2-9b__to__qwen2.5-7b",
+      "gemma-2-9b__to__falcon3-7b",
+      "falcon3-7b__to__qwen2.5-7b",
+      "falcon3-7b__to__gemma-2-9b",
+      "llama-3.1-8b__to__deepseek-7b",
+      "llama-3.1-8b__to__qwen3-8b",
+      "olmo-2-7b__to__deepseek-7b",
+      "olmo-2-7b__to__qwen3-8b",
+      "deepseek-7b__to__qwen3-8b",
+      "qwen3-8b__to__deepseek-7b"
+    ],
+    "n": 13,
+    "n_min_over_useful_cells_at_least_threshold": 12,
+    "pairs_below": [
+      "falcon3-7b__to__gemma-2-9b"
+    ],
+    "smallest_min_over_useful_cells": 1.0,
+    "median_min_over_useful_cells": 2.9330295659961942,
+    "n_F_cell_lower_recipient_inflation": 4,
+    "n_F_cell_recipient_inflation_under_threshold": 1
+  }
+}

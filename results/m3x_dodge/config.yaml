@@ -1,0 +1,13 @@
+step: m3x_blockj dodge
+label: exploratory (after Milestone 3)
+config: configs/m3_sweep.yaml
+cache_root: cache/keys
+useful_share: 0.5
+well_above_one: 1.5
+sweeps:
+  M2:
+    A: results/m2x/scale/A_outlier_excluded
+    F: results/m2x/span_sweep
+  M3:
+    A: results/m3_sweep/A_outlier_excluded
+    F: results/m3_sweep/F_span_frobenius

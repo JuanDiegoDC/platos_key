@@ -1,0 +1,17 @@
+{
+  "template_sha256": "94a2a4c7c56ce1088cd678b57a01639c559fdd3bb139a09abc683ff4aa28e8fa",
+  "layer_A": 24,
+  "layer_B": 10,
+  "depth_A": 0.8333333333333334,
+  "depth_B": 0.34375,
+  "val_acc": 0.4315068493150685,
+  "test": {
+    "mean": 0.4652014652014652,
+    "lo": 0.40293040293040294,
+    "hi": 0.5274725274725275,
+    "n": 273,
+    "n_boot": 1000
+  },
+  "same_cell_as_validation_selected": false,
+  "note": "map A; when the template cell is the validation-selected cell its test outcomes are reused"
+}

@@ -1,0 +1,26 @@
+label: Registration 3 sweep; confirmatory if Gate 1c passes, exploratory if it fails
+  (results/m3_gate1c)
+facts_run: results/m1_facts_v2
+cache_root: cache/keys
+out_root: results/m3_sweep
+max_new_tokens: 8
+batch_size: 64
+seed: 0
+train_cap: 5000
+n_random_seeds: 5
+n_boot: 1000
+max_depth: 1.0
+noise_batch_size: 1
+outlier_factor: 5.0
+completion_seed: 0
+template: results/m3_template/template.json
+template_sha256: 94a2a4c7c56ce1088cd678b57a01639c559fdd3bb139a09abc683ff4aa28e8fa
+step: m3_sweep
+map: F
+map_dir: F_span_frobenius
+donor: llama-3.1-8b
+recipient: deepseek-7b
+recipient_hf_id: deepseek-ai/deepseek-llm-7b-base
+max_cells: null
+device: cuda
+ignore_stop_rules: false

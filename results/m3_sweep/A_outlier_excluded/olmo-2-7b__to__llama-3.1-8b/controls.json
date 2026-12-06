@@ -1,0 +1,174 @@
+{
+  "random_rotation": {
+    "per_seed": [
+      {
+        "mean": 0.008797653958944282,
+        "lo": 0.0,
+        "hi": 0.020527859237536656,
+        "n": 341,
+        "n_boot": 1000
+      },
+      {
+        "mean": 0.005865102639296188,
+        "lo": 0.0,
+        "hi": 0.01466275659824047,
+        "n": 341,
+        "n_boot": 1000
+      },
+      {
+        "mean": 0.011730205278592375,
+        "lo": 0.002932551319648094,
+        "hi": 0.02346041055718475,
+        "n": 341,
+        "n_boot": 1000
+      },
+      {
+        "mean": 0.005865102639296188,
+        "lo": 0.0,
+        "hi": 0.01466275659824047,
+        "n": 341,
+        "n_boot": 1000
+      },
+      {
+        "mean": 0.002932551319648094,
+        "lo": 0.0,
+        "hi": 0.008797653958944282,
+        "n": 341,
+        "n_boot": 1000
+      }
+    ],
+    "mean_acc": 0.007038123167155424,
+    "max_acc": 0.011730205278592375
+  },
+  "shuffled_procrustes": {
+    "mean": 0.002932551319648094,
+    "lo": 0.0,
+    "hi": 0.008797653958944282,
+    "n": 341,
+    "n_boot": 1000,
+    "n_train_kept": 938
+  },
+  "recipient_mean": {
+    "mean": 0.005865102639296188,
+    "lo": 0.0,
+    "hi": 0.01466275659824047,
+    "n": 341,
+    "n_boot": 1000
+  },
+  "no_swap": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 341,
+    "n_boot": 1000
+  },
+  "best_control_acc": 0.011730205278592375,
+  "same_relation_chance_rate": {
+    "rate": 0.03049352997230107,
+    "per_relation": {
+      "landmark_in_country": {
+        "n_all_splits": 540,
+        "n_test": 102,
+        "rate": 0.04056895485466914
+      },
+      "company_hq": {
+        "n_all_splits": 264,
+        "n_test": 62,
+        "rate": 0.03687060721281254
+      },
+      "cf_country_of_citizenship": {
+        "n_all_splits": 314,
+        "n_test": 59,
+        "rate": 0.043385360493274454
+      },
+      "person_father": {
+        "n_all_splits": 108,
+        "n_test": 21,
+        "rate": 0.00017307026652821047
+      },
+      "person_mother": {
+        "n_all_splits": 60,
+        "n_test": 15,
+        "rate": 0.0
+      },
+      "cf_location": {
+        "n_all_splits": 44,
+        "n_test": 12,
+        "rate": 0.019027484143763214
+      },
+      "cf_place_of_birth": {
+        "n_all_splits": 52,
+        "n_test": 12,
+        "rate": 0.0196078431372549
+      },
+      "cf_capital": {
+        "n_all_splits": 51,
+        "n_test": 10,
+        "rate": 0.018823529411764704
+      },
+      "cf_headquarters_location": {
+        "n_all_splits": 35,
+        "n_test": 9,
+        "rate": 0.011764705882352941
+      },
+      "cf_place_of_death": {
+        "n_all_splits": 35,
+        "n_test": 8,
+        "rate": 0.052100840336134456
+      },
+      "country_capital_city": {
+        "n_all_splits": 17,
+        "n_test": 6,
+        "rate": 0.0
+      },
+      "pokemon_evolutions": {
+        "n_all_splits": 18,
+        "n_test": 4,
+        "rate": 0.0
+      },
+      "superhero_person": {
+        "n_all_splits": 8,
+        "n_test": 4,
+        "rate": 0.0
+      },
+      "cf_located_in_admin_entity": {
+        "n_all_splits": 15,
+        "n_test": 3,
+        "rate": 0.0
+      },
+      "country_largest_city": {
+        "n_all_splits": 20,
+        "n_test": 3,
+        "rate": 0.0
+      },
+      "food_from_country": {
+        "n_all_splits": 11,
+        "n_test": 3,
+        "rate": 0.01818181818181818
+      },
+      "cf_location_of_formation": {
+        "n_all_splits": 8,
+        "n_test": 2,
+        "rate": 0.0
+      },
+      "person_band_lead_singer": {
+        "n_all_splits": 3,
+        "n_test": 2,
+        "rate": 0.0
+      },
+      "person_university": {
+        "n_all_splits": 12,
+        "n_test": 2,
+        "rate": 0.09090909090909091
+      },
+      "superhero_archnemesis": {
+        "n_all_splits": 3,
+        "n_test": 2,
+        "rate": 0.0
+      }
+    },
+    "n_test_weighted": 341,
+    "n_test_excluded_singleton_relation": 0
+  },
+  "note": "random map and shuffled correspondences carry map A's means and scale; recipient mean = map A's mu_B"
+}

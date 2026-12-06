@@ -1,0 +1,169 @@
+{
+  "donor": "olmo-2-7b",
+  "recipient": "llama-3.1-8b",
+  "label": "Registration 3 sweep; confirmatory if Gate 1c passes, exploratory if it fails (results/m3_gate1c)",
+  "shared_facts": {
+    "train": 938,
+    "val": 343,
+    "test": 341
+  },
+  "n_train_used": 938,
+  "n_val_pairs": 342,
+  "n_test_pairs": 341,
+  "grid_A": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30
+  ],
+  "grid_B": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30
+  ],
+  "n_cells": 256,
+  "n_layers_A": 32,
+  "n_layers_B": 32,
+  "self_swap_reference_test": 0.5249266862170088,
+  "same_relation_chance_rate": 0.03049352997230107,
+  "sweep_seconds_both_maps": 546.9,
+  "device": "cuda",
+  "map": "A",
+  "map_dir": "A_outlier_excluded",
+  "selected": {
+    "layer_A": 22,
+    "layer_B": 10,
+    "depth_A": 0.71875,
+    "depth_B": 0.34375,
+    "val_acc": 0.4239766081871345,
+    "test": {
+      "mean": 0.40762463343108507,
+      "lo": 0.3548387096774194,
+      "hi": 0.4633431085043988,
+      "n": 341,
+      "n_boot": 1000
+    },
+    "scale": 0.2700379152418921
+  },
+  "map_at_selected": {
+    "s": 0.2700379152418921,
+    "span_rank": 931,
+    "n_excluded": 0,
+    "n_train_kept": 938,
+    "excluded_fact_ids": []
+  },
+  "n_cells_same_map_as_other": 256,
+  "n_cells_with_excluded_keys": 0,
+  "peak": {
+    "depth_A": 0.7760416666666666,
+    "depth_B": 0.3385416666666667,
+    "n_cells": 12,
+    "max": 0.4239766081871345,
+    "undefined": false
+  },
+  "delta": {
+    "delta": 0.43749999999999994,
+    "donor_peak_depth": 0.7760416666666666,
+    "recipient_peak_depth": 0.3385416666666667,
+    "lo": 0.40232979910714284,
+    "hi": 0.4949218749999999,
+    "n_boot": 1000,
+    "n_boot_undefined": 0,
+    "n_facts": 342,
+    "n_cells": 256
+  },
+  "best_control_acc": 0.011730205278592375,
+  "controls": {
+    "random_map_per_seed": [
+      0.008797653958944282,
+      0.005865102639296188,
+      0.011730205278592375,
+      0.005865102639296188,
+      0.002932551319648094
+    ],
+    "random_map_max": 0.011730205278592375,
+    "shuffled": 0.002932551319648094,
+    "recipient_mean": 0.005865102639296188,
+    "no_swap": 0.0
+  },
+  "criteria": {
+    "transfer_gt_0": true,
+    "transfer_ge_10x_best_control": true,
+    "transfer_ge_half_self_swap": true,
+    "pass": true
+  },
+  "noise_floor": {
+    "n": 341,
+    "n_flipped": 1,
+    "flip_share": 0.002932551319648094,
+    "batch_size_main": 64,
+    "batch_size_alt": 1,
+    "acc_main": 0.40762463343108507,
+    "acc_alt": 0.4046920821114369,
+    "flagged_over_2pct": false
+  },
+  "seeded_completion_test_at_A_cell": {
+    "mean": 0.4046920821114369,
+    "lo": 0.3548387096774194,
+    "hi": 0.4574780058651026,
+    "n": 341,
+    "n_boot": 1000
+  },
+  "template_cell": {
+    "template_sha256": "94a2a4c7c56ce1088cd678b57a01639c559fdd3bb139a09abc683ff4aa28e8fa",
+    "layer_A": 26,
+    "layer_B": 10,
+    "depth_A": 0.84375,
+    "depth_B": 0.34375,
+    "val_acc": 0.42105263157894735,
+    "test": {
+      "mean": 0.39002932551319647,
+      "lo": 0.34017595307917886,
+      "hi": 0.44574780058651026,
+      "n": 341,
+      "n_boot": 1000
+    },
+    "same_cell_as_validation_selected": false,
+    "note": "map A; when the template cell is the validation-selected cell its test outcomes are reused"
+  },
+  "map_F": {
+    "selected": [
+      22,
+      10
+    ],
+    "val_acc": 0.4239766081871345,
+    "test": {
+      "mean": 0.40762463343108507,
+      "lo": 0.3548387096774194,
+      "hi": 0.4633431085043988,
+      "n": 341,
+      "n_boot": 1000
+    }
+  },
+  "flags": []
+}

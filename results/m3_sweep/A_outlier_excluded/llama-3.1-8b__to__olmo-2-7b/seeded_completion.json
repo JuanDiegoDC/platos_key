@@ -1,0 +1,16 @@
+{
+  "reported_only": true,
+  "map": "Registration 2 primary map: all training facts, seeded completion off the training span",
+  "completion_seed": 0,
+  "device": "cuda",
+  "layer_A": 20,
+  "layer_B": 8,
+  "test": {
+    "mean": 0.41055718475073316,
+    "lo": 0.36070381231671556,
+    "hi": 0.46048387096774185,
+    "n": 341,
+    "n_boot": 1000
+  },
+  "s": 0.7390469203105083
+}

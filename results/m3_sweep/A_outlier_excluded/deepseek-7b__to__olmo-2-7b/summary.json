@@ -1,0 +1,173 @@
+{
+  "donor": "deepseek-7b",
+  "recipient": "olmo-2-7b",
+  "label": "Registration 3 sweep; confirmatory if Gate 1c passes, exploratory if it fails (results/m3_gate1c)",
+  "shared_facts": {
+    "train": 771,
+    "val": 295,
+    "test": 276
+  },
+  "n_train_used": 771,
+  "n_val_pairs": 292,
+  "n_test_pairs": 273,
+  "grid_A": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28
+  ],
+  "grid_B": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30
+  ],
+  "n_cells": 240,
+  "n_layers_A": 30,
+  "n_layers_B": 32,
+  "self_swap_reference_test": 0.5128205128205128,
+  "same_relation_chance_rate": 0.03531632352381755,
+  "sweep_seconds_both_maps": 843.0,
+  "device": "cuda",
+  "map": "A",
+  "map_dir": "A_outlier_excluded",
+  "selected": {
+    "layer_A": 24,
+    "layer_B": 8,
+    "depth_A": 0.8333333333333334,
+    "depth_B": 0.28125,
+    "val_acc": 0.4486301369863014,
+    "test": {
+      "mean": 0.43956043956043955,
+      "lo": 0.38095238095238093,
+      "hi": 0.4981684981684982,
+      "n": 273,
+      "n_boot": 1000
+    },
+    "scale": 0.060558267934129356
+  },
+  "map_at_selected": {
+    "s": 0.060558267934129356,
+    "span_rank": 762,
+    "n_excluded": 4,
+    "n_train_kept": 767,
+    "excluded_fact_ids": [
+      "cf_capital::Portugal",
+      "cf_capital::Israel",
+      "cf_headquarters_location::Lancaster Newspapers, Inc.",
+      "landmark_in_country::Olot"
+    ]
+  },
+  "n_cells_same_map_as_other": 16,
+  "n_cells_with_excluded_keys": 224,
+  "peak": {
+    "depth_A": 0.8030303030303031,
+    "depth_B": 0.34375,
+    "n_cells": 11,
+    "max": 0.4486301369863014,
+    "undefined": false
+  },
+  "delta": {
+    "delta": 0.4592803030303031,
+    "donor_peak_depth": 0.8030303030303031,
+    "recipient_peak_depth": 0.34375,
+    "lo": 0.4050831505847953,
+    "hi": 0.5364583333333334,
+    "n_boot": 1000,
+    "n_boot_undefined": 0,
+    "n_facts": 292,
+    "n_cells": 240
+  },
+  "best_control_acc": 0.007326007326007326,
+  "controls": {
+    "random_map_per_seed": [
+      0.003663003663003663,
+      0.003663003663003663,
+      0.0,
+      0.007326007326007326,
+      0.0
+    ],
+    "random_map_max": 0.007326007326007326,
+    "shuffled": 0.003663003663003663,
+    "recipient_mean": 0.0,
+    "no_swap": 0.0
+  },
+  "criteria": {
+    "transfer_gt_0": true,
+    "transfer_ge_10x_best_control": true,
+    "transfer_ge_half_self_swap": true,
+    "pass": true
+  },
+  "noise_floor": {
+    "n": 273,
+    "n_flipped": 0,
+    "flip_share": 0.0,
+    "batch_size_main": 64,
+    "batch_size_alt": 1,
+    "acc_main": 0.43956043956043955,
+    "acc_alt": 0.43956043956043955,
+    "flagged_over_2pct": false
+  },
+  "seeded_completion_test_at_A_cell": {
+    "mean": 0.3553113553113553,
+    "lo": 0.30036630036630035,
+    "hi": 0.4139194139194139,
+    "n": 273,
+    "n_boot": 1000
+  },
+  "template_cell": {
+    "template_sha256": "94a2a4c7c56ce1088cd678b57a01639c559fdd3bb139a09abc683ff4aa28e8fa",
+    "layer_A": 24,
+    "layer_B": 10,
+    "depth_A": 0.8333333333333334,
+    "depth_B": 0.34375,
+    "val_acc": 0.4315068493150685,
+    "test": {
+      "mean": 0.4652014652014652,
+      "lo": 0.40293040293040294,
+      "hi": 0.5274725274725275,
+      "n": 273,
+      "n_boot": 1000
+    },
+    "same_cell_as_validation_selected": false,
+    "note": "map A; when the template cell is the validation-selected cell its test outcomes are reused"
+  },
+  "map_F": {
+    "selected": [
+      24,
+      10
+    ],
+    "val_acc": 0.3938356164383562,
+    "test": {
+      "mean": 0.4139194139194139,
+      "lo": 0.35521978021978023,
+      "hi": 0.4725274725274725,
+      "n": 273,
+      "n_boot": 1000
+    }
+  },
+  "flags": []
+}

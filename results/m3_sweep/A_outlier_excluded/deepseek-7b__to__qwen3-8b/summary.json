@@ -1,0 +1,177 @@
+{
+  "donor": "deepseek-7b",
+  "recipient": "qwen3-8b",
+  "label": "Registration 3 sweep; confirmatory if Gate 1c passes, exploratory if it fails (results/m3_gate1c)",
+  "shared_facts": {
+    "train": 647,
+    "val": 243,
+    "test": 225
+  },
+  "n_train_used": 647,
+  "n_val_pairs": 238,
+  "n_test_pairs": 223,
+  "grid_A": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28
+  ],
+  "grid_B": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34
+  ],
+  "n_cells": 270,
+  "n_layers_A": 30,
+  "n_layers_B": 36,
+  "self_swap_reference_test": 0.4170403587443946,
+  "same_relation_chance_rate": 0.031010267524355224,
+  "sweep_seconds_both_maps": 824.4,
+  "device": "cuda",
+  "map": "A",
+  "map_dir": "A_outlier_excluded",
+  "selected": {
+    "layer_A": 22,
+    "layer_B": 16,
+    "depth_A": 0.7666666666666667,
+    "depth_B": 0.4722222222222222,
+    "val_acc": 0.3277310924369748,
+    "test": {
+      "mean": 0.34080717488789236,
+      "lo": 0.2825112107623318,
+      "hi": 0.4080717488789238,
+      "n": 223,
+      "n_boot": 1000
+    },
+    "scale": 0.5534914865194154
+  },
+  "map_at_selected": {
+    "s": 0.5534914865194154,
+    "span_rank": 638,
+    "n_excluded": 6,
+    "n_train_kept": 641,
+    "excluded_fact_ids": [
+      "cf_capital::Portugal",
+      "cf_capital::Israel",
+      "landmark_in_country::Olot",
+      "person_father::Batman",
+      "person_mother::Batman",
+      "superhero_person::Batman"
+    ]
+  },
+  "n_cells_same_map_as_other": 8,
+  "n_cells_with_excluded_keys": 262,
+  "peak": {
+    "depth_A": 0.6599999999999999,
+    "depth_B": 0.45555555555555555,
+    "n_cells": 10,
+    "max": 0.3277310924369748,
+    "undefined": false
+  },
+  "delta": {
+    "delta": 0.20444444444444437,
+    "donor_peak_depth": 0.6599999999999999,
+    "recipient_peak_depth": 0.45555555555555555,
+    "lo": 0.15555555555555556,
+    "hi": 0.3233402777777778,
+    "n_boot": 1000,
+    "n_boot_undefined": 0,
+    "n_facts": 238,
+    "n_cells": 270
+  },
+  "best_control_acc": 0.008968609865470852,
+  "controls": {
+    "random_map_per_seed": [
+      0.008968609865470852,
+      0.0,
+      0.0,
+      0.0,
+      0.008968609865470852
+    ],
+    "random_map_max": 0.008968609865470852,
+    "shuffled": 0.004484304932735426,
+    "recipient_mean": 0.0,
+    "no_swap": 0.0
+  },
+  "criteria": {
+    "transfer_gt_0": true,
+    "transfer_ge_10x_best_control": true,
+    "transfer_ge_half_self_swap": true,
+    "pass": true
+  },
+  "noise_floor": {
+    "n": 223,
+    "n_flipped": 3,
+    "flip_share": 0.013452914798206279,
+    "batch_size_main": 64,
+    "batch_size_alt": 1,
+    "acc_main": 0.34080717488789236,
+    "acc_alt": 0.3452914798206278,
+    "flagged_over_2pct": false
+  },
+  "seeded_completion_test_at_A_cell": {
+    "mean": 0.03139013452914798,
+    "lo": 0.008968609865470852,
+    "hi": 0.053811659192825115,
+    "n": 223,
+    "n_boot": 1000
+  },
+  "template_cell": {
+    "template_sha256": "94a2a4c7c56ce1088cd678b57a01639c559fdd3bb139a09abc683ff4aa28e8fa",
+    "layer_A": 24,
+    "layer_B": 12,
+    "depth_A": 0.8333333333333334,
+    "depth_B": 0.3611111111111111,
+    "val_acc": 0.25630252100840334,
+    "test": {
+      "mean": 0.24663677130044842,
+      "lo": 0.19719730941704036,
+      "hi": 0.3094170403587444,
+      "n": 223,
+      "n_boot": 1000
+    },
+    "same_cell_as_validation_selected": false,
+    "note": "map A; when the template cell is the validation-selected cell its test outcomes are reused"
+  },
+  "map_F": {
+    "selected": [
+      10,
+      10
+    ],
+    "val_acc": 0.25210084033613445,
+    "test": {
+      "mean": 0.21524663677130046,
+      "lo": 0.16143497757847533,
+      "hi": 0.26905829596412556,
+      "n": 223,
+      "n_boot": 1000
+    }
+  },
+  "flags": []
+}

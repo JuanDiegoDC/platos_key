@@ -1,0 +1,118 @@
+{
+  "registration": "Registration 3, Section 3",
+  "map": "A",
+  "gate1c": {
+    "min_pairs": 6,
+    "n_pairs": 12,
+    "n_pass": 12,
+    "passing": [
+      "llama-3.1-8b__to__olmo-2-7b",
+      "llama-3.1-8b__to__deepseek-7b",
+      "llama-3.1-8b__to__qwen3-8b",
+      "olmo-2-7b__to__llama-3.1-8b",
+      "olmo-2-7b__to__deepseek-7b",
+      "olmo-2-7b__to__qwen3-8b",
+      "deepseek-7b__to__llama-3.1-8b",
+      "deepseek-7b__to__olmo-2-7b",
+      "deepseek-7b__to__qwen3-8b",
+      "qwen3-8b__to__llama-3.1-8b",
+      "qwen3-8b__to__olmo-2-7b",
+      "qwen3-8b__to__deepseek-7b"
+    ],
+    "per_pair": {
+      "llama-3.1-8b__to__olmo-2-7b": {
+        "transfer_gt_0": true,
+        "transfer_ge_10x_best_control": true,
+        "transfer_ge_half_self_swap": true,
+        "pass": true
+      },
+      "llama-3.1-8b__to__deepseek-7b": {
+        "transfer_gt_0": true,
+        "transfer_ge_10x_best_control": true,
+        "transfer_ge_half_self_swap": true,
+        "pass": true
+      },
+      "llama-3.1-8b__to__qwen3-8b": {
+        "transfer_gt_0": true,
+        "transfer_ge_10x_best_control": true,
+        "transfer_ge_half_self_swap": true,
+        "pass": true
+      },
+      "olmo-2-7b__to__llama-3.1-8b": {
+        "transfer_gt_0": true,
+        "transfer_ge_10x_best_control": true,
+        "transfer_ge_half_self_swap": true,
+        "pass": true
+      },
+      "olmo-2-7b__to__deepseek-7b": {
+        "transfer_gt_0": true,
+        "transfer_ge_10x_best_control": true,
+        "transfer_ge_half_self_swap": true,
+        "pass": true
+      },
+      "olmo-2-7b__to__qwen3-8b": {
+        "transfer_gt_0": true,
+        "transfer_ge_10x_best_control": true,
+        "transfer_ge_half_self_swap": true,
+        "pass": true
+      },
+      "deepseek-7b__to__llama-3.1-8b": {
+        "transfer_gt_0": true,
+        "transfer_ge_10x_best_control": true,
+        "transfer_ge_half_self_swap": true,
+        "pass": true
+      },
+      "deepseek-7b__to__olmo-2-7b": {
+        "transfer_gt_0": true,
+        "transfer_ge_10x_best_control": true,
+        "transfer_ge_half_self_swap": true,
+        "pass": true
+      },
+      "deepseek-7b__to__qwen3-8b": {
+        "transfer_gt_0": true,
+        "transfer_ge_10x_best_control": true,
+        "transfer_ge_half_self_swap": true,
+        "pass": true
+      },
+      "qwen3-8b__to__llama-3.1-8b": {
+        "transfer_gt_0": true,
+        "transfer_ge_10x_best_control": true,
+        "transfer_ge_half_self_swap": true,
+        "pass": true
+      },
+      "qwen3-8b__to__olmo-2-7b": {
+        "transfer_gt_0": true,
+        "transfer_ge_10x_best_control": true,
+        "transfer_ge_half_self_swap": true,
+        "pass": true
+      },
+      "qwen3-8b__to__deepseek-7b": {
+        "transfer_gt_0": true,
+        "transfer_ge_10x_best_control": true,
+        "transfer_ge_half_self_swap": true,
+        "pass": true
+      }
+    },
+    "pass": true
+  },
+  "included": {
+    "included": [
+      "llama-3.1-8b__to__olmo-2-7b",
+      "llama-3.1-8b__to__deepseek-7b",
+      "llama-3.1-8b__to__qwen3-8b",
+      "olmo-2-7b__to__llama-3.1-8b",
+      "olmo-2-7b__to__deepseek-7b",
+      "olmo-2-7b__to__qwen3-8b",
+      "deepseek-7b__to__llama-3.1-8b",
+      "deepseek-7b__to__olmo-2-7b",
+      "deepseek-7b__to__qwen3-8b",
+      "qwen3-8b__to__llama-3.1-8b",
+      "qwen3-8b__to__olmo-2-7b",
+      "qwen3-8b__to__deepseek-7b"
+    ],
+    "excluded": {},
+    "min_test": 200
+  },
+  "label_for_H1_H5": "confirmatory (Registration 3; Gate 1c passed)",
+  "evaluated_at": "2026-12-06T10:13:49+0000"
+}

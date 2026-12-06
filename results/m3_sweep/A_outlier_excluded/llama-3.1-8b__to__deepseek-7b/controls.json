@@ -1,0 +1,159 @@
+{
+  "random_rotation": {
+    "per_seed": [
+      {
+        "mean": 0.003105590062111801,
+        "lo": 0.0,
+        "hi": 0.009316770186335404,
+        "n": 322,
+        "n_boot": 1000
+      },
+      {
+        "mean": 0.003105590062111801,
+        "lo": 0.0,
+        "hi": 0.012422360248447204,
+        "n": 322,
+        "n_boot": 1000
+      },
+      {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 322,
+        "n_boot": 1000
+      },
+      {
+        "mean": 0.009316770186335404,
+        "lo": 0.0,
+        "hi": 0.021739130434782608,
+        "n": 322,
+        "n_boot": 1000
+      },
+      {
+        "mean": 0.012422360248447204,
+        "lo": 0.003105590062111801,
+        "hi": 0.024844720496894408,
+        "n": 322,
+        "n_boot": 1000
+      }
+    ],
+    "mean_acc": 0.005590062111801242,
+    "max_acc": 0.012422360248447204
+  },
+  "shuffled_procrustes": {
+    "mean": 0.012422360248447204,
+    "lo": 0.003105590062111801,
+    "hi": 0.024844720496894408,
+    "n": 322,
+    "n_boot": 1000,
+    "n_train_kept": 904
+  },
+  "recipient_mean": {
+    "mean": 0.003105590062111801,
+    "lo": 0.0,
+    "hi": 0.009316770186335404,
+    "n": 322,
+    "n_boot": 1000
+  },
+  "no_swap": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 322,
+    "n_boot": 1000
+  },
+  "best_control_acc": 0.012422360248447204,
+  "same_relation_chance_rate": {
+    "rate": 0.03164422017622699,
+    "per_relation": {
+      "landmark_in_country": {
+        "n_all_splits": 557,
+        "n_test": 110,
+        "rate": 0.03918086356767369
+      },
+      "company_hq": {
+        "n_all_splits": 286,
+        "n_test": 68,
+        "rate": 0.032781253833885415
+      },
+      "cf_country_of_citizenship": {
+        "n_all_splits": 296,
+        "n_test": 53,
+        "rate": 0.04862574438845625
+      },
+      "person_father": {
+        "n_all_splits": 107,
+        "n_test": 20,
+        "rate": 0.00017633574325515782
+      },
+      "person_mother": {
+        "n_all_splits": 75,
+        "n_test": 20,
+        "rate": 0.0
+      },
+      "cf_headquarters_location": {
+        "n_all_splits": 41,
+        "n_test": 10,
+        "rate": 0.01707317073170732
+      },
+      "cf_capital": {
+        "n_all_splits": 43,
+        "n_test": 7,
+        "rate": 0.018826135105204873
+      },
+      "cf_location": {
+        "n_all_splits": 26,
+        "n_test": 7,
+        "rate": 0.036923076923076927
+      },
+      "cf_place_of_death": {
+        "n_all_splits": 34,
+        "n_test": 7,
+        "rate": 0.04634581105169341
+      },
+      "cf_place_of_birth": {
+        "n_all_splits": 36,
+        "n_test": 6,
+        "rate": 0.01904761904761905
+      },
+      "country_capital_city": {
+        "n_all_splits": 13,
+        "n_test": 5,
+        "rate": 0.0
+      },
+      "country_largest_city": {
+        "n_all_splits": 20,
+        "n_test": 3,
+        "rate": 0.0
+      },
+      "cf_located_in_admin_entity": {
+        "n_all_splits": 10,
+        "n_test": 2,
+        "rate": 0.0
+      },
+      "person_band_lead_singer": {
+        "n_all_splits": 2,
+        "n_test": 2,
+        "rate": 0.0
+      },
+      "superhero_person": {
+        "n_all_splits": 5,
+        "n_test": 2,
+        "rate": 0.0
+      },
+      "cf_location_of_formation": {
+        "n_all_splits": 5,
+        "n_test": 1,
+        "rate": 0.0
+      },
+      "person_university": {
+        "n_all_splits": 10,
+        "n_test": 1,
+        "rate": 0.13333333333333333
+      }
+    },
+    "n_test_weighted": 324,
+    "n_test_excluded_singleton_relation": 1
+  },
+  "note": "random map and shuffled correspondences carry map A's means and scale; recipient mean = map A's mu_B"
+}

@@ -1,0 +1,96 @@
+{
+  "donor": "olmo-2-7b",
+  "recipient": "deepseek-7b",
+  "label": "Registration 3 sweep; confirmatory if Gate 1c passes, exploratory if it fails (results/m3_gate1c)",
+  "shared_facts": {
+    "train": 771,
+    "val": 295,
+    "test": 276
+  },
+  "n_train_used": 771,
+  "n_val_pairs": 292,
+  "n_test_pairs": 273,
+  "grid_A": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30
+  ],
+  "grid_B": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28
+  ],
+  "n_cells": 240,
+  "n_layers_A": 32,
+  "n_layers_B": 30,
+  "self_swap_reference_test": 0.5604395604395604,
+  "same_relation_chance_rate": 0.03531632352381755,
+  "sweep_seconds_both_maps": 764.5,
+  "device": "cuda",
+  "map": "F",
+  "map_dir": "F_span_frobenius",
+  "selected": {
+    "layer_A": 22,
+    "layer_B": 6,
+    "depth_A": 0.71875,
+    "depth_B": 0.23333333333333334,
+    "val_acc": 0.3767123287671233,
+    "test": {
+      "mean": 0.32234432234432236,
+      "lo": 0.26373626373626374,
+      "hi": 0.3772893772893773,
+      "n": 273,
+      "n_boot": 1000
+    },
+    "scale": 7.6950262931373885
+  },
+  "map_at_selected": {
+    "s": 7.6950262931373885,
+    "span_rank": 765
+  },
+  "n_cells_same_map_as_other": 16,
+  "n_cells_with_excluded_keys": 224,
+  "peak": {
+    "depth_A": 0.753125,
+    "depth_B": 0.33000000000000007,
+    "n_cells": 20,
+    "max": 0.3767123287671233,
+    "undefined": false
+  },
+  "delta": {
+    "delta": 0.42312500000000003,
+    "donor_peak_depth": 0.753125,
+    "recipient_peak_depth": 0.33,
+    "lo": 0.3324032738095238,
+    "hi": 0.5016666666666667,
+    "n_boot": 1000,
+    "n_boot_undefined": 0,
+    "n_facts": 292,
+    "n_cells": 240
+  }
+}

@@ -58,3 +58,17 @@ in both directions). M3: `results/m3_decisions/decisions.json` (H4 table). M2: `
 | first_token.csv | per Milestone 3 model and layer: norm at position 0 over the median norm of later positions (median / min / max over 256 prompts) | `results/m3x_first_token/<model>.csv` |
 | deepseek_start_token.csv | Llama↔DeepSeek under DeepSeek's default tokenization (Milestone 3) and with its configured start token (Block I) | `results/m3x_deepseek_bos/compare/compare.csv` |
 | deepseek_start_token_dropped.csv | facts map A drops at its selected cell in those four runs | `results/m3x_deepseek_bos/compare/dropped.csv` |
+
+## Block J files (exploratory, after Milestone 3)
+
+Written by `scripts/m3x_blockj.py` at commit df2a19ea561a5988dfeaf29d4ee247da25e88471 from this machine's cached keys and the saved sweeps.
+
+| file | content | source |
+|---|---|---|
+| inflation_profiles.csv | per directed pair of both milestones, side (donor / recipient) and grid layer: flagged keys and Frobenius inflation on the pair's training facts (Block I's definition); `layer_of_A_cell`, `layer_of_F_cell` mark the layers of map A's and map F's selected cells; `in_a_useful_cell` marks layers that occur in a cell whose map A validation transfer is at least 50% of the pair's maximum; `best_val_transfer_A_at_layer` is the best map A validation transfer (points) over cells at that layer | `results/m3x_dodge/inflation_profiles.csv` |
+| key_norms.parquet | one row per cached key (623776 rows): `milestone` (M2, M3, or `M3x-start-token` = DeepSeek with its configured start token, Block I step 3), `model`, `layer` (every layer; `grid_layer` marks the sweep grid), `split` (train / val / test of the facts the model recalls, primary relations), `fact_id`, `position` (token index of the last subject token), `norm` (L2 norm of the float16 cached key, computed in float64), `median_train_norm` (median norm of the model's own training keys at the layer), `ratio` = norm / median_train_norm | cached keys (`cache/keys`, `cache/keys_m3x_bos`; not in git) |
+| threshold_sensitivity.csv | per directed pair of both milestones and threshold (3, 5, 10, 20) at map A's selected cell: training facts dropped, whether the set equals 5×'s, the facts that differ, `status` (saved sweep / identical by construction, not run / run / not run for Milestone 2), test transfer with 95% bootstrap CI (points), the saved 5× result, the paired difference to the 5× re-run with CI, outcomes changed, the map's scale | `results/m3x_threshold/threshold_sensitivity.csv` |
+
+Map A's rule is applied to a **pair's** training facts (the facts both models recall), so its median differs slightly from `median_train_norm`, which uses
+the model's own training facts. To reproduce a pair's flags from `key_norms.parquet`: take the rows of the two models with `split == "train"` whose `fact_id`
+is in both, and compare each `norm` with 5 × the median `norm` of those rows at the layer.

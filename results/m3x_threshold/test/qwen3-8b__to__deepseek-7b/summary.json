@@ -1,0 +1,58 @@
+{
+  "label": "exploratory (after Milestone 3)",
+  "pair": "qwen3-8b__to__deepseek-7b",
+  "layer_A": 30,
+  "layer_B": 10,
+  "n_test_pairs": 223,
+  "batch_size": 64,
+  "test_5x_saved": {
+    "mean": 0.43946188340807174,
+    "lo": 0.37668161434977576,
+    "hi": 0.5068385650224214,
+    "n": 223,
+    "n_boot": 1000
+  },
+  "test_5x_rerun": {
+    "mean": 0.43946188340807174,
+    "lo": 0.37668161434977576,
+    "hi": 0.5068385650224214,
+    "n": 223,
+    "n_boot": 1000
+  },
+  "rerun_of_5x_against_saved": {
+    "n": 223,
+    "n_flipped": 0,
+    "flip_share": 0.0,
+    "acc_saved": 0.43946188340807174,
+    "acc_rerun": 0.43946188340807174,
+    "s_saved": 0.11682812931039063,
+    "s_rerun": 0.11682812931039063
+  },
+  "thresholds": [
+    {
+      "threshold": 20.0,
+      "same_map_as_threshold": 20.0,
+      "run_at_threshold": 20.0,
+      "outcomes_file": "test_outcomes_20x.parquet",
+      "test": {
+        "mean": 0.3004484304932735,
+        "lo": 0.24663677130044842,
+        "hi": 0.3632286995515695,
+        "n": 223,
+        "n_boot": 1000
+      },
+      "s": 0.056459547313009506,
+      "n_excluded": 3,
+      "n_train_kept": 644,
+      "diff_vs_5x_rerun": {
+        "mean": -0.13901345291479822,
+        "lo": -0.18834080717488788,
+        "hi": -0.08968609865470852,
+        "n": 223,
+        "n_boot": 1000
+      },
+      "n_outcomes_changed_vs_5x_rerun": 35,
+      "n_outcomes_changed_vs_5x_saved": 35
+    }
+  ]
+}

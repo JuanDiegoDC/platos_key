@@ -1,0 +1,12 @@
+step: m3x_blockj threshold-gpu
+label: exploratory (after Milestone 3)
+config: configs/m3_sweep.yaml
+pair: deepseek-7b__to__olmo-2-7b
+layer_A: 24
+layer_B: 8
+thresholds:
+- 10.0
+- 20.0
+batch_size: 64
+max_new_tokens: 8
+recipient_hf_id: allenai/OLMo-2-1124-7B

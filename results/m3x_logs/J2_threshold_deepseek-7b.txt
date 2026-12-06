@@ -1,0 +1,4 @@
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+Loading weights:   0%|          | 0/273 [00:00<?, ?it/s]Loading weights: 100%|██████████| 273/273 [00:00<00:00, 7685.33it/s]
+qwen3-8b__to__deepseek-7b: 5x rerun acc 0.4395, saved 0.4395, outcomes changed 0
+qwen3-8b__to__deepseek-7b: 20x test 0.3004 [0.2466, 0.3632] s 0.05646 (5x: s 0.1168)

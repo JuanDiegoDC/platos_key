@@ -1,0 +1,83 @@
+{
+  "label": "exploratory (after Milestone 3)",
+  "pair": "deepseek-7b__to__olmo-2-7b",
+  "layer_A": 24,
+  "layer_B": 8,
+  "n_test_pairs": 273,
+  "batch_size": 64,
+  "test_5x_saved": {
+    "mean": 0.43956043956043955,
+    "lo": 0.38095238095238093,
+    "hi": 0.4981684981684982,
+    "n": 273,
+    "n_boot": 1000
+  },
+  "test_5x_rerun": {
+    "mean": 0.43956043956043955,
+    "lo": 0.38095238095238093,
+    "hi": 0.4981684981684982,
+    "n": 273,
+    "n_boot": 1000
+  },
+  "rerun_of_5x_against_saved": {
+    "n": 273,
+    "n_flipped": 0,
+    "flip_share": 0.0,
+    "acc_saved": 0.43956043956043955,
+    "acc_rerun": 0.43956043956043955,
+    "s_saved": 0.060558267934129356,
+    "s_rerun": 0.060558267934129356
+  },
+  "thresholds": [
+    {
+      "threshold": 10.0,
+      "same_map_as_threshold": 10.0,
+      "run_at_threshold": 10.0,
+      "outcomes_file": "test_outcomes_10x.parquet",
+      "test": {
+        "mean": 0.3882783882783883,
+        "lo": 0.32967032967032966,
+        "hi": 0.4468864468864469,
+        "n": 273,
+        "n_boot": 1000
+      },
+      "s": 0.04815975520981365,
+      "n_excluded": 1,
+      "n_train_kept": 770,
+      "diff_vs_5x_rerun": {
+        "mean": -0.05128205128205128,
+        "lo": -0.08058608058608059,
+        "hi": -0.02564102564102564,
+        "n": 273,
+        "n_boot": 1000
+      },
+      "n_outcomes_changed_vs_5x_rerun": 14,
+      "n_outcomes_changed_vs_5x_saved": 14
+    },
+    {
+      "threshold": 20.0,
+      "same_map_as_threshold": 20.0,
+      "run_at_threshold": 20.0,
+      "outcomes_file": "test_outcomes_20x.parquet",
+      "test": {
+        "mean": 0.3626373626373626,
+        "lo": 0.3076923076923077,
+        "hi": 0.42124542124542125,
+        "n": 273,
+        "n_boot": 1000
+      },
+      "s": 0.04300515936551067,
+      "n_excluded": 0,
+      "n_train_kept": 771,
+      "diff_vs_5x_rerun": {
+        "mean": -0.07692307692307693,
+        "lo": -0.10998168498168498,
+        "hi": -0.047619047619047616,
+        "n": 273,
+        "n_boot": 1000
+      },
+      "n_outcomes_changed_vs_5x_rerun": 21,
+      "n_outcomes_changed_vs_5x_saved": 21
+    }
+  ]
+}

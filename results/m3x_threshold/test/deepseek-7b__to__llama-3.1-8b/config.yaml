@@ -1,0 +1,11 @@
+step: m3x_blockj threshold-gpu
+label: exploratory (after Milestone 3)
+config: configs/m3_sweep.yaml
+pair: deepseek-7b__to__llama-3.1-8b
+layer_A: 18
+layer_B: 10
+thresholds:
+- 20.0
+batch_size: 64
+max_new_tokens: 8
+recipient_hf_id: meta-llama/Llama-3.1-8B

@@ -549,9 +549,9 @@ def section() -> list[str]:
                  + " / ".join(str(int(q.loc[f, "n_dropped"])) for f in FACTORS) + f" | {', '.join(diff) or 'none'} |")
     ran = S[S.status.str.startswith("run")]
     L += ["", "#### Test transfer where the dropped set differs (Milestone 3; same cell, batch 64, 95% bootstrap CI over test facts)", "",
-          "| pair | cell | threshold | dropped | facts that differ from 5× | test transfer [95% CI] | 5× (saved sweep) | difference to 5× [95% CI, paired] | outcomes changed |", "|---|---|---|---|---|---|---|---|---|"]
+          "| pair | cell | threshold | dropped | facts in one dropped set and not in the other (against 5×) | test transfer [95% CI] | 5× (saved sweep) | difference to 5× [95% CI, paired] | outcomes changed |", "|---|---|---|---|---|---|---|---|---|"]
     for x in ran.itertuples():
-        L.append(f"| {x.pair} | ({x.layer_A}, {x.layer_B}) | {x.threshold:g}× | {x.n_dropped} | {x.differing_fact_ids} | {x.test_transfer:.1f} [{x.test_lo:.1f}, {x.test_hi:.1f}] | "
+        L.append(f"| {x.pair} | ({x.layer_A}, {x.layer_B}) | {x.threshold:g}× | {x.n_dropped} | {x.differing_fact_ids.replace(' | ', '; ')} | {x.test_transfer:.1f} [{x.test_lo:.1f}, {x.test_hi:.1f}] | "
                  f"{x.test_transfer_5x:.1f} [{x.test_lo_5x:.1f}, {x.test_hi_5x:.1f}] | {x.diff_vs_5x:+.1f} [{x.diff_lo:+.1f}, {x.diff_hi:+.1f}] | {int(x.n_outcomes_changed_vs_5x)} of {x.n_test_pairs} |")
     if ran.empty:
         L.append("| – | – | – | – | – | – | – | – | – |")
@@ -562,6 +562,9 @@ def section() -> list[str]:
           "- Gap around 5× per model (largest unflagged ratio / smallest flagged ratio over grid layers, own training keys): "
           + "; ".join(f"{x['model']}" + (" (start token)" if x["milestone"] == "M3x-start-token" else "") + f" {near(x['max_unflagged_over_layers'])} / "
                       + (f"{near(x['min_flagged_over_layers'])}" if x["layers_with_flagged"] else "none flagged") for x in gap["per_model"]) + ".",
+          "- Pairs whose dropped set at map A's selected cell equals the 5× set: "
+          + "; ".join(f"{f:g}× " + ", ".join(f"{int(S[(S.milestone == ms) & (S.threshold == f)]['same_set_as_5x'].sum())} of {int(((S.milestone == ms) & (S.threshold == f)).sum())} ({lab})"
+                                              for ms, lab in (("M3", "Milestone 3"), ("M2", "Milestone 2"))) for f in FACTORS if f != OUTLIER_FACTOR) + ".",
           f"- Milestone 3, at map A's selected cells: {len(same3)} of the {len(m3s)} (pair, threshold) combinations drop exactly the 5× set; there the map and its test transfer are "
           f"identical to the saved 5× result by construction and were not run. The other {len(m3s) - len(same3)} were run: "
           + ("; ".join(f"{arrow(x.pair)} at {x.threshold:g}× {x.test_transfer:.1f} [{x.test_lo:.1f}, {x.test_hi:.1f}] against {x.test_transfer_5x:.1f} at 5× "

@@ -1,0 +1,3 @@
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  75%|███████▌  | 301/399 [00:00<00:00, 3000.71it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 3029.64it/s]
+deepseek-7b__to__qwen3-8b: 5x rerun acc 0.3408, saved 0.3408, outcomes changed 0
+deepseek-7b__to__qwen3-8b: 20x test 0.3408 [0.2825, 0.4081] s 0.4181 (5x: s 0.5535)

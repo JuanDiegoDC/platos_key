@@ -53,7 +53,7 @@ def gpu_times() -> list[tuple[str, int, int]]:
     with open(os.path.join(LOGS, "gpu_time.log"), encoding="utf-8") as f:
         for line in f:
             m = re.match(r"END (\S+) rc=(\d+) seconds=(\d+)", line)
-            if m:
+            if m and not m.group(1).startswith("J"):  # Block J's runs are reported in its own section
                 out.append((m.group(1), int(m.group(2)), int(m.group(3))))
     return out
 
@@ -254,6 +254,11 @@ if __name__ == "__main__":
           "(`git diff 903149c 78b9129 --stat`), no pipeline code.",
           "6. `frobenius_inflation` here is a ratio of Frobenius norms; Block F's `key_stats.parquet` column of the same name is a ratio of root-mean-square norms (it divides each norm "
           "by √n), so the two differ slightly when keys are flagged."]
+    # Block J's section (written by scripts/m3x_blockj.py report) follows Block I's report in the same file; keep it as it is
+    with open("notes/m3x_report.md", encoding="utf-8") as f:
+        parts = re.split(r"^(?=## Block J)", f.read(), maxsplit=1, flags=re.M)
+    if len(parts) == 2:
+        L += [""] + parts[1].rstrip("\n").split("\n")
     with open("notes/m3x_report.md", "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")
     print(f"notes/m3x_report.md: {len(L)} lines; GPU total {total} s")

@@ -87,6 +87,39 @@ def unpaired_facts(facts: pd.DataFrame, pairs: list[tuple[int, int]]) -> pd.Data
 
 
 # -------------------------------------------------------------------------------------------------
+# Block J: sensitivity to the 5x threshold, cells map F could move to
+# -------------------------------------------------------------------------------------------------
+
+
+def threshold_gap(ratios: np.ndarray, flagged: np.ndarray) -> dict:
+    """The two norm ratios nearest to map A's threshold on a set of keys: the largest among unflagged keys and the
+    smallest among flagged keys (NaN when nothing is flagged). `flagged` is the rule's own mask (outlier_keys)."""
+    r, flagged = np.asarray(ratios, dtype=np.float64), np.asarray(flagged, dtype=bool)
+    if r.ndim != 1 or flagged.shape != r.shape:
+        raise ValueError(f"need matching 1-d ratios and flags, got {r.shape} and {flagged.shape}")
+    if flagged.all():
+        raise ValueError("every key is flagged")
+    return {"n_flagged": int(flagged.sum()), "max_unflagged": float(r[~flagged].max()),
+            "min_flagged": float(r[flagged].min()) if flagged.any() else float("nan")}
+
+
+def dropped_rows(K_A: np.ndarray, K_B: np.ndarray, factor: float) -> np.ndarray:
+    """Rows (training facts) map A's rule drops with `factor` in place of 5: key norm above factor x the median norm
+    of these training keys, on the donor side or on the recipient side (pkt.scale.keep_mask). Sorted."""
+    from pkt.scale import keep_mask
+
+    return np.flatnonzero(~keep_mask(K_A, K_B, float(factor)))
+
+
+def useful_cells(grid: pd.DataFrame, share: float = 0.5) -> pd.DataFrame:
+    """Cells of a validation grid (layer_A, layer_B, acc) whose accuracy is at least `share` of the grid's maximum."""
+    top = float(grid["acc"].max())
+    if not top > 0:
+        raise ValueError("the grid's maximum accuracy is not positive")
+    return grid[grid["acc"] >= share * top].sort_values(["layer_A", "layer_B"]).reset_index(drop=True)
+
+
+# -------------------------------------------------------------------------------------------------
 # Step 3: a tokenizer variant that prepends the model's configured start token
 # -------------------------------------------------------------------------------------------------
 

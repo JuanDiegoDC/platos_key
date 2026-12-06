@@ -168,3 +168,56 @@ def test_deepseek_variant_passes_the_position_tests(deepseek_variant, template_i
     if template_idx == 0:
         tp_fn = tp.test_batch_positions_match_single_after_left_padding
         getattr(tp_fn, "__wrapped__", tp_fn)(("deepseek-7b+start", var))
+
+
+# ---- Block J helpers ------------------------------------------------------------------------------------------------
+def test_threshold_gap_reports_both_sides_of_the_rule():
+    r = np.array([0.5, 1.0, 1.2, 2.5, 7.0, 40.0])
+    out = m3x.threshold_gap(r, r > 5.0)
+    assert out == {"n_flagged": 2, "max_unflagged": 2.5, "min_flagged": 7.0}
+    none = m3x.threshold_gap(r[:4], np.zeros(4, dtype=bool))
+    assert none["n_flagged"] == 0 and none["max_unflagged"] == 2.5 and np.isnan(none["min_flagged"])
+    with pytest.raises(ValueError):
+        m3x.threshold_gap(r, np.zeros(3, dtype=bool))
+    with pytest.raises(ValueError):
+        m3x.threshold_gap(r, np.ones(6, dtype=bool))
+
+
+def test_dropped_rows_follow_map_A_rule_at_any_factor():
+    K_A, K_B = _keys(seed=1), _keys(seed=2)
+    K_A[3] *= 4.0    # about 4 x the median: dropped at 3x only
+    K_B[9] *= 8.0    # dropped at 3x and 5x
+    K_A[20] *= 50.0  # dropped at every factor used
+    from pkt.scale import keep_mask
+    got = {f: m3x.dropped_rows(K_A, K_B, f).tolist() for f in (3.0, 5.0, 10.0, 20.0)}
+    assert got == {3.0: [3, 9, 20], 5.0: [9, 20], 10.0: [20], 20.0: [20]}
+    for f, rows in got.items():
+        assert rows == np.flatnonzero(~keep_mask(K_A, K_B, f)).tolist()
+
+
+def test_useful_cells_are_at_least_half_the_maximum():
+    import pandas as pd
+    g = pd.DataFrame({"layer_A": [0, 0, 1, 1], "layer_B": [0, 1, 0, 1], "acc": [0.10, 0.20, 0.40, 0.19]})
+    u = m3x.useful_cells(g)
+    assert list(zip(u["layer_A"], u["layer_B"])) == [(0, 1), (1, 0)]  # 0.20 = half of 0.40 is included
+    assert len(m3x.useful_cells(g, share=1.0)) == 1
+    with pytest.raises(ValueError):
+        m3x.useful_cells(g.assign(acc=0.0))
+
+
+def test_fitter_with_another_factor_matches_the_reference_fit():
+    """Block J refits map A with 3x, 10x and 20x through the sweep's VariantFitter; it must agree with the
+    reference function at a factor other than 5."""
+    from pkt import scale
+    rng = np.random.default_rng(3)
+    K_A, K_B = rng.normal(size=(60, 24)), rng.normal(size=(60, 20))
+    K_A[5] *= 4.0
+    K_B[11] *= 30.0
+    for f in (3.0, 10.0):
+        fitter = scale.VariantFitter(lambda l: K_A, lambda l: K_B, device="cpu", factor=f)
+        m, info = fitter.fit("A", 0, 0)
+        ref, ref_info = scale.fit_outlier_excluded(K_A, K_B, device="cpu", factor=f)
+        assert info["excluded_rows"] == ref_info["excluded_rows"] == m3x.dropped_rows(K_A, K_B, f).tolist()
+        x = rng.normal(size=(7, 24))
+        np.testing.assert_allclose(m.apply(x), ref.apply(x), atol=1e-8)
+    assert len(m3x.dropped_rows(K_A, K_B, 3.0)) == 2 and len(m3x.dropped_rows(K_A, K_B, 10.0)) == 1

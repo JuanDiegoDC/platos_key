@@ -429,3 +429,38 @@ Step 2: 81 s. Step 3: 2468 s (41 min). Steps 0, 1, 1b, 4 and 5 ran on the CPU.
 4. The 8 noise-floor facts of Llama→Qwen3 cannot be identified from saved runs.
 5. The second step 3 sweep and the CPU runs after it record a later commit than the first sweep; the commits between them add report and data scripts only (`git diff 903149c 78b9129 --stat`), no pipeline code.
 6. `frobenius_inflation` here is a ratio of Frobenius norms; Block F's `key_stats.parquet` column of the same name is a ratio of root-mean-square norms (it divides each norm by √n), so the two differ slightly when keys are flagged.
+
+## Block J — last checks that need this machine's cached keys (exploratory (after Milestone 3))
+
+Step 1 expectation. Written and committed on 2026-12-06 before `scripts/m3x_blockj.py dodge` was run for the first time.
+
+Question. Can map F (no fact dropped) dodge outlier keys by selecting another cell than map A?
+
+Expectation.
+
+1. In pairs where only the donor has flagged keys, map F's selected cell has lower donor-side inflation than map A's
+   cell (a later donor layer, where the first-token activation has faded).
+2. In pairs where the recipient has flagged keys, every useful cell (map A validation transfer at least 50% of the
+   pair's maximum) has recipient-side inflation well above 1, so map F has no good cell to move to.
+
+Definitions, fixed here.
+
+- Flagged, inflation: Block I's (`pkt.scale.outlier_keys`, `pkt.m3x.frobenius_inflation`), on the pair's training
+  facts; donor side at a donor grid layer, recipient side at a recipient grid layer.
+- "Only the donor has flagged keys" / "the recipient has flagged keys": by the flags at map A's selected cell, as in
+  step 1b (donor only: 7 pairs; recipient only or both sides: 13 pairs; neither: 4 pairs, where A and F are the same
+  map at the same cell). Whether a side has a flagged key at any grid layer is reported beside it.
+- Part 1 is met in a pair when the donor-side inflation at map F's donor layer is strictly below that at map A's.
+- Part 2 is judged on the smallest recipient-side inflation over the useful cells of a pair. "Well above 1" is read
+  as at least 1.5; that number is my reading (Claude's), not part of the instruction, and the minima are reported
+  as they are.
+- Also reported, without an expectation: the smallest donor-side inflation over the useful cells, and both sides'
+  inflation at both selected cells for all 24 pairs.
+
+What was already known when this was written: the step 1b table above (both selected cells of every pair and both
+sides' inflation at map A's cell). From it: map F's donor layer is later than map A's in 6 of the 7 donor-only pairs
+and the same in deepseek-7b→olmo-2-7b (24 and 24), so part 1 cannot be met there as defined; and falcon3-7b→gemma-2-9b
+has recipient-side inflation 1.04 at map A's own cell (2 flagged Gemma keys, not at position 0), so part 2 is not met
+there under any reading of "well above 1". `results/m3x_inflation/inflation_by_pair.csv` already holds both sides'
+inflation at map F's cell (computed in Block I, not shown in its table); those columns were not read before this was
+written. No inflation at any other layer of a pair had been computed.

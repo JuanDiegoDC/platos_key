@@ -1,0 +1,42 @@
+{
+  "model": "llama-3.1-8b",
+  "hf_id": "meta-llama/Llama-3.1-8B",
+  "attempts": {
+    "default": {
+      "attn_implementation_requested": "default",
+      "attn_implementation_used": "sdpa",
+      "fixed_prompts": {
+        "pass": true,
+        "n_prompts": 3,
+        "n_layers_checked": 32,
+        "float16_round_trip_exact": true,
+        "layers_with_mismatch": [],
+        "hook_fired_once_per_batch": true,
+        "min_cosine_with_hidden_states": 0.999923825263977,
+        "example_unpatched": [
+          " a city of romance, art, and",
+          " Dallas, Texas. The company is a",
+          " Barack Obama. His mother is named Ann"
+        ]
+      },
+      "fact_sample": {
+        "pass": true,
+        "n_prompts": 64,
+        "n_layers_checked": 32,
+        "float16_round_trip_exact": true,
+        "layers_with_mismatch": [],
+        "hook_fired_once_per_batch": true,
+        "min_cosine_with_hidden_states": 0.9994913935661316,
+        "example_unpatched": [
+          " 829. He was the first Byz",
+          " the Egyptian capital, Cairo. It is",
+          " as the most beautiful royal in history\n"
+        ]
+      },
+      "pass": true
+    }
+  },
+  "pass": true,
+  "attention_to_use": "default",
+  "seconds": 28.4
+}

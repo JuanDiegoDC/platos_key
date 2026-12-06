@@ -1,0 +1,6 @@
+step: m3_identity_check
+model: olmo-2-7b
+hf_id: allenai/OLMo-2-1124-7B
+n_facts: 64
+batch_size: 64
+facts: results/m1_facts_v2/facts.parquet

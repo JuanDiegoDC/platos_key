@@ -1,0 +1,42 @@
+{
+  "model": "qwen3-8b",
+  "hf_id": "Qwen/Qwen3-8B-Base",
+  "attempts": {
+    "default": {
+      "attn_implementation_requested": "default",
+      "attn_implementation_used": "sdpa",
+      "fixed_prompts": {
+        "pass": true,
+        "n_prompts": 3,
+        "n_layers_checked": 36,
+        "float16_round_trip_exact": true,
+        "layers_with_mismatch": [],
+        "hook_fired_once_per_batch": true,
+        "min_cosine_with_hidden_states": 0.9998260736465454,
+        "example_unpatched": [
+          " Paris. The capital city of France is",
+          " Dallas, Texas. The company was founded",
+          " Barack Obama Sr. and his mother is"
+        ]
+      },
+      "fact_sample": {
+        "pass": true,
+        "n_prompts": 64,
+        "n_layers_checked": 36,
+        "float16_round_trip_exact": true,
+        "layers_with_mismatch": [],
+        "hook_fired_once_per_batch": true,
+        "min_cosine_with_hidden_states": 0.9996300935745239,
+        "example_unpatched": [
+          " 829, and his son",
+          " the Egyptian capital city, Cairo. The",
+          " ______.\nA. Queen Elizabeth\nB"
+        ]
+      },
+      "pass": true
+    }
+  },
+  "pass": true,
+  "attention_to_use": "default",
+  "seconds": 37.0
+}

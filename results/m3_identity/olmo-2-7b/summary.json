@@ -1,0 +1,42 @@
+{
+  "model": "olmo-2-7b",
+  "hf_id": "allenai/OLMo-2-1124-7B",
+  "attempts": {
+    "default": {
+      "attn_implementation_requested": "default",
+      "attn_implementation_used": "sdpa",
+      "fixed_prompts": {
+        "pass": true,
+        "n_prompts": 3,
+        "n_layers_checked": 32,
+        "float16_round_trip_exact": true,
+        "layers_with_mismatch": [],
+        "hook_fired_once_per_batch": true,
+        "min_cosine_with_hidden_states": 0.9999285936355591,
+        "example_unpatched": [
+          " Paris. It is also the largest city",
+          " Dallas, Texas. The company is the",
+          " Barack Hussein Obama Sr. and his mother"
+        ]
+      },
+      "fact_sample": {
+        "pass": true,
+        "n_prompts": 64,
+        "n_layers_checked": 32,
+        "float16_round_trip_exact": true,
+        "layers_with_mismatch": [],
+        "hook_fired_once_per_batch": true,
+        "min_cosine_with_hidden_states": 0.9996674656867981,
+        "example_unpatched": [
+          " 1078, and his son Michael",
+          " the Egyptian capital of Cairo. It was",
+          " in the film as Queen Mary, but"
+        ]
+      },
+      "pass": true
+    }
+  },
+  "pass": true,
+  "attention_to_use": "default",
+  "seconds": 42.5
+}

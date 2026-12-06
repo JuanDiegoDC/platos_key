@@ -1,0 +1,42 @@
+{
+  "model": "deepseek-7b",
+  "hf_id": "deepseek-ai/deepseek-llm-7b-base",
+  "attempts": {
+    "default": {
+      "attn_implementation_requested": "default",
+      "attn_implementation_used": "sdpa",
+      "fixed_prompts": {
+        "pass": true,
+        "n_prompts": 3,
+        "n_layers_checked": 30,
+        "float16_round_trip_exact": true,
+        "layers_with_mismatch": [],
+        "hook_fired_once_per_batch": true,
+        "min_cosine_with_hidden_states": 0.9999382495880127,
+        "example_unpatched": [
+          " a city of art, culture, and",
+          " Dallas, Texas.\nAT&T",
+          " Barack Hussein Obama, Sr. He was"
+        ]
+      },
+      "fact_sample": {
+        "pass": true,
+        "n_prompts": 64,
+        "n_layers_checked": 30,
+        "float16_round_trip_exact": true,
+        "layers_with_mismatch": [],
+        "hook_fired_once_per_batch": true,
+        "min_cosine_with_hidden_states": 0.9992531538009644,
+        "example_unpatched": [
+          " 1490, and his",
+          " the Egyptian capital.\nThe airport was",
+          " Elizabeth, and she is the Queen of"
+        ]
+      },
+      "pass": true
+    }
+  },
+  "pass": true,
+  "attention_to_use": "default",
+  "seconds": 25.1
+}

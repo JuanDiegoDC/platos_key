@@ -1,0 +1,8 @@
+START 3_identity_llama-3.1-8b 2026-12-06T06:50:17+00:00
+END 3_identity_llama-3.1-8b rc=0 seconds=32
+START 3_identity_qwen3-8b 2026-12-06T06:51:12+00:00
+END 3_identity_qwen3-8b rc=0 seconds=40
+START 3_identity_deepseek-7b 2026-12-06T06:53:02+00:00
+END 3_identity_deepseek-7b rc=0 seconds=30
+START 3_identity_olmo-2-7b 2026-12-06T06:57:02+00:00
+END 3_identity_olmo-2-7b rc=0 seconds=47

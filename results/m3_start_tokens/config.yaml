@@ -1,0 +1,12 @@
+step: m3_start_tokens
+facts: results/m1_facts_v2/facts.parquet
+models:
+- hf_id: meta-llama/Llama-3.1-8B
+  short: llama-3.1-8b
+  gated: true
+- hf_id: allenai/OLMo-2-1124-7B
+  short: olmo-2-7b
+- hf_id: deepseek-ai/deepseek-llm-7b-base
+  short: deepseek-7b
+- hf_id: Qwen/Qwen3-8B-Base
+  short: qwen3-8b

@@ -1,0 +1,74 @@
+{
+  "llama-3.1-8b": {
+    "hf_id": "meta-llama/Llama-3.1-8B",
+    "tokenizer_class": "TokenizersBackend",
+    "bos_token": "<|begin_of_text|>",
+    "bos_token_id": 128000,
+    "adds_start_token": true,
+    "first_token_of_every_prompt": "<|begin_of_text|>",
+    "n_prompts": 11684,
+    "n_prompts_starting_with_special_token": 11684,
+    "example_first_tokens": [
+      "<|begin_of_text|>",
+      "Mon",
+      "ell",
+      "ĠChemical"
+    ],
+    "n_prompts_last_subject_token_at_position_0_all_facts": 0,
+    "n_prompts_last_subject_token_at_position_0_primary_facts": 0
+  },
+  "olmo-2-7b": {
+    "hf_id": "allenai/OLMo-2-1124-7B",
+    "tokenizer_class": "TokenizersBackend",
+    "bos_token": "<|endoftext|>",
+    "bos_token_id": 100257,
+    "adds_start_token": false,
+    "first_token_of_every_prompt": null,
+    "n_prompts": 11684,
+    "n_prompts_starting_with_special_token": 0,
+    "example_first_tokens": [
+      "Mon",
+      "ell",
+      "ĠChemical",
+      "ĠS"
+    ],
+    "n_prompts_last_subject_token_at_position_0_all_facts": 44,
+    "n_prompts_last_subject_token_at_position_0_primary_facts": 35
+  },
+  "deepseek-7b": {
+    "hf_id": "deepseek-ai/deepseek-llm-7b-base",
+    "tokenizer_class": "TokenizersBackend",
+    "bos_token": "<｜begin▁of▁sentence｜>",
+    "bos_token_id": 100000,
+    "adds_start_token": false,
+    "first_token_of_every_prompt": null,
+    "n_prompts": 11684,
+    "n_prompts_starting_with_special_token": 0,
+    "example_first_tokens": [
+      "Mon",
+      "ell",
+      "ĠChemical",
+      "ĠS"
+    ],
+    "n_prompts_last_subject_token_at_position_0_all_facts": 55,
+    "n_prompts_last_subject_token_at_position_0_primary_facts": 44
+  },
+  "qwen3-8b": {
+    "hf_id": "Qwen/Qwen3-8B-Base",
+    "tokenizer_class": "Qwen2Tokenizer",
+    "bos_token": null,
+    "bos_token_id": null,
+    "adds_start_token": false,
+    "first_token_of_every_prompt": null,
+    "n_prompts": 11684,
+    "n_prompts_starting_with_special_token": 0,
+    "example_first_tokens": [
+      "Mon",
+      "ell",
+      "ĠChemical",
+      "ĠS"
+    ],
+    "n_prompts_last_subject_token_at_position_0_all_facts": 44,
+    "n_prompts_last_subject_token_at_position_0_primary_facts": 35
+  }
+}

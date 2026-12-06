@@ -185,3 +185,33 @@ recall, keys, maps or any other computation on a Milestone 2 model.
 
 **Affects.** How the registered Procrustes map is completed off the training span in every Milestone 2 analysis.
 No threshold, model, data, grid or decision rule changes.
+
+## 2026-12-06 — Milestone 3: DeepSeek-LLM-7B-base adds no start token (Registration 3's expectation was wrong; no change to the plan)
+
+**What was found.** Registration 3 (H5) says each model's start-token status "is read from its tokenizer's output on
+the prompts before any recall run", and that the configuration files led us to expect a start token for
+DeepSeek-LLM-7B-base and Llama-3.1-8B and none for Qwen3-8B-Base and OLMo-2-1124-7B. Read from the tokenizers' output
+on all 11,684 prompts (`results/m3_start_tokens/`, before any model was loaded): Llama-3.1-8B adds
+`<|begin_of_text|>`; OLMo-2, Qwen3 **and DeepSeek** add nothing. DeepSeek's `tokenizer_config.json` says
+`add_bos_token: true` with `tokenizer_class: LlamaTokenizerFast`, but its `tokenizer.json` has no template
+post-processor, and transformers 5.24.1 (the version of every Milestone 2 run, which Registration 3 fixes) loads it
+as a plain `TokenizersBackend` that ignores the flag (it prints a warning about the class mismatch).
+
+**What Milestone 3 does.** Nothing changes. DeepSeek is run with the tokenizer output as loaded by
+`pkt.models.load_tokenizer`, the loader of every earlier run ("keep each tokenizer's default special tokens"), so its
+prompts carry no start token, and its start-token status for H5 is "none", as the registered rule (tokenizer output)
+gives it. Forcing a start token would change the prompts and the loader for one model, and would be a choice made
+after seeing which parts of H5 it makes testable; that is the less conservative option and is not taken.
+
+**Consequences.**
+- Three of the four models have no start token; whether each is "affected" is decided by the registered count
+  (at least 5 position-0 facts among its training facts), after recall.
+- Only Llama-3.1-8B adds a start token, so no pair joins two start-token models and **H5 (c) is untestable**, as
+  Registration 3 provides for.
+- DeepSeek-LLM-7B-base is evaluated without the start token its configuration intends. Its recall and transfer may
+  be lower than with one. A run with a forced start token would be exploratory and is not part of this block.
+
+**When.** Recorded after the tokenizer-only check of step 2 and before any Milestone 3 model was loaded.
+
+**Affects.** H5 (which models are affected; part (c) untestable). No data, prompt, map, grid, threshold or decision
+rule changes.

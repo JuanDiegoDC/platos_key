@@ -1,0 +1,7 @@
+step: m3_template
+registration: Registration 3 (https://osf.io/d37us), Section 4
+source_surfaces: results/m2x/scale/A_outlier_excluded
+source_commit: 53f163a
+n_bins: 10
+block_f_1d_functions: pkt.m2x.binned_normalised_surface, mean_template, rank1_template,
+  interpolate_template (commit 073e6ef)

@@ -1,0 +1,104 @@
+{
+  "note": "in sample: T was fitted on these 12 surfaces",
+  "per_pair": {
+    "qwen2.5-7b__to__mistral-7b-v0.3": {
+      "rho": 0.8889744741023291,
+      "template_cell": [
+        23,
+        10
+      ],
+      "n_cells": 448
+    },
+    "qwen2.5-7b__to__gemma-2-9b": {
+      "rho": 0.9360277296097702,
+      "template_cell": [
+        23,
+        14
+      ],
+      "n_cells": 588
+    },
+    "qwen2.5-7b__to__falcon3-7b": {
+      "rho": 0.9408147004878992,
+      "template_cell": [
+        23,
+        9
+      ],
+      "n_cells": 784
+    },
+    "mistral-7b-v0.3__to__qwen2.5-7b": {
+      "rho": 0.89432829727414,
+      "template_cell": [
+        26,
+        9
+      ],
+      "n_cells": 448
+    },
+    "mistral-7b-v0.3__to__gemma-2-9b": {
+      "rho": 0.9650269159916217,
+      "template_cell": [
+        26,
+        14
+      ],
+      "n_cells": 336
+    },
+    "mistral-7b-v0.3__to__falcon3-7b": {
+      "rho": 0.9397931091015603,
+      "template_cell": [
+        26,
+        9
+      ],
+      "n_cells": 448
+    },
+    "gemma-2-9b__to__qwen2.5-7b": {
+      "rho": 0.8937754858709085,
+      "template_cell": [
+        34,
+        9
+      ],
+      "n_cells": 588
+    },
+    "gemma-2-9b__to__mistral-7b-v0.3": {
+      "rho": 0.9029227160565012,
+      "template_cell": [
+        34,
+        10
+      ],
+      "n_cells": 336
+    },
+    "gemma-2-9b__to__falcon3-7b": {
+      "rho": 0.9517007411286251,
+      "template_cell": [
+        34,
+        9
+      ],
+      "n_cells": 588
+    },
+    "falcon3-7b__to__qwen2.5-7b": {
+      "rho": 0.9094550439739885,
+      "template_cell": [
+        23,
+        9
+      ],
+      "n_cells": 784
+    },
+    "falcon3-7b__to__mistral-7b-v0.3": {
+      "rho": 0.8906073420666215,
+      "template_cell": [
+        23,
+        10
+      ],
+      "n_cells": 448
+    },
+    "falcon3-7b__to__gemma-2-9b": {
+      "rho": 0.9555699243307116,
+      "template_cell": [
+        23,
+        14
+      ],
+      "n_cells": 588
+    }
+  },
+  "median": 0.9227413867918793,
+  "min": 0.8889744741023291,
+  "max": 0.9650269159916217
+}

@@ -1,0 +1,206 @@
+{
+  "label": "exploratory (after Milestone 3)",
+  "pairs_left_out_no_map_F": [],
+  "spearman": {
+    "both milestones": {
+      "n_pairs": 24,
+      "val_gain_at_A_cell__recipient": 0.3480728222780931,
+      "val_gain_at_A_cell__donor": 0.43679603973385955,
+      "test_gain_own_cells__recipient": 0.6704305020132136,
+      "test_gain_own_cells__donor": -0.09239916225139336
+    },
+    "M2": {
+      "n_pairs": 12,
+      "val_gain_at_A_cell__recipient": 0.3067000971764807,
+      "val_gain_at_A_cell__donor": 0.6690500190600811,
+      "test_gain_own_cells__recipient": 0.7010287935462416,
+      "test_gain_own_cells__donor": 0.10148511525068646
+    },
+    "M3": {
+      "n_pairs": 12,
+      "val_gain_at_A_cell__recipient": 0.5084867229990132,
+      "val_gain_at_A_cell__donor": 0.13086055371298136,
+      "test_gain_own_cells__recipient": 0.6842137522707311,
+      "test_gain_own_cells__donor": -0.19816026705108605
+    }
+  },
+  "measured_h5": {
+    "M3": {
+      "at_A_cell": {
+        "b_pairs": [
+          "llama-3.1-8b__to__deepseek-7b",
+          "llama-3.1-8b__to__qwen3-8b",
+          "olmo-2-7b__to__deepseek-7b",
+          "olmo-2-7b__to__qwen3-8b",
+          "deepseek-7b__to__llama-3.1-8b",
+          "deepseek-7b__to__olmo-2-7b",
+          "deepseek-7b__to__qwen3-8b",
+          "qwen3-8b__to__llama-3.1-8b",
+          "qwen3-8b__to__olmo-2-7b",
+          "qwen3-8b__to__deepseek-7b"
+        ],
+        "b_median_gain": 9.147974292735174,
+        "b_median_gain_ge_5_points": true,
+        "c_pairs": [
+          "llama-3.1-8b__to__olmo-2-7b",
+          "olmo-2-7b__to__llama-3.1-8b"
+        ],
+        "c_median_abs_gain": 0.0,
+        "c_median_abs_gain_le_2_points": true
+      },
+      "at_A_cell_and_F_cell": {
+        "b_pairs": [
+          "llama-3.1-8b__to__deepseek-7b",
+          "llama-3.1-8b__to__qwen3-8b",
+          "olmo-2-7b__to__deepseek-7b",
+          "olmo-2-7b__to__qwen3-8b",
+          "deepseek-7b__to__llama-3.1-8b",
+          "deepseek-7b__to__olmo-2-7b",
+          "deepseek-7b__to__qwen3-8b",
+          "qwen3-8b__to__llama-3.1-8b",
+          "qwen3-8b__to__olmo-2-7b",
+          "qwen3-8b__to__deepseek-7b"
+        ],
+        "b_median_gain": 9.147974292735174,
+        "b_median_gain_ge_5_points": true,
+        "c_pairs": [
+          "llama-3.1-8b__to__olmo-2-7b",
+          "olmo-2-7b__to__llama-3.1-8b"
+        ],
+        "c_median_abs_gain": 0.0,
+        "c_median_abs_gain_le_2_points": true
+      },
+      "val_gain_at_A_cell__nothing_flagged": {
+        "llama-3.1-8b__to__olmo-2-7b": 0.0,
+        "olmo-2-7b__to__llama-3.1-8b": 0.0
+      }
+    },
+    "M2": {
+      "at_A_cell": {
+        "b_pairs": [
+          "qwen2.5-7b__to__mistral-7b-v0.3",
+          "qwen2.5-7b__to__gemma-2-9b",
+          "qwen2.5-7b__to__falcon3-7b",
+          "mistral-7b-v0.3__to__qwen2.5-7b",
+          "mistral-7b-v0.3__to__falcon3-7b",
+          "gemma-2-9b__to__qwen2.5-7b",
+          "gemma-2-9b__to__falcon3-7b",
+          "falcon3-7b__to__qwen2.5-7b",
+          "falcon3-7b__to__mistral-7b-v0.3",
+          "falcon3-7b__to__gemma-2-9b"
+        ],
+        "b_median_gain": 6.695238095238096,
+        "b_median_gain_ge_5_points": true,
+        "c_pairs": [
+          "mistral-7b-v0.3__to__gemma-2-9b",
+          "gemma-2-9b__to__mistral-7b-v0.3"
+        ],
+        "c_median_abs_gain": 0.0,
+        "c_median_abs_gain_le_2_points": true
+      },
+      "at_A_cell_and_F_cell": {
+        "b_pairs": [
+          "qwen2.5-7b__to__mistral-7b-v0.3",
+          "qwen2.5-7b__to__gemma-2-9b",
+          "qwen2.5-7b__to__falcon3-7b",
+          "mistral-7b-v0.3__to__qwen2.5-7b",
+          "mistral-7b-v0.3__to__falcon3-7b",
+          "gemma-2-9b__to__qwen2.5-7b",
+          "gemma-2-9b__to__falcon3-7b",
+          "falcon3-7b__to__qwen2.5-7b",
+          "falcon3-7b__to__mistral-7b-v0.3",
+          "falcon3-7b__to__gemma-2-9b"
+        ],
+        "b_median_gain": 6.695238095238096,
+        "b_median_gain_ge_5_points": true,
+        "c_pairs": [
+          "mistral-7b-v0.3__to__gemma-2-9b",
+          "gemma-2-9b__to__mistral-7b-v0.3"
+        ],
+        "c_median_abs_gain": 0.0,
+        "c_median_abs_gain_le_2_points": true
+      },
+      "val_gain_at_A_cell__nothing_flagged": {
+        "mistral-7b-v0.3__to__gemma-2-9b": 0.0,
+        "gemma-2-9b__to__mistral-7b-v0.3": 0.0
+      }
+    },
+    "both milestones": {
+      "at_A_cell": {
+        "b_pairs": [
+          "qwen2.5-7b__to__mistral-7b-v0.3",
+          "qwen2.5-7b__to__gemma-2-9b",
+          "qwen2.5-7b__to__falcon3-7b",
+          "mistral-7b-v0.3__to__qwen2.5-7b",
+          "mistral-7b-v0.3__to__falcon3-7b",
+          "gemma-2-9b__to__qwen2.5-7b",
+          "gemma-2-9b__to__falcon3-7b",
+          "falcon3-7b__to__qwen2.5-7b",
+          "falcon3-7b__to__mistral-7b-v0.3",
+          "falcon3-7b__to__gemma-2-9b",
+          "llama-3.1-8b__to__deepseek-7b",
+          "llama-3.1-8b__to__qwen3-8b",
+          "olmo-2-7b__to__deepseek-7b",
+          "olmo-2-7b__to__qwen3-8b",
+          "deepseek-7b__to__llama-3.1-8b",
+          "deepseek-7b__to__olmo-2-7b",
+          "deepseek-7b__to__qwen3-8b",
+          "qwen3-8b__to__llama-3.1-8b",
+          "qwen3-8b__to__olmo-2-7b",
+          "qwen3-8b__to__deepseek-7b"
+        ],
+        "b_median_gain": 8.329237231332947,
+        "b_median_gain_ge_5_points": true,
+        "c_pairs": [
+          "mistral-7b-v0.3__to__gemma-2-9b",
+          "gemma-2-9b__to__mistral-7b-v0.3",
+          "llama-3.1-8b__to__olmo-2-7b",
+          "olmo-2-7b__to__llama-3.1-8b"
+        ],
+        "c_median_abs_gain": 0.0,
+        "c_median_abs_gain_le_2_points": true
+      },
+      "at_A_cell_and_F_cell": {
+        "b_pairs": [
+          "qwen2.5-7b__to__mistral-7b-v0.3",
+          "qwen2.5-7b__to__gemma-2-9b",
+          "qwen2.5-7b__to__falcon3-7b",
+          "mistral-7b-v0.3__to__qwen2.5-7b",
+          "mistral-7b-v0.3__to__falcon3-7b",
+          "gemma-2-9b__to__qwen2.5-7b",
+          "gemma-2-9b__to__falcon3-7b",
+          "falcon3-7b__to__qwen2.5-7b",
+          "falcon3-7b__to__mistral-7b-v0.3",
+          "falcon3-7b__to__gemma-2-9b",
+          "llama-3.1-8b__to__deepseek-7b",
+          "llama-3.1-8b__to__qwen3-8b",
+          "olmo-2-7b__to__deepseek-7b",
+          "olmo-2-7b__to__qwen3-8b",
+          "deepseek-7b__to__llama-3.1-8b",
+          "deepseek-7b__to__olmo-2-7b",
+          "deepseek-7b__to__qwen3-8b",
+          "qwen3-8b__to__llama-3.1-8b",
+          "qwen3-8b__to__olmo-2-7b",
+          "qwen3-8b__to__deepseek-7b"
+        ],
+        "b_median_gain": 8.329237231332947,
+        "b_median_gain_ge_5_points": true,
+        "c_pairs": [
+          "mistral-7b-v0.3__to__gemma-2-9b",
+          "gemma-2-9b__to__mistral-7b-v0.3",
+          "llama-3.1-8b__to__olmo-2-7b",
+          "olmo-2-7b__to__llama-3.1-8b"
+        ],
+        "c_median_abs_gain": 0.0,
+        "c_median_abs_gain_le_2_points": true
+      },
+      "val_gain_at_A_cell__nothing_flagged": {
+        "mistral-7b-v0.3__to__gemma-2-9b": 0.0,
+        "gemma-2-9b__to__mistral-7b-v0.3": 0.0,
+        "llama-3.1-8b__to__olmo-2-7b": 0.0,
+        "olmo-2-7b__to__llama-3.1-8b": 0.0
+      }
+    }
+  },
+  "note": "gain in percentage points; inflation on the pair's own training facts at map A's selected cell; Milestone 2 validation grids under A used stacked batches (notes/m2x_scale_report.md)"
+}

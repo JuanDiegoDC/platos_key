@@ -51,7 +51,7 @@ DODGE, THR, DATA, LOGS, NOTES = "results/m3x_dodge", "results/m3x_threshold", "p
 FACTORS = (3.0, 5.0, 10.0, 20.0)
 USEFUL_SHARE = 0.5
 WELL_ABOVE_ONE = 1.5      # my reading of "well above 1" in the step 1 expectation, fixed before the computation
-PRE_J = None              # commit that recorded the step 1 expectation before the computation (set after that commit)
+PRE_J = "e73718e"            # commit that recorded the step 1 expectation before the computation (set after that commit)
 GPU_CAP_SECONDS = 30 * 60
 BOS_CACHE = "cache/keys_m3x_bos"   # Block I step 3: DeepSeek keys with its configured start token
 

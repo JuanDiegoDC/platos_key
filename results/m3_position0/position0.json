@@ -1,0 +1,500 @@
+{
+  "definition": "position 0 = the last subject token is the first token of the model's unpadded sequence (key index of step 03); facts = primary facts the model recalls; training facts = those in the train split",
+  "affected_models": [
+    "olmo-2-7b",
+    "qwen3-8b"
+  ],
+  "per_model": {
+    "llama-3.1-8b": {
+      "adds_start_token": true,
+      "n_recalled_primary": 2988,
+      "n_position_0": 0,
+      "by_split": {
+        "train": {
+          "n": 1735,
+          "n_position_0": 0
+        },
+        "val": {
+          "n": 619,
+          "n_position_0": 0
+        },
+        "test": {
+          "n": 634,
+          "n_position_0": 0
+        }
+      },
+      "n_train": 1735,
+      "n_position_0_train": 0,
+      "subjects_position_0": []
+    },
+    "olmo-2-7b": {
+      "adds_start_token": false,
+      "n_recalled_primary": 2007,
+      "n_position_0": 10,
+      "by_split": {
+        "train": {
+          "n": 1170,
+          "n_position_0": 8
+        },
+        "val": {
+          "n": 418,
+          "n_position_0": 0
+        },
+        "test": {
+          "n": 419,
+          "n_position_0": 2
+        }
+      },
+      "n_train": 1170,
+      "n_position_0_train": 8,
+      "subjects_position_0": [
+        "Apollo",
+        "Apollo",
+        "Batman",
+        "Batman",
+        "Israel",
+        "Nintendo",
+        "Nintendo",
+        "Pizza",
+        "Registro",
+        "Scotland"
+      ],
+      "norms": {
+        "n_grid_layers": 16,
+        "n_layers_every_key_ge_10x": 0,
+        "share_layers_every_key_ge_10x": 0.0,
+        "n_layers_median_key_ge_10x": 0,
+        "share_layers_median_key_ge_10x": 0.0,
+        "median_over_layers_of_median_ratio": 0.30568581476194945,
+        "median_over_layers_of_min_ratio": 0.292260525196516,
+        "per_layer": [
+          {
+            "layer": 0,
+            "median_norm_all": 5.744356423865833,
+            "min_ratio": 1.3475118516000235,
+            "median_ratio": 1.646550044420116,
+            "max_ratio": 1.790817800248294
+          },
+          {
+            "layer": 2,
+            "median_norm_all": 7.803261958381528,
+            "min_ratio": 0.9791095460644267,
+            "median_ratio": 1.1648771877457058,
+            "max_ratio": 1.2756215395356132
+          },
+          {
+            "layer": 4,
+            "median_norm_all": 9.492210337395274,
+            "min_ratio": 0.721843441809785,
+            "median_ratio": 0.8558077935925916,
+            "max_ratio": 0.9307897841159167
+          },
+          {
+            "layer": 6,
+            "median_norm_all": 11.318324764644418,
+            "min_ratio": 0.48136538287032743,
+            "median_ratio": 0.5766089689541964,
+            "max_ratio": 0.6018301595231298
+          },
+          {
+            "layer": 8,
+            "median_norm_all": 13.108789901754406,
+            "min_ratio": 0.3712745848048002,
+            "median_ratio": 0.44733027385374424,
+            "max_ratio": 0.452401589524554
+          },
+          {
+            "layer": 10,
+            "median_norm_all": 14.019543845631596,
+            "min_ratio": 0.3531636118135259,
+            "median_ratio": 0.39077498444231673,
+            "max_ratio": 0.39332453433989134
+          },
+          {
+            "layer": 12,
+            "median_norm_all": 14.605990445228997,
+            "min_ratio": 0.3242238769553032,
+            "median_ratio": 0.3450750589617785,
+            "max_ratio": 0.34891494790530186
+          },
+          {
+            "layer": 14,
+            "median_norm_all": 15.666069831746851,
+            "min_ratio": 0.3007783510129647,
+            "median_ratio": 0.3165706860563329,
+            "max_ratio": 0.32043287988016955
+          },
+          {
+            "layer": 16,
+            "median_norm_all": 17.595402360561092,
+            "min_ratio": 0.28374269938006735,
+            "median_ratio": 0.2948009434675661,
+            "max_ratio": 0.29790416694512606
+          },
+          {
+            "layer": 18,
+            "median_norm_all": 21.350502552214245,
+            "min_ratio": 0.2516440842735908,
+            "median_ratio": 0.260182741215412,
+            "max_ratio": 0.2645888709076732
+          },
+          {
+            "layer": 20,
+            "median_norm_all": 25.420975893347133,
+            "min_ratio": 0.2534638047114336,
+            "median_ratio": 0.2607969386532379,
+            "max_ratio": 0.2677428519069904
+          },
+          {
+            "layer": 22,
+            "median_norm_all": 29.763121022218318,
+            "min_ratio": 0.2354836831668411,
+            "median_ratio": 0.2412455271048128,
+            "max_ratio": 0.24746470619664873
+          },
+          {
+            "layer": 24,
+            "median_norm_all": 34.26521511814175,
+            "min_ratio": 0.22053264204816503,
+            "median_ratio": 0.22497569954112162,
+            "max_ratio": 0.23060798518988881
+          },
+          {
+            "layer": 26,
+            "median_norm_all": 39.07821595186165,
+            "min_ratio": 0.2207912705602919,
+            "median_ratio": 0.22483948587647906,
+            "max_ratio": 0.22903268896703055
+          },
+          {
+            "layer": 28,
+            "median_norm_all": 43.25234773190788,
+            "min_ratio": 0.20856461442342045,
+            "median_ratio": 0.2126182176202626,
+            "max_ratio": 0.21645664364847012
+          },
+          {
+            "layer": 30,
+            "median_norm_all": 58.34674393738459,
+            "min_ratio": 0.15723868384522435,
+            "median_ratio": 0.16362662673210848,
+            "max_ratio": 0.16443969508231548
+          }
+        ]
+      }
+    },
+    "deepseek-7b": {
+      "adds_start_token": false,
+      "n_recalled_primary": 1868,
+      "n_position_0": 3,
+      "by_split": {
+        "train": {
+          "n": 1075,
+          "n_position_0": 3
+        },
+        "val": {
+          "n": 409,
+          "n_position_0": 0
+        },
+        "test": {
+          "n": 384,
+          "n_position_0": 0
+        }
+      },
+      "n_train": 1075,
+      "n_position_0_train": 3,
+      "subjects_position_0": [
+        "Israel",
+        "Olot",
+        "Portugal"
+      ],
+      "norms": {
+        "n_grid_layers": 15,
+        "n_layers_every_key_ge_10x": 11,
+        "share_layers_every_key_ge_10x": 0.7333333333333333,
+        "n_layers_median_key_ge_10x": 11,
+        "share_layers_median_key_ge_10x": 0.7333333333333333,
+        "median_over_layers_of_median_ratio": 23.94193095520903,
+        "median_over_layers_of_min_ratio": 22.854736244761497,
+        "per_layer": [
+          {
+            "layer": 0,
+            "median_norm_all": 18.972326771512474,
+            "min_ratio": 1.024359799329569,
+            "median_ratio": 1.0640266416358004,
+            "max_ratio": 1.148739739063293
+          },
+          {
+            "layer": 2,
+            "median_norm_all": 17.4393724962642,
+            "min_ratio": 125.25549810124227,
+            "median_ratio": 131.04698151633482,
+            "max_ratio": 134.1300054327915
+          },
+          {
+            "layer": 4,
+            "median_norm_all": 23.27011083470569,
+            "min_ratio": 94.77654813928172,
+            "median_ratio": 99.28772674707253,
+            "max_ratio": 101.59782317576273
+          },
+          {
+            "layer": 6,
+            "median_norm_all": 32.26935629484965,
+            "min_ratio": 68.36463613452904,
+            "median_ratio": 71.61766980196657,
+            "max_ratio": 73.28375238648574
+          },
+          {
+            "layer": 8,
+            "median_norm_all": 44.3731441773364,
+            "min_ratio": 49.723406843685304,
+            "median_ratio": 52.08926500775066,
+            "max_ratio": 53.30070494906462
+          },
+          {
+            "layer": 10,
+            "median_norm_all": 56.542845126397374,
+            "min_ratio": 39.02440349690196,
+            "median_ratio": 40.88105726348213,
+            "max_ratio": 41.831871908975344
+          },
+          {
+            "layer": 12,
+            "median_norm_all": 64.9109586957761,
+            "min_ratio": 33.99604286009779,
+            "median_ratio": 35.61302601980064,
+            "max_ratio": 36.44149731926432
+          },
+          {
+            "layer": 14,
+            "median_norm_all": 79.67874662801488,
+            "min_ratio": 27.69274623629499,
+            "median_ratio": 29.010033200914577,
+            "max_ratio": 29.684857828500878
+          },
+          {
+            "layer": 16,
+            "median_norm_all": 96.53242227171938,
+            "min_ratio": 22.854736244761497,
+            "median_ratio": 23.94193095520903,
+            "max_ratio": 24.498687214947104
+          },
+          {
+            "layer": 18,
+            "median_norm_all": 121.98784297697158,
+            "min_ratio": 18.082010131458613,
+            "median_ratio": 18.942333849099747,
+            "max_ratio": 19.38284881620055
+          },
+          {
+            "layer": 20,
+            "median_norm_all": 160.18976506783613,
+            "min_ratio": 13.766733556850536,
+            "median_ratio": 14.42231742957584,
+            "max_ratio": 14.757606577588
+          },
+          {
+            "layer": 22,
+            "median_norm_all": 209.41644798304833,
+            "min_ratio": 10.529564495150389,
+            "median_ratio": 11.03098129018055,
+            "max_ratio": 11.287433127214577
+          },
+          {
+            "layer": 24,
+            "median_norm_all": 271.33606058582376,
+            "min_ratio": 8.127347121466757,
+            "median_ratio": 8.514362502448817,
+            "max_ratio": 8.712105989047084
+          },
+          {
+            "layer": 26,
+            "median_norm_all": 313.95598809012694,
+            "min_ratio": 7.00496991111196,
+            "median_ratio": 7.3395044266857425,
+            "max_ratio": 7.497757299444235
+          },
+          {
+            "layer": 28,
+            "median_norm_all": 377.94149964444495,
+            "min_ratio": 1.0883600044870267,
+            "median_ratio": 1.102885808630206,
+            "max_ratio": 1.1428248753532966
+          }
+        ]
+      }
+    },
+    "qwen3-8b": {
+      "adds_start_token": false,
+      "n_recalled_primary": 1639,
+      "n_position_0": 11,
+      "by_split": {
+        "train": {
+          "n": 953,
+          "n_position_0": 10
+        },
+        "val": {
+          "n": 352,
+          "n_position_0": 0
+        },
+        "test": {
+          "n": 334,
+          "n_position_0": 1
+        }
+      },
+      "n_train": 953,
+      "n_position_0_train": 10,
+      "subjects_position_0": [
+        "Apollo",
+        "Apollo",
+        "BP",
+        "Batman",
+        "Batman",
+        "Batman",
+        "Israel",
+        "Nintendo",
+        "Pizza",
+        "Prince",
+        "Scotland"
+      ],
+      "norms": {
+        "n_grid_layers": 18,
+        "n_layers_every_key_ge_10x": 14,
+        "share_layers_every_key_ge_10x": 0.7777777777777778,
+        "n_layers_median_key_ge_10x": 14,
+        "share_layers_median_key_ge_10x": 0.7777777777777778,
+        "median_over_layers_of_median_ratio": 47.07660839867404,
+        "median_over_layers_of_min_ratio": 43.60873109217782,
+        "per_layer": [
+          {
+            "layer": 0,
+            "median_norm_all": 14.916765046552118,
+            "min_ratio": 1.2552898679351785,
+            "median_ratio": 1.7676452671445282,
+            "max_ratio": 1.9314093096616565
+          },
+          {
+            "layer": 2,
+            "median_norm_all": 23.828000631945876,
+            "min_ratio": 1.7406865731699859,
+            "median_ratio": 2.2335405263609176,
+            "max_ratio": 2.321672828486418
+          },
+          {
+            "layer": 4,
+            "median_norm_all": 42.47368100836112,
+            "min_ratio": 1.4996654547950719,
+            "median_ratio": 1.5491372132020513,
+            "max_ratio": 1.5978432617805505
+          },
+          {
+            "layer": 6,
+            "median_norm_all": 57.907821674892496,
+            "min_ratio": 162.47985909823493,
+            "median_ratio": 176.0056560551508,
+            "max_ratio": 182.7922675893403
+          },
+          {
+            "layer": 8,
+            "median_norm_all": 69.85908070606587,
+            "min_ratio": 134.682520061446,
+            "median_ratio": 145.89447564668762,
+            "max_ratio": 151.51987469604893
+          },
+          {
+            "layer": 10,
+            "median_norm_all": 78.68526441172247,
+            "min_ratio": 119.57440442866235,
+            "median_ratio": 129.52880243231633,
+            "max_ratio": 134.52293009114297
+          },
+          {
+            "layer": 12,
+            "median_norm_all": 88.8139260393669,
+            "min_ratio": 105.93748979916641,
+            "median_ratio": 114.75665009567847,
+            "max_ratio": 119.18105274827994
+          },
+          {
+            "layer": 14,
+            "median_norm_all": 97.98927011559267,
+            "min_ratio": 96.01693058236236,
+            "median_ratio": 104.01037485369248,
+            "max_ratio": 108.02021460079892
+          },
+          {
+            "layer": 16,
+            "median_norm_all": 111.16134821002748,
+            "min_ratio": 88.6070448031755,
+            "median_ratio": 95.65329670239052,
+            "max_ratio": 99.17380908909743
+          },
+          {
+            "layer": 18,
+            "median_norm_all": 124.07204960047244,
+            "min_ratio": 79.38687243628358,
+            "median_ratio": 85.69991276659324,
+            "max_ratio": 88.85368140298108
+          },
+          {
+            "layer": 20,
+            "median_norm_all": 151.87911691074876,
+            "min_ratio": 64.85231337247572,
+            "median_ratio": 70.0095039501401,
+            "max_ratio": 72.58577068542718
+          },
+          {
+            "layer": 22,
+            "median_norm_all": 191.033327039263,
+            "min_ratio": 51.56020565102929,
+            "median_ratio": 55.660414757923995,
+            "max_ratio": 57.70861496537742
+          },
+          {
+            "layer": 24,
+            "median_norm_all": 276.23130652680874,
+            "min_ratio": 35.65725653332635,
+            "median_ratio": 38.492802039424085,
+            "max_ratio": 39.90922497392008
+          },
+          {
+            "layer": 26,
+            "median_norm_all": 364.00219154058425,
+            "min_ratio": 27.059183900147858,
+            "median_ratio": 29.210993904060107,
+            "max_ratio": 30.285843431795545
+          },
+          {
+            "layer": 28,
+            "median_norm_all": 466.6108327820538,
+            "min_ratio": 21.108697067643728,
+            "median_ratio": 22.787289388988423,
+            "max_ratio": 23.625739328113536
+          },
+          {
+            "layer": 30,
+            "median_norm_all": 663.7997722937391,
+            "min_ratio": 14.83805183491167,
+            "median_ratio": 16.01802319899227,
+            "max_ratio": 16.607396670834415
+          },
+          {
+            "layer": 32,
+            "median_norm_all": 880.7263186827004,
+            "min_ratio": 11.183492460516637,
+            "median_ratio": 12.072821067538658,
+            "max_ratio": 12.517009072065639
+          },
+          {
+            "layer": 34,
+            "median_norm_all": 1498.0913050917727,
+            "min_ratio": 3.805123187109647,
+            "median_ratio": 4.120506545716087,
+            "max_ratio": 4.247825274051626
+          }
+        ]
+      }
+    }
+  }
+}

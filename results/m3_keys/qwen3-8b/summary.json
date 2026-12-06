@@ -1,0 +1,284 @@
+{
+  "model": "qwen3-8b",
+  "hf_id": "Qwen/Qwen3-8B-Base",
+  "n_layers": 36,
+  "hidden_size": 4096,
+  "dtype_model": "torch.bfloat16",
+  "dtype_stored": "float16",
+  "n_facts": 2060,
+  "per_relation": {
+    "cf_capital": {
+      "n": 51,
+      "shape": [
+        51,
+        36,
+        4096
+      ],
+      "max_abs": 10624.0,
+      "seconds": 0.9
+    },
+    "cf_country": {
+      "n": 4,
+      "shape": [
+        4,
+        36,
+        4096
+      ],
+      "max_abs": 1000.0,
+      "seconds": 0.1
+    },
+    "cf_country_of_citizenship": {
+      "n": 326,
+      "shape": [
+        326,
+        36,
+        4096
+      ],
+      "max_abs": 1104.0,
+      "seconds": 2.2
+    },
+    "cf_headquarters_location": {
+      "n": 33,
+      "shape": [
+        33,
+        36,
+        4096
+      ],
+      "max_abs": 1088.0,
+      "seconds": 0.3
+    },
+    "cf_located_in_admin_entity": {
+      "n": 18,
+      "shape": [
+        18,
+        36,
+        4096
+      ],
+      "max_abs": 1064.0,
+      "seconds": 0.2
+    },
+    "cf_location": {
+      "n": 53,
+      "shape": [
+        53,
+        36,
+        4096
+      ],
+      "max_abs": 1104.0,
+      "seconds": 0.4
+    },
+    "cf_location_of_formation": {
+      "n": 12,
+      "shape": [
+        12,
+        36,
+        4096
+      ],
+      "max_abs": 1072.0,
+      "seconds": 0.1
+    },
+    "cf_named_after": {
+      "n": 3,
+      "shape": [
+        3,
+        36,
+        4096
+      ],
+      "max_abs": 1048.0,
+      "seconds": 0.1
+    },
+    "cf_place_of_birth": {
+      "n": 41,
+      "shape": [
+        41,
+        36,
+        4096
+      ],
+      "max_abs": 1040.0,
+      "seconds": 0.3
+    },
+    "cf_place_of_death": {
+      "n": 31,
+      "shape": [
+        31,
+        36,
+        4096
+      ],
+      "max_abs": 1016.0,
+      "seconds": 0.2
+    },
+    "city_in_country": {
+      "n": 1,
+      "shape": [
+        1,
+        36,
+        4096
+      ],
+      "max_abs": 808.0,
+      "seconds": 0.1
+    },
+    "company_hq": {
+      "n": 298,
+      "shape": [
+        298,
+        36,
+        4096
+      ],
+      "max_abs": 11456.0,
+      "seconds": 2.0
+    },
+    "country_capital_city": {
+      "n": 15,
+      "shape": [
+        15,
+        36,
+        4096
+      ],
+      "max_abs": 1024.0,
+      "seconds": 0.1
+    },
+    "country_currency": {
+      "n": 2,
+      "shape": [
+        2,
+        36,
+        4096
+      ],
+      "max_abs": 1016.0,
+      "seconds": 0.1
+    },
+    "country_largest_city": {
+      "n": 8,
+      "shape": [
+        8,
+        36,
+        4096
+      ],
+      "max_abs": 996.0,
+      "seconds": 0.1
+    },
+    "food_from_country": {
+      "n": 2,
+      "shape": [
+        2,
+        36,
+        4096
+      ],
+      "max_abs": 10240.0,
+      "seconds": 0.1
+    },
+    "landmark_in_country": {
+      "n": 519,
+      "shape": [
+        519,
+        36,
+        4096
+      ],
+      "max_abs": 1120.0,
+      "seconds": 3.4
+    },
+    "person_band_lead_singer": {
+      "n": 1,
+      "shape": [
+        1,
+        36,
+        4096
+      ],
+      "max_abs": 924.0,
+      "seconds": 0.1
+    },
+    "person_father": {
+      "n": 102,
+      "shape": [
+        102,
+        36,
+        4096
+      ],
+      "max_abs": 10816.0,
+      "seconds": 0.7
+    },
+    "person_mother": {
+      "n": 48,
+      "shape": [
+        48,
+        36,
+        4096
+      ],
+      "max_abs": 10816.0,
+      "seconds": 0.3
+    },
+    "person_occupation": {
+      "n": 36,
+      "shape": [
+        36,
+        36,
+        4096
+      ],
+      "max_abs": 1048.0,
+      "seconds": 0.3
+    },
+    "person_university": {
+      "n": 11,
+      "shape": [
+        11,
+        36,
+        4096
+      ],
+      "max_abs": 1144.0,
+      "seconds": 0.1
+    },
+    "pokemon_evolutions": {
+      "n": 27,
+      "shape": [
+        27,
+        36,
+        4096
+      ],
+      "max_abs": 1032.0,
+      "seconds": 0.2
+    },
+    "product_by_company": {
+      "n": 261,
+      "shape": [
+        261,
+        36,
+        4096
+      ],
+      "max_abs": 10944.0,
+      "seconds": 1.7
+    },
+    "star_constellation": {
+      "n": 121,
+      "shape": [
+        121,
+        36,
+        4096
+      ],
+      "max_abs": 1024.0,
+      "seconds": 0.8
+    },
+    "superhero_archnemesis": {
+      "n": 4,
+      "shape": [
+        4,
+        36,
+        4096
+      ],
+      "max_abs": 1056.0,
+      "seconds": 0.1
+    },
+    "superhero_person": {
+      "n": 32,
+      "shape": [
+        32,
+        36,
+        4096
+      ],
+      "max_abs": 10688.0,
+      "seconds": 0.2
+    }
+  },
+  "cache_dir": "cache/keys/qwen3-8b",
+  "device": "cuda",
+  "seconds": 14.8
+}

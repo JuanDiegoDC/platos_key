@@ -1,0 +1,12 @@
+models_yaml: configs/models.yaml
+facts_run: results/m1_facts_v2
+recall_root: results/m3_recall
+batch_size: 16
+seed: 0
+cache_root: cache/keys
+out_root: results/m3_keys
+model: olmo-2-7b
+hf_id: allenai/OLMo-2-1124-7B
+all: false
+limit: null
+device: cuda

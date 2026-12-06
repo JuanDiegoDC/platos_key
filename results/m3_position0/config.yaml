@@ -1,0 +1,2 @@
+step: m3_cpu position0
+config: configs/m3_sweep.yaml

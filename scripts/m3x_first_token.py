@@ -80,7 +80,7 @@ def figure(tables: dict[str, pd.DataFrame], path: str) -> None:
         ax.spines[sp].set_visible(False)
     for sp in ("left", "bottom"):
         ax.spines[sp].set_color("#cccccc")
-    ax.legend(frameon=False, fontsize=8, loc="upper left", ncol=2)
+    ax.legend(frameon=False, fontsize=8, loc="lower left", ncol=2)
     fig.savefig(path, dpi=150, bbox_inches="tight")
     plt.close(fig)
 

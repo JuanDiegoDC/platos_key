@@ -30,3 +30,17 @@ flagged on either side, is the informative part.
 What was already known when this was written: the Block H report (per-pair gains of Milestone 3, the number of
 facts map A drops per pair, position-0 norm ratios per model) and the Block G report (Milestone 2 gains into
 Qwen2.5). No inflation value per pair had been computed for Milestone 3, and no ρ for either milestone.
+
+## Step 3 — prediction, written before anything in the step was run
+
+Written and committed on 2026-12-06 before DeepSeek's tokenizer files were opened for the variant and before any
+step 3 computation.
+
+Prediction. With its configured start token prepended, DeepSeek has no position-0 subject keys; map A drops no
+training fact for position-0 reasons; the gain of A over F is within ±2 points in both directions
+(llama-3.1-8b→deepseek-7b and deepseek-7b→llama-3.1-8b; this is Registration 3's H5(c) bound, used here as an
+exploratory check); and map F's transfer rises toward map A's.
+
+What was already known when this was written: steps 1, 1b and 2 above (in particular, one of the three keys map A
+drops for Llama↔DeepSeek, "Lancaster Newspapers, Inc.", sits at token position 9, not 0, so a start token is not
+expected to remove it).

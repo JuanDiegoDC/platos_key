@@ -1,0 +1,17 @@
+step: m3x_first_token
+label: exploratory (after Milestone 3)
+facts: results/m1_facts_v2/facts.parquet
+n_prompts: 256
+sampling: numpy default_rng(0).choice over primary facts in file order, without replacement,
+  sorted
+threshold: 10.0
+models:
+- hf_id: meta-llama/Llama-3.1-8B
+  short: llama-3.1-8b
+  gated: true
+- hf_id: allenai/OLMo-2-1124-7B
+  short: olmo-2-7b
+- hf_id: deepseek-ai/deepseek-llm-7b-base
+  short: deepseek-7b
+- hf_id: Qwen/Qwen3-8B-Base
+  short: qwen3-8b

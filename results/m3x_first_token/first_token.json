@@ -1,0 +1,89 @@
+{
+  "label": "exploratory (after Milestone 3)",
+  "per_model": {
+    "llama-3.1-8b": {
+      "hf_id": "meta-llama/Llama-3.1-8B",
+      "n_layers": 32,
+      "n_prompts": 256,
+      "first_token_is_special_in_all_prompts": true,
+      "n_prompts_first_token_special": 256,
+      "n_distinct_first_tokens": 1,
+      "example_first_tokens": [
+        "<|begin_of_text|>",
+        "<|begin_of_text|>",
+        "<|begin_of_text|>"
+      ],
+      "first_layer_median_ratio_above_10": 0,
+      "n_layers_median_ratio_above_10": 31,
+      "max_over_layers_of_median_ratio": 289.68409729003906,
+      "layer_of_max_median_ratio": 1,
+      "max_over_layers_and_prompts_of_ratio": 327.6278076171875,
+      "min_over_layers_of_median_ratio": 2.5163995027542114,
+      "max_over_layers_of_median_later_position_ratio": 1.435689926147461,
+      "max_over_layers_and_prompts_of_later_position_ratio": 2.0682027339935303
+    },
+    "olmo-2-7b": {
+      "hf_id": "allenai/OLMo-2-1124-7B",
+      "n_layers": 32,
+      "n_prompts": 256,
+      "first_token_is_special_in_all_prompts": false,
+      "n_prompts_first_token_special": 0,
+      "n_distinct_first_tokens": 158,
+      "example_first_tokens": [
+        "Red",
+        "OM",
+        "Sch"
+      ],
+      "first_layer_median_ratio_above_10": null,
+      "n_layers_median_ratio_above_10": 0,
+      "max_over_layers_of_median_ratio": 1.6231493949890137,
+      "layer_of_max_median_ratio": 0,
+      "max_over_layers_and_prompts_of_ratio": 5.827661514282227,
+      "min_over_layers_of_median_ratio": 0.061634624376893044,
+      "max_over_layers_of_median_later_position_ratio": 2.0125826597213745,
+      "max_over_layers_and_prompts_of_later_position_ratio": 5.929194927215576
+    },
+    "deepseek-7b": {
+      "hf_id": "deepseek-ai/deepseek-llm-7b-base",
+      "n_layers": 30,
+      "n_prompts": 256,
+      "first_token_is_special_in_all_prompts": false,
+      "n_prompts_first_token_special": 0,
+      "n_distinct_first_tokens": 167,
+      "example_first_tokens": [
+        "Red",
+        "OM",
+        "Sch"
+      ],
+      "first_layer_median_ratio_above_10": 1,
+      "n_layers_median_ratio_above_10": 21,
+      "max_over_layers_of_median_ratio": 153.2159423828125,
+      "layer_of_max_median_ratio": 1,
+      "max_over_layers_and_prompts_of_ratio": 194.4493865966797,
+      "min_over_layers_of_median_ratio": 0.23588435351848602,
+      "max_over_layers_of_median_later_position_ratio": 1.3172468543052673,
+      "max_over_layers_and_prompts_of_later_position_ratio": 278.9325256347656
+    },
+    "qwen3-8b": {
+      "hf_id": "Qwen/Qwen3-8B-Base",
+      "n_layers": 36,
+      "n_prompts": 256,
+      "first_token_is_special_in_all_prompts": false,
+      "n_prompts_first_token_special": 0,
+      "n_distinct_first_tokens": 156,
+      "example_first_tokens": [
+        "Red",
+        "OM",
+        "Sch"
+      ],
+      "first_layer_median_ratio_above_10": 6,
+      "n_layers_median_ratio_above_10": 26,
+      "max_over_layers_of_median_ratio": 152.18257904052734,
+      "layer_of_max_median_ratio": 6,
+      "max_over_layers_and_prompts_of_ratio": 222.58189392089844,
+      "min_over_layers_of_median_ratio": 1.0140075087547302,
+      "max_over_layers_of_median_later_position_ratio": 1.348507285118103,
+      "max_over_layers_and_prompts_of_later_position_ratio": 121.76365661621094
+    }
+  }
+}

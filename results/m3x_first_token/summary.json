@@ -1,0 +1,10 @@
+{
+  "label": "exploratory (after Milestone 3)",
+  "seconds": 77.1,
+  "per_model": {
+    "llama-3.1-8b": 0,
+    "olmo-2-7b": null,
+    "deepseek-7b": 1,
+    "qwen3-8b": 6
+  }
+}

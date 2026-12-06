@@ -1,0 +1,257 @@
+fact_id,relation,subject,prompt
+company_hq::Redpath Sugar,company_hq,Redpath Sugar,Redpath Sugar is headquartered in the city of
+company_hq::OMRON,company_hq,OMRON,OMRON is headquartered in the city of
+company_hq::Schibsted,company_hq,Schibsted,Schibsted is headquartered in the city of
+company_hq::Red Star Line,company_hq,Red Star Line,Red Star Line is headquartered in the city of
+company_hq::Berenberg Bank,company_hq,Berenberg Bank,Berenberg Bank is headquartered in the city of
+company_hq::East China Normal University,company_hq,East China Normal University,East China Normal University is headquartered in the city of
+company_hq::Iron Mountain Incorporated,company_hq,Iron Mountain Incorporated,Iron Mountain Incorporated is headquartered in the city of
+company_hq::Polish Socialist Party,company_hq,Polish Socialist Party,Polish Socialist Party is headquartered in the city of
+company_hq::Chinese Academy of Sciences,company_hq,Chinese Academy of Sciences,Chinese Academy of Sciences is headquartered in the city of
+company_hq::GIC Private Limited,company_hq,GIC Private Limited,GIC Private Limited is headquartered in the city of
+company_hq::United Nations Economic Commission for Latin America and the Caribbean,company_hq,United Nations Economic Commission for Latin America and the Caribbean,United Nations Economic Commission for Latin America and the Caribbean is headquartered in the city of
+company_hq::Scotiabank,company_hq,Scotiabank,Scotiabank is headquartered in the city of
+company_hq::Popular National Union,company_hq,Popular National Union,Popular National Union is headquartered in the city of
+company_hq::Bell TV,company_hq,Bell TV,Bell TV is headquartered in the city of
+company_hq::TransGaming Inc.,company_hq,TransGaming Inc.,TransGaming Inc. is headquartered in the city of
+company_hq::Citilink,company_hq,Citilink,Citilink is headquartered in the city of
+company_hq::Ontario Hydro,company_hq,Ontario Hydro,Ontario Hydro is headquartered in the city of
+company_hq::WeMade Entertainment,company_hq,WeMade Entertainment,WeMade Entertainment is headquartered in the city of
+company_hq::Hitachi Consulting,company_hq,Hitachi Consulting,Hitachi Consulting is headquartered in the city of
+company_hq::Adeline Software International,company_hq,Adeline Software International,Adeline Software International is headquartered in the city of
+company_hq::Mayo Clinic,company_hq,Mayo Clinic,Mayo Clinic is headquartered in the city of
+landmark_in_country::Kandiaro Taluka,landmark_in_country,Kandiaro Taluka,Kandiaro Taluka is in the country of
+landmark_in_country::Kyoto University,landmark_in_country,Kyoto University,Kyoto University is in the country of
+landmark_in_country::Kosi Zone,landmark_in_country,Kosi Zone,Kosi Zone is in the country of
+landmark_in_country::Ballydehob,landmark_in_country,Ballydehob,Ballydehob is in the country of
+landmark_in_country::Pilis Mountains,landmark_in_country,Pilis Mountains,Pilis Mountains is in the country of
+landmark_in_country::Singel,landmark_in_country,Singel,Singel is in the country of
+landmark_in_country::Harnaut,landmark_in_country,Harnaut,Harnaut is in the country of
+landmark_in_country::Le Puy Foot 43 Auvergne,landmark_in_country,Le Puy Foot 43 Auvergne,Le Puy Foot 43 Auvergne is in the country of
+landmark_in_country::Taksim Military Barracks,landmark_in_country,Taksim Military Barracks,Taksim Military Barracks is in the country of
+landmark_in_country::Free National Movement,landmark_in_country,Free National Movement,Free National Movement is in the country of
+landmark_in_country::Kojur District,landmark_in_country,Kojur District,Kojur District is in the country of
+landmark_in_country::Koriya district,landmark_in_country,Koriya district,Koriya district is in the country of
+landmark_in_country::Valdichiana,landmark_in_country,Valdichiana,Valdichiana is in the country of
+landmark_in_country::Foundation for a Free Information Infrastructure,landmark_in_country,Foundation for a Free Information Infrastructure,Foundation for a Free Information Infrastructure is in the country of
+landmark_in_country::Ariake Coliseum,landmark_in_country,Ariake Coliseum,Ariake Coliseum is in the country of
+landmark_in_country::route 75,landmark_in_country,route 75,route 75 is in the country of
+"landmark_in_country::The Forks, Winnipeg",landmark_in_country,"The Forks, Winnipeg","The Forks, Winnipeg is in the country of"
+landmark_in_country::Mandailing language,landmark_in_country,Mandailing language,Mandailing language is in the country of
+landmark_in_country::Wakefield Park,landmark_in_country,Wakefield Park,Wakefield Park is in the country of
+landmark_in_country::Grianan of Aileach,landmark_in_country,Grianan of Aileach,Grianan of Aileach is in the country of
+person_university::Michelangelo,person_university,Michelangelo,"For university, Michelangelo attended"
+person_university::Angelina Jolie,person_university,Angelina Jolie,"For university, Angelina Jolie attended"
+superhero_archnemesis::Catwoman,superhero_archnemesis,Catwoman,The superhero archnemesis of Catwoman is
+superhero_archnemesis::Red Hood,superhero_archnemesis,Red Hood,The superhero archnemesis of Red Hood is
+superhero_person::Shadowcat,superhero_person,Shadowcat,Shadowcat's secret identity is
+superhero_person::Hawkgirl,superhero_person,Hawkgirl,Hawkgirl's secret identity is
+superhero_person::Brawn,superhero_person,Brawn,Brawn's secret identity is
+food_from_country::Pho,food_from_country,Pho,Pho originates from
+person_father::Paul Gauguin,person_father,Paul Gauguin,Paul Gauguin's father is named
+person_father::Edgar Degas,person_father,Edgar Degas,Edgar Degas's father is named
+person_father::Benito Mussolini,person_father,Benito Mussolini,Benito Mussolini's father is named
+person_father::Scarlett Johansson,person_father,Scarlett Johansson,Scarlett Johansson's father is named
+person_father::Lord Byron,person_father,Lord Byron,Lord Byron's father is named
+person_father::Jules Verne,person_father,Jules Verne,Jules Verne's father is named
+person_father::Friedrich Schiller,person_father,Friedrich Schiller,Friedrich Schiller's father is named
+person_father::Alexandre Dumas,person_father,Alexandre Dumas,Alexandre Dumas's father is named
+person_father::Charlotte Gainsbourg,person_father,Charlotte Gainsbourg,Charlotte Gainsbourg's father is named
+person_father::Thomas Gainsborough,person_father,Thomas Gainsborough,Thomas Gainsborough's father is named
+person_father::Giovanni Bellini,person_father,Giovanni Bellini,Giovanni Bellini's father is named
+person_father::Jodie Foster,person_father,Jodie Foster,Jodie Foster's father is named
+person_father::Prosper Mérimée,person_father,Prosper Mérimée,Prosper Mérimée's father is named
+person_father::Woodrow Wilson,person_father,Woodrow Wilson,Woodrow Wilson's father is named
+person_father::Nicolaes Pieterszoon Berchem,person_father,Nicolaes Pieterszoon Berchem,Nicolaes Pieterszoon Berchem's father is named
+person_father::Laurence Olivier,person_father,Laurence Olivier,Laurence Olivier's father is named
+person_father::Marcel Proust,person_father,Marcel Proust,Marcel Proust's father is named
+person_father::Francisco Franco,person_father,Francisco Franco,Francisco Franco's father is named
+person_father::François Gérard,person_father,François Gérard,François Gérard's father is named
+person_father::Shimon Peres,person_father,Shimon Peres,Shimon Peres's father is named
+person_father::Tim Berners-Lee,person_father,Tim Berners-Lee,Tim Berners-Lee's father is named
+person_father::Lyndon B. Johnson,person_father,Lyndon B. Johnson,Lyndon B. Johnson's father is named
+person_father::Pavel Eljanov,person_father,Pavel Eljanov,Pavel Eljanov's father is named
+person_father::Peter the Great,person_father,Peter the Great,Peter the Great's father is named
+person_father::Giovanni Battista Piazzetta,person_father,Giovanni Battista Piazzetta,Giovanni Battista Piazzetta's father is named
+person_father::Robert Capa,person_father,Robert Capa,Robert Capa's father is named
+person_father::Miloš Forman,person_father,Miloš Forman,Miloš Forman's father is named
+person_mother::Princess Charlotte of Cambridge,person_mother,Princess Charlotte of Cambridge,Princess Charlotte of Cambridge's mother is named
+person_mother::L. Frank Baum,person_mother,L. Frank Baum,L. Frank Baum's mother is named
+person_mother::Bob Dylan,person_mother,Bob Dylan,Bob Dylan's mother is named
+person_mother::Rudyard Kipling,person_mother,Rudyard Kipling,Rudyard Kipling's mother is named
+person_mother::William Hogarth,person_mother,William Hogarth,William Hogarth's mother is named
+person_mother::Giorgio Vasari,person_mother,Giorgio Vasari,Giorgio Vasari's mother is named
+person_mother::Henry James,person_mother,Henry James,Henry James's mother is named
+person_mother::Hugo von Hofmannsthal,person_mother,Hugo von Hofmannsthal,Hugo von Hofmannsthal's mother is named
+person_mother::Henry David Thoreau,person_mother,Henry David Thoreau,Henry David Thoreau's mother is named
+person_mother::L. L. Zamenhof,person_mother,L. L. Zamenhof,L. L. Zamenhof's mother is named
+person_mother::Willy Brandt,person_mother,Willy Brandt,Willy Brandt's mother is named
+person_mother::John Steinbeck,person_mother,John Steinbeck,John Steinbeck's mother is named
+person_mother::Socrates,person_mother,Socrates,Socrates's mother is named
+person_mother::Samuel Finley Breese Morse,person_mother,Samuel Finley Breese Morse,Samuel Finley Breese Morse's mother is named
+person_mother::Peter Ustinov,person_mother,Peter Ustinov,Peter Ustinov's mother is named
+person_mother::Paul Simon,person_mother,Paul Simon,Paul Simon's mother is named
+person_mother::John Adams,person_mother,John Adams,John Adams's mother is named
+person_mother::John James Audubon,person_mother,John James Audubon,John James Audubon's mother is named
+person_mother::Lyndon B. Johnson,person_mother,Lyndon B. Johnson,Lyndon B. Johnson's mother is named
+person_mother::Lise Meitner,person_mother,Lise Meitner,Lise Meitner's mother is named
+person_mother::Sergei Rachmaninoff,person_mother,Sergei Rachmaninoff,Sergei Rachmaninoff's mother is named
+person_mother::Gregory of Nazianzus,person_mother,Gregory of Nazianzus,Gregory of Nazianzus's mother is named
+person_mother::Aaron Summerscale,person_mother,Aaron Summerscale,Aaron Summerscale's mother is named
+person_mother::Dean Martin,person_mother,Dean Martin,Dean Martin's mother is named
+person_mother::Edward Snowden,person_mother,Edward Snowden,Edward Snowden's mother is named
+person_mother::Ozzy Osbourne,person_mother,Ozzy Osbourne,Ozzy Osbourne's mother is named
+person_mother::William Holman Hunt,person_mother,William Holman Hunt,William Holman Hunt's mother is named
+person_mother::Hilaire Belloc,person_mother,Hilaire Belloc,Hilaire Belloc's mother is named
+person_mother::Isadora Duncan,person_mother,Isadora Duncan,Isadora Duncan's mother is named
+cf_named_after::USS Louisiana,cf_named_after,USS Louisiana,"USS Louisiana, which is named after"
+cf_named_after::Amsterdam Ordnance Datum,cf_named_after,Amsterdam Ordnance Datum,"Amsterdam Ordnance Datum, which is called after"
+cf_named_after::Sydney Airport,cf_named_after,Sydney Airport,Sydney Airport is named after
+cf_named_after::Domodedovo International Airport,cf_named_after,Domodedovo International Airport,"Domodedovo International Airport, which was named after"
+cf_named_after::Hamburg culture,cf_named_after,Hamburg culture,"Hamburg culture, which is named after"
+cf_location::Hundred Years' War,cf_location,Hundred Years' War,Hundred Years' War is located in
+cf_location::Kranji War Memorial,cf_location,Kranji War Memorial,The location of Kranji War Memorial is
+cf_location::Rosstown Railway,cf_location,Rosstown Railway,The location of Rosstown Railway is
+cf_location::Great Smog,cf_location,Great Smog,The location of Great Smog is
+cf_location::Sydney Mint,cf_location,Sydney Mint,Sydney Mint is located in
+cf_location::Film Festival Cologne,cf_location,Film Festival Cologne,Film Festival Cologne is in
+cf_location::Shmuel HaNavi bus bombing,cf_location,Shmuel HaNavi bus bombing,Where is Shmuel HaNavi bus bombing? It is located in
+cf_location::25 August 2003 Mumbai bombings,cf_location,25 August 2003 Mumbai bombings,25 August 2003 Mumbai bombings is in
+cf_location::Constitution Avenue,cf_location,Constitution Avenue,Constitution Avenue is in
+cf_location::1950 British Empire Games,cf_location,1950 British Empire Games,Where is 1950 British Empire Games? It is located in
+cf_location::HollyShorts Film Festival,cf_location,HollyShorts Film Festival,Where is HollyShorts Film Festival? It is located in
+cf_location::Woodstock 1999,cf_location,Woodstock 1999,Woodstock 1999 is located in
+cf_location::1996 Summer Paralympics,cf_location,1996 Summer Paralympics,1996 Summer Paralympics is in
+cf_location::Paneer,cf_location,Paneer,Paneer can be found in
+cf_location::Hotel Polen fire,cf_location,Hotel Polen fire,Hotel Polen fire can be found in
+cf_location::2011 Australian Open,cf_location,2011 Australian Open,2011 Australian Open is located in
+cf_location::2000 Summer Paralympics,cf_location,2000 Summer Paralympics,2000 Summer Paralympics is in
+cf_location::2006 IAAF World Indoor Championships,cf_location,2006 IAAF World Indoor Championships,Where is 2006 IAAF World Indoor Championships? It is located in
+cf_located_in_admin_entity::Gracie Mansion,cf_located_in_admin_entity,Gracie Mansion,Gracie Mansion is in
+cf_located_in_admin_entity::U.S. Route 129 in Florida,cf_located_in_admin_entity,U.S. Route 129 in Florida,U.S. Route 129 in Florida is in
+cf_located_in_admin_entity::Swann Memorial Fountain,cf_located_in_admin_entity,Swann Memorial Fountain,Swann Memorial Fountain is located in
+cf_located_in_admin_entity::Southeast Fairbanks Census Area,cf_located_in_admin_entity,Southeast Fairbanks Census Area,Southeast Fairbanks Census Area can be found in
+cf_located_in_admin_entity::Walter Reed National Military Medical Center,cf_located_in_admin_entity,Walter Reed National Military Medical Center,Walter Reed National Military Medical Center is in
+cf_located_in_admin_entity::Rose Tower,cf_located_in_admin_entity,Rose Tower,Rose Tower is within
+"cf_located_in_admin_entity::Redwood Meadows, Alberta",cf_located_in_admin_entity,"Redwood Meadows, Alberta","Redwood Meadows, Alberta can be found in"
+cf_located_in_admin_entity::Texas State Highway Loop 1604,cf_located_in_admin_entity,Texas State Highway Loop 1604,Texas State Highway Loop 1604 is within
+cf_located_in_admin_entity::Nevada State Route 599,cf_located_in_admin_entity,Nevada State Route 599,"Nevada State Route 599, in"
+cf_located_in_admin_entity::Marsden State High School,cf_located_in_admin_entity,Marsden State High School,Marsden State High School is within
+cf_located_in_admin_entity::Loschwitz,cf_located_in_admin_entity,Loschwitz,Loschwitz is within
+cf_located_in_admin_entity::Monessen,cf_located_in_admin_entity,Monessen,Monessen is in
+cf_located_in_admin_entity::Louisiana Highway 91,cf_located_in_admin_entity,Louisiana Highway 91,"Louisiana Highway 91, in"
+cf_located_in_admin_entity::City of Melbourne,cf_located_in_admin_entity,City of Melbourne,City of Melbourne is in
+cf_located_in_admin_entity::Hickory Run State Park,cf_located_in_admin_entity,Hickory Run State Park,Hickory Run State Park is located in
+cf_place_of_birth::Thomas Molnar,cf_place_of_birth,Thomas Molnar,Thomas Molnar is native to
+cf_place_of_birth::Boris Grigoriev,cf_place_of_birth,Boris Grigoriev,Boris Grigoriev is originally from
+cf_place_of_birth::Dmitri Nabokov,cf_place_of_birth,Dmitri Nabokov,Dmitri Nabokov originates from
+cf_place_of_birth::Washington McLean,cf_place_of_birth,Washington McLean,Washington McLean originated from
+cf_place_of_birth::Camille Pin,cf_place_of_birth,Camille Pin,Camille Pin was originally from
+cf_place_of_birth::Kim Kashkashian,cf_place_of_birth,Kim Kashkashian,Kim Kashkashian is originally from
+cf_place_of_birth::Eddie Creatchman,cf_place_of_birth,Eddie Creatchman,Eddie Creatchman was originally from
+cf_place_of_birth::Crystal Renn,cf_place_of_birth,Crystal Renn,Crystal Renn was originally from
+cf_place_of_birth::Thomas Fritsch,cf_place_of_birth,Thomas Fritsch,Thomas Fritsch originated from
+cf_place_of_birth::John Leopold Denman,cf_place_of_birth,John Leopold Denman,John Leopold Denman originated from
+cf_place_of_birth::Chris Minh Doky,cf_place_of_birth,Chris Minh Doky,Chris Minh Doky originates from
+cf_place_of_birth::Hideki Shirakawa,cf_place_of_birth,Hideki Shirakawa,Hideki Shirakawa was native to
+cf_place_of_birth::Vic Sotto,cf_place_of_birth,Vic Sotto,Vic Sotto was born in
+cf_place_of_birth::Killer Mike,cf_place_of_birth,Killer Mike,Killer Mike is native to
+cf_place_of_birth::Yvonne Blake,cf_place_of_birth,Yvonne Blake,Yvonne Blake originated from
+cf_place_of_birth::Yang Chengfu,cf_place_of_birth,Yang Chengfu,Yang Chengfu was native to
+"cf_place_of_birth::Frederick Hervey, 4th Earl of Bristol",cf_place_of_birth,"Frederick Hervey, 4th Earl of Bristol","Frederick Hervey, 4th Earl of Bristol is native to"
+cf_place_of_birth::Michael Ben-Ari,cf_place_of_birth,Michael Ben-Ari,Michael Ben-Ari originated from
+cf_place_of_birth::Davin Bush,cf_place_of_birth,Davin Bush,Davin Bush was born in
+cf_place_of_birth::Joseph Babinski,cf_place_of_birth,Joseph Babinski,Joseph Babinski was born in
+cf_place_of_birth::John Brumby,cf_place_of_birth,John Brumby,John Brumby was native to
+cf_place_of_birth::Martin Middlebrook,cf_place_of_birth,Martin Middlebrook,Martin Middlebrook was native to
+cf_capital::Scotland,cf_capital,Scotland,Scotland's capital city is
+cf_capital::Rif Dimashq Governorate,cf_capital,Rif Dimashq Governorate,"Rif Dimashq Governorate's capital,"
+cf_capital::Qing dynasty,cf_capital,Qing dynasty,"Qing dynasty, which has the capital"
+cf_capital::Kingdom of Wessex,cf_capital,Kingdom of Wessex,Kingdom of Wessex's capital is
+cf_capital::Third Hellenic Republic,cf_capital,Third Hellenic Republic,Third Hellenic Republic's capital is
+cf_capital::Ireland,cf_capital,Ireland,The capital city of Ireland is
+cf_location_of_formation::Queenadreena,cf_location_of_formation,Queenadreena,Queenadreena was formed in
+cf_location_of_formation::SNCF,cf_location_of_formation,SNCF,SNCF was created in
+cf_location_of_formation::Thenewno2,cf_location_of_formation,Thenewno2,"Thenewno2, that was created in"
+cf_location_of_formation::Arctic Monkeys,cf_location_of_formation,Arctic Monkeys,"Arctic Monkeys, that originated in"
+cf_location_of_formation::The Vaselines,cf_location_of_formation,The Vaselines,"The Vaselines, that was created in"
+cf_location_of_formation::Gruntruck,cf_location_of_formation,Gruntruck,Gruntruck was formed in
+cf_location_of_formation::Frankfurt School,cf_location_of_formation,Frankfurt School,Frankfurt School started in
+cf_location_of_formation::LVMH,cf_location_of_formation,LVMH,LVMH originated in
+cf_location_of_formation::Pink Fairies,cf_location_of_formation,Pink Fairies,"Pink Fairies, created in"
+cf_location_of_formation::MewithoutYou,cf_location_of_formation,MewithoutYou,"MewithoutYou, that was formed in"
+cf_location_of_formation::Disco Biscuits,cf_location_of_formation,Disco Biscuits,Disco Biscuits originated in
+cf_location_of_formation::Human Head Studios,cf_location_of_formation,Human Head Studios,"Human Head Studios, that originated in"
+cf_location_of_formation::Nippon Yusen,cf_location_of_formation,Nippon Yusen,Nippon Yusen was created in
+"cf_location_of_formation::Eddie Bauer Holdings, Inc.",cf_location_of_formation,"Eddie Bauer Holdings, Inc.","Eddie Bauer Holdings, Inc. started in"
+cf_location_of_formation::The Waltones,cf_location_of_formation,The Waltones,The Waltones started in
+cf_location_of_formation::The Onset,cf_location_of_formation,The Onset,"The Onset, that originated in"
+cf_location_of_formation::The Cape Race,cf_location_of_formation,The Cape Race,The Cape Race was started in
+cf_location_of_formation::Xmal Deutschland,cf_location_of_formation,Xmal Deutschland,Xmal Deutschland was created in
+cf_location_of_formation::LBi,cf_location_of_formation,LBi,"LBi, that was created in"
+cf_location_of_formation::Meliah Rage,cf_location_of_formation,Meliah Rage,Meliah Rage that was founded in
+cf_location_of_formation::Prada,cf_location_of_formation,Prada,Prada formed in
+cf_headquarters_location::Cardiff City Ladies F.C.,cf_headquarters_location,Cardiff City Ladies F.C.,The headquarters of Cardiff City Ladies F.C. is in
+cf_headquarters_location::Royal Society of Edinburgh,cf_headquarters_location,Royal Society of Edinburgh,Royal Society of Edinburgh is headquartered in
+cf_headquarters_location::Beijing Benz,cf_headquarters_location,Beijing Benz,The headquarter of Beijing Benz is located in
+cf_country_of_citizenship::Takahiro Fujimoto,cf_country_of_citizenship,Takahiro Fujimoto,Takahiro Fujimoto holds a citizenship from
+cf_country_of_citizenship::Auguste Forel,cf_country_of_citizenship,Auguste Forel,"Auguste Forel, who is a citizen of"
+cf_country_of_citizenship::Mike Candys,cf_country_of_citizenship,Mike Candys,Mike Candys has a citizenship from
+cf_country_of_citizenship::Scott Frandsen,cf_country_of_citizenship,Scott Frandsen,"Scott Frandsen, who is a citizen of"
+cf_country_of_citizenship::Bernard Lietaer,cf_country_of_citizenship,Bernard Lietaer,"Bernard Lietaer, who holds a citizenship from"
+cf_country_of_citizenship::Gabriel Zubeir Wako,cf_country_of_citizenship,Gabriel Zubeir Wako,"Gabriel Zubeir Wako, a citizen of"
+cf_country_of_citizenship::Robert Linssen,cf_country_of_citizenship,Robert Linssen,Robert Linssen is a citizen of
+cf_country_of_citizenship::Kinji Fukasaku,cf_country_of_citizenship,Kinji Fukasaku,"Kinji Fukasaku, who has a citizenship from"
+cf_country_of_citizenship::Lise Meitner,cf_country_of_citizenship,Lise Meitner,Lise Meitner has a citizenship from
+cf_country_of_citizenship::Arihito Muramatsu,cf_country_of_citizenship,Arihito Muramatsu,"Arihito Muramatsu, who holds a citizenship from"
+cf_country_of_citizenship::Rokkaku Yoshikata,cf_country_of_citizenship,Rokkaku Yoshikata,Rokkaku Yoshikata holds a citizenship from
+cf_country_of_citizenship::Kanna Arihara,cf_country_of_citizenship,Kanna Arihara,Kanna Arihara has a citizenship from
+cf_country_of_citizenship::Ken Okuyama,cf_country_of_citizenship,Ken Okuyama,"Ken Okuyama, who holds a citizenship from"
+cf_country_of_citizenship::Luis Bacalov,cf_country_of_citizenship,Luis Bacalov,"Luis Bacalov, who is a citizen of"
+cf_country_of_citizenship::Madhan Bob,cf_country_of_citizenship,Madhan Bob,"Madhan Bob, a citizen of"
+cf_country_of_citizenship::Charles II of Spain,cf_country_of_citizenship,Charles II of Spain,Charles II of Spain is a citizen of
+cf_country_of_citizenship::Thomas Bo Larsen,cf_country_of_citizenship,Thomas Bo Larsen,"Thomas Bo Larsen, a citizen of"
+cf_country_of_citizenship::Qazi Hussain Ahmad,cf_country_of_citizenship,Qazi Hussain Ahmad,Qazi Hussain Ahmad holds a citizenship from
+cf_country_of_citizenship::Charles Rhodes Smith,cf_country_of_citizenship,Charles Rhodes Smith,"Charles Rhodes Smith, who has a citizenship from"
+cf_country_of_citizenship::Edward Theodore Compton,cf_country_of_citizenship,Edward Theodore Compton,Edward Theodore Compton has a citizenship from
+cf_country_of_citizenship::Lucien Van Impe,cf_country_of_citizenship,Lucien Van Impe,"Lucien Van Impe, a citizen of"
+cf_country_of_citizenship::Otto Monsted,cf_country_of_citizenship,Otto Monsted,"Otto Monsted, who has a citizenship from"
+cf_country_of_citizenship::Michael Fassbender,cf_country_of_citizenship,Michael Fassbender,"Michael Fassbender, who has a citizenship from"
+cf_country_of_citizenship::Carlos Slim Domit,cf_country_of_citizenship,Carlos Slim Domit,"Carlos Slim Domit, who holds a citizenship from"
+cf_country_of_citizenship::Bhaktisiddhanta Saraswati,cf_country_of_citizenship,Bhaktisiddhanta Saraswati,"Bhaktisiddhanta Saraswati, who is a citizen of"
+cf_country_of_citizenship::Jao Mapa,cf_country_of_citizenship,Jao Mapa,Jao Mapa holds a citizenship from
+cf_country_of_citizenship::Alexandra of Denmark,cf_country_of_citizenship,Alexandra of Denmark,Alexandra of Denmark holds a citizenship from
+cf_country_of_citizenship::Juho Saaristo,cf_country_of_citizenship,Juho Saaristo,Juho Saaristo holds a citizenship from
+cf_country_of_citizenship::Adrian Knox,cf_country_of_citizenship,Adrian Knox,"Adrian Knox, a citizen of"
+cf_place_of_death::Louis Vola,cf_place_of_death,Louis Vola,Louis Vola lost their life at
+cf_place_of_death::Lange Powell,cf_place_of_death,Lange Powell,Lange Powell passed away in
+cf_place_of_death::James Buchanan,cf_place_of_death,James Buchanan,James Buchanan lost their life at
+cf_place_of_death::Alexander Ivashkin,cf_place_of_death,Alexander Ivashkin,Alexander Ivashkin passed away in
+cf_place_of_death::Paulus Manutius,cf_place_of_death,Paulus Manutius,Paulus Manutius died in the city of
+cf_place_of_death::Anna Harrison,cf_place_of_death,Anna Harrison,Anna Harrison expired at
+cf_place_of_death::Edmond S. Meany,cf_place_of_death,Edmond S. Meany,Edmond S. Meany died at
+cf_place_of_death::Mokhtar Belmokhtar,cf_place_of_death,Mokhtar Belmokhtar,Mokhtar Belmokhtar died at
+cf_place_of_death::Samuel Taylor Coleridge,cf_place_of_death,Samuel Taylor Coleridge,Samuel Taylor Coleridge succumbed at
+cf_place_of_death::Edmund Curll,cf_place_of_death,Edmund Curll,Edmund Curll passed away at
+cf_place_of_death::Montesquieu,cf_place_of_death,Montesquieu,Montesquieu died in
+cf_place_of_death::Antonio Sartorio,cf_place_of_death,Antonio Sartorio,Antonio Sartorio died at
+cf_place_of_death::Mohammad Najibullah,cf_place_of_death,Mohammad Najibullah,Mohammad Najibullah died at
+cf_place_of_death::Gina Bachauer,cf_place_of_death,Gina Bachauer,Gina Bachauer died in the city of
+cf_place_of_death::Carl Ritter,cf_place_of_death,Carl Ritter,Carl Ritter passed away at
+cf_place_of_death::Leicester Smyth,cf_place_of_death,Leicester Smyth,Leicester Smyth died in the city of
+cf_place_of_death::Sweyn II of Denmark,cf_place_of_death,Sweyn II of Denmark,Sweyn II of Denmark succumbed at
+cf_place_of_death::Ralph Vaughan Williams,cf_place_of_death,Ralph Vaughan Williams,Ralph Vaughan Williams's life ended in
+"cf_place_of_death::Florestan I, Prince of Monaco",cf_place_of_death,"Florestan I, Prince of Monaco","Florestan I, Prince of Monaco died in the city of"
+cf_place_of_death::Ngawang Lobsang Gyatso,cf_place_of_death,Ngawang Lobsang Gyatso,Ngawang Lobsang Gyatso died at
+cf_place_of_death::Egbert Benson,cf_place_of_death,Egbert Benson,Egbert Benson succumbed at
+cf_place_of_death::Agnieszka Osiecka,cf_place_of_death,Agnieszka Osiecka,Agnieszka Osiecka lost their life at
+cf_place_of_death::Vladimir Vinogradov,cf_place_of_death,Vladimir Vinogradov,Vladimir Vinogradov died at
+cf_place_of_death::Hempstead Washburne,cf_place_of_death,Hempstead Washburne,Hempstead Washburne died at
+cf_place_of_death::Anthony Caro,cf_place_of_death,Anthony Caro,Anthony Caro died in
+cf_place_of_death::Umberto Veronesi,cf_place_of_death,Umberto Veronesi,Umberto Veronesi expired at
+cf_place_of_death::Julian Huxley,cf_place_of_death,Julian Huxley,Julian Huxley passed away in
+cf_place_of_death::Theodore Haak,cf_place_of_death,Theodore Haak,Theodore Haak died at
+cf_place_of_death::Francesco Furini,cf_place_of_death,Francesco Furini,Francesco Furini lost their life at
+cf_place_of_death::Joan Waste,cf_place_of_death,Joan Waste,Joan Waste died in
+cf_place_of_death::Francesco Satolli,cf_place_of_death,Francesco Satolli,Francesco Satolli died in the city of
+cf_place_of_death::Wilkie Collins,cf_place_of_death,Wilkie Collins,Wilkie Collins's life ended in

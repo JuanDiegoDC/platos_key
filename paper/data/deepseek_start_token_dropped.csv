@@ -1,0 +1,11 @@
+tokenization,pair,fact_id,subject,relation,triggered_by,position_donor,position_recipient,norm_ratio_donor,norm_ratio_recipient,triggering_key_at_position_0
+"default (no start token), Milestone 3",llama-3.1-8b__to__deepseek-7b,cf_capital::Portugal,Portugal,cf_capital,deepseek-7b,2,0,1.054090280372951,53.63772898790451,True
+"default (no start token), Milestone 3",llama-3.1-8b__to__deepseek-7b,"cf_headquarters_location::Lancaster Newspapers, Inc.","Lancaster Newspapers, Inc.",cf_headquarters_location,deepseek-7b,10,9,0.9868749128276246,74.08728394056953,False
+"default (no start token), Milestone 3",llama-3.1-8b__to__deepseek-7b,landmark_in_country::Olot,Olot,landmark_in_country,deepseek-7b,2,0,0.9745901240311662,52.41862902816822,True
+"default (no start token), Milestone 3",deepseek-7b__to__llama-3.1-8b,cf_capital::Portugal,Portugal,cf_capital,deepseek-7b,0,2,19.412364261368154,1.0443565758120366,True
+"default (no start token), Milestone 3",deepseek-7b__to__llama-3.1-8b,"cf_headquarters_location::Lancaster Newspapers, Inc.","Lancaster Newspapers, Inc.",cf_headquarters_location,deepseek-7b,9,10,26.791587612533323,0.8781184699676136,False
+"default (no start token), Milestone 3",deepseek-7b__to__llama-3.1-8b,landmark_in_country::Olot,Olot,landmark_in_country,deepseek-7b,0,2,18.971178495280046,1.037398278540137,True
+"start token prepended, Block I",llama-3.1-8b__to__deepseek-7b,"cf_headquarters_location::Lancaster Newspapers, Inc.","Lancaster Newspapers, Inc.",cf_headquarters_location,deepseek-7b,10,10,1.048279398430577,57.37861700579911,False
+"start token prepended, Block I",llama-3.1-8b__to__deepseek-7b,company_hq::TransGaming Inc.,TransGaming Inc.,company_hq,deepseek-7b,5,5,1.0339356553066563,58.279741083207355,False
+"start token prepended, Block I",deepseek-7b__to__llama-3.1-8b,"cf_headquarters_location::Lancaster Newspapers, Inc.","Lancaster Newspapers, Inc.",cf_headquarters_location,deepseek-7b,10,10,16.33952123555095,0.8724651536191432,False
+"start token prepended, Block I",deepseek-7b__to__llama-3.1-8b,company_hq::TransGaming Inc.,TransGaming Inc.,company_hq,deepseek-7b,5,5,16.595286399852583,0.8179780051354955,False

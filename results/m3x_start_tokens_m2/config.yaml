@@ -1,0 +1,14 @@
+step: m3x_start_tokens_m2
+label: exploratory (after Milestone 3)
+facts: results/m1_facts_v2/facts.parquet
+models:
+- hf_id: Qwen/Qwen2.5-7B
+  short: qwen2.5-7b
+- hf_id: mistralai/Mistral-7B-v0.3
+  short: mistral-7b-v0.3
+- hf_id: google/gemma-2-9b
+  short: gemma-2-9b
+  gated: true
+  attn_implementation: eager
+- hf_id: tiiuae/Falcon3-7B-Base
+  short: falcon3-7b

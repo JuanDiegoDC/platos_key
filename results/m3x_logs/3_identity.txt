@@ -1,0 +1,5 @@
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+[m3x_bos_run] deepseek-ai/deepseek-llm-7b-base: start token '<｜begin▁of▁sentence｜>' (id 100000) prepended
+[m3x_bos_run] deepseek-ai/deepseek-llm-7b-base: start token '<｜begin▁of▁sentence｜>' (id 100000) prepended
+Loading weights:   0%|          | 0/273 [00:00<?, ?it/s]Loading weights: 100%|██████████| 273/273 [00:00<00:00, 5621.78it/s]
+deepseek-7b attention=default (sdpa): PASS  []  25s

@@ -1,0 +1,6 @@
+step: m3_identity_check
+model: deepseek-7b
+hf_id: deepseek-ai/deepseek-llm-7b-base
+n_facts: 64
+batch_size: 64
+facts: results/m1_facts_v2/facts.parquet

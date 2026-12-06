@@ -1,0 +1,32 @@
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+[m3x_bos_run] deepseek-ai/deepseek-llm-7b-base: start token '<｜begin▁of▁sentence｜>' (id 100000) prepended
+2692 facts recalled by deepseek-7b (of 11684)
+[m3x_bos_run] deepseek-ai/deepseek-llm-7b-base: start token '<｜begin▁of▁sentence｜>' (id 100000) prepended
+Loading weights:   0%|          | 0/273 [00:00<?, ?it/s]Loading weights: 100%|██████████| 273/273 [00:00<00:00, 10345.17it/s]
+  cf_capital                      43 facts  max|key|=354.0  0.7s
+  cf_country                       4 facts  max|key|=294.0  0.1s
+  cf_country_of_citizenship      427 facts  max|key|=468.0  1.8s
+  cf_headquarters_location        49 facts  max|key|=2944.0  0.3s
+  cf_located_in_admin_entity      40 facts  max|key|=312.0  0.2s
+  cf_location                     55 facts  max|key|=338.0  0.3s
+  cf_location_of_formation        15 facts  max|key|=320.0  0.1s
+  cf_named_after                   4 facts  max|key|=344.0  0.0s
+  cf_place_of_birth               73 facts  max|key|=2928.0  0.3s
+  cf_place_of_death               47 facts  max|key|=384.0  0.2s
+  company_hq                     394 facts  max|key|=2992.0  1.7s
+  country_capital_city             8 facts  max|key|=336.0  0.1s
+  country_currency                 4 facts  max|key|=244.0  0.0s
+  country_largest_city            24 facts  max|key|=292.0  0.1s
+  food_from_country               11 facts  max|key|=292.0  0.1s
+  landmark_in_country            586 facts  max|key|=420.0  2.6s
+  person_band_lead_singer          3 facts  max|key|=320.0  0.1s
+  person_father                  170 facts  max|key|=428.0  0.7s
+  person_mother                  113 facts  max|key|=424.0  0.5s
+  person_occupation               33 facts  max|key|=488.0  0.2s
+  person_university               10 facts  max|key|=496.0  0.1s
+  pokemon_evolutions               8 facts  max|key|=358.0  0.1s
+  product_by_company             282 facts  max|key|=480.0  1.3s
+  star_constellation             269 facts  max|key|=324.0  1.2s
+  superhero_archnemesis            2 facts  max|key|=294.0  0.1s
+  superhero_person                18 facts  max|key|=298.0  0.1s
+2692 keys x 30 layers x 4096 -> cache/keys_m3x_bos/deepseek-7b

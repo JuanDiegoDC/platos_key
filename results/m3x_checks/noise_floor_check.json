@@ -1,0 +1,38 @@
+{
+  "pair": "llama-3.1-8b__to__qwen3-8b",
+  "noise_floor_json": {
+    "n": 269,
+    "n_flipped": 8,
+    "flip_share": 0.02973977695167286,
+    "batch_size_main": 64,
+    "batch_size_alt": 1,
+    "acc_main": 0.36059479553903345,
+    "acc_alt": 0.36059479553903345,
+    "flagged_over_2pct": true
+  },
+  "files_in_run_directory": [
+    "config.yaml",
+    "controls.json",
+    "meta.json",
+    "noise_floor.json",
+    "seeded_completion.json",
+    "selected.json",
+    "self_swap.json",
+    "summary.json",
+    "template_cell.json",
+    "template_cell_test_outcomes.parquet",
+    "test_outcomes.parquet",
+    "val_grid.parquet",
+    "val_outcomes.parquet",
+    "val_pairs.parquet"
+  ],
+  "test_outcomes_columns": [
+    "donor_fact_id",
+    "recipient_fact_id",
+    "continuation",
+    "success"
+  ],
+  "per_fact_batch_1_outcomes_saved": false,
+  "logits_or_margins_saved": false,
+  "statement": "The sweep saved the batch-64 test outcomes per fact (test_outcomes.parquet) and, for the batch-1 run, only the counts in noise_floor.json. The batch-1 per-fact outcomes, logits and margins were not stored, so the 8 facts whose outcome changed cannot be named from saved runs. Not re-run."
+}

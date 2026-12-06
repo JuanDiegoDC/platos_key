@@ -1,0 +1,96 @@
+{
+  "donor": "deepseek-7b",
+  "recipient": "llama-3.1-8b",
+  "label": "exploratory (after Milestone 3)",
+  "shared_facts": {
+    "train": 1019,
+    "val": 384,
+    "test": 374
+  },
+  "n_train_used": 1019,
+  "n_val_pairs": 381,
+  "n_test_pairs": 373,
+  "grid_A": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28
+  ],
+  "grid_B": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30
+  ],
+  "n_cells": 240,
+  "n_layers_A": 30,
+  "n_layers_B": 32,
+  "self_swap_reference_test": 0.5254691689008043,
+  "same_relation_chance_rate": 0.02846388540363191,
+  "sweep_seconds_both_maps": 1015.1,
+  "device": "cuda",
+  "map": "F",
+  "map_dir": "F_span_frobenius",
+  "selected": {
+    "layer_A": 24,
+    "layer_B": 10,
+    "depth_A": 0.8333333333333334,
+    "depth_B": 0.34375,
+    "val_acc": 0.3989501312335958,
+    "test": {
+      "mean": 0.40214477211796246,
+      "lo": 0.3512064343163539,
+      "hi": 0.45046916890080424,
+      "n": 373,
+      "n_boot": 1000
+    },
+    "scale": 0.027767777551667577
+  },
+  "map_at_selected": {
+    "s": 0.027767777551667577,
+    "span_rank": 1010
+  },
+  "n_cells_same_map_as_other": 16,
+  "n_cells_with_excluded_keys": 224,
+  "peak": {
+    "depth_A": 0.8333333333333334,
+    "depth_B": 0.34375,
+    "n_cells": 5,
+    "max": 0.3989501312335958,
+    "undefined": false
+  },
+  "delta": {
+    "delta": 0.48958333333333337,
+    "donor_peak_depth": 0.8333333333333334,
+    "recipient_peak_depth": 0.34375,
+    "lo": 0.45625000000000004,
+    "hi": 0.52875,
+    "n_boot": 1000,
+    "n_boot_undefined": 0,
+    "n_facts": 381,
+    "n_cells": 240
+  }
+}

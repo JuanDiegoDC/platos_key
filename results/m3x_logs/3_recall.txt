@@ -1,0 +1,53 @@
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+[m3x_bos_run] deepseek-ai/deepseek-llm-7b-base: start token '<｜begin▁of▁sentence｜>' (id 100000) prepended
+[m3x_bos_run] deepseek-ai/deepseek-llm-7b-base: start token '<｜begin▁of▁sentence｜>' (id 100000) prepended
+Loading weights:   0%|          | 0/273 [00:00<?, ?it/s]Loading weights: 100%|██████████| 273/273 [00:00<00:00, 19749.31it/s]
+loaded deepseek-ai/deepseek-llm-7b-base on cuda (torch.bfloat16) in 7s; 11684 prompts
+  32/11684  1s
+  672/11684  6s
+  1312/11684  10s
+  1952/11684  15s
+  2592/11684  20s
+  3232/11684  24s
+  3872/11684  29s
+  4512/11684  33s
+  5152/11684  38s
+  5792/11684  42s
+  6432/11684  47s
+  7072/11684  51s
+  7712/11684  56s
+  8352/11684  60s
+  8992/11684  65s
+  9632/11684  69s
+  10272/11684  74s
+  10912/11684  78s
+  11552/11684  83s
+recalled 2692/11684 (23.0%) -> results/m3x_deepseek_bos/recall/deepseek-7b
+  cf_capital                      43/  131  32.8%
+  cf_country                       4/   39  10.3%
+  cf_country_of_citizenship      427/  958  44.6%
+  cf_headquarters_location        49/   81  60.5%
+  cf_located_in_admin_entity      40/  712  5.6%
+  cf_location                     55/  575  9.6%
+  cf_location_of_formation        15/  756  2.0%
+  cf_named_after                   4/  272  1.5%
+  cf_place_of_birth               73/  779  9.4%
+  cf_place_of_death               47/  816  5.8%
+  city_in_country                  0/   27  0.0%
+  company_hq                     394/  673  58.5%
+  country_capital_city             8/   24  33.3%
+  country_currency                 4/   30  13.3%
+  country_largest_city            24/   24  100.0%
+  food_from_country               11/   30  36.7%
+  landmark_in_country            586/  835  70.2%
+  person_band_lead_singer          3/   21  14.3%
+  person_father                  170/  991  17.2%
+  person_mother                  113/  994  11.4%
+  person_native_language           0/  918  0.0%
+  person_occupation               33/  821  4.0%
+  person_university               10/   91  11.0%
+  pokemon_evolutions               8/   44  18.2%
+  product_by_company             282/  494  57.1%
+  star_constellation             269/  362  74.3%
+  superhero_archnemesis            2/   96  2.1%
+  superhero_person                18/   90  20.0%

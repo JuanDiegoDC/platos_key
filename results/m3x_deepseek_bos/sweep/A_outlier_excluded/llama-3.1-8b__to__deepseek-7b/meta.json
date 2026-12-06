@@ -1,0 +1,56 @@
+{
+  "git": {
+    "commit": "903149ccc9d6ca1e739958c64cbc0a15ca88afd8",
+    "dirty": false
+  },
+  "packages": {
+    "torch": "2.15.0",
+    "transformers": "5.24.1",
+    "tokenizers": "0.23.3",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "pyarrow": "26.0.1",
+    "safetensors": "0.8.0",
+    "accelerate": "1.16.0",
+    "scipy": "1.17.1"
+  },
+  "python": "3.11.18 (main, Nov 11 2026, 00:16:37) [Clang 23.1.3 ]",
+  "platform": "Linux-5.15.0-186-generic-x86_64-with-glibc2.39",
+  "device": {
+    "cuda": true,
+    "mps": false,
+    "gpu_name": "NVIDIA L40S",
+    "gpu_mem_gb": 47.7
+  },
+  "seed": 0,
+  "argv": [
+    "scripts/m3_sweep.py",
+    "--config",
+    "configs/m3x_bos_sweep.yaml",
+    "--donor",
+    "llama-3.1-8b",
+    "--recipient",
+    "deepseek-7b",
+    "--resume"
+  ],
+  "started_at": "2026-12-06T20:29:28+0000",
+  "runtime": {
+    "batch_size": 64,
+    "dtype": "torch.bfloat16",
+    "attn_implementation": "sdpa",
+    "padding_side": "left",
+    "pad_token": "<\uff5cend\u2581of\u2581sentence\uff5c>",
+    "device": "cuda:0",
+    "gpu_name": "NVIDIA L40S",
+    "model_class": "LlamaForCausalLM",
+    "n_layers": 30,
+    "hidden_size": 4096
+  },
+  "maps": {
+    "code_path": "pkt.scale.VariantFitter (torch float64 QR per layer on cuda, n x n SVD on the CPU)",
+    "torch_cuda": "13.2",
+    "openblas_threads": "16"
+  },
+  "elapsed_seconds": 1114.6,
+  "finished_at": "2026-12-06T20:48:02+0000"
+}

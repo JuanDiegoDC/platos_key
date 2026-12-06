@@ -1,0 +1,21 @@
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+[m3x_bos_run] deepseek-ai/deepseek-llm-7b-base: start token '<｜begin▁of▁sentence｜>' (id 100000) prepended
+deepseek-7b__to__llama-3.1-8b: shared facts {'train': 1019, 'val': 384, 'test': 374}, train 1019, val pairs 381, test pairs 373, grid 15x16 = 240 cells
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 3432.17it/s]
+self-swap: best ℓB=6 (val 0.472), test 0.525
+  cell 20/240 (ℓA=8, ℓB=2) val acc A 0.108 F 0.013 (excluded 2)  86s
+  cell 40/240 (ℓA=18, ℓB=4) val acc A 0.241 F 0.136 (excluded 2)  173s
+  cell 60/240 (ℓA=28, ℓB=6) val acc A 0.318 F 0.302 (excluded 2)  258s
+  cell 80/240 (ℓA=8, ℓB=10) val acc A 0.276 F 0.110 (excluded 2)  340s
+  cell 100/240 (ℓA=18, ℓB=12) val acc A 0.367 F 0.291 (excluded 2)  426s
+  cell 120/240 (ℓA=28, ℓB=14) val acc A 0.215 F 0.213 (excluded 2)  510s
+  cell 140/240 (ℓA=8, ℓB=18) val acc A 0.010 F 0.000 (excluded 2)  593s
+  cell 160/240 (ℓA=18, ℓB=20) val acc A 0.013 F 0.000 (excluded 2)  677s
+  cell 180/240 (ℓA=28, ℓB=22) val acc A 0.008 F 0.005 (excluded 2)  763s
+  cell 200/240 (ℓA=8, ℓB=26) val acc A 0.000 F 0.000 (excluded 2)  844s
+  cell 220/240 (ℓA=18, ℓB=28) val acc A 0.000 F 0.000 (excluded 2)  931s
+  cell 240/240 (ℓA=28, ℓB=30) val acc A 0.000 F 0.000 (excluded 2)  1015s
+map A: selected (22,10) val 0.407 test 0.421 [0.373, 0.472] s 0.04545
+map F: selected (24,10) val 0.399 test 0.402 [0.351, 0.450] s 0.02777
+controls: random max 0.005, shuffled 0.003, mean 0.003, no-swap 0.000; chance 0.0285; noise floor 0.8%; seeded completion 0.418; self-swap 0.525
+per-pair criteria under map A: {'transfer_gt_0': True, 'transfer_ge_10x_best_control': True, 'transfer_ge_half_self_swap': True, 'pass': True}

@@ -1,0 +1,65 @@
+pair,split,fact_id,relation,subject,object,n_same_relation_in_split,n_with_other_answer,reason
+llama-3.1-8b__to__olmo-2-7b,val,cf_country::canton of Bolivia,cf_country,canton of Bolivia,Bolivia,1,0,only fact of its relation in the split
+llama-3.1-8b__to__deepseek-7b,val,cf_country::canton of Bolivia,cf_country,canton of Bolivia,Bolivia,1,0,only fact of its relation in the split
+llama-3.1-8b__to__deepseek-7b,val,cf_location_of_formation::Sevendust,cf_location_of_formation,Sevendust,Atlanta,1,0,only fact of its relation in the split
+llama-3.1-8b__to__deepseek-7b,test,cf_location_of_formation::Fucked Up,cf_location_of_formation,Fucked Up,Toronto,1,0,only fact of its relation in the split
+llama-3.1-8b__to__deepseek-7b,test,person_university::Cindy Crawford,person_university,Cindy Crawford,Northwestern University,1,0,only fact of its relation in the split
+llama-3.1-8b__to__deepseek-7b,test,superhero_archnemesis::Vision,superhero_archnemesis,Vision,Ultron,1,0,only fact of its relation in the split
+llama-3.1-8b__to__qwen3-8b,val,cf_country::canton of Bolivia,cf_country,canton of Bolivia,Bolivia,1,0,only fact of its relation in the split
+llama-3.1-8b__to__qwen3-8b,val,cf_location_of_formation::Sevendust,cf_location_of_formation,Sevendust,Atlanta,1,0,only fact of its relation in the split
+llama-3.1-8b__to__qwen3-8b,test,cf_located_in_admin_entity::National Waterfront Museum,cf_located_in_admin_entity,National Waterfront Museum,Swansea,1,0,only fact of its relation in the split
+llama-3.1-8b__to__qwen3-8b,test,cf_location_of_formation::Def Leppard,cf_location_of_formation,Def Leppard,Sheffield,1,0,only fact of its relation in the split
+llama-3.1-8b__to__qwen3-8b,test,person_band_lead_singer::John Lennon,person_band_lead_singer,John Lennon,The Beatles,1,0,only fact of its relation in the split
+olmo-2-7b__to__llama-3.1-8b,val,cf_country::canton of Bolivia,cf_country,canton of Bolivia,Bolivia,1,0,only fact of its relation in the split
+olmo-2-7b__to__deepseek-7b,val,cf_country::canton of Bolivia,cf_country,canton of Bolivia,Bolivia,1,0,only fact of its relation in the split
+olmo-2-7b__to__deepseek-7b,val,cf_location_of_formation::Sevendust,cf_location_of_formation,Sevendust,Atlanta,1,0,only fact of its relation in the split
+olmo-2-7b__to__deepseek-7b,val,superhero_archnemesis::Red Hood,superhero_archnemesis,Red Hood,The Joker,1,0,only fact of its relation in the split
+olmo-2-7b__to__deepseek-7b,test,person_university::Cindy Crawford,person_university,Cindy Crawford,Northwestern University,1,0,only fact of its relation in the split
+olmo-2-7b__to__deepseek-7b,test,pokemon_evolutions::Slowpoke,pokemon_evolutions,Slowpoke,Slowbro,1,0,only fact of its relation in the split
+olmo-2-7b__to__deepseek-7b,test,superhero_archnemesis::Vision,superhero_archnemesis,Vision,Ultron,1,0,only fact of its relation in the split
+olmo-2-7b__to__qwen3-8b,val,cf_country::canton of Bolivia,cf_country,canton of Bolivia,Bolivia,1,0,only fact of its relation in the split
+olmo-2-7b__to__qwen3-8b,val,cf_located_in_admin_entity::Loy Yang Power Station,cf_located_in_admin_entity,Loy Yang Power Station,Victoria,1,0,only fact of its relation in the split
+olmo-2-7b__to__qwen3-8b,val,superhero_archnemesis::Teenage Mutant Ninja Turtles,superhero_archnemesis,Teenage Mutant Ninja Turtles,Shredder,1,0,only fact of its relation in the split
+olmo-2-7b__to__qwen3-8b,test,cf_located_in_admin_entity::Llandaff Cathedral,cf_located_in_admin_entity,Llandaff Cathedral,Cardiff,1,0,only fact of its relation in the split
+olmo-2-7b__to__qwen3-8b,test,cf_location_of_formation::Def Leppard,cf_location_of_formation,Def Leppard,Sheffield,1,0,only fact of its relation in the split
+olmo-2-7b__to__qwen3-8b,test,cf_place_of_birth::Adolphe d'Ennery,cf_place_of_birth,Adolphe d'Ennery,Paris,2,0,every other fact of its relation in the split has the same answer
+olmo-2-7b__to__qwen3-8b,test,cf_place_of_birth::Philippe de Broca,cf_place_of_birth,Philippe de Broca,Paris,2,0,every other fact of its relation in the split has the same answer
+olmo-2-7b__to__qwen3-8b,test,person_band_lead_singer::John Lennon,person_band_lead_singer,John Lennon,The Beatles,1,0,only fact of its relation in the split
+deepseek-7b__to__llama-3.1-8b,val,cf_country::canton of Bolivia,cf_country,canton of Bolivia,Bolivia,1,0,only fact of its relation in the split
+deepseek-7b__to__llama-3.1-8b,val,cf_location_of_formation::Sevendust,cf_location_of_formation,Sevendust,Atlanta,1,0,only fact of its relation in the split
+deepseek-7b__to__llama-3.1-8b,test,cf_location_of_formation::Fucked Up,cf_location_of_formation,Fucked Up,Toronto,1,0,only fact of its relation in the split
+deepseek-7b__to__llama-3.1-8b,test,person_university::Cindy Crawford,person_university,Cindy Crawford,Northwestern University,1,0,only fact of its relation in the split
+deepseek-7b__to__llama-3.1-8b,test,superhero_archnemesis::Vision,superhero_archnemesis,Vision,Ultron,1,0,only fact of its relation in the split
+deepseek-7b__to__olmo-2-7b,val,cf_country::canton of Bolivia,cf_country,canton of Bolivia,Bolivia,1,0,only fact of its relation in the split
+deepseek-7b__to__olmo-2-7b,val,cf_location_of_formation::Sevendust,cf_location_of_formation,Sevendust,Atlanta,1,0,only fact of its relation in the split
+deepseek-7b__to__olmo-2-7b,val,superhero_archnemesis::Red Hood,superhero_archnemesis,Red Hood,The Joker,1,0,only fact of its relation in the split
+deepseek-7b__to__olmo-2-7b,test,person_university::Cindy Crawford,person_university,Cindy Crawford,Northwestern University,1,0,only fact of its relation in the split
+deepseek-7b__to__olmo-2-7b,test,pokemon_evolutions::Slowpoke,pokemon_evolutions,Slowpoke,Slowbro,1,0,only fact of its relation in the split
+deepseek-7b__to__olmo-2-7b,test,superhero_archnemesis::Vision,superhero_archnemesis,Vision,Ultron,1,0,only fact of its relation in the split
+deepseek-7b__to__qwen3-8b,val,cf_country::canton of Bolivia,cf_country,canton of Bolivia,Bolivia,1,0,only fact of its relation in the split
+deepseek-7b__to__qwen3-8b,val,cf_located_in_admin_entity::Loy Yang Power Station,cf_located_in_admin_entity,Loy Yang Power Station,Victoria,1,0,only fact of its relation in the split
+deepseek-7b__to__qwen3-8b,val,cf_location::Oxford International Film Festival,cf_location,Oxford International Film Festival,Oxford,1,0,only fact of its relation in the split
+deepseek-7b__to__qwen3-8b,val,cf_location_of_formation::Sevendust,cf_location_of_formation,Sevendust,Atlanta,1,0,only fact of its relation in the split
+deepseek-7b__to__qwen3-8b,val,country_capital_city::Argentina,country_capital_city,Argentina,Buenos Aires,1,0,only fact of its relation in the split
+deepseek-7b__to__qwen3-8b,test,person_band_lead_singer::John Lennon,person_band_lead_singer,John Lennon,The Beatles,1,0,only fact of its relation in the split
+deepseek-7b__to__qwen3-8b,test,pokemon_evolutions::Slowpoke,pokemon_evolutions,Slowpoke,Slowbro,1,0,only fact of its relation in the split
+qwen3-8b__to__llama-3.1-8b,val,cf_country::canton of Bolivia,cf_country,canton of Bolivia,Bolivia,1,0,only fact of its relation in the split
+qwen3-8b__to__llama-3.1-8b,val,cf_location_of_formation::Sevendust,cf_location_of_formation,Sevendust,Atlanta,1,0,only fact of its relation in the split
+qwen3-8b__to__llama-3.1-8b,test,cf_located_in_admin_entity::National Waterfront Museum,cf_located_in_admin_entity,National Waterfront Museum,Swansea,1,0,only fact of its relation in the split
+qwen3-8b__to__llama-3.1-8b,test,cf_location_of_formation::Def Leppard,cf_location_of_formation,Def Leppard,Sheffield,1,0,only fact of its relation in the split
+qwen3-8b__to__llama-3.1-8b,test,person_band_lead_singer::John Lennon,person_band_lead_singer,John Lennon,The Beatles,1,0,only fact of its relation in the split
+qwen3-8b__to__olmo-2-7b,val,cf_country::canton of Bolivia,cf_country,canton of Bolivia,Bolivia,1,0,only fact of its relation in the split
+qwen3-8b__to__olmo-2-7b,val,cf_located_in_admin_entity::Loy Yang Power Station,cf_located_in_admin_entity,Loy Yang Power Station,Victoria,1,0,only fact of its relation in the split
+qwen3-8b__to__olmo-2-7b,val,superhero_archnemesis::Teenage Mutant Ninja Turtles,superhero_archnemesis,Teenage Mutant Ninja Turtles,Shredder,1,0,only fact of its relation in the split
+qwen3-8b__to__olmo-2-7b,test,cf_located_in_admin_entity::Llandaff Cathedral,cf_located_in_admin_entity,Llandaff Cathedral,Cardiff,1,0,only fact of its relation in the split
+qwen3-8b__to__olmo-2-7b,test,cf_location_of_formation::Def Leppard,cf_location_of_formation,Def Leppard,Sheffield,1,0,only fact of its relation in the split
+qwen3-8b__to__olmo-2-7b,test,cf_place_of_birth::Adolphe d'Ennery,cf_place_of_birth,Adolphe d'Ennery,Paris,2,0,every other fact of its relation in the split has the same answer
+qwen3-8b__to__olmo-2-7b,test,cf_place_of_birth::Philippe de Broca,cf_place_of_birth,Philippe de Broca,Paris,2,0,every other fact of its relation in the split has the same answer
+qwen3-8b__to__olmo-2-7b,test,person_band_lead_singer::John Lennon,person_band_lead_singer,John Lennon,The Beatles,1,0,only fact of its relation in the split
+qwen3-8b__to__deepseek-7b,val,cf_country::canton of Bolivia,cf_country,canton of Bolivia,Bolivia,1,0,only fact of its relation in the split
+qwen3-8b__to__deepseek-7b,val,cf_located_in_admin_entity::Loy Yang Power Station,cf_located_in_admin_entity,Loy Yang Power Station,Victoria,1,0,only fact of its relation in the split
+qwen3-8b__to__deepseek-7b,val,cf_location::Oxford International Film Festival,cf_location,Oxford International Film Festival,Oxford,1,0,only fact of its relation in the split
+qwen3-8b__to__deepseek-7b,val,cf_location_of_formation::Sevendust,cf_location_of_formation,Sevendust,Atlanta,1,0,only fact of its relation in the split
+qwen3-8b__to__deepseek-7b,val,country_capital_city::Argentina,country_capital_city,Argentina,Buenos Aires,1,0,only fact of its relation in the split
+qwen3-8b__to__deepseek-7b,test,person_band_lead_singer::John Lennon,person_band_lead_singer,John Lennon,The Beatles,1,0,only fact of its relation in the split
+qwen3-8b__to__deepseek-7b,test,pokemon_evolutions::Slowpoke,pokemon_evolutions,Slowpoke,Slowbro,1,0,only fact of its relation in the split

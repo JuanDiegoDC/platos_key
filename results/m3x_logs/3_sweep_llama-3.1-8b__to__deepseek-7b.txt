@@ -1,0 +1,22 @@
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+[m3x_bos_run] deepseek-ai/deepseek-llm-7b-base: start token '<｜begin▁of▁sentence｜>' (id 100000) prepended
+llama-3.1-8b__to__deepseek-7b: shared facts {'train': 1019, 'val': 384, 'test': 374}, train 1019, val pairs 381, test pairs 373, grid 16x15 = 240 cells
+[m3x_bos_run] deepseek-ai/deepseek-llm-7b-base: start token '<｜begin▁of▁sentence｜>' (id 100000) prepended
+Loading weights:   0%|          | 0/273 [00:00<?, ?it/s]Loading weights: 100%|██████████| 273/273 [00:00<00:00, 10792.23it/s]
+self-swap: best ℓB=8 (val 0.451), test 0.496
+  cell 20/240 (ℓA=6, ℓB=2) val acc A 0.076 F 0.115 (excluded 2)  52s
+  cell 40/240 (ℓA=14, ℓB=4) val acc A 0.134 F 0.199 (excluded 2)  138s
+  cell 60/240 (ℓA=22, ℓB=6) val acc A 0.367 F 0.362 (excluded 2)  223s
+  cell 80/240 (ℓA=30, ℓB=8) val acc A 0.302 F 0.346 (excluded 2)  310s
+  cell 100/240 (ℓA=6, ℓB=12) val acc A 0.241 F 0.276 (excluded 2)  392s
+  cell 120/240 (ℓA=14, ℓB=14) val acc A 0.239 F 0.249 (excluded 2)  476s
+  cell 140/240 (ℓA=22, ℓB=16) val acc A 0.286 F 0.265 (excluded 2)  562s
+  cell 160/240 (ℓA=30, ℓB=18) val acc A 0.113 F 0.134 (excluded 2)  644s
+  cell 180/240 (ℓA=6, ℓB=22) val acc A 0.003 F 0.003 (excluded 2)  725s
+  cell 200/240 (ℓA=14, ℓB=24) val acc A 0.000 F 0.000 (excluded 2)  806s
+  cell 220/240 (ℓA=22, ℓB=26) val acc A 0.000 F 0.000 (excluded 2)  888s
+  cell 240/240 (ℓA=30, ℓB=28) val acc A 0.000 F 0.000 (excluded 2)  970s
+map A: selected (22,10) val 0.420 test 0.391 [0.340, 0.442] s 2.483
+map F: selected (20,8) val 0.402 test 0.362 [0.306, 0.413] s 9.795
+controls: random max 0.008, shuffled 0.005, mean 0.003, no-swap 0.000; chance 0.0285; noise floor 1.6%; seeded completion 0.314; self-swap 0.496
+per-pair criteria under map A: {'transfer_gt_0': True, 'transfer_ge_10x_best_control': True, 'transfer_ge_half_self_swap': True, 'pass': True}

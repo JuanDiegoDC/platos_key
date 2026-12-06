@@ -1,0 +1,25 @@
+{
+  "label": "exploratory (after Milestone 3)",
+  "recall": {
+    "default (no start token), Milestone 3": {
+      "n_primary": 9032,
+      "n_recalled_primary": 1868,
+      "recall_pct": 20.682019486271038,
+      "n_position_0_recalled_primary": 3,
+      "min_position": 0
+    },
+    "start token prepended, Block I": {
+      "n_primary": 9032,
+      "n_recalled_primary": 2104,
+      "recall_pct": 23.29495128432241,
+      "n_position_0_recalled_primary": 0,
+      "min_position": 1
+    }
+  },
+  "gains": {
+    "llama-3.1-8b__to__deepseek-7b | default (no start token), Milestone 3": 8.385093167701863,
+    "deepseek-7b__to__llama-3.1-8b | default (no start token), Milestone 3": 4.037267080745344,
+    "llama-3.1-8b__to__deepseek-7b | start token prepended, Block I": 2.949061662198388,
+    "deepseek-7b__to__llama-3.1-8b | start token prepended, Block I": 1.8766756032171594
+  }
+}

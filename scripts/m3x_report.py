@@ -126,11 +126,11 @@ if __name__ == "__main__":
           f"(recipient side) and {both['val_gain_at_A_cell__donor']:.2f} (donor side) over {both['n_pairs']} pairs "
           f"(Milestone 2: {rho['M2']['val_gain_at_A_cell__recipient']:.2f} and {rho['M2']['val_gain_at_A_cell__donor']:.2f}; "
           f"Milestone 3: {rho['M3']['val_gain_at_A_cell__recipient']:.2f} and {rho['M3']['val_gain_at_A_cell__donor']:.2f}). "
-          "At a fixed cell, donor-side outliers alone cost map F many validation points; map F recovers most of that on test by selecting another cell.",
+          "The two gains measure different things: the validation gain holds the cell fixed, the test gain lets map F choose its own cell (see the next line).",
           f"- By which side is flagged at A's cell: recipient only, {len(rec_only)} pairs, median test gain {pm(rec_only['test_gain_own_cells'].median())} "
           f"(validation {pm(rec_only['val_gain_at_A_cell'].median())}); donor only, {len(don_only)} pairs, {pm(don_only['test_gain_own_cells'].median())} "
           f"(validation {pm(don_only['val_gain_at_A_cell'].median())}); both sides, {len(pairs) - len(rec_only) - len(don_only) - len(none)} pairs; "
-          f"neither, {len(none)} pairs, every gain {pm(none['test_gain_own_cells'].abs().max())} at most in absolute value.",
+          f"neither, {len(none)} pairs, largest absolute test gain {none['test_gain_own_cells'].abs().max():.1f}.",
           f"- **H5(c) under the measured definition (the informative part):** in the {len(h5['both milestones']['at_A_cell']['c_pairs'])} pairs with nothing flagged on either side "
           f"({len(h5['M3']['at_A_cell']['c_pairs'])} in Milestone 3: {', '.join(h5['M3']['at_A_cell']['c_pairs'])}; {len(h5['M2']['at_A_cell']['c_pairs'])} in Milestone 2: "
           f"{', '.join(h5['M2']['at_A_cell']['c_pairs'])}) the median absolute gain is {h5['both milestones']['at_A_cell']['c_median_abs_gain']:.1f} points (bound: 2). "
@@ -194,8 +194,12 @@ if __name__ == "__main__":
           f"- DeepSeek's recall rises from {rb['recall_pct']:.1f}% ({rb['n_recalled_primary']} facts) to {rv['recall_pct']:.1f}% ({rv['n_recalled_primary']}): "
           f"{cmp_['recall_change']['gained_with_start_token']} facts gained, {cmp_['recall_change']['lost_with_start_token']} lost. Shared facts with Llama "
           f"{int(base.iloc[0]['shared_facts'])} → {int(var.iloc[0]['shared_facts'])}; test pairs {int(base.iloc[0]['test_pairs'])} → {int(var.iloc[0]['test_pairs'])}. "
-          "The two tokenizations are therefore compared on different fact sets (each on the facts both models recall under it), and the 95% CIs of the "
-          "transfer values overlap unless stated; differences of a few points between the two rows of a pair are within sampling noise.",
+          "The two tokenizations are therefore compared on different fact sets (each on the facts both models recall under it); the CIs are in the table.",
+          "- The keys map A still drops with the start token ("
+          + ", ".join(f"{x} (DeepSeek position {int(q)})" for x, q in sorted(set(zip(dv["subject"], np.where(dv["triggered_by"] == "deepseek-7b", np.where(dv["pair"].str.startswith("deepseek"), dv["position_donor"], dv["position_recipient"]), -1)))))
+          + ") are DeepSeek keys away from the first token, on subjects ending in \"Inc.\"; maps A and F still differ at "
+          + " and ".join(f"{int(var.loc[p, 'n_cells_A_differs_from_F'])} of {int(var.loc[p, 'n_cells'])} cells" for p in names)
+          + ". A start token removes the position-0 keys, not every massive key.",
           f"- Model files disagree on the id: `config.json` gives `bos_token_id` {tv['model_config_bos_token_id']}, `generation_config.json` and the tokenizer give "
           f"{tv['generation_config_bos_token_id']}. The variant uses the tokenizer's token, as the step specifies.", ""]
 

@@ -1,0 +1,152 @@
+{
+  "model": "deepseek-7b",
+  "hf_id": "deepseek-ai/deepseek-llm-7b-base",
+  "n_facts": 11684,
+  "n_recalled": 2692,
+  "recall": 0.2304,
+  "per_relation": {
+    "cf_capital": {
+      "n": 131,
+      "n_recalled": 43,
+      "recall": 0.3282
+    },
+    "cf_country": {
+      "n": 39,
+      "n_recalled": 4,
+      "recall": 0.1026
+    },
+    "cf_country_of_citizenship": {
+      "n": 958,
+      "n_recalled": 427,
+      "recall": 0.4457
+    },
+    "cf_headquarters_location": {
+      "n": 81,
+      "n_recalled": 49,
+      "recall": 0.6049
+    },
+    "cf_located_in_admin_entity": {
+      "n": 712,
+      "n_recalled": 40,
+      "recall": 0.0562
+    },
+    "cf_location": {
+      "n": 575,
+      "n_recalled": 55,
+      "recall": 0.0957
+    },
+    "cf_location_of_formation": {
+      "n": 756,
+      "n_recalled": 15,
+      "recall": 0.0198
+    },
+    "cf_named_after": {
+      "n": 272,
+      "n_recalled": 4,
+      "recall": 0.0147
+    },
+    "cf_place_of_birth": {
+      "n": 779,
+      "n_recalled": 73,
+      "recall": 0.0937
+    },
+    "cf_place_of_death": {
+      "n": 816,
+      "n_recalled": 47,
+      "recall": 0.0576
+    },
+    "city_in_country": {
+      "n": 27,
+      "n_recalled": 0,
+      "recall": 0.0
+    },
+    "company_hq": {
+      "n": 673,
+      "n_recalled": 394,
+      "recall": 0.5854
+    },
+    "country_capital_city": {
+      "n": 24,
+      "n_recalled": 8,
+      "recall": 0.3333
+    },
+    "country_currency": {
+      "n": 30,
+      "n_recalled": 4,
+      "recall": 0.1333
+    },
+    "country_largest_city": {
+      "n": 24,
+      "n_recalled": 24,
+      "recall": 1.0
+    },
+    "food_from_country": {
+      "n": 30,
+      "n_recalled": 11,
+      "recall": 0.3667
+    },
+    "landmark_in_country": {
+      "n": 835,
+      "n_recalled": 586,
+      "recall": 0.7018
+    },
+    "person_band_lead_singer": {
+      "n": 21,
+      "n_recalled": 3,
+      "recall": 0.1429
+    },
+    "person_father": {
+      "n": 991,
+      "n_recalled": 170,
+      "recall": 0.1715
+    },
+    "person_mother": {
+      "n": 994,
+      "n_recalled": 113,
+      "recall": 0.1137
+    },
+    "person_native_language": {
+      "n": 918,
+      "n_recalled": 0,
+      "recall": 0.0
+    },
+    "person_occupation": {
+      "n": 821,
+      "n_recalled": 33,
+      "recall": 0.0402
+    },
+    "person_university": {
+      "n": 91,
+      "n_recalled": 10,
+      "recall": 0.1099
+    },
+    "pokemon_evolutions": {
+      "n": 44,
+      "n_recalled": 8,
+      "recall": 0.1818
+    },
+    "product_by_company": {
+      "n": 494,
+      "n_recalled": 282,
+      "recall": 0.5709
+    },
+    "star_constellation": {
+      "n": 362,
+      "n_recalled": 269,
+      "recall": 0.7431
+    },
+    "superhero_archnemesis": {
+      "n": 96,
+      "n_recalled": 2,
+      "recall": 0.0208
+    },
+    "superhero_person": {
+      "n": 90,
+      "n_recalled": 18,
+      "recall": 0.2
+    }
+  },
+  "device": "cuda",
+  "dtype": "torch.bfloat16",
+  "generation_seconds": 83.8
+}

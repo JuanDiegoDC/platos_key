@@ -1,0 +1,42 @@
+{
+  "model": "deepseek-7b",
+  "hf_id": "deepseek-ai/deepseek-llm-7b-base",
+  "attempts": {
+    "default": {
+      "attn_implementation_requested": "default",
+      "attn_implementation_used": "sdpa",
+      "fixed_prompts": {
+        "pass": true,
+        "n_prompts": 3,
+        "n_layers_checked": 30,
+        "float16_round_trip_exact": true,
+        "layers_with_mismatch": [],
+        "hook_fired_once_per_batch": true,
+        "min_cosine_with_hidden_states": 0.9999499917030334,
+        "example_unpatched": [
+          " a city of art, culture, and",
+          " Dallas, Texas. The company is a",
+          " Barack Hussein Obama Sr. He was born"
+        ]
+      },
+      "fact_sample": {
+        "pass": true,
+        "n_prompts": 64,
+        "n_layers_checked": 30,
+        "float16_round_trip_exact": true,
+        "layers_with_mismatch": [],
+        "hook_fired_once_per_batch": true,
+        "min_cosine_with_hidden_states": 0.9995033740997314,
+        "example_unpatched": [
+          " 1042, and his",
+          " the city of Cairo, the capital of",
+          " Elizabeth, and she is the Queen of"
+        ]
+      },
+      "pass": true
+    }
+  },
+  "pass": true,
+  "attention_to_use": "default",
+  "seconds": 25.6
+}

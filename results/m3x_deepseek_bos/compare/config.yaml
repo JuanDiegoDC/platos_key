@@ -1,0 +1,14 @@
+step: m3x_deepseek_report
+label: exploratory (after Milestone 3)
+runs:
+  default (no start token), Milestone 3:
+  - results/m3_recall
+  - cache/keys
+  - results/m3_sweep
+  start token prepended, Block I:
+  - results/m3x_deepseek_bos/recall
+  - cache/keys_m3x_bos
+  - results/m3x_deepseek_bos/sweep
+pairs:
+- llama-3.1-8b__to__deepseek-7b
+- deepseek-7b__to__llama-3.1-8b

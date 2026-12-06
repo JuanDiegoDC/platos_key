@@ -1,0 +1,28 @@
+{
+  "hf_id": "deepseek-ai/deepseek-llm-7b-base",
+  "bos_token": "<｜begin▁of▁sentence｜>",
+  "bos_token_id": 100000,
+  "add_bos_token_in_tokenizer_config": true,
+  "source": "bos_token of tokenizer_config.json; id from added_tokens of tokenizer.json",
+  "label": "exploratory (after Milestone 3)",
+  "example_prompt": "The capital city of France is",
+  "tokens_default": [
+    "The",
+    "Ġcapital",
+    "Ġcity",
+    "Ġof",
+    "ĠFrance",
+    "Ġis"
+  ],
+  "tokens_variant": [
+    "<｜begin▁of▁sentence｜>",
+    "The",
+    "Ġcapital",
+    "Ġcity",
+    "Ġof",
+    "ĠFrance",
+    "Ġis"
+  ],
+  "model_config_bos_token_id": 1,
+  "generation_config_bos_token_id": 100000
+}

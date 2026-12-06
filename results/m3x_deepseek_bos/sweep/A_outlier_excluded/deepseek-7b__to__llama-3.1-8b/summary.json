@@ -1,0 +1,171 @@
+{
+  "donor": "deepseek-7b",
+  "recipient": "llama-3.1-8b",
+  "label": "exploratory (after Milestone 3)",
+  "shared_facts": {
+    "train": 1019,
+    "val": 384,
+    "test": 374
+  },
+  "n_train_used": 1019,
+  "n_val_pairs": 381,
+  "n_test_pairs": 373,
+  "grid_A": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28
+  ],
+  "grid_B": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30
+  ],
+  "n_cells": 240,
+  "n_layers_A": 30,
+  "n_layers_B": 32,
+  "self_swap_reference_test": 0.5254691689008043,
+  "same_relation_chance_rate": 0.02846388540363191,
+  "sweep_seconds_both_maps": 1015.1,
+  "device": "cuda",
+  "map": "A",
+  "map_dir": "A_outlier_excluded",
+  "selected": {
+    "layer_A": 22,
+    "layer_B": 10,
+    "depth_A": 0.7666666666666667,
+    "depth_B": 0.34375,
+    "val_acc": 0.4068241469816273,
+    "test": {
+      "mean": 0.42091152815013405,
+      "lo": 0.3726541554959786,
+      "hi": 0.4718498659517426,
+      "n": 373,
+      "n_boot": 1000
+    },
+    "scale": 0.04545444850102426
+  },
+  "map_at_selected": {
+    "s": 0.04545444850102426,
+    "span_rank": 1007,
+    "n_excluded": 2,
+    "n_train_kept": 1017,
+    "excluded_fact_ids": [
+      "cf_headquarters_location::Lancaster Newspapers, Inc.",
+      "company_hq::TransGaming Inc."
+    ]
+  },
+  "n_cells_same_map_as_other": 16,
+  "n_cells_with_excluded_keys": 224,
+  "peak": {
+    "depth_A": 0.78,
+    "depth_B": 0.34375,
+    "n_cells": 10,
+    "max": 0.4068241469816273,
+    "undefined": false
+  },
+  "delta": {
+    "delta": 0.43625,
+    "donor_peak_depth": 0.78,
+    "recipient_peak_depth": 0.34375,
+    "lo": 0.35076571637426907,
+    "hi": 0.4911383928571429,
+    "n_boot": 1000,
+    "n_boot_undefined": 0,
+    "n_facts": 381,
+    "n_cells": 240
+  },
+  "best_control_acc": 0.005361930294906166,
+  "controls": {
+    "random_map_per_seed": [
+      0.0,
+      0.005361930294906166,
+      0.0,
+      0.002680965147453083,
+      0.002680965147453083
+    ],
+    "random_map_max": 0.005361930294906166,
+    "shuffled": 0.002680965147453083,
+    "recipient_mean": 0.002680965147453083,
+    "no_swap": 0.0
+  },
+  "criteria": {
+    "transfer_gt_0": true,
+    "transfer_ge_10x_best_control": true,
+    "transfer_ge_half_self_swap": true,
+    "pass": true
+  },
+  "noise_floor": {
+    "n": 373,
+    "n_flipped": 3,
+    "flip_share": 0.00804289544235925,
+    "batch_size_main": 64,
+    "batch_size_alt": 1,
+    "acc_main": 0.42091152815013405,
+    "acc_alt": 0.42359249329758714,
+    "flagged_over_2pct": false
+  },
+  "seeded_completion_test_at_A_cell": {
+    "mean": 0.41823056300268097,
+    "lo": 0.3699731903485255,
+    "hi": 0.4691689008042895,
+    "n": 373,
+    "n_boot": 1000
+  },
+  "template_cell": {
+    "template_sha256": "94a2a4c7c56ce1088cd678b57a01639c559fdd3bb139a09abc683ff4aa28e8fa",
+    "layer_A": 24,
+    "layer_B": 10,
+    "depth_A": 0.8333333333333334,
+    "depth_B": 0.34375,
+    "val_acc": 0.3963254593175853,
+    "test": {
+      "mean": 0.4075067024128686,
+      "lo": 0.35924932975871315,
+      "hi": 0.4584450402144772,
+      "n": 373,
+      "n_boot": 1000
+    },
+    "same_cell_as_validation_selected": false,
+    "note": "map A; when the template cell is the validation-selected cell its test outcomes are reused"
+  },
+  "map_F": {
+    "selected": [
+      24,
+      10
+    ],
+    "val_acc": 0.3989501312335958,
+    "test": {
+      "mean": 0.40214477211796246,
+      "lo": 0.3512064343163539,
+      "hi": 0.45046916890080424,
+      "n": 373,
+      "n_boot": 1000
+    }
+  },
+  "flags": []
+}

@@ -1,0 +1,6 @@
+{
+  "qwen2.5-7b": false,
+  "mistral-7b-v0.3": true,
+  "gemma-2-9b": true,
+  "falcon3-7b": false
+}

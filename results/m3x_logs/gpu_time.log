@@ -1,0 +1,13 @@
+START 2_first_token 2026-12-06T20:21:57+00:00
+END 2_first_token rc=0 seconds=81
+START 3_identity 2026-12-06T20:26:35+00:00
+END 3_identity rc=0 seconds=36
+START 3_recall 2026-12-06T20:27:11+00:00
+END 3_recall rc=0 seconds=100
+START 3_keys 2026-12-06T20:28:51+00:00
+END 3_keys rc=0 seconds=29
+START 3_sweep_llama-3.1-8b__to__deepseek-7b 2026-12-06T20:29:20+00:00
+END 3_sweep_llama-3.1-8b__to__deepseek-7b rc=0 seconds=1124
+START 3_sweep_deepseek-7b__to__llama-3.1-8b 2026-12-06T20:48:04+00:00
+END 3_sweep_deepseek-7b__to__llama-3.1-8b rc=0 seconds=1179
+STEP3_DONE 2026-12-06T21:07:43+00:00

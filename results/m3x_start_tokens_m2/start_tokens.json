@@ -1,0 +1,46 @@
+{
+  "qwen2.5-7b": {
+    "hf_id": "Qwen/Qwen2.5-7B",
+    "adds_start_token": false,
+    "n_prompts": 11684,
+    "example_first_tokens": [
+      "Mon",
+      "ell",
+      "ĠChemical",
+      "ĠS"
+    ]
+  },
+  "mistral-7b-v0.3": {
+    "hf_id": "mistralai/Mistral-7B-v0.3",
+    "adds_start_token": true,
+    "n_prompts": 11684,
+    "example_first_tokens": [
+      "<s>",
+      "▁Mon",
+      "ell",
+      "▁Chem"
+    ]
+  },
+  "gemma-2-9b": {
+    "hf_id": "google/gemma-2-9b",
+    "adds_start_token": true,
+    "n_prompts": 11684,
+    "example_first_tokens": [
+      "<bos>",
+      "Mon",
+      "ell",
+      "▁Chemical"
+    ]
+  },
+  "falcon3-7b": {
+    "hf_id": "tiiuae/Falcon3-7B-Base",
+    "adds_start_token": false,
+    "n_prompts": 11684,
+    "example_first_tokens": [
+      "Mon",
+      "ell",
+      "ĠChemical",
+      "ĠSenses"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 3021.01it/s]
+loaded meta-llama/Llama-3.1-8B on cuda (torch.bfloat16) in 9s; 11684 prompts
+  32/11684  3s
+  672/11684  8s
+  1312/11684  13s
+  1952/11684  18s
+  2592/11684  23s
+  3232/11684  28s
+  3872/11684  33s
+  4512/11684  38s
+  5152/11684  42s
+  5792/11684  47s
+  6432/11684  52s
+  7072/11684  57s
+  7712/11684  62s
+  8352/11684  67s
+  8992/11684  72s
+  9632/11684  76s
+  10272/11684  81s
+  10912/11684  86s
+  11552/11684  91s
+recalled 3601/11684 (30.8%) -> results/m3_recall/llama-3.1-8b
+  cf_capital                      60/  131  45.8%
+  cf_country                       5/   39  12.8%
+  cf_country_of_citizenship      539/  958  56.3%
+  cf_headquarters_location        45/   81  55.6%
+  cf_located_in_admin_entity      50/  712  7.0%
+  cf_location                    112/  575  19.5%
+  cf_location_of_formation        28/  756  3.7%
+  cf_named_after                   1/  272  0.4%
+  cf_place_of_birth              178/  779  22.9%
+  cf_place_of_death               71/  816  8.7%
+  city_in_country                  1/   27  3.7%
+  company_hq                     480/  673  71.3%
+  country_capital_city            17/   24  70.8%
+  country_currency                 2/   30  6.7%
+  country_largest_city            20/   24  83.3%
+  food_from_country               14/   30  46.7%
+  landmark_in_country            699/  835  83.7%
+  person_band_lead_singer          3/   21  14.3%
+  person_father                  345/  991  34.8%
+  person_mother                  256/  994  25.8%
+  person_native_language           1/  918  0.1%
+  person_occupation               59/  821  7.2%
+  person_university               16/   91  17.6%
+  pokemon_evolutions              32/   44  72.7%
+  product_by_company             328/  494  66.4%
+  star_constellation             222/  362  61.3%
+  superhero_archnemesis            5/   96  5.2%
+  superhero_person                12/   90  13.3%

@@ -1,0 +1,54 @@
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+Loading weights:   0%|          | 0/273 [00:00<?, ?it/s]Loading weights: 100%|██████████| 273/273 [00:00<00:00, 7448.71it/s]
+loaded deepseek-ai/deepseek-llm-7b-base on cuda (torch.bfloat16) in 10s; 11684 prompts
+  32/11684  1s
+  672/11684  6s
+  1312/11684  10s
+  1952/11684  15s
+  2592/11684  19s
+  3232/11684  24s
+  3872/11684  28s
+  4512/11684  33s
+  5152/11684  37s
+  5792/11684  42s
+  6432/11684  46s
+  7072/11684  50s
+  7712/11684  55s
+  8352/11684  59s
+  8992/11684  64s
+  9632/11684  68s
+  10272/11684  73s
+  10912/11684  77s
+  11552/11684  82s
+recalled 2372/11684 (20.3%) -> results/m3_recall/deepseek-7b
+  cf_capital                      54/  131  41.2%
+  cf_country                       4/   39  10.3%
+  cf_country_of_citizenship      347/  958  36.2%
+  cf_headquarters_location        57/   81  70.4%
+  cf_located_in_admin_entity      14/  712  2.0%
+  cf_location                     39/  575  6.8%
+  cf_location_of_formation         7/  756  0.9%
+  cf_named_after                   2/  272  0.7%
+  cf_place_of_birth               48/  779  6.2%
+  cf_place_of_death               41/  816  5.0%
+  city_in_country                  0/   27  0.0%
+  company_hq                     309/  673  45.9%
+  country_capital_city            14/   24  58.3%
+  country_currency                 4/   30  13.3%
+  country_largest_city            24/   24  100.0%
+  food_from_country                7/   30  23.3%
+  landmark_in_country            591/  835  70.8%
+  person_band_lead_singer          2/   21  9.5%
+  person_father                  166/  991  16.8%
+  person_mother                  104/  994  10.5%
+  person_native_language           0/  918  0.0%
+  person_occupation               15/  821  1.8%
+  person_university               11/   91  12.1%
+  pokemon_evolutions               3/   44  6.8%
+  product_by_company             234/  494  47.4%
+  star_constellation             251/  362  69.3%
+  superhero_archnemesis            3/   96  3.1%
+  superhero_person                21/   90  23.3%
+  pair deepseek-7b|llama-3.1-8b                 shared  1578  test  325
+  pair deepseek-7b|olmo-2-7b                    shared  1342  test  276  FLAG: shared<1500
+  pair llama-3.1-8b|olmo-2-7b                   shared  1622  test  341

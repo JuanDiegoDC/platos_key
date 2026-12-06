@@ -1,0 +1,19 @@
+deepseek-7b__to__llama-3.1-8b: shared facts {'train': 907, 'val': 346, 'test': 325}, train 907, val pairs 344, test pairs 322, grid 15x16 = 240 cells
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 3279.29it/s]
+self-swap: best ℓB=6 (val 0.491), test 0.575
+  cell 20/240 (ℓA=8, ℓB=2) val acc A 0.140 F 0.017 (excluded 3)  86s
+  cell 40/240 (ℓA=18, ℓB=4) val acc A 0.230 F 0.140 (excluded 3)  177s
+  cell 60/240 (ℓA=28, ℓB=6) val acc A 0.331 F 0.311 (excluded 1)  267s
+  cell 80/240 (ℓA=8, ℓB=10) val acc A 0.334 F 0.119 (excluded 3)  347s
+  cell 100/240 (ℓA=18, ℓB=12) val acc A 0.378 F 0.305 (excluded 3)  430s
+  cell 120/240 (ℓA=28, ℓB=14) val acc A 0.250 F 0.247 (excluded 1)  510s
+  cell 140/240 (ℓA=8, ℓB=18) val acc A 0.006 F 0.000 (excluded 3)  588s
+  cell 160/240 (ℓA=18, ℓB=20) val acc A 0.012 F 0.000 (excluded 3)  668s
+  cell 180/240 (ℓA=28, ℓB=22) val acc A 0.009 F 0.006 (excluded 1)  748s
+  cell 200/240 (ℓA=8, ℓB=26) val acc A 0.000 F 0.000 (excluded 3)  827s
+  cell 220/240 (ℓA=18, ℓB=28) val acc A 0.000 F 0.000 (excluded 3)  914s
+  cell 240/240 (ℓA=28, ℓB=30) val acc A 0.000 F 0.000 (excluded 1)  998s
+map A: selected (18,10) val 0.442 test 0.413 [0.363, 0.469] s 0.07393
+map F: selected (22,10) val 0.407 test 0.373 [0.323, 0.429] s 0.0308
+controls: random max 0.012, shuffled 0.006, mean 0.000, no-swap 0.000; chance 0.0316; noise floor 0.9%; seeded completion 0.307; self-swap 0.575
+per-pair criteria under map A: {'transfer_gt_0': True, 'transfer_ge_10x_best_control': True, 'transfer_ge_half_self_swap': True, 'pass': True}

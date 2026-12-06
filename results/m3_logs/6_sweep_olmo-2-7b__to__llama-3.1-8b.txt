@@ -1,0 +1,20 @@
+olmo-2-7b__to__llama-3.1-8b: shared facts {'train': 938, 'val': 343, 'test': 341}, train 938, val pairs 342, test pairs 341, grid 16x16 = 256 cells
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  96%|█████████▌| 278/291 [00:00<00:00, 2768.45it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 2832.32it/s]
+self-swap: best ℓB=6 (val 0.474), test 0.525
+  cell 20/256 (ℓA=6, ℓB=2) val acc A 0.135 F 0.135 (excluded 0)  45s
+  cell 40/256 (ℓA=14, ℓB=4) val acc A 0.184 F 0.184 (excluded 0)  88s
+  cell 60/256 (ℓA=22, ℓB=6) val acc A 0.345 F 0.345 (excluded 0)  130s
+  cell 80/256 (ℓA=30, ℓB=8) val acc A 0.363 F 0.363 (excluded 0)  173s
+  cell 100/256 (ℓA=6, ℓB=12) val acc A 0.234 F 0.234 (excluded 0)  218s
+  cell 120/256 (ℓA=14, ℓB=14) val acc A 0.196 F 0.196 (excluded 0)  260s
+  cell 140/256 (ℓA=22, ℓB=16) val acc A 0.067 F 0.067 (excluded 0)  302s
+  cell 160/256 (ℓA=30, ℓB=18) val acc A 0.006 F 0.006 (excluded 0)  344s
+  cell 180/256 (ℓA=6, ℓB=22) val acc A 0.000 F 0.000 (excluded 0)  386s
+  cell 200/256 (ℓA=14, ℓB=24) val acc A 0.000 F 0.000 (excluded 0)  428s
+  cell 220/256 (ℓA=22, ℓB=26) val acc A 0.000 F 0.000 (excluded 0)  470s
+  cell 240/256 (ℓA=30, ℓB=28) val acc A 0.000 F 0.000 (excluded 0)  512s
+  cell 256/256 (ℓA=30, ℓB=30) val acc A 0.000 F 0.000 (excluded 0)  547s
+map A: selected (22,10) val 0.424 test 0.408 [0.355, 0.463] s 0.27
+map F: selected (22,10) val 0.424 test 0.408 [0.355, 0.463] s 0.27
+controls: random max 0.012, shuffled 0.003, mean 0.006, no-swap 0.000; chance 0.0305; noise floor 0.3%; seeded completion 0.405; self-swap 0.525
+per-pair criteria under map A: {'transfer_gt_0': True, 'transfer_ge_10x_best_control': True, 'transfer_ge_half_self_swap': True, 'pass': True}

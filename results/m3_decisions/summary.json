@@ -1,0 +1,11 @@
+{
+  "label": "confirmatory (Registration 3; Gate 1c passed)",
+  "H1": "SUPPORTED",
+  "H2": "SUPPORTED",
+  "H3": "SUPPORTED",
+  "H4": "SUPPORTED",
+  "H5": "NOT SUPPORTED",
+  "H5_untestable_parts": [
+    "c"
+  ]
+}

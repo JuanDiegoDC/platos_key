@@ -1,0 +1,22 @@
+qwen3-8b__to__llama-3.1-8b: shared facts {'train': 795, 'val': 282, 'test': 272}, train 795, val pairs 280, test pairs 269, grid 18x16 = 288 cells
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 3511.98it/s]
+self-swap: best ℓB=6 (val 0.493), test 0.535
+  cell 20/288 (ℓA=2, ℓB=2) val acc A 0.107 F 0.107 (excluded 0)  65s
+  cell 40/288 (ℓA=6, ℓB=4) val acc A 0.071 F 0.000 (excluded 7)  128s
+  cell 60/288 (ℓA=10, ℓB=6) val acc A 0.275 F 0.011 (excluded 7)  190s
+  cell 80/288 (ℓA=14, ℓB=8) val acc A 0.321 F 0.007 (excluded 7)  250s
+  cell 100/288 (ℓA=18, ℓB=10) val acc A 0.346 F 0.021 (excluded 7)  312s
+  cell 120/288 (ℓA=22, ℓB=12) val acc A 0.314 F 0.036 (excluded 7)  382s
+  cell 140/288 (ℓA=26, ℓB=14) val acc A 0.239 F 0.014 (excluded 7)  451s
+  cell 160/288 (ℓA=30, ℓB=16) val acc A 0.054 F 0.007 (excluded 7)  511s
+  cell 180/288 (ℓA=34, ℓB=18) val acc A 0.011 F 0.011 (excluded 0)  570s
+  cell 200/288 (ℓA=2, ℓB=22) val acc A 0.000 F 0.000 (excluded 0)  627s
+  cell 220/288 (ℓA=6, ℓB=24) val acc A 0.000 F 0.000 (excluded 7)  691s
+  cell 240/288 (ℓA=10, ℓB=26) val acc A 0.000 F 0.000 (excluded 7)  754s
+  cell 260/288 (ℓA=14, ℓB=28) val acc A 0.000 F 0.000 (excluded 7)  814s
+  cell 280/288 (ℓA=18, ℓB=30) val acc A 0.000 F 0.000 (excluded 7)  874s
+  cell 288/288 (ℓA=34, ℓB=30) val acc A 0.000 F 0.000 (excluded 0)  900s
+map A: selected (32,10) val 0.396 test 0.435 [0.372, 0.495] s 0.0132
+map F: selected (34,10) val 0.336 test 0.349 [0.286, 0.409] s 0.008313
+controls: random max 0.011, shuffled 0.004, mean 0.007, no-swap 0.000; chance 0.0290; noise floor 0.0%; seeded completion 0.294; self-swap 0.535
+per-pair criteria under map A: {'transfer_gt_0': True, 'transfer_ge_10x_best_control': True, 'transfer_ge_half_self_swap': True, 'pass': True}

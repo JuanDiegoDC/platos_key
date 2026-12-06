@@ -1,0 +1,51 @@
+{
+  "donor": "qwen3-8b",
+  "recipient": "deepseek-7b",
+  "label": "confirmatory (Registration 3; Gate 1c passed)",
+  "n_val_facts": 243,
+  "n_train": 647,
+  "n_cells": 270,
+  "per_measure_version": {
+    "cka/raw": {
+      "peak": {
+        "depth_A": 0.5929951690821257,
+        "depth_B": 0.5695652173913044,
+        "n_cells": 115,
+        "max": 0.8900970409960297,
+        "undefined": false
+      },
+      "spearman_with_transfer": 0.21970183166518403
+    },
+    "cka/zscore": {
+      "peak": {
+        "depth_A": 0.5957264957264957,
+        "depth_B": 0.5482051282051282,
+        "n_cells": 130,
+        "max": 0.9056698426447014,
+        "undefined": false
+      },
+      "spearman_with_transfer": 0.1297329081694562
+    },
+    "mknn/raw": {
+      "peak": {
+        "depth_A": 0.6225925925925926,
+        "depth_B": 0.5782222222222223,
+        "n_cells": 75,
+        "max": 0.5588477366255145,
+        "undefined": false
+      },
+      "spearman_with_transfer": 0.26878705244215584
+    },
+    "mknn/zscore": {
+      "peak": {
+        "depth_A": 0.8089225589225588,
+        "depth_B": 0.7767676767676768,
+        "n_cells": 33,
+        "max": 0.6518518518518519,
+        "undefined": false
+      },
+      "spearman_with_transfer": 0.09871762348486236
+    }
+  },
+  "seconds": 30.8
+}

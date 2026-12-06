@@ -1,0 +1,20 @@
+llama-3.1-8b__to__olmo-2-7b: shared facts {'train': 938, 'val': 343, 'test': 341}, train 938, val pairs 342, test pairs 341, grid 16x16 = 256 cells
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   0%|          | 1/355 [00:00<04:40,  1.26it/s]Loading weights:  12%|█▏        | 42/355 [00:00<00:05, 62.46it/s]Loading weights:  18%|█▊        | 64/355 [00:01<00:04, 65.80it/s]Loading weights:  22%|██▏       | 79/355 [00:01<00:04, 67.90it/s]Loading weights:  26%|██▌       | 91/355 [00:01<00:04, 58.63it/s]Loading weights:  29%|██▊       | 102/355 [00:01<00:03, 64.36it/s]Loading weights:  32%|███▏      | 113/355 [00:02<00:03, 62.29it/s]Loading weights:  35%|███▍      | 124/355 [00:02<00:03, 62.18it/s]Loading weights:  38%|███▊      | 135/355 [00:02<00:03, 59.94it/s]Loading weights:  41%|████      | 146/355 [00:02<00:03, 65.17it/s]Loading weights:  44%|████▍     | 157/355 [00:02<00:03, 64.07it/s]Loading weights:  47%|████▋     | 168/355 [00:02<00:03, 61.67it/s]Loading weights:  50%|█████     | 179/355 [00:03<00:02, 60.54it/s]Loading weights:  54%|█████▎    | 190/355 [00:03<00:02, 67.41it/s]Loading weights:  57%|█████▋    | 201/355 [00:03<00:02, 64.62it/s]Loading weights:  60%|█████▉    | 212/355 [00:03<00:02, 62.04it/s]Loading weights:  63%|██████▎   | 223/355 [00:03<00:01, 68.51it/s]Loading weights:  66%|██████▌   | 234/355 [00:03<00:01, 65.85it/s]Loading weights:  69%|██████▊   | 244/355 [00:03<00:01, 72.77it/s]Loading weights:  72%|███████▏  | 254/355 [00:04<00:01, 74.76it/s]Loading weights:  74%|███████▍  | 262/355 [00:04<00:01, 64.55it/s]Loading weights:  76%|███████▌  | 269/355 [00:04<00:01, 62.81it/s]Loading weights:  78%|███████▊  | 278/355 [00:04<00:01, 58.27it/s]Loading weights:  81%|████████▏ | 289/355 [00:04<00:01, 65.99it/s]Loading weights:  85%|████████▍ | 300/355 [00:04<00:00, 62.69it/s]Loading weights:  88%|████████▊ | 311/355 [00:05<00:00, 61.45it/s]Loading weights:  91%|█████████ | 322/355 [00:05<00:00, 59.72it/s]Loading weights:  94%|█████████▍| 333/355 [00:05<00:00, 65.78it/s]Loading weights:  97%|█████████▋| 344/355 [00:05<00:00, 63.36it/s]Loading weights: 100%|██████████| 355/355 [00:05<00:00, 62.34it/s]
+self-swap: best ℓB=8 (val 0.444), test 0.437
+  cell 20/256 (ℓA=6, ℓB=2) val acc A 0.152 F 0.152 (excluded 0)  45s
+  cell 40/256 (ℓA=14, ℓB=4) val acc A 0.254 F 0.254 (excluded 0)  88s
+  cell 60/256 (ℓA=22, ℓB=6) val acc A 0.389 F 0.389 (excluded 0)  131s
+  cell 80/256 (ℓA=30, ℓB=8) val acc A 0.386 F 0.386 (excluded 0)  174s
+  cell 100/256 (ℓA=6, ℓB=12) val acc A 0.284 F 0.284 (excluded 0)  218s
+  cell 120/256 (ℓA=14, ℓB=14) val acc A 0.278 F 0.278 (excluded 0)  266s
+  cell 140/256 (ℓA=22, ℓB=16) val acc A 0.342 F 0.342 (excluded 0)  309s
+  cell 160/256 (ℓA=30, ℓB=18) val acc A 0.155 F 0.155 (excluded 0)  351s
+  cell 180/256 (ℓA=6, ℓB=22) val acc A 0.003 F 0.003 (excluded 0)  394s
+  cell 200/256 (ℓA=14, ℓB=24) val acc A 0.003 F 0.003 (excluded 0)  437s
+  cell 220/256 (ℓA=22, ℓB=26) val acc A 0.000 F 0.000 (excluded 0)  485s
+  cell 240/256 (ℓA=30, ℓB=28) val acc A 0.000 F 0.000 (excluded 0)  535s
+  cell 256/256 (ℓA=30, ℓB=30) val acc A 0.000 F 0.000 (excluded 0)  570s
+map A: selected (20,8) val 0.450 test 0.422 [0.372, 0.475] s 0.739
+map F: selected (20,8) val 0.450 test 0.422 [0.372, 0.475] s 0.739
+controls: random max 0.009, shuffled 0.000, mean 0.000, no-swap 0.000; chance 0.0305; noise floor 0.3%; seeded completion 0.411; self-swap 0.437
+per-pair criteria under map A: {'transfer_gt_0': True, 'transfer_ge_10x_best_control': True, 'transfer_ge_half_self_swap': True, 'pass': True}

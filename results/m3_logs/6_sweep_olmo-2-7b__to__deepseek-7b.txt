@@ -1,0 +1,20 @@
+olmo-2-7b__to__deepseek-7b: shared facts {'train': 771, 'val': 295, 'test': 276}, train 771, val pairs 292, test pairs 273, grid 16x15 = 240 cells
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+Loading weights:   0%|          | 0/273 [00:00<?, ?it/s]Loading weights: 100%|██████████| 273/273 [00:00<00:00, 9774.93it/s]
+self-swap: best ℓB=8 (val 0.507), test 0.560
+  cell 20/240 (ℓA=6, ℓB=2) val acc A 0.147 F 0.130 (excluded 4)  41s
+  cell 40/240 (ℓA=14, ℓB=4) val acc A 0.202 F 0.212 (excluded 4)  108s
+  cell 60/240 (ℓA=22, ℓB=6) val acc A 0.442 F 0.377 (excluded 4)  171s
+  cell 80/240 (ℓA=30, ℓB=8) val acc A 0.401 F 0.332 (excluded 4)  235s
+  cell 100/240 (ℓA=6, ℓB=12) val acc A 0.260 F 0.281 (excluded 4)  298s
+  cell 120/240 (ℓA=14, ℓB=14) val acc A 0.257 F 0.267 (excluded 4)  362s
+  cell 140/240 (ℓA=22, ℓB=16) val acc A 0.325 F 0.274 (excluded 4)  429s
+  cell 160/240 (ℓA=30, ℓB=18) val acc A 0.120 F 0.130 (excluded 4)  492s
+  cell 180/240 (ℓA=6, ℓB=22) val acc A 0.000 F 0.000 (excluded 4)  558s
+  cell 200/240 (ℓA=14, ℓB=24) val acc A 0.000 F 0.000 (excluded 4)  624s
+  cell 220/240 (ℓA=22, ℓB=26) val acc A 0.000 F 0.000 (excluded 4)  694s
+  cell 240/240 (ℓA=30, ℓB=28) val acc A 0.000 F 0.000 (excluded 1)  765s
+map A: selected (24,10) val 0.483 test 0.443 [0.385, 0.505] s 1.635
+map F: selected (22,6) val 0.377 test 0.322 [0.264, 0.377] s 7.695
+controls: random max 0.004, shuffled 0.011, mean 0.000, no-swap 0.000; chance 0.0353; noise floor 1.1%; seeded completion 0.271; self-swap 0.560
+per-pair criteria under map A: {'transfer_gt_0': True, 'transfer_ge_10x_best_control': True, 'transfer_ge_half_self_swap': True, 'pass': True}

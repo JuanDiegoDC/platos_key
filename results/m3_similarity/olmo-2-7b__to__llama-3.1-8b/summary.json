@@ -1,0 +1,51 @@
+{
+  "donor": "olmo-2-7b",
+  "recipient": "llama-3.1-8b",
+  "label": "confirmatory (Registration 3; Gate 1c passed)",
+  "n_val_facts": 343,
+  "n_train": 938,
+  "n_cells": 256,
+  "per_measure_version": {
+    "cka/raw": {
+      "peak": {
+        "depth_A": 0.6092609489051095,
+        "depth_B": 0.5079835766423357,
+        "n_cells": 137,
+        "max": 0.8913945077854779,
+        "undefined": false
+      },
+      "spearman_with_transfer": 0.21120052291591118
+    },
+    "cka/zscore": {
+      "peak": {
+        "depth_A": 0.6137881679389313,
+        "depth_B": 0.5026240458015268,
+        "n_cells": 131,
+        "max": 0.9028213702511001,
+        "undefined": false
+      },
+      "spearman_with_transfer": 0.190775632281494
+    },
+    "mknn/raw": {
+      "peak": {
+        "depth_A": 0.6119791666666666,
+        "depth_B": 0.5403645833333334,
+        "n_cells": 48,
+        "max": 0.5553935860058309,
+        "undefined": false
+      },
+      "spearman_with_transfer": 0.10335563709291706
+    },
+    "mknn/zscore": {
+      "peak": {
+        "depth_A": 0.6996527777777778,
+        "depth_B": 0.6215277777777778,
+        "n_cells": 72,
+        "max": 0.5944606413994169,
+        "undefined": false
+      },
+      "spearman_with_transfer": 0.03413207378349157
+    }
+  },
+  "seconds": 48.8
+}

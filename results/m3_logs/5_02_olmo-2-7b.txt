@@ -1,0 +1,51 @@
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   0%|          | 1/355 [00:00<04:24,  1.34it/s]Loading weights:  10%|█         | 37/355 [00:00<00:05, 54.45it/s]Loading weights:  15%|█▍        | 52/355 [00:01<00:04, 68.29it/s]Loading weights:  19%|█▊        | 66/355 [00:01<00:04, 68.62it/s]Loading weights:  22%|██▏       | 77/355 [00:01<00:04, 65.24it/s]Loading weights:  24%|██▍       | 86/355 [00:01<00:04, 60.37it/s]Loading weights:  26%|██▋       | 94/355 [00:01<00:04, 61.68it/s]Loading weights:  29%|██▊       | 102/355 [00:01<00:04, 56.37it/s]Loading weights:  32%|███▏      | 113/355 [00:02<00:03, 63.27it/s]Loading weights:  35%|███▍      | 124/355 [00:02<00:03, 61.92it/s]Loading weights:  38%|███▊      | 135/355 [00:02<00:03, 69.23it/s]Loading weights:  41%|████      | 146/355 [00:02<00:03, 64.67it/s]Loading weights:  44%|████▍     | 157/355 [00:02<00:03, 62.01it/s]Loading weights:  47%|████▋     | 168/355 [00:02<00:03, 61.38it/s]Loading weights:  50%|█████     | 179/355 [00:03<00:02, 59.37it/s]Loading weights:  54%|█████▎    | 190/355 [00:03<00:02, 66.13it/s]Loading weights:  57%|█████▋    | 201/355 [00:03<00:02, 64.65it/s]Loading weights:  60%|█████▉    | 212/355 [00:03<00:02, 61.31it/s]Loading weights:  63%|██████▎   | 223/355 [00:03<00:01, 67.46it/s]Loading weights:  66%|██████▌   | 234/355 [00:03<00:01, 63.76it/s]Loading weights:  69%|██████▉   | 245/355 [00:04<00:01, 61.93it/s]Loading weights:  72%|███████▏  | 256/355 [00:04<00:01, 60.95it/s]Loading weights:  75%|███████▌  | 267/355 [00:04<00:01, 59.47it/s]Loading weights:  78%|███████▊  | 278/355 [00:04<00:01, 64.59it/s]Loading weights:  81%|████████▏ | 289/355 [00:04<00:01, 62.16it/s]Loading weights:  85%|████████▍ | 300/355 [00:05<00:00, 60.84it/s]Loading weights:  87%|████████▋ | 310/355 [00:05<00:00, 66.53it/s]Loading weights:  89%|████████▉ | 317/355 [00:05<00:00, 67.03it/s]Loading weights:  91%|█████████▏| 324/355 [00:05<00:00, 48.13it/s]Loading weights:  94%|█████████▍| 333/355 [00:05<00:00, 53.67it/s]Loading weights:  96%|█████████▋| 342/355 [00:05<00:00, 60.90it/s]Loading weights:  98%|█████████▊| 349/355 [00:05<00:00, 52.42it/s]Loading weights: 100%|██████████| 355/355 [00:05<00:00, 59.89it/s]
+loaded allenai/OLMo-2-1124-7B on cuda (torch.bfloat16) in 16s; 11684 prompts
+  32/11684  1s
+  672/11684  6s
+  1312/11684  11s
+  1952/11684  16s
+  2592/11684  21s
+  3232/11684  26s
+  3872/11684  31s
+  4512/11684  36s
+  5152/11684  41s
+  5792/11684  46s
+  6432/11684  51s
+  7072/11684  56s
+  7712/11684  61s
+  8352/11684  66s
+  8992/11684  71s
+  9632/11684  76s
+  10272/11684  81s
+  10912/11684  86s
+  11552/11684  91s
+recalled 2439/11684 (20.9%) -> results/m3_recall/olmo-2-7b
+  cf_capital                      74/  131  56.5%
+  cf_country                       3/   39  7.7%
+  cf_country_of_citizenship      387/  958  40.4%
+  cf_headquarters_location        43/   81  53.1%
+  cf_located_in_admin_entity      38/  712  5.3%
+  cf_location                     73/  575  12.7%
+  cf_location_of_formation        17/  756  2.2%
+  cf_named_after                   6/  272  2.2%
+  cf_place_of_birth               69/  779  8.9%
+  cf_place_of_death               53/  816  6.5%
+  city_in_country                  1/   27  3.7%
+  company_hq                     281/  673  41.8%
+  country_capital_city            22/   24  91.7%
+  country_currency                 2/   30  6.7%
+  country_largest_city            24/   24  100.0%
+  food_from_country               12/   30  40.0%
+  landmark_in_country            573/  835  68.6%
+  person_band_lead_singer          4/   21  19.1%
+  person_father                  151/  991  15.2%
+  person_mother                   85/  994  8.6%
+  person_native_language           0/  918  0.0%
+  person_occupation               52/  821  6.3%
+  person_university               13/   91  14.3%
+  pokemon_evolutions              24/   44  54.5%
+  product_by_company             277/  494  56.1%
+  star_constellation             100/  362  27.6%
+  superhero_archnemesis           24/   96  25.0%
+  superhero_person                31/   90  34.4%
+  pair llama-3.1-8b|olmo-2-7b                   shared  1622  test  341

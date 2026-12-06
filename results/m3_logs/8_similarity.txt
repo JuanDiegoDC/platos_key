@@ -1,0 +1,12 @@
+llama-3.1-8b__to__olmo-2-7b {'cka/raw': -0.105, 'cka/zscore': -0.188, 'mknn/raw': -0.019, 'mknn/zscore': -0.175} 51s
+llama-3.1-8b__to__deepseek-7b {'cka/raw': -0.747, 'cka/zscore': -0.131, 'mknn/raw': 0.135, 'mknn/zscore': -0.052} 36s
+llama-3.1-8b__to__qwen3-8b {'cka/raw': 0.177, 'cka/zscore': 0.02, 'mknn/raw': 0.154, 'mknn/zscore': -0.0} 33s
+olmo-2-7b__to__llama-3.1-8b {'cka/raw': 0.211, 'cka/zscore': 0.191, 'mknn/raw': 0.103, 'mknn/zscore': 0.034} 49s
+olmo-2-7b__to__deepseek-7b {'cka/raw': 0.193, 'cka/zscore': 0.166, 'mknn/raw': 0.185, 'mknn/zscore': 0.089} 29s
+olmo-2-7b__to__qwen3-8b {'cka/raw': 0.263, 'cka/zscore': 0.178, 'mknn/raw': 0.222, 'mknn/zscore': 0.113} 37s
+deepseek-7b__to__llama-3.1-8b {'cka/raw': 0.115, 'cka/zscore': 0.114, 'mknn/raw': 0.041, 'mknn/zscore': -0.021} 41s
+deepseek-7b__to__olmo-2-7b {'cka/raw': 0.08, 'cka/zscore': -0.038, 'mknn/raw': 0.03, 'mknn/zscore': -0.027} 36s
+deepseek-7b__to__qwen3-8b {'cka/raw': 0.203, 'cka/zscore': 0.054, 'mknn/raw': 0.15, 'mknn/zscore': 0.04} 28s
+qwen3-8b__to__llama-3.1-8b {'cka/raw': 0.229, 'cka/zscore': 0.143, 'mknn/raw': 0.143, 'mknn/zscore': 0.059} 33s
+qwen3-8b__to__olmo-2-7b {'cka/raw': 0.134, 'cka/zscore': 0.049, 'mknn/raw': 0.137, 'mknn/zscore': 0.073} 28s
+qwen3-8b__to__deepseek-7b {'cka/raw': 0.22, 'cka/zscore': 0.13, 'mknn/raw': 0.269, 'mknn/zscore': 0.099} 31s

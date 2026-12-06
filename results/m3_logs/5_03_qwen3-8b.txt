@@ -1,0 +1,30 @@
+2060 facts recalled by qwen3-8b (of 11684)
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  74%|███████▍  | 295/399 [00:00<00:00, 2948.84it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 2956.21it/s]
+  cf_capital                      51 facts  max|key|=10624.0  0.9s
+  cf_country                       4 facts  max|key|=1000.0  0.1s
+  cf_country_of_citizenship      326 facts  max|key|=1104.0  2.2s
+  cf_headquarters_location        33 facts  max|key|=1088.0  0.3s
+  cf_located_in_admin_entity      18 facts  max|key|=1064.0  0.2s
+  cf_location                     53 facts  max|key|=1104.0  0.4s
+  cf_location_of_formation        12 facts  max|key|=1072.0  0.1s
+  cf_named_after                   3 facts  max|key|=1048.0  0.1s
+  cf_place_of_birth               41 facts  max|key|=1040.0  0.3s
+  cf_place_of_death               31 facts  max|key|=1016.0  0.2s
+  city_in_country                  1 facts  max|key|=808.0  0.1s
+  company_hq                     298 facts  max|key|=11456.0  2.0s
+  country_capital_city            15 facts  max|key|=1024.0  0.1s
+  country_currency                 2 facts  max|key|=1016.0  0.1s
+  country_largest_city             8 facts  max|key|=996.0  0.1s
+  food_from_country                2 facts  max|key|=10240.0  0.1s
+  landmark_in_country            519 facts  max|key|=1120.0  3.4s
+  person_band_lead_singer          1 facts  max|key|=924.0  0.1s
+  person_father                  102 facts  max|key|=10816.0  0.7s
+  person_mother                   48 facts  max|key|=10816.0  0.3s
+  person_occupation               36 facts  max|key|=1048.0  0.3s
+  person_university               11 facts  max|key|=1144.0  0.1s
+  pokemon_evolutions              27 facts  max|key|=1032.0  0.2s
+  product_by_company             261 facts  max|key|=10944.0  1.7s
+  star_constellation             121 facts  max|key|=1024.0  0.8s
+  superhero_archnemesis            4 facts  max|key|=1056.0  0.1s
+  superhero_person                32 facts  max|key|=10688.0  0.2s
+2060 keys x 36 layers x 4096 -> cache/keys/qwen3-8b

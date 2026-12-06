@@ -1,0 +1,2 @@
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  80%|████████  | 320/399 [00:00<00:00, 3182.99it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 3467.46it/s]
+qwen3-8b attention=default (sdpa): PASS  []  37s

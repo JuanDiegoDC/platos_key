@@ -1,0 +1,56 @@
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  88%|████████▊ | 353/399 [00:00<00:00, 3517.78it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 3770.37it/s]
+loaded Qwen/Qwen3-8B-Base on cuda (torch.bfloat16) in 8s; 11684 prompts
+  32/11684  1s
+  672/11684  7s
+  1312/11684  13s
+  1952/11684  18s
+  2592/11684  24s
+  3232/11684  29s
+  3872/11684  34s
+  4512/11684  39s
+  5152/11684  44s
+  5792/11684  50s
+  6432/11684  55s
+  7072/11684  60s
+  7712/11684  65s
+  8352/11684  71s
+  8992/11684  76s
+  9632/11684  81s
+  10272/11684  86s
+  10912/11684  91s
+  11552/11684  97s
+recalled 2060/11684 (17.6%) -> results/m3_recall/qwen3-8b
+  cf_capital                      51/  131  38.9%
+  cf_country                       4/   39  10.3%
+  cf_country_of_citizenship      326/  958  34.0%
+  cf_headquarters_location        33/   81  40.7%
+  cf_located_in_admin_entity      18/  712  2.5%
+  cf_location                     53/  575  9.2%
+  cf_location_of_formation        12/  756  1.6%
+  cf_named_after                   3/  272  1.1%
+  cf_place_of_birth               41/  779  5.3%
+  cf_place_of_death               31/  816  3.8%
+  city_in_country                  1/   27  3.7%
+  company_hq                     298/  673  44.3%
+  country_capital_city            15/   24  62.5%
+  country_currency                 2/   30  6.7%
+  country_largest_city             8/   24  33.3%
+  food_from_country                2/   30  6.7%
+  landmark_in_country            519/  835  62.2%
+  person_band_lead_singer          1/   21  4.8%
+  person_father                  102/  991  10.3%
+  person_mother                   48/  994  4.8%
+  person_native_language           0/  918  0.0%
+  person_occupation               36/  821  4.4%
+  person_university               11/   91  12.1%
+  pokemon_evolutions              27/   44  61.4%
+  product_by_company             261/  494  52.8%
+  star_constellation             121/  362  33.4%
+  superhero_archnemesis            4/   96  4.2%
+  superhero_person                32/   90  35.6%
+  pair deepseek-7b|llama-3.1-8b                 shared  1578  test  325
+  pair deepseek-7b|olmo-2-7b                    shared  1342  test  276  FLAG: shared<1500
+  pair deepseek-7b|qwen3-8b                     shared  1115  test  225  FLAG: shared<1500
+  pair llama-3.1-8b|olmo-2-7b                   shared  1622  test  341
+  pair llama-3.1-8b|qwen3-8b                    shared  1349  test  272  FLAG: shared<1500
+  pair olmo-2-7b|qwen3-8b                       shared  1191  test  241  FLAG: shared<1500

@@ -1,0 +1,15 @@
+step: m3_cpu decisions
+label: confirmatory (Registration 3; Gate 1c passed)
+included:
+- llama-3.1-8b__to__olmo-2-7b
+- llama-3.1-8b__to__deepseek-7b
+- llama-3.1-8b__to__qwen3-8b
+- olmo-2-7b__to__llama-3.1-8b
+- olmo-2-7b__to__deepseek-7b
+- olmo-2-7b__to__qwen3-8b
+- deepseek-7b__to__llama-3.1-8b
+- deepseek-7b__to__olmo-2-7b
+- deepseek-7b__to__qwen3-8b
+- qwen3-8b__to__llama-3.1-8b
+- qwen3-8b__to__olmo-2-7b
+- qwen3-8b__to__deepseek-7b

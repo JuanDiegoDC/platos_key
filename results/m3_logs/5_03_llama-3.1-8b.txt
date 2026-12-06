@@ -1,0 +1,31 @@
+3601 facts recalled by llama-3.1-8b (of 11684)
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 3237.10it/s]
+  cf_capital                      60 facts  max|key|=27.8  0.8s
+  cf_country                       5 facts  max|key|=27.2  0.1s
+  cf_country_of_citizenship      539 facts  max|key|=32.5  2.8s
+  cf_headquarters_location        45 facts  max|key|=29.0  0.2s
+  cf_located_in_admin_entity      50 facts  max|key|=28.8  0.3s
+  cf_location                    112 facts  max|key|=26.1  0.6s
+  cf_location_of_formation        28 facts  max|key|=28.2  0.2s
+  cf_named_after                   1 facts  max|key|=19.4  0.1s
+  cf_place_of_birth              178 facts  max|key|=27.4  0.9s
+  cf_place_of_death               71 facts  max|key|=25.0  0.4s
+  city_in_country                  1 facts  max|key|=25.4  0.0s
+  company_hq                     480 facts  max|key|=32.0  2.4s
+  country_capital_city            17 facts  max|key|=26.2  0.1s
+  country_currency                 2 facts  max|key|=26.2  0.1s
+  country_largest_city            20 facts  max|key|=25.8  0.1s
+  food_from_country               14 facts  max|key|=24.6  0.1s
+  landmark_in_country            699 facts  max|key|=35.2  3.6s
+  person_band_lead_singer          3 facts  max|key|=24.5  0.1s
+  person_father                  345 facts  max|key|=27.4  1.8s
+  person_mother                  256 facts  max|key|=30.5  1.3s
+  person_native_language           1 facts  max|key|=17.4  0.1s
+  person_occupation               59 facts  max|key|=24.5  0.3s
+  person_university               16 facts  max|key|=30.2  0.1s
+  pokemon_evolutions              32 facts  max|key|=25.2  0.2s
+  product_by_company             328 facts  max|key|=29.8  1.7s
+  star_constellation             222 facts  max|key|=27.9  1.2s
+  superhero_archnemesis            5 facts  max|key|=24.8  0.1s
+  superhero_person                12 facts  max|key|=24.5  0.1s
+3601 keys x 32 layers x 4096 -> cache/keys/llama-3.1-8b

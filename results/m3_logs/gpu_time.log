@@ -1,0 +1,54 @@
+START 3_identity_llama-3.1-8b 2026-12-06T06:50:17+00:00
+END 3_identity_llama-3.1-8b rc=0 seconds=32
+START 3_identity_qwen3-8b 2026-12-06T06:51:12+00:00
+END 3_identity_qwen3-8b rc=0 seconds=40
+START 3_identity_deepseek-7b 2026-12-06T06:53:02+00:00
+END 3_identity_deepseek-7b rc=0 seconds=30
+START 3_identity_olmo-2-7b 2026-12-06T06:57:02+00:00
+END 3_identity_olmo-2-7b rc=0 seconds=47
+START 5_02_llama-3.1-8b 2026-12-06T06:58:27+00:00
+END 5_02_llama-3.1-8b rc=0 seconds=107
+START 5_02_olmo-2-7b 2026-12-06T07:00:14+00:00
+END 5_02_olmo-2-7b rc=0 seconds=113
+START 5_02_deepseek-7b 2026-12-06T07:02:07+00:00
+END 5_02_deepseek-7b rc=0 seconds=97
+START 5_02_qwen3-8b 2026-12-06T07:03:44+00:00
+END 5_02_qwen3-8b rc=0 seconds=110
+START 5_02b 2026-12-06T07:05:34+00:00
+END 5_02b rc=0 seconds=4
+START 5_03_llama-3.1-8b 2026-12-06T07:05:38+00:00
+END 5_03_llama-3.1-8b rc=0 seconds=32
+START 5_03_olmo-2-7b 2026-12-06T07:06:10+00:00
+END 5_03_olmo-2-7b rc=0 seconds=37
+START 5_03_deepseek-7b 2026-12-06T07:06:47+00:00
+END 5_03_deepseek-7b rc=0 seconds=21
+START 5_03_qwen3-8b 2026-12-06T07:07:08+00:00
+END 5_03_qwen3-8b rc=0 seconds=28
+MODELS_DONE 2026-12-06T07:07:36+00:00
+START 6_sweep_llama-3.1-8b__to__olmo-2-7b 2026-12-06T07:08:12+00:00
+END 6_sweep_llama-3.1-8b__to__olmo-2-7b rc=0 seconds=732
+START 6_sweep_llama-3.1-8b__to__deepseek-7b 2026-12-06T07:20:24+00:00
+END 6_sweep_llama-3.1-8b__to__deepseek-7b rc=0 seconds=1041
+START 6_sweep_llama-3.1-8b__to__qwen3-8b 2026-12-06T07:37:45+00:00
+END 6_sweep_llama-3.1-8b__to__qwen3-8b rc=0 seconds=1066
+START 6_sweep_olmo-2-7b__to__llama-3.1-8b 2026-12-06T07:55:31+00:00
+END 6_sweep_olmo-2-7b__to__llama-3.1-8b rc=0 seconds=703
+START 6_sweep_olmo-2-7b__to__deepseek-7b 2026-12-06T08:07:14+00:00
+END 6_sweep_olmo-2-7b__to__deepseek-7b rc=0 seconds=887
+START 6_sweep_olmo-2-7b__to__qwen3-8b 2026-12-06T08:22:01+00:00
+END 6_sweep_olmo-2-7b__to__qwen3-8b rc=0 seconds=923
+START 6_sweep_deepseek-7b__to__llama-3.1-8b 2026-12-06T08:37:24+00:00
+END 6_sweep_deepseek-7b__to__llama-3.1-8b rc=0 seconds=1151
+START 6_sweep_deepseek-7b__to__olmo-2-7b 2026-12-06T08:56:35+00:00
+END 6_sweep_deepseek-7b__to__olmo-2-7b rc=0 seconds=978
+START 6_sweep_deepseek-7b__to__qwen3-8b 2026-12-06T09:12:53+00:00
+END 6_sweep_deepseek-7b__to__qwen3-8b rc=0 seconds=944
+START 6_sweep_qwen3-8b__to__llama-3.1-8b 2026-12-06T09:28:37+00:00
+END 6_sweep_qwen3-8b__to__llama-3.1-8b rc=0 seconds=1031
+START 6_sweep_qwen3-8b__to__olmo-2-7b 2026-12-06T09:45:48+00:00
+END 6_sweep_qwen3-8b__to__olmo-2-7b rc=0 seconds=878
+START 6_sweep_qwen3-8b__to__deepseek-7b 2026-12-06T10:00:26+00:00
+END 6_sweep_qwen3-8b__to__deepseek-7b rc=0 seconds=791
+SWEEPS_DONE 2026-12-06T10:13:37+00:00 pairs: llama-3.1-8b__to__olmo-2-7b llama-3.1-8b__to__deepseek-7b llama-3.1-8b__to__qwen3-8b olmo-2-7b__to__llama-3.1-8b olmo-2-7b__to__deepseek-7b olmo-2-7b__to__qwen3-8b deepseek-7b__to__llama-3.1-8b deepseek-7b__to__olmo-2-7b deepseek-7b__to__qwen3-8b qwen3-8b__to__llama-3.1-8b qwen3-8b__to__olmo-2-7b qwen3-8b__to__deepseek-7b
+START 8_similarity 2026-12-06T10:13:57+00:00
+END 8_similarity rc=0 seconds=442

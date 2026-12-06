@@ -1,0 +1,10 @@
+# Block I step 3 (exploratory, after Milestone 3): scripts/03_extract_keys.py for deepseek-7b through
+# scripts/m3x_bos_run.py. Same settings as configs/m3_keys.yaml; its own cache so Block H's keys are untouched.
+tokenizer_variant: "deepseek-7b with its configured start token prepended (scripts/m3x_bos_run.py)"
+models_yaml: configs/models.yaml
+facts_run: results/m1_facts_v2
+recall_root: results/m3x_deepseek_bos/recall
+batch_size: 16
+seed: 0
+cache_root: cache/keys_m3x_bos       # deepseek-7b: new keys; llama-3.1-8b: link to Block H's cache/keys/llama-3.1-8b
+out_root: results/m3x_deepseek_bos/keys

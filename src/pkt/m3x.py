@@ -84,3 +84,56 @@ def unpaired_facts(facts: pd.DataFrame, pairs: list[tuple[int, int]]) -> pd.Data
                      "n_same_relation_in_split": same_rel, "n_with_other_answer": other_answer, "reason": reason})
     return pd.DataFrame(rows, columns=[c for c in ("fact_id", "relation", "subject", "object") if c in facts.columns]
                         + ["n_same_relation_in_split", "n_with_other_answer", "reason"])
+
+
+# -------------------------------------------------------------------------------------------------
+# Step 3: a tokenizer variant that prepends the model's configured start token
+# -------------------------------------------------------------------------------------------------
+
+
+def configured_start_token(hf_id: str) -> dict:
+    """The start token a model's own files name, and its id: `bos_token` of tokenizer_config.json, looked up among
+    the added tokens of tokenizer.json. Nothing is hard-coded; a missing or ambiguous entry fails."""
+    import json
+
+    from huggingface_hub import hf_hub_download
+
+    with open(hf_hub_download(hf_id, "tokenizer_config.json"), encoding="utf-8") as f:
+        cfg = json.load(f)
+    with open(hf_hub_download(hf_id, "tokenizer.json"), encoding="utf-8") as f:
+        tj = json.load(f)
+    bos = cfg.get("bos_token")
+    token = bos.get("content") if isinstance(bos, dict) else bos
+    if not isinstance(token, str) or not token:
+        raise ValueError(f"{hf_id}: tokenizer_config.json names no bos_token")
+    ids = [int(t["id"]) for t in tj.get("added_tokens", []) if t["content"] == token]
+    if len(ids) != 1:
+        raise ValueError(f"{hf_id}: bos_token {token!r} appears {len(ids)} times among the added tokens of tokenizer.json")
+    return {"hf_id": hf_id, "bos_token": token, "bos_token_id": ids[0], "add_bos_token_in_tokenizer_config": cfg.get("add_bos_token"),
+            "source": "bos_token of tokenizer_config.json; id from added_tokens of tokenizer.json"}
+
+
+def with_start_token(tok, bos_token: str, bos_token_id: int):
+    """A copy of a fast tokenizer that prepends `bos_token` to every sequence (the original is not changed).
+
+    The tokenizer's own post-processor is kept and a template "<bos> $A" is run after it, so every other token and
+    its character offsets stay as they were; the start token has the empty span (0, 0), which
+    pkt.positions.last_subject_token_index never selects. Padding side and pad token are those of `tok`.
+    Refuses a token/id pair the tokenizer does not hold, and a tokenizer that already starts with that token."""
+    import copy
+
+    from tokenizers import processors
+
+    if tok.convert_tokens_to_ids(bos_token) != bos_token_id:
+        raise ValueError(f"token {bos_token!r} has id {tok.convert_tokens_to_ids(bos_token)} in this tokenizer, not {bos_token_id}")
+    probe = tok("a b")["input_ids"]
+    if probe and probe[0] == bos_token_id:
+        raise ValueError(f"this tokenizer already starts every sequence with {bos_token!r}")
+    out = copy.deepcopy(tok)
+    template = processors.TemplateProcessing(single=f"{bos_token} $A", pair=f"{bos_token} $A $B", special_tokens=[(bos_token, bos_token_id)])
+    old = out._tokenizer.post_processor
+    out._tokenizer.post_processor = template if old is None else processors.Sequence([old, template])
+    check = out("a b")["input_ids"]
+    if check != [bos_token_id] + probe:
+        raise RuntimeError(f"the variant gives {check}, expected {[bos_token_id] + probe}")
+    return out

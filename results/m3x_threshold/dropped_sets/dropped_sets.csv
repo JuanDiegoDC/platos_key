@@ -1,0 +1,97 @@
+milestone,pair,layer_A,layer_B,n_train,threshold,n_dropped,same_set_as_5x,n_dropped_not_under_5x,n_kept_but_dropped_under_5x,dropped_fact_ids,differing_fact_ids
+M2,qwen2.5-7b__to__mistral-7b-v0.3,25,8,761,3.0,7,True,0,0,company_hq::BP | food_from_country::Pizza | landmark_in_country::.af | person_father::Batman | person_father::Apollo | person_mother::Batman | superhero_person::Batman,
+M2,qwen2.5-7b__to__mistral-7b-v0.3,25,8,761,5.0,7,True,0,0,company_hq::BP | food_from_country::Pizza | landmark_in_country::.af | person_father::Batman | person_father::Apollo | person_mother::Batman | superhero_person::Batman,
+M2,qwen2.5-7b__to__mistral-7b-v0.3,25,8,761,10.0,7,True,0,0,company_hq::BP | food_from_country::Pizza | landmark_in_country::.af | person_father::Batman | person_father::Apollo | person_mother::Batman | superhero_person::Batman,
+M2,qwen2.5-7b__to__mistral-7b-v0.3,25,8,761,20.0,7,True,0,0,company_hq::BP | food_from_country::Pizza | landmark_in_country::.af | person_father::Batman | person_father::Apollo | person_mother::Batman | superhero_person::Batman,
+M2,qwen2.5-7b__to__gemma-2-9b,24,12,735,3.0,7,True,0,0,company_hq::BP | food_from_country::Pizza | landmark_in_country::.af | person_father::Batman | person_father::Apollo | person_mother::Batman | person_mother::Apollo,
+M2,qwen2.5-7b__to__gemma-2-9b,24,12,735,5.0,7,True,0,0,company_hq::BP | food_from_country::Pizza | landmark_in_country::.af | person_father::Batman | person_father::Apollo | person_mother::Batman | person_mother::Apollo,
+M2,qwen2.5-7b__to__gemma-2-9b,24,12,735,10.0,7,True,0,0,company_hq::BP | food_from_country::Pizza | landmark_in_country::.af | person_father::Batman | person_father::Apollo | person_mother::Batman | person_mother::Apollo,
+M2,qwen2.5-7b__to__gemma-2-9b,24,12,735,20.0,7,True,0,0,company_hq::BP | food_from_country::Pizza | landmark_in_country::.af | person_father::Batman | person_father::Apollo | person_mother::Batman | person_mother::Apollo,
+M2,qwen2.5-7b__to__falcon3-7b,9,9,622,3.0,8,True,0,0,cf_capital::Portugal | cf_capital::Israel | cf_located_in_admin_entity::Quebec | company_hq::WWE | person_father::Batman | person_father::Moses | superhero_person::Batman | superhero_person::The Flash,
+M2,qwen2.5-7b__to__falcon3-7b,9,9,622,5.0,8,True,0,0,cf_capital::Portugal | cf_capital::Israel | cf_located_in_admin_entity::Quebec | company_hq::WWE | person_father::Batman | person_father::Moses | superhero_person::Batman | superhero_person::The Flash,
+M2,qwen2.5-7b__to__falcon3-7b,9,9,622,10.0,8,True,0,0,cf_capital::Portugal | cf_capital::Israel | cf_located_in_admin_entity::Quebec | company_hq::WWE | person_father::Batman | person_father::Moses | superhero_person::Batman | superhero_person::The Flash,
+M2,qwen2.5-7b__to__falcon3-7b,9,9,622,20.0,7,False,0,1,cf_capital::Israel | cf_located_in_admin_entity::Quebec | company_hq::WWE | person_father::Batman | person_father::Moses | superhero_person::Batman | superhero_person::The Flash,cf_capital::Portugal
+M2,mistral-7b-v0.3__to__qwen2.5-7b,24,13,761,3.0,7,True,0,0,company_hq::BP | food_from_country::Pizza | landmark_in_country::.af | person_father::Batman | person_father::Apollo | person_mother::Batman | superhero_person::Batman,
+M2,mistral-7b-v0.3__to__qwen2.5-7b,24,13,761,5.0,7,True,0,0,company_hq::BP | food_from_country::Pizza | landmark_in_country::.af | person_father::Batman | person_father::Apollo | person_mother::Batman | superhero_person::Batman,
+M2,mistral-7b-v0.3__to__qwen2.5-7b,24,13,761,10.0,7,True,0,0,company_hq::BP | food_from_country::Pizza | landmark_in_country::.af | person_father::Batman | person_father::Apollo | person_mother::Batman | superhero_person::Batman,
+M2,mistral-7b-v0.3__to__qwen2.5-7b,24,13,761,20.0,7,True,0,0,company_hq::BP | food_from_country::Pizza | landmark_in_country::.af | person_father::Batman | person_father::Apollo | person_mother::Batman | superhero_person::Batman,
+M2,mistral-7b-v0.3__to__gemma-2-9b,20,14,1186,3.0,0,True,0,0,,
+M2,mistral-7b-v0.3__to__gemma-2-9b,20,14,1186,5.0,0,True,0,0,,
+M2,mistral-7b-v0.3__to__gemma-2-9b,20,14,1186,10.0,0,True,0,0,,
+M2,mistral-7b-v0.3__to__gemma-2-9b,20,14,1186,20.0,0,True,0,0,,
+M2,mistral-7b-v0.3__to__falcon3-7b,22,7,727,3.0,7,True,0,0,cf_capital::Belgium | cf_capital::Portugal | company_hq::WWE | company_hq::EMI | person_father::Batman | person_father::Moses | superhero_person::Batman,
+M2,mistral-7b-v0.3__to__falcon3-7b,22,7,727,5.0,7,True,0,0,cf_capital::Belgium | cf_capital::Portugal | company_hq::WWE | company_hq::EMI | person_father::Batman | person_father::Moses | superhero_person::Batman,
+M2,mistral-7b-v0.3__to__falcon3-7b,22,7,727,10.0,7,True,0,0,cf_capital::Belgium | cf_capital::Portugal | company_hq::WWE | company_hq::EMI | person_father::Batman | person_father::Moses | superhero_person::Batman,
+M2,mistral-7b-v0.3__to__falcon3-7b,22,7,727,20.0,6,False,0,1,cf_capital::Portugal | company_hq::WWE | company_hq::EMI | person_father::Batman | person_father::Moses | superhero_person::Batman,cf_capital::Belgium
+M2,gemma-2-9b__to__qwen2.5-7b,34,12,735,3.0,7,True,0,0,company_hq::BP | food_from_country::Pizza | landmark_in_country::.af | person_father::Batman | person_father::Apollo | person_mother::Batman | person_mother::Apollo,
+M2,gemma-2-9b__to__qwen2.5-7b,34,12,735,5.0,7,True,0,0,company_hq::BP | food_from_country::Pizza | landmark_in_country::.af | person_father::Batman | person_father::Apollo | person_mother::Batman | person_mother::Apollo,
+M2,gemma-2-9b__to__qwen2.5-7b,34,12,735,10.0,7,True,0,0,company_hq::BP | food_from_country::Pizza | landmark_in_country::.af | person_father::Batman | person_father::Apollo | person_mother::Batman | person_mother::Apollo,
+M2,gemma-2-9b__to__qwen2.5-7b,34,12,735,20.0,7,True,0,0,company_hq::BP | food_from_country::Pizza | landmark_in_country::.af | person_father::Batman | person_father::Apollo | person_mother::Batman | person_mother::Apollo,
+M2,gemma-2-9b__to__mistral-7b-v0.3,32,10,1186,3.0,0,True,0,0,,
+M2,gemma-2-9b__to__mistral-7b-v0.3,32,10,1186,5.0,0,True,0,0,,
+M2,gemma-2-9b__to__mistral-7b-v0.3,32,10,1186,10.0,0,True,0,0,,
+M2,gemma-2-9b__to__mistral-7b-v0.3,32,10,1186,20.0,0,True,0,0,,
+M2,gemma-2-9b__to__falcon3-7b,34,8,719,3.0,6,True,0,0,cf_capital::Belgium | cf_capital::Portugal | company_hq::WWE | company_hq::EMI | person_father::Batman | person_father::Moses,
+M2,gemma-2-9b__to__falcon3-7b,34,8,719,5.0,6,True,0,0,cf_capital::Belgium | cf_capital::Portugal | company_hq::WWE | company_hq::EMI | person_father::Batman | person_father::Moses,
+M2,gemma-2-9b__to__falcon3-7b,34,8,719,10.0,6,True,0,0,cf_capital::Belgium | cf_capital::Portugal | company_hq::WWE | company_hq::EMI | person_father::Batman | person_father::Moses,
+M2,gemma-2-9b__to__falcon3-7b,34,8,719,20.0,4,False,0,2,company_hq::WWE | company_hq::EMI | person_father::Batman | person_father::Moses,cf_capital::Belgium | cf_capital::Portugal
+M2,falcon3-7b__to__qwen2.5-7b,23,12,622,3.0,8,True,0,0,cf_capital::Portugal | cf_capital::Israel | cf_located_in_admin_entity::Quebec | company_hq::WWE | person_father::Batman | person_father::Moses | superhero_person::Batman | superhero_person::The Flash,
+M2,falcon3-7b__to__qwen2.5-7b,23,12,622,5.0,8,True,0,0,cf_capital::Portugal | cf_capital::Israel | cf_located_in_admin_entity::Quebec | company_hq::WWE | person_father::Batman | person_father::Moses | superhero_person::Batman | superhero_person::The Flash,
+M2,falcon3-7b__to__qwen2.5-7b,23,12,622,10.0,4,False,0,4,cf_capital::Israel | person_father::Batman | superhero_person::Batman | superhero_person::The Flash,cf_capital::Portugal | cf_located_in_admin_entity::Quebec | company_hq::WWE | person_father::Moses
+M2,falcon3-7b__to__qwen2.5-7b,23,12,622,20.0,4,False,0,4,cf_capital::Israel | person_father::Batman | superhero_person::Batman | superhero_person::The Flash,cf_capital::Portugal | cf_located_in_admin_entity::Quebec | company_hq::WWE | person_father::Moses
+M2,falcon3-7b__to__mistral-7b-v0.3,23,12,727,3.0,7,True,0,0,cf_capital::Belgium | cf_capital::Portugal | company_hq::WWE | company_hq::EMI | person_father::Batman | person_father::Moses | superhero_person::Batman,
+M2,falcon3-7b__to__mistral-7b-v0.3,23,12,727,5.0,7,True,0,0,cf_capital::Belgium | cf_capital::Portugal | company_hq::WWE | company_hq::EMI | person_father::Batman | person_father::Moses | superhero_person::Batman,
+M2,falcon3-7b__to__mistral-7b-v0.3,23,12,727,10.0,0,False,0,7,,cf_capital::Belgium | cf_capital::Portugal | company_hq::WWE | company_hq::EMI | person_father::Batman | person_father::Moses | superhero_person::Batman
+M2,falcon3-7b__to__mistral-7b-v0.3,23,12,727,20.0,0,False,0,7,,cf_capital::Belgium | cf_capital::Portugal | company_hq::WWE | company_hq::EMI | person_father::Batman | person_father::Moses | superhero_person::Batman
+M2,falcon3-7b__to__gemma-2-9b,23,16,719,3.0,11,False,4,0,cf_capital::Belgium | cf_capital::Portugal | company_hq::WWE | company_hq::EMI | food_from_country::Sushi | landmark_in_country::Munich | person_father::Aristotle | person_father::Batman | person_father::Moses | person_mother::Plato | person_mother::Nero,food_from_country::Sushi | person_father::Aristotle | person_mother::Plato | person_mother::Nero
+M2,falcon3-7b__to__gemma-2-9b,23,16,719,5.0,7,True,0,0,cf_capital::Belgium | cf_capital::Portugal | company_hq::WWE | company_hq::EMI | landmark_in_country::Munich | person_father::Batman | person_father::Moses,
+M2,falcon3-7b__to__gemma-2-9b,23,16,719,10.0,0,False,0,7,,cf_capital::Belgium | cf_capital::Portugal | company_hq::WWE | company_hq::EMI | landmark_in_country::Munich | person_father::Batman | person_father::Moses
+M2,falcon3-7b__to__gemma-2-9b,23,16,719,20.0,0,False,0,7,,cf_capital::Belgium | cf_capital::Portugal | company_hq::WWE | company_hq::EMI | landmark_in_country::Munich | person_father::Batman | person_father::Moses
+M3,llama-3.1-8b__to__olmo-2-7b,20,8,938,3.0,0,True,0,0,,
+M3,llama-3.1-8b__to__olmo-2-7b,20,8,938,5.0,0,True,0,0,,
+M3,llama-3.1-8b__to__olmo-2-7b,20,8,938,10.0,0,True,0,0,,
+M3,llama-3.1-8b__to__olmo-2-7b,20,8,938,20.0,0,True,0,0,,
+M3,llama-3.1-8b__to__deepseek-7b,20,8,907,3.0,3,True,0,0,"cf_capital::Portugal | cf_headquarters_location::Lancaster Newspapers, Inc. | landmark_in_country::Olot",
+M3,llama-3.1-8b__to__deepseek-7b,20,8,907,5.0,3,True,0,0,"cf_capital::Portugal | cf_headquarters_location::Lancaster Newspapers, Inc. | landmark_in_country::Olot",
+M3,llama-3.1-8b__to__deepseek-7b,20,8,907,10.0,3,True,0,0,"cf_capital::Portugal | cf_headquarters_location::Lancaster Newspapers, Inc. | landmark_in_country::Olot",
+M3,llama-3.1-8b__to__deepseek-7b,20,8,907,20.0,3,True,0,0,"cf_capital::Portugal | cf_headquarters_location::Lancaster Newspapers, Inc. | landmark_in_country::Olot",
+M3,llama-3.1-8b__to__qwen3-8b,20,14,795,3.0,7,True,0,0,company_hq::BP | food_from_country::Pizza | person_father::Batman | person_father::Apollo | person_mother::Batman | person_mother::Apollo | superhero_person::Batman,
+M3,llama-3.1-8b__to__qwen3-8b,20,14,795,5.0,7,True,0,0,company_hq::BP | food_from_country::Pizza | person_father::Batman | person_father::Apollo | person_mother::Batman | person_mother::Apollo | superhero_person::Batman,
+M3,llama-3.1-8b__to__qwen3-8b,20,14,795,10.0,7,True,0,0,company_hq::BP | food_from_country::Pizza | person_father::Batman | person_father::Apollo | person_mother::Batman | person_mother::Apollo | superhero_person::Batman,
+M3,llama-3.1-8b__to__qwen3-8b,20,14,795,20.0,7,True,0,0,company_hq::BP | food_from_country::Pizza | person_father::Batman | person_father::Apollo | person_mother::Batman | person_mother::Apollo | superhero_person::Batman,
+M3,olmo-2-7b__to__llama-3.1-8b,22,10,938,3.0,0,True,0,0,,
+M3,olmo-2-7b__to__llama-3.1-8b,22,10,938,5.0,0,True,0,0,,
+M3,olmo-2-7b__to__llama-3.1-8b,22,10,938,10.0,0,True,0,0,,
+M3,olmo-2-7b__to__llama-3.1-8b,22,10,938,20.0,0,True,0,0,,
+M3,olmo-2-7b__to__deepseek-7b,24,10,771,3.0,4,True,0,0,"cf_capital::Portugal | cf_capital::Israel | cf_headquarters_location::Lancaster Newspapers, Inc. | landmark_in_country::Olot",
+M3,olmo-2-7b__to__deepseek-7b,24,10,771,5.0,4,True,0,0,"cf_capital::Portugal | cf_capital::Israel | cf_headquarters_location::Lancaster Newspapers, Inc. | landmark_in_country::Olot",
+M3,olmo-2-7b__to__deepseek-7b,24,10,771,10.0,4,True,0,0,"cf_capital::Portugal | cf_capital::Israel | cf_headquarters_location::Lancaster Newspapers, Inc. | landmark_in_country::Olot",
+M3,olmo-2-7b__to__deepseek-7b,24,10,771,20.0,4,True,0,0,"cf_capital::Portugal | cf_capital::Israel | cf_headquarters_location::Lancaster Newspapers, Inc. | landmark_in_country::Olot",
+M3,olmo-2-7b__to__qwen3-8b,20,14,693,3.0,7,True,0,0,cf_capital::Scotland | cf_capital::Israel | food_from_country::Pizza | person_father::Batman | person_father::Apollo | person_mother::Apollo | superhero_person::Batman,
+M3,olmo-2-7b__to__qwen3-8b,20,14,693,5.0,7,True,0,0,cf_capital::Scotland | cf_capital::Israel | food_from_country::Pizza | person_father::Batman | person_father::Apollo | person_mother::Apollo | superhero_person::Batman,
+M3,olmo-2-7b__to__qwen3-8b,20,14,693,10.0,7,True,0,0,cf_capital::Scotland | cf_capital::Israel | food_from_country::Pizza | person_father::Batman | person_father::Apollo | person_mother::Apollo | superhero_person::Batman,
+M3,olmo-2-7b__to__qwen3-8b,20,14,693,20.0,7,True,0,0,cf_capital::Scotland | cf_capital::Israel | food_from_country::Pizza | person_father::Batman | person_father::Apollo | person_mother::Apollo | superhero_person::Batman,
+M3,deepseek-7b__to__llama-3.1-8b,18,10,907,3.0,3,True,0,0,"cf_capital::Portugal | cf_headquarters_location::Lancaster Newspapers, Inc. | landmark_in_country::Olot",
+M3,deepseek-7b__to__llama-3.1-8b,18,10,907,5.0,3,True,0,0,"cf_capital::Portugal | cf_headquarters_location::Lancaster Newspapers, Inc. | landmark_in_country::Olot",
+M3,deepseek-7b__to__llama-3.1-8b,18,10,907,10.0,3,True,0,0,"cf_capital::Portugal | cf_headquarters_location::Lancaster Newspapers, Inc. | landmark_in_country::Olot",
+M3,deepseek-7b__to__llama-3.1-8b,18,10,907,20.0,1,False,0,2,"cf_headquarters_location::Lancaster Newspapers, Inc.",cf_capital::Portugal | landmark_in_country::Olot
+M3,deepseek-7b__to__olmo-2-7b,24,8,771,3.0,4,True,0,0,"cf_capital::Portugal | cf_capital::Israel | cf_headquarters_location::Lancaster Newspapers, Inc. | landmark_in_country::Olot",
+M3,deepseek-7b__to__olmo-2-7b,24,8,771,5.0,4,True,0,0,"cf_capital::Portugal | cf_capital::Israel | cf_headquarters_location::Lancaster Newspapers, Inc. | landmark_in_country::Olot",
+M3,deepseek-7b__to__olmo-2-7b,24,8,771,10.0,1,False,0,3,"cf_headquarters_location::Lancaster Newspapers, Inc.",cf_capital::Portugal | cf_capital::Israel | landmark_in_country::Olot
+M3,deepseek-7b__to__olmo-2-7b,24,8,771,20.0,0,False,0,4,,"cf_capital::Portugal | cf_capital::Israel | cf_headquarters_location::Lancaster Newspapers, Inc. | landmark_in_country::Olot"
+M3,deepseek-7b__to__qwen3-8b,22,16,647,3.0,6,True,0,0,cf_capital::Portugal | cf_capital::Israel | landmark_in_country::Olot | person_father::Batman | person_mother::Batman | superhero_person::Batman,
+M3,deepseek-7b__to__qwen3-8b,22,16,647,5.0,6,True,0,0,cf_capital::Portugal | cf_capital::Israel | landmark_in_country::Olot | person_father::Batman | person_mother::Batman | superhero_person::Batman,
+M3,deepseek-7b__to__qwen3-8b,22,16,647,10.0,6,True,0,0,cf_capital::Portugal | cf_capital::Israel | landmark_in_country::Olot | person_father::Batman | person_mother::Batman | superhero_person::Batman,
+M3,deepseek-7b__to__qwen3-8b,22,16,647,20.0,4,False,0,2,cf_capital::Israel | person_father::Batman | person_mother::Batman | superhero_person::Batman,cf_capital::Portugal | landmark_in_country::Olot
+M3,qwen3-8b__to__llama-3.1-8b,32,10,795,3.0,7,True,0,0,company_hq::BP | food_from_country::Pizza | person_father::Batman | person_father::Apollo | person_mother::Batman | person_mother::Apollo | superhero_person::Batman,
+M3,qwen3-8b__to__llama-3.1-8b,32,10,795,5.0,7,True,0,0,company_hq::BP | food_from_country::Pizza | person_father::Batman | person_father::Apollo | person_mother::Batman | person_mother::Apollo | superhero_person::Batman,
+M3,qwen3-8b__to__llama-3.1-8b,32,10,795,10.0,7,True,0,0,company_hq::BP | food_from_country::Pizza | person_father::Batman | person_father::Apollo | person_mother::Batman | person_mother::Apollo | superhero_person::Batman,
+M3,qwen3-8b__to__llama-3.1-8b,32,10,795,20.0,0,False,0,7,,company_hq::BP | food_from_country::Pizza | person_father::Batman | person_father::Apollo | person_mother::Batman | person_mother::Apollo | superhero_person::Batman
+M3,qwen3-8b__to__olmo-2-7b,30,8,693,3.0,7,True,0,0,cf_capital::Scotland | cf_capital::Israel | food_from_country::Pizza | person_father::Batman | person_father::Apollo | person_mother::Apollo | superhero_person::Batman,
+M3,qwen3-8b__to__olmo-2-7b,30,8,693,5.0,7,True,0,0,cf_capital::Scotland | cf_capital::Israel | food_from_country::Pizza | person_father::Batman | person_father::Apollo | person_mother::Apollo | superhero_person::Batman,
+M3,qwen3-8b__to__olmo-2-7b,30,8,693,10.0,7,True,0,0,cf_capital::Scotland | cf_capital::Israel | food_from_country::Pizza | person_father::Batman | person_father::Apollo | person_mother::Apollo | superhero_person::Batman,
+M3,qwen3-8b__to__olmo-2-7b,30,8,693,20.0,0,False,0,7,,cf_capital::Scotland | cf_capital::Israel | food_from_country::Pizza | person_father::Batman | person_father::Apollo | person_mother::Apollo | superhero_person::Batman
+M3,qwen3-8b__to__deepseek-7b,30,10,647,3.0,6,True,0,0,cf_capital::Portugal | cf_capital::Israel | landmark_in_country::Olot | person_father::Batman | person_mother::Batman | superhero_person::Batman,
+M3,qwen3-8b__to__deepseek-7b,30,10,647,5.0,6,True,0,0,cf_capital::Portugal | cf_capital::Israel | landmark_in_country::Olot | person_father::Batman | person_mother::Batman | superhero_person::Batman,
+M3,qwen3-8b__to__deepseek-7b,30,10,647,10.0,6,True,0,0,cf_capital::Portugal | cf_capital::Israel | landmark_in_country::Olot | person_father::Batman | person_mother::Batman | superhero_person::Batman,
+M3,qwen3-8b__to__deepseek-7b,30,10,647,20.0,3,False,0,3,cf_capital::Portugal | cf_capital::Israel | landmark_in_country::Olot,person_father::Batman | person_mother::Batman | superhero_person::Batman

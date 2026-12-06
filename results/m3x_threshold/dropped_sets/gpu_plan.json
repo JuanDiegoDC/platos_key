@@ -1,0 +1,82 @@
+{
+  "label": "exploratory (after Milestone 3)",
+  "runs": [
+    {
+      "pair": "deepseek-7b__to__llama-3.1-8b",
+      "donor": "deepseek-7b",
+      "recipient": "llama-3.1-8b",
+      "threshold": 20.0,
+      "layer_A": 18,
+      "layer_B": 10,
+      "dropped_rows": [
+        206
+      ]
+    },
+    {
+      "pair": "deepseek-7b__to__olmo-2-7b",
+      "donor": "deepseek-7b",
+      "recipient": "olmo-2-7b",
+      "threshold": 10.0,
+      "layer_A": 24,
+      "layer_B": 8,
+      "dropped_rows": [
+        170
+      ]
+    },
+    {
+      "pair": "deepseek-7b__to__olmo-2-7b",
+      "donor": "deepseek-7b",
+      "recipient": "olmo-2-7b",
+      "threshold": 20.0,
+      "layer_A": 24,
+      "layer_B": 8,
+      "dropped_rows": []
+    },
+    {
+      "pair": "deepseek-7b__to__qwen3-8b",
+      "donor": "deepseek-7b",
+      "recipient": "qwen3-8b",
+      "threshold": 20.0,
+      "layer_A": 22,
+      "layer_B": 16,
+      "dropped_rows": [
+        15,
+        598,
+        620,
+        636
+      ]
+    },
+    {
+      "pair": "qwen3-8b__to__llama-3.1-8b",
+      "donor": "qwen3-8b",
+      "recipient": "llama-3.1-8b",
+      "threshold": 20.0,
+      "layer_A": 32,
+      "layer_B": 10,
+      "dropped_rows": []
+    },
+    {
+      "pair": "qwen3-8b__to__olmo-2-7b",
+      "donor": "qwen3-8b",
+      "recipient": "olmo-2-7b",
+      "threshold": 20.0,
+      "layer_A": 30,
+      "layer_B": 8,
+      "dropped_rows": []
+    },
+    {
+      "pair": "qwen3-8b__to__deepseek-7b",
+      "donor": "qwen3-8b",
+      "recipient": "deepseek-7b",
+      "threshold": 20.0,
+      "layer_A": 30,
+      "layer_B": 10,
+      "dropped_rows": [
+        10,
+        15,
+        322
+      ]
+    }
+  ],
+  "note": "Milestone 3 pairs and thresholds whose dropped set at map A's selected cell differs from 5x's; thresholds of a pair with the same dropped set are one map and are run once"
+}

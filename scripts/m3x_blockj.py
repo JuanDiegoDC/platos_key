@@ -89,6 +89,11 @@ def fmt(x, nd: int = 2) -> str:
     return "–" if x is None or (isinstance(x, float) and np.isnan(x)) else f"{x:.{nd}f}"
 
 
+def near(x: float) -> str:
+    """A norm ratio with 2 decimals, or 3 when it is within 0.05 of the 5x threshold (so 4.998 and 5.002 can be told apart)."""
+    return f"{x:.3f}" if abs(x - OUTLIER_FACTOR) < 0.05 else f"{x:.2f}"
+
+
 def side_class(n_donor: int, n_recipient: int) -> str:
     return {(False, False): "neither", (True, False): "donor only", (False, True): "recipient only", (True, True): "both"}[(n_donor > 0, n_recipient > 0)]
 
@@ -275,8 +280,8 @@ def cmd_norms(cache_root: str) -> None:
          "| milestone | model | grid layers | training keys | layers with a flagged key | largest unflagged ratio (layer) | smallest flagged ratio (layer) | keys above 3× / 5× / 10× / 20× | "
          "layers where 3× / 10× / 20× flags another set than 5× |", "|---|---|---|---|---|---|---|---|---|"]
     for x in per_model:
-        L.append(f"| {x['milestone']} | {x['model']} | {x['grid_layers']} | {x['n_train']} | {x['layers_with_flagged']} | {x['max_unflagged_over_layers']:.2f} ({x['layer_of_max_unflagged']}) | "
-                 + (f"{x['min_flagged_over_layers']:.2f} ({x['layer_of_min_flagged']})" if x["layers_with_flagged"] else "–") + " | "
+        L.append(f"| {x['milestone']} | {x['model']} | {x['grid_layers']} | {x['n_train']} | {x['layers_with_flagged']} | {near(x['max_unflagged_over_layers'])} ({x['layer_of_max_unflagged']}) | "
+                 + (f"{near(x['min_flagged_over_layers'])} ({x['layer_of_min_flagged']})" if x["layers_with_flagged"] else "–") + " | "
                  + " / ".join(str(x[f"keys_above_{f:g}x_summed_over_layers"]) for f in FACTORS) + " | "
                  + " / ".join(str(x[f"layers_where_{f:g}x_flags_another_set"]) for f in FACTORS if f != OUTLIER_FACTOR) + " |")
     write_md(run.path("gap.md"), L)
@@ -555,8 +560,8 @@ def section() -> list[str]:
     reruns = [rj(os.path.join(THR, "test", p, "summary.json")) for p in sorted(ran["pair"].unique())]
     L += ["", "Plain statements:", "",
           "- Gap around 5× per model (largest unflagged ratio / smallest flagged ratio over grid layers, own training keys): "
-          + "; ".join(f"{x['model']}" + (" (start token)" if x["milestone"] == "M3x-start-token" else "") + f" {x['max_unflagged_over_layers']:.2f} / "
-                      + (f"{x['min_flagged_over_layers']:.2f}" if x["layers_with_flagged"] else "none flagged") for x in gap["per_model"]) + ".",
+          + "; ".join(f"{x['model']}" + (" (start token)" if x["milestone"] == "M3x-start-token" else "") + f" {near(x['max_unflagged_over_layers'])} / "
+                      + (f"{near(x['min_flagged_over_layers'])}" if x["layers_with_flagged"] else "none flagged") for x in gap["per_model"]) + ".",
           f"- Milestone 3, at map A's selected cells: {len(same3)} of the {len(m3s)} (pair, threshold) combinations drop exactly the 5× set; there the map and its test transfer are "
           f"identical to the saved 5× result by construction and were not run. The other {len(m3s) - len(same3)} were run: "
           + ("; ".join(f"{arrow(x.pair)} at {x.threshold:g}× {x.test_transfer:.1f} [{x.test_lo:.1f}, {x.test_hi:.1f}] against {x.test_transfer_5x:.1f} at 5× "

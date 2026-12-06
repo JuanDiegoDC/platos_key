@@ -1,0 +1,11 @@
+{
+  "label": "exploratory (after Milestone 3)",
+  "n_rows": 96,
+  "n_gpu_runs_listed": 7,
+  "recipients_to_load": [
+    "deepseek-7b",
+    "llama-3.1-8b",
+    "olmo-2-7b",
+    "qwen3-8b"
+  ]
+}

@@ -1,0 +1,10 @@
+step: m3x_blockj norms
+label: exploratory (after Milestone 3)
+config: configs/m3_sweep.yaml
+cache_root: cache/keys
+bos_cache: cache/keys_m3x_bos
+factors:
+- 3.0
+- 5.0
+- 10.0
+- 20.0

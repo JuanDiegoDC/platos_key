@@ -338,11 +338,11 @@ def figure(T: pd.DataFrame, path: str) -> None:
         for ms, marker in (("M2", "o"), ("M3", "s")):
             q = T[T.milestone == ms]
             sc = ax.scatter(q["recipient_inflation"], q[col], c=q["donor_inflation"], cmap=cmap, norm=norm, marker=marker, s=64,
-                            edgecolors="white", linewidths=1.2, label={"M2": "Milestone 2 (exploratory)", "M3": "Milestone 3"}[ms], zorder=3)
+                            edgecolors="white", linewidths=1.2, zorder=3)
         ax.axhline(0, color=ink2, lw=0.8, zorder=1)
         ax.set_xscale("log")
         ax.set_title(title, fontsize=10, color=ink, loc="left")
-        ax.set_xlabel("recipient-side Frobenius inflation at map A's cell (log scale; 1 = nothing flagged)", fontsize=9, color=ink2)
+        ax.set_xlabel("recipient-side Frobenius inflation at map A's cell (log; 1 = nothing flagged)", fontsize=8, color=ink2)
         ax.set_ylabel("gain of map A over map F (points)", fontsize=9, color=ink2)
         ax.grid(True, color="#e6e6e6", lw=0.6, zorder=0)
         ax.tick_params(colors=ink2, labelsize=8)
@@ -350,14 +350,15 @@ def figure(T: pd.DataFrame, path: str) -> None:
             ax.spines[sp].set_visible(False)
         for sp in ("left", "bottom"):
             ax.spines[sp].set_color("#cccccc")
-    leg = axes[0].legend(frameon=False, fontsize=8, loc="upper left")
-    for h in leg.legend_handles:
-        h.set_facecolor("#338ced")
+    from matplotlib.lines import Line2D
+    handles = [Line2D([], [], marker=mk, ls="", color="#338ced", markeredgecolor="white", markersize=8, label=lb)
+               for mk, lb in (("o", "Milestone 2 (exploratory)"), ("s", "Milestone 3"))]
+    fig.legend(handles=handles, frameon=False, fontsize=8, loc="lower left", ncol=2, bbox_to_anchor=(0.0, -0.07))
     cb = fig.colorbar(sc, ax=axes, shrink=0.85, pad=0.02)
     cb.set_label("donor-side inflation (log scale)", fontsize=9, color=ink2)
     cb.ax.tick_params(colors=ink2, labelsize=8)
     fig.suptitle(f"Gain of map A over map F against measured inflation — {LABEL}", fontsize=11, color=ink, x=0.01, ha="left")
-    fig.savefig(path, dpi=150)
+    fig.savefig(path, dpi=150, bbox_inches="tight")
     plt.close(fig)
 
 

@@ -1,0 +1,73 @@
+qwen2.5-7b__to__mistral-7b-v0.3: rho_LP -0.178, LP max 0.400, LP peak (0.90, 0.69), transfer peak (0.88, 0.35), miss 0.340 vs D/2 0.289  [10.8 s]
+qwen2.5-7b__to__gemma-2-9b: rho_LP -0.140, LP max 0.461, LP peak (0.83, 0.68), transfer peak (0.75, 0.35), miss 0.343 vs D/2 0.258  [11.7 s]
+qwen2.5-7b__to__falcon3-7b: rho_LP +0.003, LP max 0.406, LP peak (0.65, 0.75), transfer peak (0.67, 0.31), miss 0.441 vs D/2 0.289  [9.8 s]
+mistral-7b-v0.3__to__qwen2.5-7b: rho_LP -0.156, LP max 0.510, LP peak (0.81, 1.00), transfer peak (0.75, 0.46), miss 0.544 vs D/2 0.289  [8.5 s]
+mistral-7b-v0.3__to__gemma-2-9b: rho_LP -0.042, LP max 0.534, LP peak (0.72, 0.71), transfer peak (0.62, 0.35), miss 0.364 vs D/2 0.217  [14.1 s]
+mistral-7b-v0.3__to__falcon3-7b: rho_LP -0.071, LP max 0.377, LP peak (0.67, 0.79), transfer peak (0.73, 0.30), miss 0.490 vs D/2 0.323  [8.5 s]
+gemma-2-9b__to__qwen2.5-7b: rho_LP -0.204, LP max 0.513, LP peak (0.86, 1.00), transfer peak (0.76, 0.44), miss 0.568 vs D/2 0.258  [10.2 s]
+gemma-2-9b__to__mistral-7b-v0.3: rho_LP -0.272, LP max 0.487, LP peak (0.79, 0.71), transfer peak (0.70, 0.36), miss 0.364 vs D/2 0.217  [12.2 s]
+gemma-2-9b__to__falcon3-7b: rho_LP -0.083, LP max 0.405, LP peak (0.63, 0.75), transfer peak (0.73, 0.32), miss 0.441 vs D/2 0.315  [10.8 s]
+falcon3-7b__to__qwen2.5-7b: rho_LP -0.232, LP max 0.476, LP peak (0.91, 1.00), transfer peak (0.85, 0.46), miss 0.539 vs D/2 0.289  [10.3 s]
+falcon3-7b__to__mistral-7b-v0.3: rho_LP -0.275, LP max 0.345, LP peak (0.89, 0.69), transfer peak (0.82, 0.35), miss 0.347 vs D/2 0.323  [8.7 s]
+falcon3-7b__to__gemma-2-9b: rho_LP -0.209, LP max 0.400, LP peak (0.88, 0.72), transfer peak (0.85, 0.38), miss 0.342 vs D/2 0.315  [11.0 s]
+llama-3.1-8b__to__olmo-2-7b: rho_LP -0.450, LP max 0.393, LP peak (0.77, 0.79), transfer peak (0.75, 0.34), miss 0.447 vs D/2 0.298  [6.0 s]
+llama-3.1-8b__to__deepseek-7b: rho_LP -0.347, LP max 0.453, LP peak (0.77, 0.84), transfer peak (0.72, 0.34), miss 0.494 vs D/2 0.300  [10.2 s]
+llama-3.1-8b__to__qwen3-8b: rho_LP -0.126, LP max 0.494, LP peak (0.73, 0.76), transfer peak (0.70, 0.45), miss 0.313 vs D/2 0.249  [6.8 s]
+olmo-2-7b__to__llama-3.1-8b: rho_LP -0.272, LP max 0.436, LP peak (0.79, 0.65), transfer peak (0.78, 0.34), miss 0.312 vs D/2 0.298  [5.8 s]
+olmo-2-7b__to__deepseek-7b: rho_LP -0.337, LP max 0.451, LP peak (0.83, 0.82), transfer peak (0.80, 0.33), miss 0.488 vs D/2 0.327  [6.6 s]
+olmo-2-7b__to__qwen3-8b: rho_LP -0.108, LP max 0.472, LP peak (0.76, 0.76), transfer peak (0.73, 0.46), miss 0.304 vs D/2 0.286  [6.1 s]
+deepseek-7b__to__llama-3.1-8b: rho_LP -0.265, LP max 0.465, LP peak (0.79, 0.68), transfer peak (0.78, 0.32), miss 0.368 vs D/2 0.300  [8.0 s]
+deepseek-7b__to__olmo-2-7b: rho_LP -0.383, LP max 0.414, LP peak (0.81, 0.80), transfer peak (0.80, 0.34), miss 0.458 vs D/2 0.327  [6.2 s]
+deepseek-7b__to__qwen3-8b: rho_LP -0.178, LP max 0.472, LP peak (0.77, 0.78), transfer peak (0.66, 0.46), miss 0.344 vs D/2 0.271  [5.7 s]
+qwen3-8b__to__llama-3.1-8b: rho_LP -0.245, LP max 0.463, LP peak (0.84, 0.67), transfer peak (0.79, 0.33), miss 0.343 vs D/2 0.249  [7.0 s]
+qwen3-8b__to__olmo-2-7b: rho_LP -0.317, LP max 0.398, LP peak (0.87, 0.79), transfer peak (0.89, 0.36), miss 0.427 vs D/2 0.286  [5.4 s]
+qwen3-8b__to__deepseek-7b: rho_LP -0.286, LP max 0.437, LP peak (0.88, 0.81), transfer peak (0.89, 0.33), miss 0.481 vs D/2 0.271  [5.3 s]
+{
+ "question_1": {
+  "reading": "geometry misses even with direction",
+  "n_pairs": 24,
+  "median_rho_LP": -0.22011352574571375,
+  "n_rho_undefined": 0,
+  "n_miss_below_half_D": 0,
+  "n_miss_at_least_half_D": 24,
+  "n_miss_undefined": 0,
+  "share_miss_below_half_D": 0.0,
+  "share_miss_at_least_half_D": 1.0
+ },
+ "question_1_by_milestone_descriptive": {
+  "M2": {
+   "reading": "geometry misses even with direction",
+   "n_pairs": 12,
+   "median_rho_LP": -0.16669533474055925,
+   "n_rho_undefined": 0,
+   "n_miss_below_half_D": 0,
+   "n_miss_at_least_half_D": 12,
+   "n_miss_undefined": 0,
+   "share_miss_below_half_D": 0.0,
+   "share_miss_at_least_half_D": 1.0
+  },
+  "M3": {
+   "reading": "geometry misses even with direction",
+   "n_pairs": 12,
+   "median_rho_LP": -0.27900947098319195,
+   "n_rho_undefined": 0,
+   "n_miss_below_half_D": 0,
+   "n_miss_at_least_half_D": 12,
+   "n_miss_undefined": 0,
+   "share_miss_below_half_D": 0.0,
+   "share_miss_at_least_half_D": 1.0
+  }
+ },
+ "median_rho_LP_by_variant": {
+  "lp": -0.22011352574571375,
+  "lp_alpha_0.01": -0.23952365791379387,
+  "lp_alpha_1": -0.19707097206263613,
+  "lp_no_exclusion": -0.2904827750443969
+ },
+ "median_rho": {
+  "rho_T": 0.9270744328993501,
+  "rho_kNN_raw": 0.2015452256282237,
+  "rho_CKA_raw": 0.18512366783199996
+ },
+ "seconds_total": 205.7
+}

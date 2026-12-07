@@ -1,0 +1,2015 @@
+{
+  "label": "exploratory (after Milestone 3)",
+  "expectation_commit": "55536d6",
+  "question_1": {
+    "reading": "geometry misses even with direction",
+    "n_pairs": 24,
+    "median_rho_LP": -0.22011352574571375,
+    "n_rho_undefined": 0,
+    "n_miss_below_half_D": 0,
+    "n_miss_at_least_half_D": 24,
+    "n_miss_undefined": 0,
+    "share_miss_below_half_D": 0.0,
+    "share_miss_at_least_half_D": 1.0
+  },
+  "question_1_by_milestone_descriptive": {
+    "M2": {
+      "reading": "geometry misses even with direction",
+      "n_pairs": 12,
+      "median_rho_LP": -0.16669533474055925,
+      "n_rho_undefined": 0,
+      "n_miss_below_half_D": 0,
+      "n_miss_at_least_half_D": 12,
+      "n_miss_undefined": 0,
+      "share_miss_below_half_D": 0.0,
+      "share_miss_at_least_half_D": 1.0
+    },
+    "M3": {
+      "reading": "geometry misses even with direction",
+      "n_pairs": 12,
+      "median_rho_LP": -0.27900947098319195,
+      "n_rho_undefined": 0,
+      "n_miss_below_half_D": 0,
+      "n_miss_at_least_half_D": 12,
+      "n_miss_undefined": 0,
+      "share_miss_below_half_D": 0.0,
+      "share_miss_at_least_half_D": 1.0
+    }
+  },
+  "median_rho_LP_by_variant": {
+    "lp": -0.22011352574571375,
+    "lp_alpha_0.01": -0.23952365791379387,
+    "lp_alpha_1": -0.19707097206263613,
+    "lp_no_exclusion": -0.2904827750443969
+  },
+  "median_rho": {
+    "rho_T": 0.9270744328993501,
+    "rho_kNN_raw": 0.2015452256282237,
+    "rho_CKA_raw": 0.18512366783199996
+  },
+  "unordered_pairs": {
+    "mistral-7b-v0.3 | qwen2.5-7b": {
+      "milestone": "M2",
+      "distance_between_directional_lp_peaks": 0.15575172761609496,
+      "D": 0.57835984527886
+    },
+    "gemma-2-9b | qwen2.5-7b": {
+      "milestone": "M2",
+      "distance_between_directional_lp_peaks": 0.2465736854441494,
+      "D": 0.5158730158730158
+    },
+    "falcon3-7b | qwen2.5-7b": {
+      "milestone": "M2",
+      "distance_between_directional_lp_peaks": 0.38093814508143337,
+      "D": 0.5784864694775859
+    },
+    "gemma-2-9b | mistral-7b-v0.3": {
+      "milestone": "M2",
+      "distance_between_directional_lp_peaks": 0.08094480626186784,
+      "D": 0.433256163109749
+    },
+    "falcon3-7b | mistral-7b-v0.3": {
+      "milestone": "M2",
+      "distance_between_directional_lp_peaks": 0.1046605223861782,
+      "D": 0.6453349173699747
+    },
+    "falcon3-7b | gemma-2-9b": {
+      "milestone": "M2",
+      "distance_between_directional_lp_peaks": 0.15064961091624673,
+      "D": 0.630354810677329
+    },
+    "llama-3.1-8b | olmo-2-7b": {
+      "milestone": "M3",
+      "distance_between_directional_lp_peaks": 0.11771999282654205,
+      "D": 0.5968031879429674
+    },
+    "deepseek-7b | llama-3.1-8b": {
+      "milestone": "M3",
+      "distance_between_directional_lp_peaks": 0.09638728069099108,
+      "D": 0.6006891584176164
+    },
+    "llama-3.1-8b | qwen3-8b": {
+      "milestone": "M3",
+      "distance_between_directional_lp_peaks": 0.10130491532845844,
+      "D": 0.4982493337068389
+    },
+    "deepseek-7b | olmo-2-7b": {
+      "milestone": "M3",
+      "distance_between_directional_lp_peaks": 0.029213920829776314,
+      "D": 0.6541906227496207
+    },
+    "olmo-2-7b | qwen3-8b": {
+      "milestone": "M3",
+      "distance_between_directional_lp_peaks": 0.11658544421822634,
+      "D": 0.5725980440878422
+    },
+    "deepseek-7b | qwen3-8b": {
+      "milestone": "M3",
+      "distance_between_directional_lp_peaks": 0.10537455943098606,
+      "D": 0.5426683046658326
+    }
+  },
+  "pairs": {
+    "qwen2.5-7b__to__mistral-7b-v0.3": {
+      "milestone": "M2",
+      "donor": "qwen2.5-7b",
+      "recipient": "mistral-7b-v0.3",
+      "n_layers_A": 28,
+      "n_layers_B": 32,
+      "n_cells": 448,
+      "n_train": 761,
+      "n_val": 279,
+      "n_fit_min": 754,
+      "n_eval_left_out_max": 0,
+      "n_eval_left_out_at_lp_cell": 0,
+      "n_cells_with_eval_left_out": 0,
+      "rho_LP": {
+        "lp": -0.17776380084936527,
+        "lp_alpha_0.01": -0.20225271436920494,
+        "lp_alpha_1": -0.17743083788136416,
+        "lp_no_exclusion": 0.058079612484269245
+      },
+      "rho_T": 0.8889744741023291,
+      "rho_kNN_raw": 0.21791512824576265,
+      "rho_CKA_raw": 0.268708499160611,
+      "lp_max": {
+        "lp": 0.3997991909617755,
+        "lp_alpha_0.01": 0.29691363297959916,
+        "lp_alpha_1": 0.4378975499735428,
+        "lp_no_exclusion": 0.42735670242146884
+      },
+      "lp_min": {
+        "lp": -0.13099092125025003,
+        "lp_alpha_0.01": -0.4351869480218886,
+        "lp_alpha_1": 0.06901999017867588,
+        "lp_no_exclusion": -0.12922893252056467
+      },
+      "lp_peak": {
+        "depth_A": 0.901360544217687,
+        "depth_B": 0.6919642857142857,
+        "n_cells": 21,
+        "max": 0.3997991909617755,
+        "undefined": false
+      },
+      "transfer_peak": {
+        "depth_A": 0.8801020408163264,
+        "depth_B": 0.35267857142857145,
+        "n_cells": 14,
+        "max": 0.33695652173913043,
+        "undefined": false
+      },
+      "miss": 0.339951055131813,
+      "D": 0.57835984527886,
+      "D_over_2": 0.28917992263943,
+      "lp_cell": {
+        "layer_A": 24,
+        "layer_B": 20,
+        "depth_A": 0.8928571428571429,
+        "depth_B": 0.65625,
+        "lp": 0.3997991909617755,
+        "val_transfer": 0.0036231884057971015
+      },
+      "validation_cell": {
+        "layer_A": 25,
+        "layer_B": 8,
+        "val_transfer": 0.33695652173913043,
+        "lp": 0.15257203444000023
+      },
+      "template_cell": {
+        "layer_A": 23,
+        "layer_B": 10,
+        "val_transfer": 0.3188405797101449
+      },
+      "val_transfer_max": 0.33695652173913043,
+      "reverse_lp_peak": {
+        "depth_A": 1.0,
+        "depth_B": 0.8125,
+        "undefined": false
+      },
+      "distance_between_directional_lp_peaks": 0.15575172761609496
+    },
+    "qwen2.5-7b__to__gemma-2-9b": {
+      "milestone": "M2",
+      "donor": "qwen2.5-7b",
+      "recipient": "gemma-2-9b",
+      "n_layers_A": 28,
+      "n_layers_B": 42,
+      "n_cells": 588,
+      "n_train": 735,
+      "n_val": 262,
+      "n_fit_min": 720,
+      "n_eval_left_out_max": 4,
+      "n_eval_left_out_at_lp_cell": 0,
+      "n_cells_with_eval_left_out": 56,
+      "rho_LP": {
+        "lp": -0.13955278997396514,
+        "lp_alpha_0.01": -0.16009044916152013,
+        "lp_alpha_1": -0.14252336213175662,
+        "lp_no_exclusion": 0.05964315999393599
+      },
+      "rho_T": 0.9360277296097702,
+      "rho_kNN_raw": 0.22955312976190426,
+      "rho_CKA_raw": -0.2990602511820889,
+      "lp_max": {
+        "lp": 0.4609709652886802,
+        "lp_alpha_0.01": 0.3601322351119529,
+        "lp_alpha_1": 0.4973119493489243,
+        "lp_no_exclusion": 0.4771851146819226
+      },
+      "lp_min": {
+        "lp": -0.1071889470470977,
+        "lp_alpha_0.01": -0.40422249378203,
+        "lp_alpha_1": 0.06749329311820373,
+        "lp_no_exclusion": -0.0991615629839262
+      },
+      "lp_peak": {
+        "depth_A": 0.8271889400921659,
+        "depth_B": 0.6812596006144391,
+        "n_cells": 31,
+        "max": 0.4609709652886802,
+        "undefined": false
+      },
+      "transfer_peak": {
+        "depth_A": 0.7500000000000001,
+        "depth_B": 0.3465608465608466,
+        "n_cells": 18,
+        "max": 0.33073929961089493,
+        "undefined": false
+      },
+      "miss": 0.3434841895016118,
+      "D": 0.5158730158730158,
+      "D_over_2": 0.2579365079365079,
+      "lp_cell": {
+        "layer_A": 22,
+        "layer_B": 26,
+        "depth_A": 0.8214285714285714,
+        "depth_B": 0.6428571428571429,
+        "lp": 0.4609709652886802,
+        "val_transfer": 0.019455252918287938
+      },
+      "validation_cell": {
+        "layer_A": 24,
+        "layer_B": 12,
+        "val_transfer": 0.33073929961089493,
+        "lp": 0.2163378111495754
+      },
+      "template_cell": {
+        "layer_A": 23,
+        "layer_B": 14,
+        "val_transfer": 0.2918287937743191
+      },
+      "val_transfer_max": 0.33073929961089493,
+      "reverse_lp_peak": {
+        "depth_A": 1.0,
+        "depth_B": 0.8571428571428572,
+        "undefined": false
+      },
+      "distance_between_directional_lp_peaks": 0.2465736854441494
+    },
+    "qwen2.5-7b__to__falcon3-7b": {
+      "milestone": "M2",
+      "donor": "qwen2.5-7b",
+      "recipient": "falcon3-7b",
+      "n_layers_A": 28,
+      "n_layers_B": 28,
+      "n_cells": 784,
+      "n_train": 622,
+      "n_val": 211,
+      "n_fit_min": 614,
+      "n_eval_left_out_max": 1,
+      "n_eval_left_out_at_lp_cell": 0,
+      "n_cells_with_eval_left_out": 700,
+      "rho_LP": {
+        "lp": 0.0025245085859406835,
+        "lp_alpha_0.01": -0.039526555534191564,
+        "lp_alpha_1": 0.035664514623540894,
+        "lp_no_exclusion": 0.0575291641280738
+      },
+      "rho_T": 0.9408147004878992,
+      "rho_kNN_raw": 0.45214148977054625,
+      "rho_CKA_raw": -0.7416388314934068,
+      "lp_max": {
+        "lp": 0.4057100306133643,
+        "lp_alpha_0.01": 0.32352829240632985,
+        "lp_alpha_1": 0.4488366039518693,
+        "lp_no_exclusion": 0.4331684084547336
+      },
+      "lp_min": {
+        "lp": -0.09253303362760756,
+        "lp_alpha_0.01": -0.3645056124853403,
+        "lp_alpha_1": 0.06282064496430206,
+        "lp_no_exclusion": -0.24401976073940101
+      },
+      "lp_peak": {
+        "depth_A": 0.653061224489796,
+        "depth_B": 0.7534013605442177,
+        "n_cells": 42,
+        "max": 0.4057100306133643,
+        "undefined": false
+      },
+      "transfer_peak": {
+        "depth_A": 0.6653439153439153,
+        "depth_B": 0.31216931216931226,
+        "n_cells": 27,
+        "max": 0.4174757281553398,
+        "undefined": false
+      },
+      "miss": 0.4414029734921739,
+      "D": 0.5784864694775859,
+      "D_over_2": 0.28924323473879293,
+      "lp_cell": {
+        "layer_A": 27,
+        "layer_B": 27,
+        "depth_A": 1.0,
+        "depth_B": 1.0,
+        "lp": 0.4057100306133643,
+        "val_transfer": 0.0
+      },
+      "validation_cell": {
+        "layer_A": 9,
+        "layer_B": 9,
+        "val_transfer": 0.4174757281553398,
+        "lp": 0.276590252650009
+      },
+      "template_cell": {
+        "layer_A": 23,
+        "layer_B": 9,
+        "val_transfer": 0.3786407766990291
+      },
+      "val_transfer_max": 0.4174757281553398,
+      "reverse_lp_peak": {
+        "depth_A": 1.0,
+        "depth_B": 0.9107142857142857,
+        "undefined": false
+      },
+      "distance_between_directional_lp_peaks": 0.38093814508143337
+    },
+    "mistral-7b-v0.3__to__qwen2.5-7b": {
+      "milestone": "M2",
+      "donor": "mistral-7b-v0.3",
+      "recipient": "qwen2.5-7b",
+      "n_layers_A": 32,
+      "n_layers_B": 28,
+      "n_cells": 448,
+      "n_train": 761,
+      "n_val": 279,
+      "n_fit_min": 754,
+      "n_eval_left_out_max": 0,
+      "n_eval_left_out_at_lp_cell": 0,
+      "n_cells_with_eval_left_out": 0,
+      "rho_LP": {
+        "lp": -0.1556268686317532,
+        "lp_alpha_0.01": -0.18468552866952612,
+        "lp_alpha_1": -0.13975222965803968,
+        "lp_no_exclusion": -0.586136510302275
+      },
+      "rho_T": 0.89432829727414,
+      "rho_kNN_raw": 0.23344610348784747,
+      "rho_CKA_raw": 0.3189173699264975,
+      "lp_max": {
+        "lp": 0.510204589628456,
+        "lp_alpha_0.01": 0.44451529460620876,
+        "lp_alpha_1": 0.5343045180640698,
+        "lp_no_exclusion": 0.510204589628456
+      },
+      "lp_min": {
+        "lp": -0.11549864834978218,
+        "lp_alpha_0.01": -0.3215212338226783,
+        "lp_alpha_1": 0.0632891992353859,
+        "lp_no_exclusion": -38.19975955019319
+      },
+      "lp_peak": {
+        "depth_A": 0.8125,
+        "depth_B": 1.0,
+        "n_cells": 6,
+        "max": 0.510204589628456,
+        "undefined": false
+      },
+      "transfer_peak": {
+        "depth_A": 0.75,
+        "depth_B": 0.4598214285714286,
+        "n_cells": 8,
+        "max": 0.32608695652173914,
+        "undefined": false
+      },
+      "miss": 0.5437822533244462,
+      "D": 0.57835984527886,
+      "D_over_2": 0.28917992263943,
+      "lp_cell": {
+        "layer_A": 30,
+        "layer_B": 27,
+        "depth_A": 0.96875,
+        "depth_B": 1.0,
+        "lp": 0.510204589628456,
+        "val_transfer": 0.0
+      },
+      "validation_cell": {
+        "layer_A": 24,
+        "layer_B": 13,
+        "val_transfer": 0.32608695652173914,
+        "lp": 0.2611847769742198
+      },
+      "template_cell": {
+        "layer_A": 26,
+        "layer_B": 9,
+        "val_transfer": 0.19927536231884058
+      },
+      "val_transfer_max": 0.32608695652173914,
+      "reverse_lp_peak": {
+        "depth_A": 0.6919642857142857,
+        "depth_B": 0.901360544217687,
+        "undefined": false
+      },
+      "distance_between_directional_lp_peaks": 0.15575172761609496
+    },
+    "mistral-7b-v0.3__to__gemma-2-9b": {
+      "milestone": "M2",
+      "donor": "mistral-7b-v0.3",
+      "recipient": "gemma-2-9b",
+      "n_layers_A": 32,
+      "n_layers_B": 42,
+      "n_cells": 336,
+      "n_train": 1186,
+      "n_val": 425,
+      "n_fit_min": 1166,
+      "n_eval_left_out_max": 7,
+      "n_eval_left_out_at_lp_cell": 0,
+      "n_cells_with_eval_left_out": 64,
+      "rho_LP": {
+        "lp": -0.0423410152890829,
+        "lp_alpha_0.01": -0.07114212407487387,
+        "lp_alpha_1": -0.07499048369647507,
+        "lp_no_exclusion": 0.045353680247058
+      },
+      "rho_T": 0.9650269159916217,
+      "rho_kNN_raw": 0.05176967578739524,
+      "rho_CKA_raw": -0.4162029619024703,
+      "lp_max": {
+        "lp": 0.5335703801002425,
+        "lp_alpha_0.01": 0.42150052888089795,
+        "lp_alpha_1": 0.5644476363908925,
+        "lp_no_exclusion": 0.5335703801002425
+      },
+      "lp_min": {
+        "lp": -0.1903008474957668,
+        "lp_alpha_0.01": -0.6269579106569636,
+        "lp_alpha_1": 0.06973620268996383,
+        "lp_no_exclusion": -0.15423077110710492
+      },
+      "lp_peak": {
+        "depth_A": 0.7211538461538461,
+        "depth_B": 0.7051282051282051,
+        "n_cells": 26,
+        "max": 0.5335703801002425,
+        "undefined": false
+      },
+      "transfer_peak": {
+        "depth_A": 0.625,
+        "depth_B": 0.35374149659863946,
+        "n_cells": 14,
+        "max": 0.36104513064133015,
+        "undefined": false
+      },
+      "miss": 0.36430506592884404,
+      "D": 0.433256163109749,
+      "D_over_2": 0.2166280815548745,
+      "lp_cell": {
+        "layer_A": 18,
+        "layer_B": 26,
+        "depth_A": 0.59375,
+        "depth_B": 0.6428571428571429,
+        "lp": 0.5335703801002425,
+        "val_transfer": 0.05463182897862233
+      },
+      "validation_cell": {
+        "layer_A": 20,
+        "layer_B": 14,
+        "val_transfer": 0.36104513064133015,
+        "lp": 0.33922004573935693
+      },
+      "template_cell": {
+        "layer_A": 26,
+        "layer_B": 14,
+        "val_transfer": 0.30641330166270786
+      },
+      "val_transfer_max": 0.36104513064133015,
+      "reverse_lp_peak": {
+        "depth_A": 0.7135416666666666,
+        "depth_B": 0.7857142857142857,
+        "undefined": false
+      },
+      "distance_between_directional_lp_peaks": 0.08094480626186784
+    },
+    "mistral-7b-v0.3__to__falcon3-7b": {
+      "milestone": "M2",
+      "donor": "mistral-7b-v0.3",
+      "recipient": "falcon3-7b",
+      "n_layers_A": 32,
+      "n_layers_B": 28,
+      "n_cells": 448,
+      "n_train": 727,
+      "n_val": 254,
+      "n_fit_min": 720,
+      "n_eval_left_out_max": 1,
+      "n_eval_left_out_at_lp_cell": 1,
+      "n_cells_with_eval_left_out": 400,
+      "rho_LP": {
+        "lp": -0.07135548428636386,
+        "lp_alpha_0.01": -0.12274947970473382,
+        "lp_alpha_1": -0.06571895692915658,
+        "lp_no_exclusion": -0.3943183562522334
+      },
+      "rho_T": 0.9397931091015603,
+      "rho_kNN_raw": 0.251048004266433,
+      "rho_CKA_raw": -0.7463043381860472,
+      "lp_max": {
+        "lp": 0.37695099348162997,
+        "lp_alpha_0.01": 0.2987006323076904,
+        "lp_alpha_1": 0.41988580151283383,
+        "lp_no_exclusion": 0.468946426194655
+      },
+      "lp_min": {
+        "lp": -0.10070092969926692,
+        "lp_alpha_0.01": -0.3188876177503799,
+        "lp_alpha_1": 0.06677212684001599,
+        "lp_no_exclusion": -0.09373477873088798
+      },
+      "lp_peak": {
+        "depth_A": 0.6714015151515151,
+        "depth_B": 0.7867965367965368,
+        "n_cells": 33,
+        "max": 0.37695099348162997,
+        "undefined": false
+      },
+      "transfer_peak": {
+        "depth_A": 0.73125,
+        "depth_B": 0.30000000000000004,
+        "n_cells": 10,
+        "max": 0.412,
+        "undefined": false
+      },
+      "miss": 0.4904617307963602,
+      "D": 0.6453349173699747,
+      "D_over_2": 0.32266745868498736,
+      "lp_cell": {
+        "layer_A": 20,
+        "layer_B": 20,
+        "depth_A": 0.65625,
+        "depth_B": 0.75,
+        "lp": 0.37695099348162997,
+        "val_transfer": 0.16
+      },
+      "validation_cell": {
+        "layer_A": 22,
+        "layer_B": 7,
+        "val_transfer": 0.412,
+        "lp": 0.18741258214587542
+      },
+      "template_cell": {
+        "layer_A": 26,
+        "layer_B": 9,
+        "val_transfer": 0.344
+      },
+      "val_transfer_max": 0.412,
+      "reverse_lp_peak": {
+        "depth_A": 0.6944444444444444,
+        "depth_B": 0.8888888888888888,
+        "undefined": false
+      },
+      "distance_between_directional_lp_peaks": 0.1046605223861782
+    },
+    "gemma-2-9b__to__qwen2.5-7b": {
+      "milestone": "M2",
+      "donor": "gemma-2-9b",
+      "recipient": "qwen2.5-7b",
+      "n_layers_A": 42,
+      "n_layers_B": 28,
+      "n_cells": 588,
+      "n_train": 735,
+      "n_val": 262,
+      "n_fit_min": 720,
+      "n_eval_left_out_max": 4,
+      "n_eval_left_out_at_lp_cell": 0,
+      "n_cells_with_eval_left_out": 56,
+      "rho_LP": {
+        "lp": -0.20358366009692266,
+        "lp_alpha_0.01": -0.20979485658940467,
+        "lp_alpha_1": -0.17846675909737447,
+        "lp_no_exclusion": -0.6128428590309279
+      },
+      "rho_T": 0.8937754858709085,
+      "rho_kNN_raw": 0.25587772333714165,
+      "rho_CKA_raw": 0.2524869903945756,
+      "lp_max": {
+        "lp": 0.5127301947505623,
+        "lp_alpha_0.01": 0.41910413590372286,
+        "lp_alpha_1": 0.5491604516293047,
+        "lp_no_exclusion": 0.5127301947505623
+      },
+      "lp_min": {
+        "lp": -0.10379562973494871,
+        "lp_alpha_0.01": -0.4358434066563297,
+        "lp_alpha_1": 0.06447823530796892,
+        "lp_no_exclusion": -55.56390602207378
+      },
+      "lp_peak": {
+        "depth_A": 0.8571428571428572,
+        "depth_B": 1.0,
+        "n_cells": 6,
+        "max": 0.5127301947505623,
+        "undefined": false
+      },
+      "transfer_peak": {
+        "depth_A": 0.7592592592592593,
+        "depth_B": 0.44047619047619047,
+        "n_cells": 9,
+        "max": 0.35797665369649806,
+        "undefined": false
+      },
+      "miss": 0.5680212074902434,
+      "D": 0.5158730158730158,
+      "D_over_2": 0.2579365079365079,
+      "lp_cell": {
+        "layer_A": 40,
+        "layer_B": 27,
+        "depth_A": 0.9761904761904762,
+        "depth_B": 1.0,
+        "lp": 0.5127301947505623,
+        "val_transfer": 0.0
+      },
+      "validation_cell": {
+        "layer_A": 34,
+        "layer_B": 12,
+        "val_transfer": 0.35797665369649806,
+        "lp": 0.2542822994519628
+      },
+      "template_cell": {
+        "layer_A": 34,
+        "layer_B": 9,
+        "val_transfer": 0.2723735408560311
+      },
+      "val_transfer_max": 0.35797665369649806,
+      "reverse_lp_peak": {
+        "depth_A": 0.6812596006144391,
+        "depth_B": 0.8271889400921659,
+        "undefined": false
+      },
+      "distance_between_directional_lp_peaks": 0.2465736854441494
+    },
+    "gemma-2-9b__to__mistral-7b-v0.3": {
+      "milestone": "M2",
+      "donor": "gemma-2-9b",
+      "recipient": "mistral-7b-v0.3",
+      "n_layers_A": 42,
+      "n_layers_B": 32,
+      "n_cells": 336,
+      "n_train": 1186,
+      "n_val": 425,
+      "n_fit_min": 1166,
+      "n_eval_left_out_max": 7,
+      "n_eval_left_out_at_lp_cell": 0,
+      "n_cells_with_eval_left_out": 64,
+      "rho_LP": {
+        "lp": -0.27168099803220286,
+        "lp_alpha_0.01": -0.2866458240328332,
+        "lp_alpha_1": -0.27554391577813153,
+        "lp_no_exclusion": -0.2694489786525832
+      },
+      "rho_T": 0.9029227160565012,
+      "rho_kNN_raw": 0.13241762675613028,
+      "rho_CKA_raw": 0.11718255296367597,
+      "lp_max": {
+        "lp": 0.48699160033068933,
+        "lp_alpha_0.01": 0.3564615167191709,
+        "lp_alpha_1": 0.5133417530426908,
+        "lp_no_exclusion": 0.48699160033068933
+      },
+      "lp_min": {
+        "lp": -0.14584836196063833,
+        "lp_alpha_0.01": -0.5768058503034037,
+        "lp_alpha_1": 0.08289883631224082,
+        "lp_no_exclusion": -0.11394845358136929
+      },
+      "lp_peak": {
+        "depth_A": 0.7857142857142857,
+        "depth_B": 0.7135416666666666,
+        "n_cells": 24,
+        "max": 0.48699160033068933,
+        "undefined": false
+      },
+      "transfer_peak": {
+        "depth_A": 0.6968253968253968,
+        "depth_B": 0.36041666666666666,
+        "n_cells": 15,
+        "max": 0.3586698337292161,
+        "undefined": false
+      },
+      "miss": 0.36414076974832305,
+      "D": 0.433256163109749,
+      "D_over_2": 0.2166280815548745,
+      "lp_cell": {
+        "layer_A": 32,
+        "layer_B": 20,
+        "depth_A": 0.7857142857142857,
+        "depth_B": 0.65625,
+        "lp": 0.48699160033068933,
+        "val_transfer": 0.0
+      },
+      "validation_cell": {
+        "layer_A": 32,
+        "layer_B": 10,
+        "val_transfer": 0.3586698337292161,
+        "lp": 0.22445057653324796
+      },
+      "template_cell": {
+        "layer_A": 34,
+        "layer_B": 10,
+        "val_transfer": 0.3586698337292161
+      },
+      "val_transfer_max": 0.3586698337292161,
+      "reverse_lp_peak": {
+        "depth_A": 0.7051282051282051,
+        "depth_B": 0.7211538461538461,
+        "undefined": false
+      },
+      "distance_between_directional_lp_peaks": 0.08094480626186784
+    },
+    "gemma-2-9b__to__falcon3-7b": {
+      "milestone": "M2",
+      "donor": "gemma-2-9b",
+      "recipient": "falcon3-7b",
+      "n_layers_A": 42,
+      "n_layers_B": 28,
+      "n_cells": 588,
+      "n_train": 719,
+      "n_val": 245,
+      "n_fit_min": 708,
+      "n_eval_left_out_max": 1,
+      "n_eval_left_out_at_lp_cell": 1,
+      "n_cells_with_eval_left_out": 534,
+      "rho_LP": {
+        "lp": -0.08306402614969502,
+        "lp_alpha_0.01": -0.0802863724623254,
+        "lp_alpha_1": -0.09996662942355111,
+        "lp_no_exclusion": 0.16873744418749279
+      },
+      "rho_T": 0.9517007411286251,
+      "rho_kNN_raw": 0.310383261626515,
+      "rho_CKA_raw": -0.38938646966992085,
+      "lp_max": {
+        "lp": 0.4051830588687426,
+        "lp_alpha_0.01": 0.3138616434538092,
+        "lp_alpha_1": 0.4400883263992481,
+        "lp_no_exclusion": 0.4895661784157972
+      },
+      "lp_min": {
+        "lp": -0.10109294365514265,
+        "lp_alpha_0.01": -0.43491021622163184,
+        "lp_alpha_1": 0.06403640068109107,
+        "lp_no_exclusion": -0.10109294365514265
+      },
+      "lp_peak": {
+        "depth_A": 0.6337868480725624,
+        "depth_B": 0.7534013605442177,
+        "n_cells": 42,
+        "max": 0.4051830588687426,
+        "undefined": false
+      },
+      "transfer_peak": {
+        "depth_A": 0.7266009852216747,
+        "depth_B": 0.3226600985221675,
+        "n_cells": 29,
+        "max": 0.42083333333333334,
+        "undefined": false
+      },
+      "miss": 0.440627392320408,
+      "D": 0.630354810677329,
+      "D_over_2": 0.3151774053386645,
+      "lp_cell": {
+        "layer_A": 28,
+        "layer_B": 20,
+        "depth_A": 0.6904761904761905,
+        "depth_B": 0.75,
+        "lp": 0.4051830588687426,
+        "val_transfer": 0.125
+      },
+      "validation_cell": {
+        "layer_A": 34,
+        "layer_B": 8,
+        "val_transfer": 0.42083333333333334,
+        "lp": 0.22635631850857818
+      },
+      "template_cell": {
+        "layer_A": 34,
+        "layer_B": 9,
+        "val_transfer": 0.4
+      },
+      "val_transfer_max": 0.42083333333333334,
+      "reverse_lp_peak": {
+        "depth_A": 0.7162698412698413,
+        "depth_B": 0.8794642857142857,
+        "undefined": false
+      },
+      "distance_between_directional_lp_peaks": 0.15064961091624673
+    },
+    "falcon3-7b__to__qwen2.5-7b": {
+      "milestone": "M2",
+      "donor": "falcon3-7b",
+      "recipient": "qwen2.5-7b",
+      "n_layers_A": 28,
+      "n_layers_B": 28,
+      "n_cells": 784,
+      "n_train": 622,
+      "n_val": 211,
+      "n_fit_min": 614,
+      "n_eval_left_out_max": 1,
+      "n_eval_left_out_at_lp_cell": 0,
+      "n_cells_with_eval_left_out": 700,
+      "rho_LP": {
+        "lp": -0.2316646669286761,
+        "lp_alpha_0.01": -0.245996916834074,
+        "lp_alpha_1": -0.21567518502789776,
+        "lp_no_exclusion": -0.759242290938072
+      },
+      "rho_T": 0.9094550439739885,
+      "rho_kNN_raw": 0.3805840915084434,
+      "rho_CKA_raw": 0.3418434762797352,
+      "lp_max": {
+        "lp": 0.4761554032021149,
+        "lp_alpha_0.01": 0.39461261134017145,
+        "lp_alpha_1": 0.5011611828406588,
+        "lp_no_exclusion": 0.4885557675024257
+      },
+      "lp_min": {
+        "lp": -0.13525788673255468,
+        "lp_alpha_0.01": -0.44348222915491164,
+        "lp_alpha_1": 0.07330521634590714,
+        "lp_no_exclusion": -39.230818977378746
+      },
+      "lp_peak": {
+        "depth_A": 0.9107142857142857,
+        "depth_B": 1.0,
+        "n_cells": 6,
+        "max": 0.4761554032021149,
+        "undefined": false
+      },
+      "transfer_peak": {
+        "depth_A": 0.8545918367346937,
+        "depth_B": 0.46428571428571436,
+        "n_cells": 14,
+        "max": 0.32038834951456313,
+        "undefined": false
+      },
+      "miss": 0.5386460110293532,
+      "D": 0.5784864694775859,
+      "D_over_2": 0.28924323473879293,
+      "lp_cell": {
+        "layer_A": 27,
+        "layer_B": 27,
+        "depth_A": 1.0,
+        "depth_B": 1.0,
+        "lp": 0.4761554032021149,
+        "val_transfer": 0.0
+      },
+      "validation_cell": {
+        "layer_A": 23,
+        "layer_B": 12,
+        "val_transfer": 0.32038834951456313,
+        "lp": 0.22787965119077336
+      },
+      "template_cell": {
+        "layer_A": 23,
+        "layer_B": 9,
+        "val_transfer": 0.2669902912621359
+      },
+      "val_transfer_max": 0.32038834951456313,
+      "reverse_lp_peak": {
+        "depth_A": 0.7534013605442177,
+        "depth_B": 0.653061224489796,
+        "undefined": false
+      },
+      "distance_between_directional_lp_peaks": 0.38093814508143337
+    },
+    "falcon3-7b__to__mistral-7b-v0.3": {
+      "milestone": "M2",
+      "donor": "falcon3-7b",
+      "recipient": "mistral-7b-v0.3",
+      "n_layers_A": 28,
+      "n_layers_B": 32,
+      "n_cells": 448,
+      "n_train": 727,
+      "n_val": 254,
+      "n_fit_min": 720,
+      "n_eval_left_out_max": 1,
+      "n_eval_left_out_at_lp_cell": 1,
+      "n_cells_with_eval_left_out": 400,
+      "rho_LP": {
+        "lp": -0.2752688802118151,
+        "lp_alpha_0.01": -0.27987717711535687,
+        "lp_alpha_1": -0.28096356244766324,
+        "lp_no_exclusion": -0.3032683170686842
+      },
+      "rho_T": 0.8906073420666215,
+      "rho_kNN_raw": 0.30658781395140156,
+      "rho_CKA_raw": 0.21582341270883793,
+      "lp_max": {
+        "lp": 0.34522007445088587,
+        "lp_alpha_0.01": 0.23523461040030702,
+        "lp_alpha_1": 0.3977139871741656,
+        "lp_no_exclusion": 0.38889857263817407
+      },
+      "lp_min": {
+        "lp": -0.14915604200156007,
+        "lp_alpha_0.01": -0.4859822140602108,
+        "lp_alpha_1": 0.07422571881711226,
+        "lp_no_exclusion": -0.10450550340600695
+      },
+      "lp_peak": {
+        "depth_A": 0.8888888888888888,
+        "depth_B": 0.6944444444444444,
+        "n_cells": 18,
+        "max": 0.34522007445088587,
+        "undefined": false
+      },
+      "transfer_peak": {
+        "depth_A": 0.8233082706766918,
+        "depth_B": 0.3536184210526316,
+        "n_cells": 19,
+        "max": 0.356,
+        "undefined": false
+      },
+      "miss": 0.3470780830103948,
+      "D": 0.6453349173699747,
+      "D_over_2": 0.32266745868498736,
+      "lp_cell": {
+        "layer_A": 25,
+        "layer_B": 20,
+        "depth_A": 0.9285714285714286,
+        "depth_B": 0.65625,
+        "lp": 0.34522007445088587,
+        "val_transfer": 0.0
+      },
+      "validation_cell": {
+        "layer_A": 23,
+        "layer_B": 12,
+        "val_transfer": 0.356,
+        "lp": 0.16611063291418415
+      },
+      "template_cell": {
+        "layer_A": 23,
+        "layer_B": 10,
+        "val_transfer": 0.352
+      },
+      "val_transfer_max": 0.356,
+      "reverse_lp_peak": {
+        "depth_A": 0.7867965367965368,
+        "depth_B": 0.6714015151515151,
+        "undefined": false
+      },
+      "distance_between_directional_lp_peaks": 0.1046605223861782
+    },
+    "falcon3-7b__to__gemma-2-9b": {
+      "milestone": "M2",
+      "donor": "falcon3-7b",
+      "recipient": "gemma-2-9b",
+      "n_layers_A": 28,
+      "n_layers_B": 42,
+      "n_cells": 588,
+      "n_train": 719,
+      "n_val": 245,
+      "n_fit_min": 708,
+      "n_eval_left_out_max": 1,
+      "n_eval_left_out_at_lp_cell": 1,
+      "n_cells_with_eval_left_out": 534,
+      "rho_LP": {
+        "lp": -0.20856238456275142,
+        "lp_alpha_0.01": -0.23305039899351376,
+        "lp_alpha_1": -0.17012539054702455,
+        "lp_no_exclusion": -0.011597941107091819
+      },
+      "rho_T": 0.9555699243307116,
+      "rho_kNN_raw": 0.2640930173844961,
+      "rho_CKA_raw": 0.40074984270085273,
+      "lp_max": {
+        "lp": 0.39994579943821695,
+        "lp_alpha_0.01": 0.2998054261590688,
+        "lp_alpha_1": 0.4472519555213461,
+        "lp_no_exclusion": 0.4469571646521515
+      },
+      "lp_min": {
+        "lp": -0.16781335846486667,
+        "lp_alpha_0.01": -0.48649053495192374,
+        "lp_alpha_1": 0.0721776893220919,
+        "lp_no_exclusion": -0.07311667098266583
+      },
+      "lp_peak": {
+        "depth_A": 0.8794642857142857,
+        "depth_B": 0.7162698412698413,
+        "n_cells": 24,
+        "max": 0.39994579943821695,
+        "undefined": false
+      },
+      "transfer_peak": {
+        "depth_A": 0.846153846153846,
+        "depth_B": 0.3754578754578755,
+        "n_cells": 13,
+        "max": 0.3458333333333333,
+        "undefined": false
+      },
+      "miss": 0.3424359522952084,
+      "D": 0.630354810677329,
+      "D_over_2": 0.3151774053386645,
+      "lp_cell": {
+        "layer_A": 23,
+        "layer_B": 28,
+        "depth_A": 0.8571428571428571,
+        "depth_B": 0.6904761904761905,
+        "lp": 0.39994579943821695,
+        "val_transfer": 0.06666666666666667
+      },
+      "validation_cell": {
+        "layer_A": 23,
+        "layer_B": 16,
+        "val_transfer": 0.3458333333333333,
+        "lp": 0.08572236833637459
+      },
+      "template_cell": {
+        "layer_A": 23,
+        "layer_B": 14,
+        "val_transfer": 0.3333333333333333
+      },
+      "val_transfer_max": 0.3458333333333333,
+      "reverse_lp_peak": {
+        "depth_A": 0.7534013605442177,
+        "depth_B": 0.6337868480725624,
+        "undefined": false
+      },
+      "distance_between_directional_lp_peaks": 0.15064961091624673
+    },
+    "llama-3.1-8b__to__olmo-2-7b": {
+      "milestone": "M3",
+      "donor": "llama-3.1-8b",
+      "recipient": "olmo-2-7b",
+      "n_layers_A": 32,
+      "n_layers_B": 32,
+      "n_cells": 256,
+      "n_train": 938,
+      "n_val": 343,
+      "n_fit_min": 938,
+      "n_eval_left_out_max": 0,
+      "n_eval_left_out_at_lp_cell": 0,
+      "n_cells_with_eval_left_out": 0,
+      "rho_LP": {
+        "lp": -0.4504177219569123,
+        "lp_alpha_0.01": -0.5024285759632076,
+        "lp_alpha_1": -0.42566721092862,
+        "lp_no_exclusion": -0.4504177219569123
+      },
+      "rho_T": 0.9551255763760262,
+      "rho_kNN_raw": -0.018642741840928047,
+      "rho_CKA_raw": -0.10467919909944488,
+      "lp_max": {
+        "lp": 0.3931129855986397,
+        "lp_alpha_0.01": 0.2824911127119729,
+        "lp_alpha_1": 0.4348766593019958,
+        "lp_no_exclusion": 0.3931129855986397
+      },
+      "lp_min": {
+        "lp": -0.20010344029902583,
+        "lp_alpha_0.01": -0.4651188697069415,
+        "lp_alpha_1": 0.0346375372494222,
+        "lp_no_exclusion": -0.20010344029902583
+      },
+      "lp_peak": {
+        "depth_A": 0.7679924242424242,
+        "depth_B": 0.790719696969697,
+        "n_cells": 33,
+        "max": 0.3931129855986397,
+        "undefined": false
+      },
+      "transfer_peak": {
+        "depth_A": 0.75,
+        "depth_B": 0.34375,
+        "n_cells": 20,
+        "max": 0.4502923976608187,
+        "undefined": false
+      },
+      "miss": 0.44733168604437373,
+      "D": 0.5968031879429674,
+      "D_over_2": 0.2984015939714837,
+      "lp_cell": {
+        "layer_A": 20,
+        "layer_B": 22,
+        "depth_A": 0.65625,
+        "depth_B": 0.71875,
+        "lp": 0.3931129855986397,
+        "val_transfer": 0.0029239766081871343
+      },
+      "validation_cell": {
+        "layer_A": 20,
+        "layer_B": 8,
+        "val_transfer": 0.4502923976608187,
+        "lp": 0.10788852618679368
+      },
+      "template_cell": {
+        "layer_A": 26,
+        "layer_B": 10,
+        "val_transfer": 0.42105263157894735
+      },
+      "val_transfer_max": 0.4502923976608187,
+      "reverse_lp_peak": {
+        "depth_A": 0.6502976190476191,
+        "depth_B": 0.7931547619047619,
+        "undefined": false
+      },
+      "distance_between_directional_lp_peaks": 0.11771999282654205
+    },
+    "llama-3.1-8b__to__deepseek-7b": {
+      "milestone": "M3",
+      "donor": "llama-3.1-8b",
+      "recipient": "deepseek-7b",
+      "n_layers_A": 32,
+      "n_layers_B": 30,
+      "n_cells": 240,
+      "n_train": 907,
+      "n_val": 346,
+      "n_fit_min": 904,
+      "n_eval_left_out_max": 1,
+      "n_eval_left_out_at_lp_cell": 1,
+      "n_cells_with_eval_left_out": 224,
+      "rho_LP": {
+        "lp": -0.3466764706539271,
+        "lp_alpha_0.01": -0.3929409069333186,
+        "lp_alpha_1": -0.34252298532494635,
+        "lp_no_exclusion": -0.7495872251414067
+      },
+      "rho_T": 0.9720703850507773,
+      "rho_kNN_raw": 0.13534536586017432,
+      "rho_CKA_raw": -0.7466775176534859,
+      "lp_max": {
+        "lp": 0.4533562390628131,
+        "lp_alpha_0.01": 0.3764131002552258,
+        "lp_alpha_1": 0.4778914807108796,
+        "lp_no_exclusion": 0.48360630619704736
+      },
+      "lp_min": {
+        "lp": -0.09350609283202171,
+        "lp_alpha_0.01": -0.3248311716185097,
+        "lp_alpha_1": 0.09849318714951116,
+        "lp_no_exclusion": -0.11989756903980253
+      },
+      "lp_peak": {
+        "depth_A": 0.7698863636363636,
+        "depth_B": 0.8353535353535353,
+        "n_cells": 33,
+        "max": 0.4533562390628131,
+        "undefined": false
+      },
+      "transfer_peak": {
+        "depth_A": 0.7224264705882353,
+        "depth_B": 0.3431372549019608,
+        "n_cells": 17,
+        "max": 0.436046511627907,
+        "undefined": false
+      },
+      "miss": 0.4944990477136663,
+      "D": 0.6006891584176164,
+      "D_over_2": 0.3003445792088082,
+      "lp_cell": {
+        "layer_A": 24,
+        "layer_B": 24,
+        "depth_A": 0.78125,
+        "depth_B": 0.8333333333333334,
+        "lp": 0.4533562390628131,
+        "val_transfer": 0.0
+      },
+      "validation_cell": {
+        "layer_A": 20,
+        "layer_B": 8,
+        "val_transfer": 0.436046511627907,
+        "lp": 0.20650840747965238
+      },
+      "template_cell": {
+        "layer_A": 26,
+        "layer_B": 10,
+        "val_transfer": 0.4069767441860465
+      },
+      "val_transfer_max": 0.436046511627907,
+      "reverse_lp_peak": {
+        "depth_A": 0.6834239130434783,
+        "depth_B": 0.7927536231884057,
+        "undefined": false
+      },
+      "distance_between_directional_lp_peaks": 0.09638728069099108
+    },
+    "llama-3.1-8b__to__qwen3-8b": {
+      "milestone": "M3",
+      "donor": "llama-3.1-8b",
+      "recipient": "qwen3-8b",
+      "n_layers_A": 32,
+      "n_layers_B": 36,
+      "n_cells": 288,
+      "n_train": 795,
+      "n_val": 282,
+      "n_fit_min": 788,
+      "n_eval_left_out_max": 0,
+      "n_eval_left_out_at_lp_cell": 0,
+      "n_cells_with_eval_left_out": 0,
+      "rho_LP": {
+        "lp": -0.12619546599244033,
+        "lp_alpha_0.01": -0.16358706104098186,
+        "lp_alpha_1": -0.11931611515283683,
+        "lp_no_exclusion": -0.7271706287184756
+      },
+      "rho_T": 0.9181211361889299,
+      "rho_kNN_raw": 0.15354825795747007,
+      "rho_CKA_raw": 0.1774883621707658,
+      "lp_max": {
+        "lp": 0.49376944248625043,
+        "lp_alpha_0.01": 0.41455656095651705,
+        "lp_alpha_1": 0.5144929453251939,
+        "lp_no_exclusion": 0.36782308720650425
+      },
+      "lp_min": {
+        "lp": -0.028635502182114525,
+        "lp_alpha_0.01": -0.22575356040733863,
+        "lp_alpha_1": 0.12103966273223388,
+        "lp_no_exclusion": -17.862205661677432
+      },
+      "lp_peak": {
+        "depth_A": 0.7279411764705882,
+        "depth_B": 0.7630718954248367,
+        "n_cells": 34,
+        "max": 0.49376944248625043,
+        "undefined": false
+      },
+      "transfer_peak": {
+        "depth_A": 0.6953125,
+        "depth_B": 0.4513888888888889,
+        "n_cells": 8,
+        "max": 0.31785714285714284,
+        "undefined": false
+      },
+      "miss": 0.31338622670996563,
+      "D": 0.4982493337068389,
+      "D_over_2": 0.24912466685341944,
+      "lp_cell": {
+        "layer_A": 20,
+        "layer_B": 26,
+        "depth_A": 0.65625,
+        "depth_B": 0.75,
+        "lp": 0.49376944248625043,
+        "val_transfer": 0.010714285714285714
+      },
+      "validation_cell": {
+        "layer_A": 20,
+        "layer_B": 14,
+        "val_transfer": 0.31785714285714284,
+        "lp": 0.31524145036292006
+      },
+      "template_cell": {
+        "layer_A": 26,
+        "layer_B": 12,
+        "val_transfer": 0.275
+      },
+      "val_transfer_max": 0.31785714285714284,
+      "reverse_lp_peak": {
+        "depth_A": 0.6651785714285714,
+        "depth_B": 0.8425925925925926,
+        "undefined": false
+      },
+      "distance_between_directional_lp_peaks": 0.10130491532845844
+    },
+    "olmo-2-7b__to__llama-3.1-8b": {
+      "milestone": "M3",
+      "donor": "olmo-2-7b",
+      "recipient": "llama-3.1-8b",
+      "n_layers_A": 32,
+      "n_layers_B": 32,
+      "n_cells": 256,
+      "n_train": 938,
+      "n_val": 343,
+      "n_fit_min": 938,
+      "n_eval_left_out_max": 0,
+      "n_eval_left_out_at_lp_cell": 0,
+      "n_cells_with_eval_left_out": 0,
+      "rho_LP": {
+        "lp": -0.2719083972254462,
+        "lp_alpha_0.01": -0.29394416697572734,
+        "lp_alpha_1": -0.27136067631449534,
+        "lp_no_exclusion": -0.2719083972254462
+      },
+      "rho_T": 0.8535432478225358,
+      "rho_kNN_raw": 0.10335563709291706,
+      "rho_CKA_raw": 0.21120052291591118,
+      "lp_max": {
+        "lp": 0.4364519999061043,
+        "lp_alpha_0.01": 0.3345643082986789,
+        "lp_alpha_1": 0.47317763318335804,
+        "lp_no_exclusion": 0.4364519999061043
+      },
+      "lp_min": {
+        "lp": -0.09248059250692275,
+        "lp_alpha_0.01": -0.8266287420638541,
+        "lp_alpha_1": 0.09689424678534975,
+        "lp_no_exclusion": -0.09248059250692275
+      },
+      "lp_peak": {
+        "depth_A": 0.7931547619047619,
+        "depth_B": 0.6502976190476191,
+        "n_cells": 21,
+        "max": 0.4364519999061043,
+        "undefined": false
+      },
+      "transfer_peak": {
+        "depth_A": 0.7760416666666666,
+        "depth_B": 0.3385416666666667,
+        "n_cells": 12,
+        "max": 0.4239766081871345,
+        "undefined": false
+      },
+      "miss": 0.3122252902530203,
+      "D": 0.5968031879429674,
+      "D_over_2": 0.2984015939714837,
+      "lp_cell": {
+        "layer_A": 22,
+        "layer_B": 18,
+        "depth_A": 0.71875,
+        "depth_B": 0.59375,
+        "lp": 0.4364519999061043,
+        "val_transfer": 0.005847953216374269
+      },
+      "validation_cell": {
+        "layer_A": 22,
+        "layer_B": 10,
+        "val_transfer": 0.4239766081871345,
+        "lp": 0.22541254160059376
+      },
+      "template_cell": {
+        "layer_A": 26,
+        "layer_B": 10,
+        "val_transfer": 0.42105263157894735
+      },
+      "val_transfer_max": 0.4239766081871345,
+      "reverse_lp_peak": {
+        "depth_A": 0.790719696969697,
+        "depth_B": 0.7679924242424242,
+        "undefined": false
+      },
+      "distance_between_directional_lp_peaks": 0.11771999282654205
+    },
+    "olmo-2-7b__to__deepseek-7b": {
+      "milestone": "M3",
+      "donor": "olmo-2-7b",
+      "recipient": "deepseek-7b",
+      "n_layers_A": 32,
+      "n_layers_B": 30,
+      "n_cells": 240,
+      "n_train": 771,
+      "n_val": 295,
+      "n_fit_min": 767,
+      "n_eval_left_out_max": 0,
+      "n_eval_left_out_at_lp_cell": 0,
+      "n_cells_with_eval_left_out": 0,
+      "rho_LP": {
+        "lp": -0.33729602462079133,
+        "lp_alpha_0.01": -0.3406470328636047,
+        "lp_alpha_1": -0.3177755669294681,
+        "lp_no_exclusion": -0.7732824928394477
+      },
+      "rho_T": 0.9507093296412253,
+      "rho_kNN_raw": 0.18517532301068473,
+      "rho_CKA_raw": 0.19275897349323412,
+      "lp_max": {
+        "lp": 0.4507469314732637,
+        "lp_alpha_0.01": 0.3927042352306831,
+        "lp_alpha_1": 0.4687879800375362,
+        "lp_no_exclusion": 0.3487823129050216
+      },
+      "lp_min": {
+        "lp": -0.014403995826885119,
+        "lp_alpha_0.01": -0.5066883994142439,
+        "lp_alpha_1": 0.10881624811130675,
+        "lp_no_exclusion": -42.84073900239023
+      },
+      "lp_peak": {
+        "depth_A": 0.8275462962962963,
+        "depth_B": 0.8209876543209875,
+        "n_cells": 27,
+        "max": 0.4507469314732637,
+        "undefined": false
+      },
+      "transfer_peak": {
+        "depth_A": 0.7991071428571429,
+        "depth_B": 0.3333333333333333,
+        "n_cells": 14,
+        "max": 0.4828767123287671,
+        "undefined": false
+      },
+      "miss": 0.48848287813009966,
+      "D": 0.6541906227496207,
+      "D_over_2": 0.32709531137481035,
+      "lp_cell": {
+        "layer_A": 24,
+        "layer_B": 22,
+        "depth_A": 0.78125,
+        "depth_B": 0.7666666666666667,
+        "lp": 0.4507469314732637,
+        "val_transfer": 0.0
+      },
+      "validation_cell": {
+        "layer_A": 24,
+        "layer_B": 10,
+        "val_transfer": 0.4828767123287671,
+        "lp": 0.26626122466424484
+      },
+      "template_cell": {
+        "layer_A": 26,
+        "layer_B": 10,
+        "val_transfer": 0.4691780821917808
+      },
+      "val_transfer_max": 0.4828767123287671,
+      "reverse_lp_peak": {
+        "depth_A": 0.8020833333333334,
+        "depth_B": 0.8066666666666664,
+        "undefined": false
+      },
+      "distance_between_directional_lp_peaks": 0.029213920829776314
+    },
+    "olmo-2-7b__to__qwen3-8b": {
+      "milestone": "M3",
+      "donor": "olmo-2-7b",
+      "recipient": "qwen3-8b",
+      "n_layers_A": 32,
+      "n_layers_B": 36,
+      "n_cells": 288,
+      "n_train": 693,
+      "n_val": 257,
+      "n_fit_min": 686,
+      "n_eval_left_out_max": 0,
+      "n_eval_left_out_at_lp_cell": 0,
+      "n_cells_with_eval_left_out": 0,
+      "rho_LP": {
+        "lp": -0.10831362264806055,
+        "lp_alpha_0.01": -0.11417428365310124,
+        "lp_alpha_1": -0.10017198304177677,
+        "lp_no_exclusion": -0.7135405524078714
+      },
+      "rho_T": 0.9049788309856702,
+      "rho_kNN_raw": 0.22240914750163837,
+      "rho_CKA_raw": 0.2626076529613178,
+      "lp_max": {
+        "lp": 0.47185530917775675,
+        "lp_alpha_0.01": 0.41172923317025756,
+        "lp_alpha_1": 0.4926986936251002,
+        "lp_no_exclusion": 0.3719133677919797
+      },
+      "lp_min": {
+        "lp": -0.04266013207497488,
+        "lp_alpha_0.01": -0.5083389691405615,
+        "lp_alpha_1": 0.09650724574756209,
+        "lp_no_exclusion": -7.6383228186319165
+      },
+      "lp_peak": {
+        "depth_A": 0.7633928571428571,
+        "depth_B": 0.7579365079365079,
+        "n_cells": 35,
+        "max": 0.47185530917775675,
+        "undefined": false
+      },
+      "transfer_peak": {
+        "depth_A": 0.73125,
+        "depth_B": 0.45555555555555555,
+        "n_cells": 10,
+        "max": 0.3110236220472441,
+        "undefined": false
+      },
+      "miss": 0.30408453368778543,
+      "D": 0.5725980440878422,
+      "D_over_2": 0.2862990220439211,
+      "lp_cell": {
+        "layer_A": 24,
+        "layer_B": 26,
+        "depth_A": 0.78125,
+        "depth_B": 0.75,
+        "lp": 0.47185530917775675,
+        "val_transfer": 0.003937007874015748
+      },
+      "validation_cell": {
+        "layer_A": 20,
+        "layer_B": 14,
+        "val_transfer": 0.3110236220472441,
+        "lp": 0.3138591943865505
+      },
+      "template_cell": {
+        "layer_A": 26,
+        "layer_B": 12,
+        "val_transfer": 0.2559055118110236
+      },
+      "val_transfer_max": 0.3110236220472441,
+      "reverse_lp_peak": {
+        "depth_A": 0.7884615384615384,
+        "depth_B": 0.8717948717948717,
+        "undefined": false
+      },
+      "distance_between_directional_lp_peaks": 0.11658544421822634
+    },
+    "deepseek-7b__to__llama-3.1-8b": {
+      "milestone": "M3",
+      "donor": "deepseek-7b",
+      "recipient": "llama-3.1-8b",
+      "n_layers_A": 30,
+      "n_layers_B": 32,
+      "n_cells": 240,
+      "n_train": 907,
+      "n_val": 346,
+      "n_fit_min": 904,
+      "n_eval_left_out_max": 1,
+      "n_eval_left_out_at_lp_cell": 1,
+      "n_cells_with_eval_left_out": 224,
+      "rho_LP": {
+        "lp": -0.26465211852416953,
+        "lp_alpha_0.01": -0.3042112644637811,
+        "lp_alpha_1": -0.2402548370168245,
+        "lp_no_exclusion": -0.21659561566960372
+      },
+      "rho_T": 0.89684897103821,
+      "rho_kNN_raw": 0.041338201010752224,
+      "rho_CKA_raw": 0.11510575382966218,
+      "lp_max": {
+        "lp": 0.46498836878553307,
+        "lp_alpha_0.01": 0.3627582507140866,
+        "lp_alpha_1": 0.494837926354494,
+        "lp_no_exclusion": 0.4936461494230777
+      },
+      "lp_min": {
+        "lp": -0.09640143714759786,
+        "lp_alpha_0.01": -0.5753517921640108,
+        "lp_alpha_1": 0.09188238010571315,
+        "lp_no_exclusion": -0.09640143714759786
+      },
+      "lp_peak": {
+        "depth_A": 0.7927536231884057,
+        "depth_B": 0.6834239130434783,
+        "n_cells": 23,
+        "max": 0.46498836878553307,
+        "undefined": false
+      },
+      "transfer_peak": {
+        "depth_A": 0.784848484848485,
+        "depth_B": 0.3153409090909091,
+        "n_cells": 11,
+        "max": 0.4418604651162791,
+        "undefined": false
+      },
+      "miss": 0.3681678815580201,
+      "D": 0.6006891584176164,
+      "D_over_2": 0.3003445792088082,
+      "lp_cell": {
+        "layer_A": 22,
+        "layer_B": 18,
+        "depth_A": 0.7666666666666667,
+        "depth_B": 0.59375,
+        "lp": 0.46498836878553307,
+        "val_transfer": 0.020348837209302327
+      },
+      "validation_cell": {
+        "layer_A": 18,
+        "layer_B": 10,
+        "val_transfer": 0.4418604651162791,
+        "lp": 0.2392532525503236
+      },
+      "template_cell": {
+        "layer_A": 24,
+        "layer_B": 10,
+        "val_transfer": 0.41569767441860467
+      },
+      "val_transfer_max": 0.4418604651162791,
+      "reverse_lp_peak": {
+        "depth_A": 0.8353535353535353,
+        "depth_B": 0.7698863636363636,
+        "undefined": false
+      },
+      "distance_between_directional_lp_peaks": 0.09638728069099108
+    },
+    "deepseek-7b__to__olmo-2-7b": {
+      "milestone": "M3",
+      "donor": "deepseek-7b",
+      "recipient": "olmo-2-7b",
+      "n_layers_A": 30,
+      "n_layers_B": 32,
+      "n_cells": 240,
+      "n_train": 771,
+      "n_val": 295,
+      "n_fit_min": 767,
+      "n_eval_left_out_max": 0,
+      "n_eval_left_out_at_lp_cell": 0,
+      "n_cells_with_eval_left_out": 0,
+      "rho_LP": {
+        "lp": -0.3825350430171272,
+        "lp_alpha_0.01": -0.4206511021609007,
+        "lp_alpha_1": -0.3460887397114728,
+        "lp_no_exclusion": -0.2776972330201096
+      },
+      "rho_T": 0.9531732283036238,
+      "rho_kNN_raw": 0.029902066857955118,
+      "rho_CKA_raw": 0.0796409850260269,
+      "lp_max": {
+        "lp": 0.41366634030017957,
+        "lp_alpha_0.01": 0.32385539338649594,
+        "lp_alpha_1": 0.4404476895449071,
+        "lp_no_exclusion": 0.44552871644093794
+      },
+      "lp_min": {
+        "lp": -0.12382662370544928,
+        "lp_alpha_0.01": -0.39280825534647357,
+        "lp_alpha_1": 0.043453138964616334,
+        "lp_no_exclusion": -0.0981862767342252
+      },
+      "lp_peak": {
+        "depth_A": 0.8066666666666664,
+        "depth_B": 0.8020833333333334,
+        "n_cells": 30,
+        "max": 0.41366634030017957,
+        "undefined": false
+      },
+      "transfer_peak": {
+        "depth_A": 0.8030303030303031,
+        "depth_B": 0.34375,
+        "n_cells": 11,
+        "max": 0.4486301369863014,
+        "undefined": false
+      },
+      "miss": 0.4583477583505131,
+      "D": 0.6541906227496207,
+      "D_over_2": 0.32709531137481035,
+      "lp_cell": {
+        "layer_A": 22,
+        "layer_B": 22,
+        "depth_A": 0.7666666666666667,
+        "depth_B": 0.71875,
+        "lp": 0.41366634030017957,
+        "val_transfer": 0.00684931506849315
+      },
+      "validation_cell": {
+        "layer_A": 24,
+        "layer_B": 8,
+        "val_transfer": 0.4486301369863014,
+        "lp": 0.13315250506437737
+      },
+      "template_cell": {
+        "layer_A": 24,
+        "layer_B": 10,
+        "val_transfer": 0.4315068493150685
+      },
+      "val_transfer_max": 0.4486301369863014,
+      "reverse_lp_peak": {
+        "depth_A": 0.8209876543209875,
+        "depth_B": 0.8275462962962963,
+        "undefined": false
+      },
+      "distance_between_directional_lp_peaks": 0.029213920829776314
+    },
+    "deepseek-7b__to__qwen3-8b": {
+      "milestone": "M3",
+      "donor": "deepseek-7b",
+      "recipient": "qwen3-8b",
+      "n_layers_A": 30,
+      "n_layers_B": 36,
+      "n_cells": 270,
+      "n_train": 647,
+      "n_val": 243,
+      "n_fit_min": 641,
+      "n_eval_left_out_max": 0,
+      "n_eval_left_out_at_lp_cell": 0,
+      "n_cells_with_eval_left_out": 0,
+      "rho_LP": {
+        "lp": -0.17802486796765182,
+        "lp_alpha_0.01": -0.1919958467908675,
+        "lp_alpha_1": -0.1614973784387288,
+        "lp_no_exclusion": -0.6882009528703796
+      },
+      "rho_T": 0.8955327609573851,
+      "rho_kNN_raw": 0.14976661182496687,
+      "rho_CKA_raw": 0.20341465902172454,
+      "lp_max": {
+        "lp": 0.4724035920409694,
+        "lp_alpha_0.01": 0.4081750744499899,
+        "lp_alpha_1": 0.4876848092811563,
+        "lp_no_exclusion": 0.39462900831212944
+      },
+      "lp_min": {
+        "lp": -0.1522957908046958,
+        "lp_alpha_0.01": -0.47310364487608947,
+        "lp_alpha_1": 0.038072669672668535,
+        "lp_no_exclusion": -34.191312981121364
+      },
+      "lp_peak": {
+        "depth_A": 0.7686868686868686,
+        "depth_B": 0.781986531986532,
+        "n_cells": 33,
+        "max": 0.4724035920409694,
+        "undefined": false
+      },
+      "transfer_peak": {
+        "depth_A": 0.6599999999999999,
+        "depth_B": 0.45555555555555555,
+        "n_cells": 10,
+        "max": 0.3277310924369748,
+        "undefined": false
+      },
+      "miss": 0.3440494409218497,
+      "D": 0.5426683046658326,
+      "D_over_2": 0.2713341523329163,
+      "lp_cell": {
+        "layer_A": 22,
+        "layer_B": 26,
+        "depth_A": 0.7666666666666667,
+        "depth_B": 0.75,
+        "lp": 0.4724035920409694,
+        "val_transfer": 0.0
+      },
+      "validation_cell": {
+        "layer_A": 22,
+        "layer_B": 16,
+        "val_transfer": 0.3277310924369748,
+        "lp": 0.33454012343825557
+      },
+      "template_cell": {
+        "layer_A": 24,
+        "layer_B": 12,
+        "val_transfer": 0.25630252100840334
+      },
+      "val_transfer_max": 0.3277310924369748,
+      "reverse_lp_peak": {
+        "depth_A": 0.8142857142857142,
+        "depth_B": 0.8769841269841269,
+        "undefined": false
+      },
+      "distance_between_directional_lp_peaks": 0.10537455943098606
+    },
+    "qwen3-8b__to__llama-3.1-8b": {
+      "milestone": "M3",
+      "donor": "qwen3-8b",
+      "recipient": "llama-3.1-8b",
+      "n_layers_A": 36,
+      "n_layers_B": 32,
+      "n_cells": 288,
+      "n_train": 795,
+      "n_val": 282,
+      "n_fit_min": 788,
+      "n_eval_left_out_max": 0,
+      "n_eval_left_out_at_lp_cell": 0,
+      "n_cells_with_eval_left_out": 0,
+      "rho_LP": {
+        "lp": -0.24496398598006247,
+        "lp_alpha_0.01": -0.2764439016993645,
+        "lp_alpha_1": -0.23190422575961928,
+        "lp_no_exclusion": -0.0161378648150341
+      },
+      "rho_T": 0.8470170855874952,
+      "rho_kNN_raw": 0.14253788880839544,
+      "rho_CKA_raw": 0.2289461472398716,
+      "lp_max": {
+        "lp": 0.46335107748405346,
+        "lp_alpha_0.01": 0.36983368874668376,
+        "lp_alpha_1": 0.4841110836919309,
+        "lp_no_exclusion": 0.48671043147818926
+      },
+      "lp_min": {
+        "lp": -0.11494436212446235,
+        "lp_alpha_0.01": -0.4181630779207828,
+        "lp_alpha_1": 0.10740317972651037,
+        "lp_no_exclusion": -0.11494436212446235
+      },
+      "lp_peak": {
+        "depth_A": 0.8425925925925926,
+        "depth_B": 0.6651785714285714,
+        "n_cells": 21,
+        "max": 0.46335107748405346,
+        "undefined": false
+      },
+      "transfer_peak": {
+        "depth_A": 0.7870370370370368,
+        "depth_B": 0.32708333333333334,
+        "n_cells": 15,
+        "max": 0.3964285714285714,
+        "undefined": false
+      },
+      "miss": 0.3426292599527398,
+      "D": 0.4982493337068389,
+      "D_over_2": 0.24912466685341944,
+      "lp_cell": {
+        "layer_A": 28,
+        "layer_B": 18,
+        "depth_A": 0.8055555555555556,
+        "depth_B": 0.59375,
+        "lp": 0.46335107748405346,
+        "val_transfer": 0.010714285714285714
+      },
+      "validation_cell": {
+        "layer_A": 32,
+        "layer_B": 10,
+        "val_transfer": 0.3964285714285714,
+        "lp": 0.2250475381510435
+      },
+      "template_cell": {
+        "layer_A": 30,
+        "layer_B": 10,
+        "val_transfer": 0.3821428571428571
+      },
+      "val_transfer_max": 0.3964285714285714,
+      "reverse_lp_peak": {
+        "depth_A": 0.7630718954248367,
+        "depth_B": 0.7279411764705882,
+        "undefined": false
+      },
+      "distance_between_directional_lp_peaks": 0.10130491532845844
+    },
+    "qwen3-8b__to__olmo-2-7b": {
+      "milestone": "M3",
+      "donor": "qwen3-8b",
+      "recipient": "olmo-2-7b",
+      "n_layers_A": 36,
+      "n_layers_B": 32,
+      "n_cells": 288,
+      "n_train": 693,
+      "n_val": 257,
+      "n_fit_min": 686,
+      "n_eval_left_out_max": 0,
+      "n_eval_left_out_at_lp_cell": 0,
+      "n_cells_with_eval_left_out": 0,
+      "rho_LP": {
+        "lp": -0.31740425175771186,
+        "lp_alpha_0.01": -0.3572930604063608,
+        "lp_alpha_1": -0.2917437028375176,
+        "lp_no_exclusion": -0.024915074825224662
+      },
+      "rho_T": 0.9390727308879315,
+      "rho_kNN_raw": 0.13687426850383866,
+      "rho_CKA_raw": 0.1337345617849831,
+      "lp_max": {
+        "lp": 0.39788537202533936,
+        "lp_alpha_0.01": 0.3176536102719031,
+        "lp_alpha_1": 0.42089710227121524,
+        "lp_no_exclusion": 0.4274589534929225
+      },
+      "lp_min": {
+        "lp": -0.16945855306748947,
+        "lp_alpha_0.01": -0.43870988764727126,
+        "lp_alpha_1": 0.0471724877615457,
+        "lp_no_exclusion": -0.08186804052697183
+      },
+      "lp_peak": {
+        "depth_A": 0.8717948717948717,
+        "depth_B": 0.7884615384615384,
+        "n_cells": 26,
+        "max": 0.39788537202533936,
+        "undefined": false
+      },
+      "transfer_peak": {
+        "depth_A": 0.892857142857143,
+        "depth_B": 0.36160714285714285,
+        "n_cells": 7,
+        "max": 0.41338582677165353,
+        "undefined": false
+      },
+      "miss": 0.42737371738221624,
+      "D": 0.5725980440878422,
+      "D_over_2": 0.2862990220439211,
+      "lp_cell": {
+        "layer_A": 34,
+        "layer_B": 24,
+        "depth_A": 0.9722222222222222,
+        "depth_B": 0.78125,
+        "lp": 0.39788537202533936,
+        "val_transfer": 0.0
+      },
+      "validation_cell": {
+        "layer_A": 30,
+        "layer_B": 8,
+        "val_transfer": 0.41338582677165353,
+        "lp": 0.11998858269378432
+      },
+      "template_cell": {
+        "layer_A": 30,
+        "layer_B": 10,
+        "val_transfer": 0.3937007874015748
+      },
+      "val_transfer_max": 0.41338582677165353,
+      "reverse_lp_peak": {
+        "depth_A": 0.7579365079365079,
+        "depth_B": 0.7633928571428571,
+        "undefined": false
+      },
+      "distance_between_directional_lp_peaks": 0.11658544421822634
+    },
+    "qwen3-8b__to__deepseek-7b": {
+      "milestone": "M3",
+      "donor": "qwen3-8b",
+      "recipient": "deepseek-7b",
+      "n_layers_A": 36,
+      "n_layers_B": 30,
+      "n_cells": 270,
+      "n_train": 647,
+      "n_val": 243,
+      "n_fit_min": 641,
+      "n_eval_left_out_max": 0,
+      "n_eval_left_out_at_lp_cell": 0,
+      "n_cells_with_eval_left_out": 0,
+      "rho_LP": {
+        "lp": -0.2861105447409377,
+        "lp_alpha_0.01": -0.31297895483815086,
+        "lp_alpha_1": -0.2760439403176698,
+        "lp_no_exclusion": -0.5392643915843829
+      },
+      "rho_T": 0.9390392692739369,
+      "rho_kNN_raw": 0.26878705244215584,
+      "rho_CKA_raw": 0.21970183166518403,
+      "lp_max": {
+        "lp": 0.4369507772180139,
+        "lp_alpha_0.01": 0.3702727529500275,
+        "lp_alpha_1": 0.4512708944058058,
+        "lp_no_exclusion": 0.444583133490682
+      },
+      "lp_min": {
+        "lp": -0.05721769611120209,
+        "lp_alpha_0.01": -0.28564004912364394,
+        "lp_alpha_1": 0.10466618367355274,
+        "lp_no_exclusion": -16.055203963726584
+      },
+      "lp_peak": {
+        "depth_A": 0.8769841269841269,
+        "depth_B": 0.8142857142857142,
+        "n_cells": 21,
+        "max": 0.4369507772180139,
+        "undefined": false
+      },
+      "transfer_peak": {
+        "depth_A": 0.888888888888889,
+        "depth_B": 0.3333333333333333,
+        "n_cells": 6,
+        "max": 0.4579831932773109,
+        "undefined": false
+      },
+      "miss": 0.481099694553814,
+      "D": 0.5426683046658326,
+      "D_over_2": 0.2713341523329163,
+      "lp_cell": {
+        "layer_A": 32,
+        "layer_B": 24,
+        "depth_A": 0.9166666666666666,
+        "depth_B": 0.8333333333333334,
+        "lp": 0.4369507772180139,
+        "val_transfer": 0.0
+      },
+      "validation_cell": {
+        "layer_A": 30,
+        "layer_B": 10,
+        "val_transfer": 0.4579831932773109,
+        "lp": 0.23000179619231576
+      },
+      "template_cell": {
+        "layer_A": 30,
+        "layer_B": 10,
+        "val_transfer": 0.4579831932773109
+      },
+      "val_transfer_max": 0.4579831932773109,
+      "reverse_lp_peak": {
+        "depth_A": 0.781986531986532,
+        "depth_B": 0.7686868686868686,
+        "undefined": false
+      },
+      "distance_between_directional_lp_peaks": 0.10537455943098606
+    }
+  },
+  "seconds_per_pair": {
+    "qwen2.5-7b__to__mistral-7b-v0.3": 10.8,
+    "qwen2.5-7b__to__gemma-2-9b": 11.7,
+    "qwen2.5-7b__to__falcon3-7b": 9.8,
+    "mistral-7b-v0.3__to__qwen2.5-7b": 8.5,
+    "mistral-7b-v0.3__to__gemma-2-9b": 14.1,
+    "mistral-7b-v0.3__to__falcon3-7b": 8.5,
+    "gemma-2-9b__to__qwen2.5-7b": 10.2,
+    "gemma-2-9b__to__mistral-7b-v0.3": 12.2,
+    "gemma-2-9b__to__falcon3-7b": 10.8,
+    "falcon3-7b__to__qwen2.5-7b": 10.3,
+    "falcon3-7b__to__mistral-7b-v0.3": 8.7,
+    "falcon3-7b__to__gemma-2-9b": 11.0,
+    "llama-3.1-8b__to__olmo-2-7b": 6.0,
+    "llama-3.1-8b__to__deepseek-7b": 10.2,
+    "llama-3.1-8b__to__qwen3-8b": 6.8,
+    "olmo-2-7b__to__llama-3.1-8b": 5.8,
+    "olmo-2-7b__to__deepseek-7b": 6.6,
+    "olmo-2-7b__to__qwen3-8b": 6.1,
+    "deepseek-7b__to__llama-3.1-8b": 8.0,
+    "deepseek-7b__to__olmo-2-7b": 6.2,
+    "deepseek-7b__to__qwen3-8b": 5.7,
+    "qwen3-8b__to__llama-3.1-8b": 7.0,
+    "qwen3-8b__to__olmo-2-7b": 5.4,
+    "qwen3-8b__to__deepseek-7b": 5.3
+  },
+  "seconds_total": 205.7,
+  "device": "cuda",
+  "note": "miss here is the distance from the pair's own LP peak to its own transfer peak (one direction), as the expectation fixes"
+}

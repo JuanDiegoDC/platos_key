@@ -1,0 +1,25 @@
+step: m3x_blockk lp
+label: exploratory (after Milestone 3)
+config: configs/m3_sweep.yaml
+cache_root: cache/keys
+device: cuda
+alphas:
+- 0.01
+- 0.1
+- 1.0
+primary:
+  alpha: 0.1
+  fit: training facts map A keeps at the cell
+  eval: validation facts with no key above 5 x the median training-key norm of the
+    layer, on either side
+variants:
+- lp
+- lp_alpha_0.01
+- lp_alpha_1
+- lp_no_exclusion
+outlier_factor: 5.0
+sweeps:
+  M2: results/m2x/scale/A_outlier_excluded
+  M3: results/m3_sweep/A_outlier_excluded
+expectation: notes/m3x_blockk_expectation.md
+expectation_commit: 55536d6

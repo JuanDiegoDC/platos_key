@@ -1,0 +1,55 @@
+{
+  "label": "exploratory (after Milestone 3)",
+  "expectation_commit": "55536d6",
+  "question_1": {
+    "reading": "geometry misses even with direction",
+    "n_pairs": 24,
+    "median_rho_LP": -0.22011352574571375,
+    "n_rho_undefined": 0,
+    "n_miss_below_half_D": 0,
+    "n_miss_at_least_half_D": 24,
+    "n_miss_undefined": 0,
+    "share_miss_below_half_D": 0.0,
+    "share_miss_at_least_half_D": 1.0
+  },
+  "question_2": {
+    "n_evaluable": 3,
+    "n_answer_carried": 3,
+    "n_address_only": 0,
+    "n_mixed": 0,
+    "median_stored_transfer_minus_best_control": 20.983870967741936,
+    "reading": "answer",
+    "evaluable_pairs": [
+      "llama-3.1-8b__to__olmo-2-7b",
+      "llama-3.1-8b__to__deepseek-7b",
+      "llama-3.1-8b__to__qwen3-8b"
+    ],
+    "not_evaluable_pairs": [
+      "olmo-2-7b__to__llama-3.1-8b",
+      "olmo-2-7b__to__deepseek-7b",
+      "olmo-2-7b__to__qwen3-8b",
+      "deepseek-7b__to__llama-3.1-8b",
+      "deepseek-7b__to__olmo-2-7b",
+      "deepseek-7b__to__qwen3-8b",
+      "qwen3-8b__to__llama-3.1-8b",
+      "qwen3-8b__to__olmo-2-7b",
+      "qwen3-8b__to__deepseek-7b"
+    ],
+    "n_pairs_run": 12,
+    "pairs_with_stored_facts": [
+      "llama-3.1-8b__to__olmo-2-7b",
+      "llama-3.1-8b__to__deepseek-7b",
+      "llama-3.1-8b__to__qwen3-8b",
+      "olmo-2-7b__to__llama-3.1-8b",
+      "olmo-2-7b__to__deepseek-7b",
+      "olmo-2-7b__to__qwen3-8b",
+      "deepseek-7b__to__llama-3.1-8b",
+      "deepseek-7b__to__olmo-2-7b",
+      "deepseek-7b__to__qwen3-8b",
+      "qwen3-8b__to__llama-3.1-8b",
+      "qwen3-8b__to__olmo-2-7b",
+      "qwen3-8b__to__deepseek-7b"
+    ],
+    "median_stored_margin_over_evaluable_pairs": 18.318965517241377
+  }
+}

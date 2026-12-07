@@ -539,6 +539,33 @@ def cmd_answer(cache_root: str, recipient: str, slice_mode: str, self_swap_store
 # =================================================================================================
 # Step 5: report and figure data (saved runs only)
 # =================================================================================================
+# Choices the expectation left open and limits of the result; written by hand, the numbers are in the tables above.
+FLAGS = [
+    "Question 2 rests on few pairs, all with the same donor. The checks class most donor-only facts as stored, so only the pairs listed as evaluable have at least 50 "
+    "not-stored facts, and in each of them Llama-3.1-8B is the donor. The reading is judged on those alone, as fixed in step 1; the not-evaluable pairs are in the table "
+    "with their numbers and enter no verdict.",
+    "\"Not stored\" means failing all three checks, nothing more. Check (c) is passed far more often than (a) or (b), and the stored shares here are well above the post's 56%. "
+    "A fact that fails all three may still be partly represented in the recipient; the self-swap and the controls on the same facts are the guard against that.",
+    "On stored facts the self-swap is far from zero (see the table): the recipient's own key for a fact it does not recall under the standard prompt often makes it produce "
+    "the answer in another prompt. On those facts transfer is not clearly above self-swap in several pairs.",
+    "Row slice: the expectation under \"answer\" (the not-stored row peaks at least as late as the shared row) is not met in the three evaluable pairs; the count over all pairs "
+    "is in the slice section. Rows of the not-evaluable pairs hold very few facts.",
+    "Check (c), my reading of \"drawn with seed 0\": the relation's sorted distinct primary answers are put in one seeded order (numpy default_rng(0)) and each fact takes the "
+    "first 49 that are not its own answer, so the facts of a relation share their candidates. A fact with a flagged candidate would have counted as not passing (c); none was flagged.",
+    "Check (a): a fact with fewer than three eligible training examples skips the check, which counts as not passed (the skips are in the checks table). Generation in the checks uses "
+    "the recall filter's batch size (32); the swaps use batch 64 as the sweeps do.",
+    "Chance rate for donor-only facts: the share of the pair's shared facts of the same relation (all splits) that have the donor-only fact's answer, averaged over the facts. "
+    "This is my adaptation of the sweeps' within-relation rate to facts that are not themselves among the shared facts.",
+    "The \"address\" reading's median of transfer minus best control on stored facts is taken over all pairs with stored facts; the value over evaluable pairs only is given beside it.",
+    "Each row-slice cell is its own run on validation donor-only facts only, so its batches differ from the selected-cell run on validation and test facts together; "
+    "the Question 2 table does not use the slice.",
+    "LP without exclusions reaches large negative values in cells where a validation key has a massive norm (`lp_no_exclusion` in direction_surfaces.csv); "
+    "its ρ is rank-based and is reported as fixed, but its values are not comparable with the primary variant's.",
+    "Recipient keys of donor-only facts were extracted in this run (batch 16, the generate-prefill path, stored as float16 like the cache) and kept in memory only; they are not saved.",
+    "The time table counts the logged steps (wall-clock, model loading included). Writing code, tests and this report between steps is not in it.",
+]
+
+
 def arrow(p: str) -> str:
     return p.replace("__to__", "→")
 
@@ -812,10 +839,7 @@ def section() -> list[str]:
     L += ["### GPU time (Block K)", "", f"From `{LOGS}/gpu_time.log` (wall-clock seconds, model loading included); entries named `K…`.", "", "| run | seconds |", "|---|---|"]
     L += [f"| {n}{'' if rc == 0 else f' (rc={rc})'} | {t} |" for n, rc, t in times]
     L += [f"| **total** | **{total}** ({total / 60:.1f} min of the {CAP_SECONDS // 60} min cap) |", ""]
-    extra = os.path.join(ANSWER, "flags.md")
-    if os.path.exists(extra):
-        with open(extra, encoding="utf-8") as f:
-            L += f.read().rstrip("\n").split("\n")
+    L += ["### Flags (Block K)", ""] + [f"{i}. {t}" for i, t in enumerate(FLAGS, 1)]
     return L
 
 

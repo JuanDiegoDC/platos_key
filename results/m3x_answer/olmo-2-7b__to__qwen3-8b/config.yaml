@@ -1,0 +1,21 @@
+step: m3x_blockk answer
+label: exploratory (after Milestone 3)
+config: configs/m3_sweep.yaml
+pair: olmo-2-7b__to__qwen3-8b
+layer_A: 20
+layer_B: 14
+batch_size: 64
+max_new_tokens: 8
+n_boot: 1000
+pairing_seed: 0
+control_seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+slice: all
+self_swap_on_stored_facts: true
+key_batch_size: 16
+recipient_hf_id: Qwen/Qwen3-8B-Base
+expectation_commit: 55536d6

@@ -1,0 +1,12 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  90%|█████████ | 263/291 [00:00<00:00, 2612.28it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 2778.73it/s]
+checks llama-3.1-8b: 276 donor-only facts, stored 96.7% (a 72.5%, b 44.6%, c 92.0%); skipped a 14, b 0; flagged c 0  [load 10 s, checks 39 s]
+recipient keys: (276, 32, 4096)  [1 s]
+olmo-2-7b__to__llama-3.1-8b: reproduction at (22, 10): rerun 0.4076, saved 0.4076, outcomes changed 0
+olmo-2-7b__to__llama-3.1-8b: donor-only 153 (paired 141, no partner 12); not stored n 4, transfer 0.000, self-swap 0.000, best control 0.000 -> not evaluable; stored n 137, transfer 0.270, best control 0.007
+olmo-2-7b__to__llama-3.1-8b: LP cell (22, 18) test 0.018 (validation cell 0.408, template cell 0.390)  [41 s]
+deepseek-7b__to__llama-3.1-8b: reproduction at (18, 10): rerun 0.4130, saved 0.4130, outcomes changed 0
+deepseek-7b__to__llama-3.1-8b: donor-only 122 (paired 113, no partner 9); not stored n 3, transfer 0.333, self-swap 0.000, best control 0.000 -> not evaluable; stored n 110, transfer 0.400, best control 0.018
+deepseek-7b__to__llama-3.1-8b: LP cell (22, 18) test 0.006 (validation cell 0.413, template cell 0.385)  [38 s]
+qwen3-8b__to__llama-3.1-8b: reproduction at (32, 10): rerun 0.4349, saved 0.4349, outcomes changed 0
+qwen3-8b__to__llama-3.1-8b: donor-only 132 (paired 123, no partner 9); not stored n 5, transfer 0.000, self-swap 0.000, best control 0.000 -> not evaluable; stored n 118, transfer 0.322, best control 0.008
+qwen3-8b__to__llama-3.1-8b: LP cell (28, 18) test 0.004 (validation cell 0.435, template cell 0.446)  [37 s]

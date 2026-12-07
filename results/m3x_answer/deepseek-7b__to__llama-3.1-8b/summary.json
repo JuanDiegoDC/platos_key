@@ -1,0 +1,267 @@
+{
+  "label": "exploratory (after Milestone 3)",
+  "pair": "deepseek-7b__to__llama-3.1-8b",
+  "donor": "deepseek-7b",
+  "recipient": "llama-3.1-8b",
+  "layer_A": 18,
+  "layer_B": 10,
+  "n_layers_A": 30,
+  "n_layers_B": 32,
+  "n_donor_only": 122,
+  "n_paired": 113,
+  "n_skipped_no_partner": 9,
+  "n_paired_by_split": {
+    "test": 58,
+    "val": 55
+  },
+  "map_at_cell": {
+    "s": 0.07393189597870828,
+    "n_excluded": 3,
+    "n_train_kept": 904
+  },
+  "reproduction": {
+    "n": 322,
+    "n_flipped": 0,
+    "flip_share": 0.0,
+    "acc_saved": 0.41304347826086957,
+    "acc_rerun": 0.41304347826086957,
+    "s_saved": 0.07393189597870828,
+    "s_rerun": 0.07393189597870828
+  },
+  "groups": {
+    "not_stored": {
+      "n": 3,
+      "transfer": {
+        "mean": 0.3333333333333333,
+        "lo": 0.0,
+        "hi": 1.0,
+        "n": 3,
+        "n_boot": 1000
+      },
+      "self_swap": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 3,
+        "n_boot": 1000
+      },
+      "controls": {
+        "random_map_per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "random_map_max": 0.0,
+        "shuffled": 0.0,
+        "recipient_mean": 0.0,
+        "no_swap": 0.0
+      },
+      "best_control": 0.0,
+      "transfer_minus_best_control_points": 33.33333333333333,
+      "transfer_minus_self_swap": {
+        "mean": 0.3333333333333333,
+        "lo": 0.0,
+        "hi": 1.0,
+        "n": 3,
+        "n_boot": 1000
+      },
+      "transfer_minus_max_self_swap_best_control_points": 33.33333333333333,
+      "chance_within_relation": {
+        "rate": 0.030836608035889904,
+        "n": 3,
+        "n_without_shared_fact_in_relation": 0
+      }
+    },
+    "stored": {
+      "n": 110,
+      "transfer": {
+        "mean": 0.4,
+        "lo": 0.3090909090909091,
+        "hi": 0.4909090909090909,
+        "n": 110,
+        "n_boot": 1000
+      },
+      "self_swap": {
+        "mean": 0.32727272727272727,
+        "lo": 0.24545454545454545,
+        "hi": 0.4090909090909091,
+        "n": 110,
+        "n_boot": 1000
+      },
+      "controls": {
+        "random_map_per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.01818181818181818
+        ],
+        "random_map_max": 0.01818181818181818,
+        "shuffled": 0.00909090909090909,
+        "recipient_mean": 0.0,
+        "no_swap": 0.0
+      },
+      "best_control": 0.01818181818181818,
+      "transfer_minus_best_control_points": 38.18181818181819,
+      "transfer_minus_self_swap": {
+        "mean": 0.07272727272727272,
+        "lo": 0.0,
+        "hi": 0.15454545454545454,
+        "n": 110,
+        "n_boot": 1000
+      },
+      "transfer_minus_max_self_swap_best_control_points": 7.272727272727275,
+      "chance_within_relation": {
+        "rate": 0.027419704121042946,
+        "n": 110,
+        "n_without_shared_fact_in_relation": 0
+      }
+    },
+    "all": {
+      "n": 113,
+      "transfer": {
+        "mean": 0.39823008849557523,
+        "lo": 0.30973451327433627,
+        "hi": 0.49557522123893805,
+        "n": 113,
+        "n_boot": 1000
+      },
+      "self_swap": {
+        "mean": 0.3185840707964602,
+        "lo": 0.23871681415929205,
+        "hi": 0.3984513274336281,
+        "n": 113,
+        "n_boot": 1000
+      },
+      "controls": {
+        "random_map_per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.017699115044247787
+        ],
+        "random_map_max": 0.017699115044247787,
+        "shuffled": 0.008849557522123894,
+        "recipient_mean": 0.0,
+        "no_swap": 0.0
+      },
+      "best_control": 0.017699115044247787,
+      "transfer_minus_best_control_points": 38.05309734513275,
+      "transfer_minus_self_swap": {
+        "mean": 0.07964601769911504,
+        "lo": 0.0,
+        "hi": 0.15951327433628298,
+        "n": 113,
+        "n_boot": 1000
+      },
+      "transfer_minus_max_self_swap_best_control_points": 7.964601769911505,
+      "chance_within_relation": {
+        "rate": 0.02751041838426898,
+        "n": 113,
+        "n_without_shared_fact_in_relation": 0
+      }
+    }
+  },
+  "evaluable": false,
+  "verdict_not_stored": "not evaluable",
+  "shared_test_transfer_at_cell": {
+    "mean": 0.41304347826086957,
+    "lo": 0.36335403726708076,
+    "hi": 0.4690217391304347,
+    "n": 322,
+    "n_boot": 1000
+  },
+  "shared_self_swap_test_at_selected_layer": {
+    "mean": 0.48757763975155277,
+    "lo": 0.4378105590062112,
+    "hi": 0.5434782608695652,
+    "n": 322,
+    "n_boot": 1000
+  },
+  "shared_best_control": 0.012422360248447204,
+  "slice": {
+    "mode": "all",
+    "shared": {
+      "n": 344,
+      "by_layer_A": {
+        "0": 0.07848837209302326,
+        "2": 0.10755813953488372,
+        "4": 0.1686046511627907,
+        "6": 0.21511627906976744,
+        "8": 0.33430232558139533,
+        "10": 0.35755813953488375,
+        "12": 0.3691860465116279,
+        "14": 0.3953488372093023,
+        "16": 0.3953488372093023,
+        "18": 0.4418604651162791,
+        "20": 0.4273255813953488,
+        "22": 0.4273255813953488,
+        "24": 0.41569767441860467,
+        "26": 0.40406976744186046,
+        "28": 0.40988372093023256
+      },
+      "peak_donor_depth": 0.7999999999999999
+    },
+    "stored": {
+      "n": 55,
+      "by_layer_A": {
+        "0": 0.07272727272727272,
+        "2": 0.10909090909090909,
+        "4": 0.18181818181818182,
+        "6": 0.2909090909090909,
+        "8": 0.34545454545454546,
+        "10": 0.32727272727272727,
+        "12": 0.4,
+        "14": 0.4,
+        "16": 0.43636363636363634,
+        "18": 0.41818181818181815,
+        "20": 0.41818181818181815,
+        "22": 0.41818181818181815,
+        "24": 0.4,
+        "26": 0.4,
+        "28": 0.41818181818181815
+      },
+      "peak_donor_depth": 0.7000000000000001
+    },
+    "not_stored": {
+      "n": 0
+    }
+  },
+  "lp_cell": {
+    "layer_A": 22,
+    "layer_B": 18,
+    "lp": 0.46498836878553307,
+    "val_transfer": 0.020348837209302327,
+    "test": {
+      "mean": 0.006211180124223602,
+      "lo": 0.0,
+      "hi": 0.015527950310559006,
+      "n": 322,
+      "n_boot": 1000
+    },
+    "reused": null,
+    "validation_cell_test": {
+      "mean": 0.41304347826086957,
+      "lo": 0.36335403726708076,
+      "hi": 0.4690217391304347,
+      "n": 322,
+      "n_boot": 1000
+    },
+    "template_cell": {
+      "layer_A": 24,
+      "layer_B": 10,
+      "test": {
+        "mean": 0.38509316770186336,
+        "lo": 0.33540372670807456,
+        "hi": 0.43788819875776397,
+        "n": 322,
+        "n_boot": 1000
+      }
+    }
+  },
+  "self_swap_on_stored_facts": true,
+  "seconds": 38.2
+}

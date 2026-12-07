@@ -72,3 +72,15 @@ Written by `scripts/m3x_blockj.py` at commit df2a19ea561a5988dfeaf29d4ee247da25e
 Map A's rule is applied to a **pair's** training facts (the facts both models recall), so its median differs slightly from `median_train_norm`, which uses
 the model's own training facts. To reproduce a pair's flags from `key_norms.parquet`: take the rows of the two models with `split == "train"` whose `fact_id`
 is in both, and compare each `norm` with 5 × the median `norm` of those rows at the layer.
+
+## Block K files (exploratory, after Milestone 3)
+
+Written by `scripts/m3x_blockk.py report` at commit 1d055b3387fa7dd1dfccf2b170f1029648f18261 from saved runs only. Definitions: `notes/m3x_blockk_expectation.md` (commit 55536d6).
+Transfer and controls are in points (0–100); LP and ρ are unitless; depth = (layer + 1) / layers.
+
+| file | content | source |
+|---|---|---|
+| direction.csv | one row per directed pair of both milestones (24 rows): Spearman ρ across grid cells between each linear-predictivity variant (`rho_lp` = primary: α = 0.1 with map A's exclusions; `rho_lp_alpha_0.01`, `rho_lp_alpha_1`, `rho_lp_no_exclusion`) and the map A validation transfer surface; `rho_T`, `rho_mknn_raw`, `rho_cka_raw` copied from pairs.csv; LP peak and transfer peak (centroid of cells at least 90% of the maximum; donor depth, recipient depth); `miss` = distance between them, `D`, `D_over_2` from peaks.csv; the LP-selected cell with its LP and validation transfer; validation-selected and template-selected cells; for Milestone 3, test transfer at the three cells with 95% bootstrap CI (`lp_cell_test_reused` says when saved outcomes were reused); the reverse-direction LP peak on the same axes and the distance between the two directional LP peaks | `results/m3x_direction/summary.json`, `results/m3x_answer/<pair>/summary.json` (`lp_cell`) |
+| direction_surfaces.csv | one row per pair and grid cell (9548 rows): `lp` (primary), `lp_alpha_0.01`, `lp_alpha_1`, `lp_no_exclusion`, `lp_reverse` (LP of the opposite direction at the same pair of layers), `val_transfer_A` (fraction), `n_fit` (training facts in the fit), `n_eval`, `n_eval_left_out` (validation facts left out by the 5× rule), `n_val` | `results/m3x_direction/surfaces.parquet` |
+| answer.csv | one row per Milestone 3 pair and group of donor-only facts (`not_stored`, `stored`, `all`): n, transfer, self-swap, the controls and the best control, transfer − max(self-swap, best control), the paired difference transfer − self-swap with its CI, the within-relation chance rate, the shared-fact test transfer at the same cell, and the verdict (not-stored rows) | `results/m3x_answer/<pair>/summary.json` |
+| answer_slices.csv | per Milestone 3 pair, donor grid layer and group (`shared` = the sweep's validation facts, `stored`, `not_stored` = validation donor-only facts): transfer along the row of the selected recipient layer, with the row's peak donor depth | `results/m3x_answer/<pair>/summary.json` (`slice`), `results/m3_sweep/A_outlier_excluded/<pair>/val_grid.parquet` |

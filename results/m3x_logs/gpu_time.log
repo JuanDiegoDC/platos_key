@@ -21,3 +21,11 @@ START J2_threshold_qwen3-8b 2026-12-06T22:04:54+00:00
 END J2_threshold_qwen3-8b rc=0 seconds=19
 START K2_direction 2026-12-07T23:26:25+00:00
 END K2_direction rc=0 seconds=209
+START K3_answer_qwen3-8b 2026-12-07T23:30:45+00:00
+END K3_answer_qwen3-8b rc=0 seconds=402
+START K3_answer_olmo-2-7b 2026-12-07T23:37:34+00:00
+END K3_answer_olmo-2-7b rc=0 seconds=293
+START K3_answer_deepseek-7b 2026-12-07T23:42:27+00:00
+END K3_answer_deepseek-7b rc=0 seconds=284
+START K3_answer_llama-3.1-8b 2026-12-07T23:47:11+00:00
+END K3_answer_llama-3.1-8b rc=0 seconds=171

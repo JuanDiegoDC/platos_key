@@ -1,0 +1,35 @@
+{
+  "label": "exploratory (after Milestone 3)",
+  "recipient": "llama-3.1-8b",
+  "git": {
+    "commit": "1d055b3387fa7dd1dfccf2b170f1029648f18261",
+    "dirty": true
+  },
+  "seed": 0,
+  "max_new_tokens": 8,
+  "batch_size_generation": 32,
+  "batch_size_scoring": 128,
+  "n_donor_only_union": 276,
+  "n_stored": 267,
+  "share_stored": 0.967391304347826,
+  "n_pass_a": 200,
+  "n_pass_b": 123,
+  "n_pass_c": 254,
+  "n_skipped_a_fewer_than_3_examples": 14,
+  "n_skipped_b": 0,
+  "b_skip_reasons": {},
+  "n_flagged_c": 0,
+  "n_flagged_c_candidates": 0,
+  "by_source": {
+    "counterfact": {
+      "n": 156,
+      "n_stored": 153
+    },
+    "lre": {
+      "n": 120,
+      "n_stored": 114
+    }
+  },
+  "seconds_model_load": 10.0,
+  "seconds_checks": 38.8
+}

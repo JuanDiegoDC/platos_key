@@ -1,0 +1,35 @@
+{
+  "label": "exploratory (after Milestone 3)",
+  "recipient": "qwen3-8b",
+  "git": {
+    "commit": "1d055b3387fa7dd1dfccf2b170f1029648f18261",
+    "dirty": true
+  },
+  "seed": 0,
+  "max_new_tokens": 8,
+  "batch_size_generation": 32,
+  "batch_size_scoring": 128,
+  "n_donor_only_union": 843,
+  "n_stored": 707,
+  "share_stored": 0.8386714116251482,
+  "n_pass_a": 457,
+  "n_pass_b": 199,
+  "n_pass_c": 665,
+  "n_skipped_a_fewer_than_3_examples": 13,
+  "n_skipped_b": 0,
+  "b_skip_reasons": {},
+  "n_flagged_c": 0,
+  "n_flagged_c_candidates": 0,
+  "by_source": {
+    "counterfact": {
+      "n": 369,
+      "n_stored": 311
+    },
+    "lre": {
+      "n": 474,
+      "n_stored": 396
+    }
+  },
+  "seconds_model_load": 8.6,
+  "seconds_checks": 122.3
+}

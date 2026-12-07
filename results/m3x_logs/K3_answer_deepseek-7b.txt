@@ -1,0 +1,13 @@
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+Loading weights:   0%|          | 0/273 [00:00<?, ?it/s]Loading weights: 100%|██████████| 273/273 [00:00<00:00, 12453.72it/s]
+checks deepseek-7b: 736 donor-only facts, stored 81.1% (a 52.3%, b 24.7%, c 71.1%); skipped a 29, b 0; flagged c 0  [load 7 s, checks 87 s]
+recipient keys: (736, 30, 4096)  [2 s]
+llama-3.1-8b__to__deepseek-7b: reproduction at (20, 8): rerun 0.4658, saved 0.4658, outcomes changed 0
+llama-3.1-8b__to__deepseek-7b: donor-only 582 (paired 563, no partner 19); not stored n 116, transfer 0.121, self-swap 0.009, best control 0.009 -> answer carried; stored n 447, transfer 0.204, best control 0.007
+llama-3.1-8b__to__deepseek-7b: LP cell (24, 24) test 0.000 (validation cell 0.466, template cell 0.419)  [81 s]
+olmo-2-7b__to__deepseek-7b: reproduction at (24, 10): rerun 0.4432, saved 0.4432, outcomes changed 0
+olmo-2-7b__to__deepseek-7b: donor-only 266 (paired 245, no partner 21); not stored n 20, transfer 0.200, self-swap 0.050, best control 0.000 -> not evaluable; stored n 225, transfer 0.227, best control 0.013
+olmo-2-7b__to__deepseek-7b: LP cell (24, 22) test 0.000 (validation cell 0.443, template cell 0.432)  [56 s]
+qwen3-8b__to__deepseek-7b: reproduction at (30, 10): rerun 0.4395, saved 0.4395, outcomes changed 0
+qwen3-8b__to__deepseek-7b: donor-only 218 (paired 208, no partner 10); not stored n 22, transfer 0.273, self-swap 0.045, best control 0.000 -> not evaluable; stored n 186, transfer 0.215, best control 0.005
+qwen3-8b__to__deepseek-7b: LP cell (32, 24) test 0.000 (validation cell 0.439, template cell 0.439)  [47 s]

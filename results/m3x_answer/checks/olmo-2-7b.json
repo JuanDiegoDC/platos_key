@@ -1,0 +1,35 @@
+{
+  "label": "exploratory (after Milestone 3)",
+  "recipient": "olmo-2-7b",
+  "git": {
+    "commit": "1d055b3387fa7dd1dfccf2b170f1029648f18261",
+    "dirty": true
+  },
+  "seed": 0,
+  "max_new_tokens": 8,
+  "batch_size_generation": 32,
+  "batch_size_scoring": 128,
+  "n_donor_only_union": 692,
+  "n_stored": 577,
+  "share_stored": 0.8338150289017341,
+  "n_pass_a": 370,
+  "n_pass_b": 180,
+  "n_pass_c": 500,
+  "n_skipped_a_fewer_than_3_examples": 1,
+  "n_skipped_b": 0,
+  "b_skip_reasons": {},
+  "n_flagged_c": 0,
+  "n_flagged_c_candidates": 0,
+  "by_source": {
+    "counterfact": {
+      "n": 293,
+      "n_stored": 241
+    },
+    "lre": {
+      "n": 399,
+      "n_stored": 336
+    }
+  },
+  "seconds_model_load": 17.8,
+  "seconds_checks": 89.3
+}

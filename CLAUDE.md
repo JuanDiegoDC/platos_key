@@ -13,7 +13,7 @@ The hypotheses, outcome measures and decision thresholds are fixed in two regist
 - `PREREGISTRATION.md` = Registration 1 (OSF https://osf.io/zb4pu, 1 Dec 2026): the record for Milestone 1. Gate 1 failed (1 of 6 pairs), so P1–P4 on Milestone 1 pairs are exploratory.
 - `PREREGISTRATION_2.md` = Registration 2 (OSF https://osf.io/vw5d4, filed 3 Dec 2026, embargoed; commit 5bd8420): the confirmatory plan for Milestone 2. Where Registration 2 and this file disagree, Registration 2 wins; fix this file.
 
-Target: arXiv preprint and ICML 2027 submission (abstract 14 Jan 2027, full paper 22 Jan 2027).
+Target: arXiv preprint (early January 2027).
 
 ## Ground rules
 
@@ -171,7 +171,7 @@ Analysis scripts:
 
 - Figures first: (1) the puzzle and the answer; (2) similarity profiles raw versus standardized; (3) predictor versus transfer; (4) probe-restricted versus PCA-restricted curves; (5) toy theory.
 - ICML LaTeX template in `paper/`. Every number in the paper is generated into a `.tex` macros file by a script reading `results/`.
-- Generative-AI use must be disclosed in the submission, as ICML 2027 requires.
+- Generative-AI use is disclosed in the paper (AI Use Statement).
 
 ## Tests (`tests/`)
 

@@ -17,5 +17,14 @@ results/**/*.safetensors
 data/relations_repo/
 data/counterfact/
 
-# paper build
-paper/*.aux paper/*.log paper/*.out paper/*.bbl paper/*.blg paper/*.synctex.gz
+# paper build outputs (the named preprint is kept as paper/read_late_write_early.pdf)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/main.pdf
+paper/preprint.pdf

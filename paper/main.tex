@@ -1,0 +1,665 @@
+% Paper source, in the icml2027 style (icml2027.sty, icml2027.bst).
+% Two builds from this one source:
+%   main.tex      anonymous build: icml2027 hides the author block and adds line numbers;
+%   preprint.tex  named preprint for arXiv: it defines \preprintbuild, which loads icml2027 with [preprint].
+% The style file sets page size, fonts, spacing, headings and captions; nothing here changes them.
+\documentclass{article}
+
+\newif\ifanonymous
+\ifdefined\preprintbuild \anonymousfalse \else \anonymoustrue \fi
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}  % before icml2027, as in the ICML example
+\ifanonymous
+  \usepackage{icml2027}
+\else
+  \usepackage[preprint]{icml2027}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{xspace}
+
+% Where the registrations, code and results are found: the repository in the preprint, the supplementary material
+% in the anonymous build, which has no identifying links.
+\ifanonymous
+  \newcommand{\repo}{the supplementary material\xspace}
+\else
+  \newcommand{\repo}{the repository\xspace}
+\fi
+
+\input{numbers}
+
+\newcommand{\pct}{\%\xspace}
+\xspaceaddexceptions{\pct}  % a number macro followed by \pct gets no space before the percent sign
+\newcommand{\Mone}{Milestone~1\xspace}
+\newcommand{\Mtwo}{Milestone~2\xspace}
+\newcommand{\Mthree}{Milestone~3\xspace}
+
+\icmltitlerunning{Read Late, Write Early: Why Geometric Similarity Misses Where One LLM Can Use Another's Representations}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{Read Late, Write Early: Why Geometric Similarity Misses\texorpdfstring{\\}{ }Where One LLM Can Use Another's Representations}
+
+  % Shown only in the preprint build; icml2027 replaces it with "Anonymous Authors" in the anonymous build.
+  \begin{icmlauthorlist}
+    \icmlauthor{Juan Diego Donneys}{ind}
+  \end{icmlauthorlist}
+  \icmlaffiliation{ind}{Independent Researcher, Panama, Republic of Panama}
+  \icmlcorrespondingauthor{Juan Diego Donneys}{jddonneys@gmail.com}
+
+  \icmlkeywords{representation similarity, model stitching, activation patching, factual recall, preregistration}
+
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}  % required even when empty
+
+% One paragraph, roughly 4-6 sentences.
+\begin{abstract}
+Plato's Key \citep{cheng2026platoskeyarxiv,cheng2026platoskey} showed that a rotation and scale let one language model use another's hidden
+state as the key for recalling a fact, and that layers picked by geometric similarity transfer less. In three
+preregistered studies on eight base models (24 directed pairs), transfer is directional: the donor's key works best
+read late (median relative depth \AllDonorPeakMedian) and written early into the recipient (median
+\AllRecipPeakMedian), in every pair. A similarity score is the same in both directions, so its peak must miss both
+transfer peaks by at least half their distance; mutual nearest neighbours and CKA sit on this bound, and a
+directional score, linear predictivity, runs against transfer. A depth template frozen before four new models were
+run predicts their transfer surfaces (median Spearman $\rho=\HtwoRhoT$; mutual nearest neighbours \HtwoRhoKnn) and
+picks layers that keep a median \HthreeRatio of the transfer found by search. In an exploratory test, late donor keys
+made recipients produce answers that, by three checks, they do not store (\AnsPoolNotStoredPct\pct of such facts,
+against \AnsPoolNotStoredSelfPct\pct with their own keys), mostly answers the map was fitted on (\AnsSeenPct\pct,
+against \AnsUnseenPct\pct for answers it never saw). Three registered mechanisms
+based on low-variance directions failed, and giant first-token activations explain the pairs where the map broke.
+\end{abstract}
+
+% =====================================================================================================
+\section{Introduction}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_mirror.pdf}
+\caption{\textbf{Transfer in the two directions peaks at mirror-image layer pairs; similarity, the same in both directions, peaks between them.} Llama-3.1-8B and OLMo-2-7B on one plane, with Llama's relative depth on the horizontal axis and OLMo-2's on
+the vertical axis. (a) Validation transfer from Llama to OLMo-2 (map A); (b) from OLMo-2 to Llama, drawn on the same
+plane, so OLMo-2 is now the donor; (c) mutual kNN ($k=10$) between the two models' raw keys on the validation facts,
+the same for both directions. Markers: each direction's transfer peak and the similarity peak (centroids of cells at
+or above 90\% of the maximum). Dashed line: equal relative depth. \Mthree, confirmatory.}
+\label{fig:mirror}
+\end{figure*}
+
+Language models trained separately, on different data, can represent the world in compatible ways. The Platonic
+Representation Hypothesis \citep{huh2024platonic} argues that representations converge as models grow and measures
+the convergence with similarity scores such as mutual nearest neighbours. Plato's Key
+\citep{cheng2026platoskeyarxiv,cheng2026platoskey} tested a functional version of the claim on factual recall. A rotation and one global scale, fitted in closed form on
+a few thousand facts that two models both know, map one model's hidden state at the last token of a subject into the
+other model, which then produces the first model's answer. Across 132 directed pairs of 12 base models the swap
+reached a median 40.3\% against 56.5\% when the recipient used its own states, and choosing layers by
+representational similarity instead of by transfer cut it to 9.1--28.4\% \citep{cheng2026platoskeyarxiv}: geometric
+similarity does not guarantee functional transfer.
+
+This paper asks why similarity misses where transfer works, and what predicts it instead. We reimplemented the swap
+and ran three studies whose hypotheses, outcome measures and decision thresholds we registered on OSF before the data
+existed (Section~\ref{sec:setup}). Our findings:
+
+\begin{itemize}
+\item \textbf{Transfer is directional.} Across 24 directed pairs of eight 7--9B base models, the donor's key works
+  best when read from a late layer (relative depth \AllDonorPeakMin--\AllDonorPeakMax) and written into an early layer
+  of the recipient (\AllRecipPeakMin--\AllRecipPeakMax). The gap has a 95\% interval above zero in every pair
+  (Section~\ref{sec:direction}).
+\item \textbf{Symmetric scores are bounded away from transfer.} A similarity score between two models' keys does not
+  depend on which model is the donor (Figure~\ref{fig:mirror}). Its peak on a common plane must miss the two directions' transfer peaks by at
+  least half their distance, and mutual kNN and CKA sit on this floor (Section~\ref{sec:similarity}).
+\item \textbf{Direction alone does not rescue geometry.} Linear predictivity from the donor's keys to the
+  recipient's, a score that does depend on direction, runs against transfer and peaks where both models are deep
+  (Section~\ref{sec:lp}).
+\item \textbf{Relative depth predicts transfer on unseen models.} A rank-one template of donor and recipient depth,
+  frozen before four new models were run, predicts their transfer surfaces with median $\rho=\HtwoRhoT$ and selects
+  good layers with no search (Section~\ref{sec:template}).
+\item \textbf{The late key carries answers the map has seen.} Donor keys make recipients produce answers they do not
+  store, which the recipient's own key for the same subject does not, but mostly answers that the map was fitted on
+  (Section~\ref{sec:answer}).
+\item \textbf{Failed predictions.} Four registered mechanisms tied to low-variance directions and spectra failed
+  (Section~\ref{sec:failed}). A fifth, that a missing start token marks the models whose keys need a robust map, failed
+  for one of its two models; measuring the activations directly explains why (Section~\ref{sec:firsttoken}).
+\end{itemize}
+
+Appendix~\ref{app:registrations} lists the registrations, a dated log of every departure from them, and where to
+find the code and saved results behind every number and figure.
+
+% =====================================================================================================
+\section{Setup}\label{sec:setup}
+
+\paragraph{Facts.} We use the factual relations of \citet{hernandez2024linearity} with CounterFact facts
+\citep{meng2022rome} added under the same filter, and keep relations with at least 20 effective answers:
+\nFactsPrimary facts in \nRelationsPrimary relations. Each prompt ends just before the answer (``The capital city of
+France is''). A model recalls a fact if its greedy continuation of up to eight tokens starts with the answer, after
+leading whitespace and punctuation are stripped and case is ignored. A pair of models uses the facts that both recall.
+Subjects are split 60/20/20 into training, validation and test sets once, so that no subject crosses splits.
+
+\paragraph{Keys, swap and map.} A fact's key in a model is the residual-stream state at the last token of the
+subject, read at the output of a decoder block. To swap, we run the recipient on the prompt of another subject of the
+same relation with a different answer and, during the prefill pass only, replace its state at layer $\ell_B$ and the
+last subject token with the donor's mapped key from layer $\ell_A$. The swap succeeds if the recipient's continuation
+starts with the donor's answer. As in Plato's Key, the map is orthogonal Procrustes \citep{schonemann1966procrustes}
+with one global scale, fitted in closed form on training facts:
+\begin{equation}
+\hat z_B = \mu_B + s\,R\,(z_A-\mu_A),\qquad s=\frac{\|Z_B\|_F}{\|Z_A\|_F},
+\end{equation}
+with $R=UV^{\top}$ from the singular value decomposition $Z_B^{\top}Z_A=U\Sigma V^{\top}$,
+where $Z_A$ and $Z_B$ hold the two models' centred training keys and $\mu_A,\mu_B$ their means. With fewer training
+facts than hidden dimensions, $R$ is fixed only on the span of the training keys. \Mtwo completed it with a random
+orthogonal block (seed 0); later analyses use the map restricted to the span, which we call map F. \emph{Map A},
+introduced after \Mtwo and registered for \Mthree, leaves out of the fit every training fact whose key norm, on either
+side, exceeds five times the median norm at that layer, and is otherwise map F (Section~\ref{sec:firsttoken}).
+
+\paragraph{Surfaces and peaks.} For each pair we fit a map at every cell of a grid of (donor layer, recipient layer)
+that covers the full depth of both models (every layer for models with at most 28 layers, otherwise every second
+layer) and record validation transfer. A model with $L$ blocks has relative depth $(\ell+1)/L$ at block $\ell$. The
+peak of a surface is the mean position of the cells whose value is at least 90\% of its maximum, and $\Delta$ is the
+donor depth of the peak minus its recipient depth. We report test transfer at the validation-selected cell with a 95\%
+bootstrap interval over test facts.
+
+\paragraph{Controls and criteria.} Each pair reports four controls on test at its selected cell: random semi-orthogonal
+maps with the same means and scale (five seeds), Procrustes fitted on shuffled correspondences, the recipient's mean
+key in place of the mapped key, and the unpatched recipient. A self-swap reference inserts the recipient's own key for
+one subject into its own prompt for another. A pair meets the registered criteria if its test transfer is above zero,
+at least ten times its best control and at least half its self-swap reference.
+
+\paragraph{Models and registrations.} Table~\ref{tab:design} lists the three studies and their models
+\citep{jiang2023mistral,deepseek2024llm,grattafiori2024llama3,gemma2024gemma2,qwen2024qwen25,olmo2024olmo2,qwen2025qwen3}. Each was registered on OSF
+before its models were run \citep{nosek2018preregistration}; each set a gate that the pairs had to pass before its
+hypotheses counted as confirmatory. Everything we call exploratory was decided after the data of its study existed.
+
+\begin{table}[t]
+\centering
+\small
+\caption{The three studies (Milestones 1--3), their models and registered outcomes. All models are base
+(pretrained) checkpoints.}
+\label{tab:design}
+\begin{tabular}{@{}p{0.06\linewidth}p{0.45\linewidth}p{0.37\linewidth}@{}}
+\toprule
+& Models (directed pairs) & Registered outcome \\
+\midrule
+M1 & Qwen2.5-1.5B, Granite-3.1-2B, Llama-3.2-3B (6) & Gate failed (\MoneNpass of \MoneNpairs); all further analyses exploratory \\
+M2 & Qwen2.5-7B, Mistral-7B-v0.3, Gemma-2-9B, Falcon3-7B (12) & Gate passed (\MtwoNpass of \MtwoNpairs); P5 supported, P1--P4 not \\
+M3 & Llama-3.1-8B, OLMo-2-7B, DeepSeek-LLM-7B, Qwen3-8B (12) & Gate passed (\GateOneCpass of 12); H1--H4 supported, H5 not \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================================================
+\section{Transfer Is Directional}\label{sec:direction}
+
+The swap works in all three studies. In \Mtwo, \MtwoNpass of \MtwoNpairs pairs met the criteria under the registered
+map. The three that failed all had Qwen2.5-7B as recipient, with test transfer of \MtwoQwenRecipTransfer\pct against
+self-swap references of \MtwoQwenRecipSelfMin--\MtwoQwenRecipSelfMax\pct; Section~\ref{sec:firsttoken} traces this to
+a handful of giant keys. Under map A all \MtwoAnPass pairs meet the criteria, and transfer into Qwen2.5 is
+\MtwoQwenRecipTransferA\pct. In \Mthree all 12 pairs met the criteria, with test transfer of
+\MthreeTransferMin--\MthreeTransferMax\pct (median \MthreeTransferMedian\pct), a median \MthreeSelfRatioMedian of the
+self-swap reference, and every control at or below \MthreeBestControlMax\pct against a within-relation chance rate of
+\MthreeChanceMin--\MthreeChanceMax\pct. Plato's Key reports a median 40.3\% and 72.5\% of self-swap over 132
+directed pairs \citep{cheng2026platoskeyarxiv}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_peaks.pdf}
+\caption{\textbf{Transfer peaks late in the donor and early in the recipient, in all 24 directed pairs.} Filled: the donor's relative depth at the peak of the
+validation transfer surface (map A); open: the recipient's. The peak is the centroid of cells at or above 90\% of
+the surface maximum. \Mthree is confirmatory (Registration~3); \Mtwo under map A is exploratory.}
+\label{fig:peaks}
+\end{figure}
+
+Figure~\ref{fig:peaks} shows where it works. In each of the 24 pairs, the donor's key is best read from a late layer
+(relative depth \AllDonorPeakMin--\AllDonorPeakMax, median \AllDonorPeakMedian) and best written into an early layer of
+the recipient (\AllRecipPeakMin--\AllRecipPeakMax, median \AllRecipPeakMedian). The registered test of this asymmetry
+passed in both confirmatory studies, with median $\Delta=\PfiveDelta$ over the \PfiveN pairs included in \Mtwo (P5)
+and $\Delta=\HoneDelta$ over the 12 pairs of \Mthree (H1); every per-pair 95\% interval lay above zero. Over all 24
+pairs under map A, $\Delta$ ranges from \AllDeltaMin to \AllDeltaMax and its lowest interval bound is
+\AllDeltaLoMin.
+
+\Mone had pointed the same way. Its registered gate required both selected layers to lie between 15\% and 50\% of the
+depth, a window we took from Plato's Key's report that transfer peaks at 22--38\% of the depth, and it failed
+(\MoneNpass of \MoneNpairs pairs) mostly because the selected donor layer lay past the middle (\MoneDonorAboveHalf
+pairs). Its paper searches only layers before factual readout and selects donor layers at a median 42\% of depth and
+recipient layers at 28\% \citep{cheng2026platoskeyarxiv}. With both layers searched over the full depth, the
+recipient's peak falls near that range and the donor's lies well beyond it, at or after the layer where the donor has
+built the answer in the pairs we checked (Appendix~\ref{app:exploratory}).
+
+The asymmetry is mostly a cross-model effect. Swapping a model's own keys between two of its own layers gives the same
+sign but a much smaller gap ($\Delta=\WithinDeltaMin$ to \WithinDeltaMax in the four \Mtwo models; exploratory).
+
+% =====================================================================================================
+\section{Why Similarity Misses}\label{sec:similarity}
+
+\subsection{Registered Mechanisms That Failed}\label{sec:failed}
+
+We registered \Mtwo around a hypothesis about where the swapped information lives: in low-variance directions of the
+key, which similarity scores dominated by a few high-variance directions would underweight. None of its four
+predictions held. Standardizing each dimension of the keys did not move the mutual kNN peak toward the transfer peak
+(median distance \PoneDistRaw before and \PoneDistZ after) and lowered its correlation with transfer (median Spearman
+$\rho$ from \PoneRhoRaw to \PoneRhoZ; P1). A recipient-side answer probe applied to mapped keys tracked transfer with
+median $\rho=\PtwoRho$, short of the registered 0.70 (P2). Keeping only the recipient's top probe directions of a
+mapped key did no better than keeping its top principal components (\PthreeShare pairs met the criterion; median
+difference at 32 directions \PthreeDiff points; P3). Spectral mismatch between the two models did not predict the
+gap between the rotation and a ridge map ($\rho=\PfourRho$; P4, registered as low-powered).
+
+\subsection{The Symmetry Floor}
+
+Figure~\ref{fig:mirror} shows what those predictions left out. Place both directions of a pair on one plane, with
+each model's relative depth on its own axis. Transfer from X to Y peaks at (late X, early Y) and transfer from Y to X
+at the mirror point (early X, late Y). A similarity score between X's keys at one layer and Y's keys at another has
+the same value whichever model is the donor, so it has a single surface and a single peak on this plane.
+
+\paragraph{Proposition.} Let $p$ and $q$ be the two transfer peaks and $D=\|p-q\|$. For any point $c$,
+$\tfrac12(\|c-p\|+\|c-q\|)\ge D/2$, with equality only on the segment from $p$ to $q$ (triangle inequality). The
+peak of any score that is symmetric in the two models therefore misses the transfer peaks by at least $D/2$ on
+average. The same holds for correlation: if $a$ and $b$ are the two directions' surfaces on the common plane, ranked
+and standardized, and $c$ is their correlation, a symmetric score $s$ satisfies
+$\tfrac12[\rho(s,a)+\rho(s,b)]\le\sqrt{(1+c)/2}$.
+
+The two transfer peaks are far apart. $D$ is \AllDMin to \AllDMax across our 12 unordered pairs (registered H4 in
+\Mthree: $D\ge0.30$ in \HfourN of 6 pairs), so a symmetric score misses by at least \AllDHalfMin to \AllDHalfMax of
+the depth. Mutual kNN and CKA sit on this floor (Figure~\ref{fig:floor}): \FloorWithin of \FloorN misses lie within
+0.03 of $D/2$. Their peaks fall between the two correct answers, which is the best a symmetric score can do. One raw
+CKA peak sits in a far corner and misses by \FloorCkaOutlier.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_floor.pdf}
+\caption{\textbf{Similarity peaks sit on the floor that symmetry imposes.} Miss of the similarity peak (mean distance from the peak of raw mutual kNN or raw CKA to the two transfer
+peaks) against the distance $D$ between the transfer peaks, for 6 unordered pairs per study. Black line: $D/2$, the
+smallest miss possible for any score symmetric in the two models. Filled: \Mthree (registered H4 table); open: \Mtwo
+under map A (exploratory).}
+\label{fig:floor}
+\end{figure}
+
+The floor is consistent with Plato's Key's selection result, since a cell midway between the two transfer peaks
+lies in neither direction's high-transfer region. In \Mtwo, layers chosen by mutual kNN gave a median
+\SelKnnMedian\pct test transfer against \SelValMedian\pct at the validation-selected cell (CKA: \SelCkaMedian\pct;
+exploratory). Unlike Plato's Key, we did not find the mutual kNN peak in the first 5\% of depth: its highest cell lay
+at relative depth \KnnArgmaxDepthMin--\KnnArgmaxDepthMax, in the first 5\% of neither model in any of the 12 pairs.
+With centred keys, as Plato's Key treats them, the highest cell lies at \KnnCentredDepthMin--\KnnCentredDepthMax, in
+the first 5\% of either model in \KnnCentredFirstFive of the 12 pairs (exploratory). Plato's Key compares similarity
+only among layers before factual readout, where it often picks the first few layers \citep{cheng2026platoskeyarxiv};
+our grid covers both models' full depth, which may explain the difference.
+
+\subsection{A Directional Score Does Not Fix It}\label{sec:lp}
+
+The floor binds only scores that are the same in both directions. Linear predictivity is not: it asks how well the
+donor's keys at one layer predict the recipient's keys at another. For every cell of all 24 grids we fitted a ridge
+regression from donor to recipient keys on the training facts and scored $R^2$ on the validation facts, leaving out
+the few giant keys as map A does (exploratory; the definitions and the reading were committed before the
+computation). Predictivity is substantial at its best cells ($R^2$ of \LpMaxMin to \LpMaxMax) but does not track
+transfer. Its median Spearman correlation with the transfer surface is \LpRhoMedian over the 24 pairs
+(\LpRhoMedianMthree over the 12 \Mthree pairs; Figure~\ref{fig:rho}), negative in \LpRhoNeg of them, and
+\LpRhoVarMin to \LpRhoVarMax under three other settings of the ridge and of the outlier rule. It peaks where both models are deep (median donor depth \LpPeakDonorMedian, recipient depth
+\LpPeakRecipMedian), so its peak misses the transfer peak by at least $D/2$ in \LpMissN of 24 pairs, and its two
+directions peak a median \LpPeakDist apart, against \AllDMedian for transfer. The cells it picks give almost no
+transfer: a median \LpCellValMedian\pct on validation, against \ValCellValMedian\pct at the best cell, and
+\LpCellTestMedian\pct on the \Mthree test sets (at most \LpCellTestMax\pct). The recipient's late layers are the ones
+best predicted from the donor's keys, and the ones where a donor key does least.
+
+% =====================================================================================================
+\section{Relative Depth Predicts Transfer}\label{sec:template}
+
+If transfer depends mainly on how deep in each model the key is read and written, a template of relative depth fitted
+on some pairs should predict others. We built one from the 12 \Mtwo surfaces under map A: each surface divided by its
+maximum and averaged in a $10\times10$ grid of depth bins, the average over pairs reduced to its best rank-one
+approximation, and the result evaluated on a new pair's grid by bilinear interpolation. Registration~3 fixed the
+template, with its SHA-256 recorded, before any \Mthree model, tokenizer or computation was run. Three of the four
+\Mthree models come from families absent from \Mtwo.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_rho.pdf}
+\caption{\textbf{Relative depth tracks transfer; similarity and directional predictivity do not.} Spearman correlation, across the cells of each pair's grid, between the validation transfer surface (map A)
+and four scores on the same grid. Each point is a directed pair. Filled: \Mthree, where the template was frozen
+before the models were run (registered H2); open: \Mtwo, the pairs the template was fitted on. Linear predictivity
+(ridge $R^2$ from donor to recipient keys) is exploratory in both studies. Black ticks: \Mthree medians.}
+\label{fig:rho}
+\end{figure}
+
+On the new pairs the template ranks the grid cells almost as transfer does: median Spearman $\rho=\HtwoRhoT$ (range
+\HtwoRhoTMin--\HtwoRhoTMax), as high as its fit to the surfaces it was built from (median \TemplateInSampleMedian).
+Mutual kNN reaches \HtwoRhoKnn (\HtwoRhoKnnMin to \HtwoRhoKnnMax) and CKA \HtwoRhoCka (Figure~\ref{fig:rho}). The
+registered criterion, that the template beat mutual kNN by at least 0.30 in three quarters of the pairs, held in
+\HtwoGapN of 12, with the smallest gap \HtwoGapMin.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_template_layers.pdf}
+\caption{\textbf{The template's layer pair keeps most of the transfer that a full search finds.} Test transfer at the cell where the frozen template peaks on each \Mthree pair's grid, chosen without
+measuring any transfer, against test transfer at the cell found by searching the whole grid on validation transfer.
+Light bars: 95\% bootstrap intervals over test facts. Dashed: 5 points below equal (registered H3).}
+\label{fig:layers}
+\end{figure}
+
+The template also works as a layer selector (Figure~\ref{fig:layers}). Its cell gave test transfer within 5 points of
+the searched cell in \HthreeWithin of 12 pairs, a median ratio of \HthreeRatio (\HthreeTemplateMedian\pct against
+\HthreeSearchMedian\pct). Both misses have Qwen3 as recipient, which is best written at relative depth
+\QwenThreeRecipPeak, deeper than the template's \TemplateRecipDepthMedian.
+
+% =====================================================================================================
+\section{The Late Key Carries Answers the Map Has Seen}\label{sec:answer}
+
+Plato's Key also took facts that the donor recalls and the recipient misses, kept those the recipient stores by at
+least one of three checks, and recovered some of them with rotated donor keys. It read the key as a query into the
+recipient's own memory. A query can retrieve only what is stored, so we tested the facts the recipient does not store
+(exploratory, after \Mthree; the definitions and the reading were committed before the computation). In each \Mthree
+pair we classed a fact the donor recalls and the recipient misses as stored if the recipient passed at least one of
+the post's checks: correct with three in-context examples, correct under a paraphrased prompt, or the correct answer
+ranked first by likelihood among up to 50 answers of the relation. At the pair's selected cell we ran the swap, a
+self-swap with the recipient's own key for the same subject, and the four controls, on validation and test facts
+together, since none of them was used to choose the cell.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_answer.pdf}
+\caption{\textbf{The donor's late key carries answers the recipient does not store.} Facts that the donor recalls and the recipient misses, at each \Mthree pair's selected cell, pooled over the
+12 pairs. (a) How often the recipient produces the donor's answer when given the donor's mapped key, its own key for
+the same subject, or the best control, for facts the recipient stores by at least one of three checks and for facts
+it does not. Bars: 95\% bootstrap intervals that resample (recipient, fact) clusters. Dashed: test transfer on facts
+both models recall, median over the 12 pairs. (b) Transfer along the row of the recipient's selected layer, by the
+donor's relative depth, in bins of 0.1 averaged over pairs (validation facts). Exploratory (after \Mthree).}
+\label{fig:answer}
+\end{figure}
+
+Our checks classed \AnsStoredShareMin--\AnsStoredShareMax\pct of each recipient's misses as stored, so only the
+\AnsEvaluableN pairs with Llama-3.1 as donor had the 50 not-stored facts that our committed rule required. In all
+three, the donor's key produced the right answer for \AnsNotStoredTransferMin--\AnsNotStoredTransferMax\pct of the
+facts the recipient does not store, while the recipient's own key and every control stayed at or below
+\AnsNotStoredBaseMax\pct, which meets the committed reading ``answer''. Pooled over all 12 pairs, transfer on
+not-stored facts was \AnsPoolNotStoredK of \AnsPoolNotStoredN (\AnsPoolNotStoredPct\pct, 95\% interval
+\AnsPoolNotStoredCI) against \AnsPoolNotStoredSelfPct\pct with the recipient's own key, and \AnsPoolOtherK of
+\AnsPoolOtherN (\AnsPoolOtherPct\pct) with the other three models as donors (Figure~\ref{fig:answer}a,
+Table~\ref{tab:answer}). On stored facts the swap succeeded \AnsPoolStoredPct\pct of the time, comparable to the
+15.5\% pooled (18.2\% pair median) that Plato's Key reports for its dark memories with prompts for a different entity,
+as here \citep{cheng2026platoskeyarxiv}, but there the recipient's own key also succeeded \AnsPoolStoredSelfPct\pct of
+the time (15.1\% in Plato's Key).
+
+Our splits are by subject, so a not-stored fact's answer can also be the answer of training facts that fitted the
+map, and the map may then supply the answer rather than the key. Splitting the pooled not-stored facts on this
+(exploratory; defined before computing), transfer was \AnsSeenK of \AnsSeenN
+(\AnsSeenPct\pct, 95\% interval \AnsSeenCI) when the answer was among the pair's training facts and \AnsUnseenK of
+\AnsUnseenN (\AnsUnseenPct\pct, \AnsUnseenCI) when it was not, against \AnsUnseenSelfPct\pct with the recipient's
+own key. The excess over the own key stays above zero for unseen answers (\AnsUnseenDiff points, 95\% interval
+\AnsUnseenDiffCI), so by the reading we fixed the effect holds for them, but it is small. Answers that name people,
+Pok\'emon or superheroes transferred in \AnsUnseenNamesK of \AnsUnseenNamesN facts. Within relations that have both
+kinds, unseen answers transferred \AnsBothUnseenPct\pct of the time, against \AnsBothSeenReweightPct\pct expected
+from seen ones (descriptive). Plato's Key's paper shows the same pattern: with prompts for a different entity it
+recovers 10.7\% of failures outside its dark memories, and 2.2\% of those with unseen answers
+\citep{cheng2026platoskeyarxiv}.
+
+Transfer of not-stored facts grows with the depth at which the donor is read, from \SliceNotStoredFirstVal\pct in
+the first tenth of the depth to \SliceNotStoredPeakVal\pct at \SliceNotStoredPeakBin (Figure~\ref{fig:answer}b). We
+had expected its peak to lie at least as deep as that of facts both models recall. Pooled over pairs it lies at
+\SliceNotStoredPeakBin against \SliceSharedPeakBin, but per pair the expectation held in only \SliceLaterN of
+\SliceLaterTotal pairs.
+
+A late donor key therefore carries enough of the answer for a recipient to state facts it does not otherwise
+produce, at a lower rate than facts both models know and mostly when the map has seen the answer in other facts.
+This gives one more reason to read the donor late: by then its
+key has gathered what the donor knows about the subject.
+
+% =====================================================================================================
+\section{Giant First-Token Keys}\label{sec:firsttoken}
+
+\paragraph{What went wrong in \Mtwo.} The three failed pairs into Qwen2.5 had one cause. Qwen2.5 adds no start token,
+so a subject that is a single token at the start of the prompt sits at position 0, and the keys of these few
+training facts are far larger than the rest. They inflate the Frobenius norm that sets the map's scale (by a median
+factor of \InflQwenTwoMedian over Qwen2.5's layers; Falcon3, also without a start token, \InflFalconMedian), so mapped
+keys reach Qwen2.5 many times too large. Map A leaves these keys out of the fit, and the failed pairs recover
+(Section~\ref{sec:direction}).
+
+\paragraph{The registered prediction.} Registration~3 predicted (H5) that models without a start token would show the
+same giant keys at position 0, and that map A would help pairs involving them. Of the two such models in \Mthree,
+Qwen3 did (position-0 keys a median \PosZeroQwenMedian times the layer median) and OLMo-2 did not
+(\PosZeroOlmoMin--\PosZeroOlmoMax times). H5 was therefore not supported. Its part (b) held: map A beat map F by a
+median \GainMedianAffected points over the \GainAffectedN pairs involving those two models. Its part (c) could not be
+tested, because DeepSeek, which we expected to add a start token, adds none as loaded.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_firsttoken.pdf}
+\caption{\textbf{Giant first-token keys cost map F transfer through the recipient.} (a) Three of four models build a
+giant activation on their first token: norm of the residual stream at the first token over the median norm of later
+tokens, median over 256 prompts, by layer, for the four \Mthree models. Grey bands: the range of the \Mthree
+recipient (written) and donor (read) peak depths. (b) Map A's gain follows the recipient's giant keys: gain of map A
+over map F in test transfer (each at its own selected cell) against the recipient's key inflation at map A's cell,
+the Frobenius norm of the centred training keys over the same norm without the keys above five times the layer
+median. (c) Map F escapes the donor's outliers but not the recipient's: inflation of one side at map A's cell, at map
+F's own cell, and at the least inflated useful cell (at least half of the pair's maximum transfer), for pairs with
+flagged keys only in the donor (\SideDonorN, left) or only in the recipient (\SideRecipN, right). Filled: \Mthree
+pairs; open: \Mtwo pairs. Exploratory (after \Mthree).}
+\label{fig:firsttoken}
+\end{figure*}
+
+\paragraph{What measurement shows.} Three of the four \Mthree models put an activation of more than a hundred times
+the typical norm on their first token (Figure~\ref{fig:firsttoken}a): Llama-3.1 on its start token
+(\FirstTokLlamaMax times at layer \FirstTokLlamaLayer), and DeepSeek (\FirstTokDeepseekMax times) and Qwen3
+(\FirstTokQwenthreeMax times) on whatever text comes first. OLMo-2 builds none (at most \FirstTokOlmoMax times). These
+are the massive activations described by \citet{sun2024massive}, related to attention sinks \citep{xiao2024sinks}. A
+start token absorbs them; without one, a one-token subject at the start of the prompt inherits them. A missing start
+token is therefore necessary for the damage but not sufficient. DeepSeek, with only \PosZeroDeepseekN position-0
+facts, carries the giant keys as well (median \PosZeroDeepseekMedian times).
+
+\paragraph{The damage comes through the recipient.} Across all 24 pairs, the gain of map A over map F follows how much
+the giant keys inflate the recipient's keys (Spearman $\rho=\InflRhoRecip$; \InflRhoRecipTwo and \InflRhoRecipThree in
+the two studies separately) and not the donor's ($\rho=\InflRhoDonor$; Figure~\ref{fig:firsttoken}b). Pairs with
+flagged keys only in the recipient gain a median \SideRecipGain points (\SideRecipN pairs), pairs with flagged keys
+only in the donor \SideDonorGain (\SideDonorN pairs), and pairs with none \SideNeitherGain (\SideNeitherN pairs).
+Depth explains the difference. The first-token activation is strongest in early and middle layers and fades toward
+the output. Recipients are written inside that zone, and in \DodgeRecipNoEscape of the \DodgeRecipN pairs with flagged
+recipient keys every useful cell still carries them (median inflation of the cleanest useful cell
+\DodgeRecipMinMedian). Donors are read where the activation fades, and map F avoids flagged donor keys by reading a
+layer or two later: in \DodgeDonorLower of \SideDonorN donor-only pairs its own cell has less donor inflation than map
+A's (median \DodgeDonorAtA there and \DodgeDonorAtF at map F's cell; Figure~\ref{fig:firsttoken}c). The asymmetry that
+separates similarity from transfer also decides which model's giant keys do damage.
+
+\paragraph{Robustness.} Adding DeepSeek's configured start token removes the problem at its source. No subject then
+sits at position 0, and the gain of map A falls from \BosLlamaDsGainBefore to \BosLlamaDsGainAfter points for
+Llama$\to$DeepSeek and from \BosDsLlamaGainBefore to \BosDsLlamaGainAfter for DeepSeek$\to$Llama. It does not fall to
+zero because DeepSeek also builds giant activations on some later tokens (here, subjects ending in ``Inc.''). The
+five-fold cutoff of map A sits in a wide gap for the models where it matters: a three-fold cutoff drops the same facts
+in \ThrThreeSame of the 12 \Mthree pairs and a ten-fold cutoff in \ThrTenSame. A twenty-fold cutoff changes
+\ThrTwentyChanged pairs and costs \ThrTwentyLossMin to \ThrTwentyLossMax points in \ThrTwentyLossN of them, so keys
+between 10 and 20 times the median still damage the map.
+
+% =====================================================================================================
+\section{Related Work}
+
+\paragraph{Representational similarity.} CKA \citep{kornblith2019cka}, SVCCA \citep{raghu2017svcca}, shape metrics
+\citep{williams2021shape} and mutual nearest neighbours \citep{huh2024platonic} compare two networks' representations
+of the same inputs. Studies of what these scores capture have found that they can disagree with functional tests such
+as probing accuracy \citep{ding2021grounding} and respond to outliers and to changes that leave function intact
+\citep{davari2023cka}. In deep linear networks, networks with the same input--output map can hold nearly arbitrary
+hidden representations unless something such as robustness to parameter noise constrains them, and high linear
+predictivity does not imply a shared function \citep{braun2025dissociation}; Section~\ref{sec:lp} finds a related gap
+between language models. Our symmetry bound is a
+different kind of limit: it holds for any score that does not depend on which model is the donor, however that score
+weights the directions of the keys.
+
+\paragraph{Using one network's representations in another.} Model stitching joins the lower layers of one network
+to the upper layers of another through a simple trainable layer, typically between networks of the same architecture
+\citep{lenc2015equivariance,bansal2021stitching,csiszarik2021matching}. Between language models, trained linear
+stitches from middle layers into early layers of another model work, and stitching into later layers works worse
+\citep{baek2025universality}. Patchscopes found an affinely mapped hidden state most effective when patched into an
+early layer of a larger model of the same family \citep{ghandeharioun2024patchscopes}. Both observations point to
+early layers on the receiving side, within a model family. Affine maps between residual streams also carry probes,
+steering vectors and sparse-autoencoder features between models
+\citep{chen2025stitching,oozeer2025transfer,bello2025lrt}, with the receiving layer chosen by SVCCA similarity
+\citep{chen2025stitching} or by steering sweeps \citep{oozeer2025transfer}. Relative representations compare latent
+spaces through similarities to shared anchors \citep{moschella2023relative}. Plato's Key \citep{cheng2026platoskeyarxiv,cheng2026platoskey} is the closest work
+and the one we reimplement. Searching only layers before factual readout, its paper selects donor layers deeper than
+recipient layers (median 42\% against 28\% of depth), finds that a fixed 30\% relative depth trails that search in
+119 of 132 pairs, recovers with rotated donor keys facts the recipient stores but fails to recall, and reads the key
+as a query into the recipient's memory. Follow-up work tests the map between models trained on different languages
+\citep{fung2026stress}. We measure both peaks over the full depth across families, show that relative depth predicts
+them in new models and why a symmetric score cannot, and find that the key carries answers the recipient does not
+store, mostly ones the map was fitted on.
+
+\paragraph{Models that communicate through activations.} Language models can pass information to each other through
+hidden states or key-value caches instead of text. Such systems read and write the same layer index
+\citep{ramesh2025communicating}, align layers from the output end \citep{fu2026c2c}, search layer pairs for a
+rotated message \citep{palnitkar2026link}, or learn the alignment on the
+grounds that depth carries no reliable correspondence across architectures \citep{liu2026dualcache}. A linear map
+that aligns two models' hidden states closely can still fail to make one model's activations useful to the other
+\citep{zhang2026negative}. For factual keys, our results suggest reading the sender deep and writing the receiver
+shallow, at relative depths that hold across families.
+
+\paragraph{Factual recall and outliers.} The key at the last subject token follows the account of factual recall in
+\citet{meng2022rome}, \citet{geva2023dissecting} and \citet{hernandez2024linearity}. Giant activations on a few tokens
+are the massive activations of \citet{sun2024massive}, related to attention sinks \citep{xiao2024sinks} and distinct
+from the outlier dimensions of \citet{dettmers2022llmint8}; we show that their cost to a map between models depends
+on which side of it they sit.
+
+\paragraph{How linear representations form.} In deep linear networks, abstraction, the alignment of a concept's
+direction across contexts, rises with depth when a task's targets are more abstract than its inputs, as it does
+across a vision transformer's layers and from V4 to IT in the macaque \citep{yang2026linear}. If late donor layers
+hold the most abstract form of a fact's subject, a rotation may carry it best, an untested reason to read keys late.
+
+% =====================================================================================================
+\section{Limitations}
+
+All models are 7--9B base models (1.5--3B in \Mone). All transfer is single-hop factual recall from one key position,
+with one family of linear maps. The template was built from four models and tested on four, and Qwen3's deeper write
+layer shows that a recipient can depart from it. Our account of why donors are read late and recipients written early
+is descriptive. A knockout analysis is consistent with writing before the recipient has finished reading the subject
+and reading after the donor has built the answer, but only loosely, and a small toy transformer did not reproduce the
+effect (Appendix~\ref{app:exploratory}). The answer test of Section~\ref{sec:answer} is exploratory: its committed
+reading rests on three pairs that share a donor, and the other nine pairs enter only pooled, with few not-stored facts
+each. ``Not stored'' means failing three behavioural checks, which a fact the recipient partly represents could also
+fail, and most of the effect needs the answer to be among the facts the map was fitted on. DeepSeek ran without the start token its configuration intends, a fact we recorded before any model was
+loaded (Appendix~\ref{app:registrations}).
+
+\section{Conclusion}
+
+Transfer of a factual key between two language models runs from a late layer of the donor to an early layer of the
+recipient, in every pair we tested. A similarity score between the two models cannot tell these directions apart, so
+its peak lands between the two transfer peaks, at a distance that the geometry fixes in advance. A directional
+geometric score points to the wrong layers as well. Relative depth, learned once from four models, finds good layers
+in models it has never seen, and from a late layer the donor's key can make a recipient state facts it does not
+store, mostly when the map has seen the answer in other facts. For anyone mapping representations
+between models, these results suggest choosing layers by depth and direction rather than by similarity, and fitting
+maps that leave out the few giant keys some models put on their first token.
+
+% Any space left on the last page of the main body goes below the Conclusion, not between paragraphs.
+\vspace{0pt plus 1fill}
+
+% Both statements are unnumbered and come before the references.
+\section*{AI Use Statement}
+
+We used Claude (Anthropic), a large language model, throughout this work. It helped us design the experiments and
+draft the three registrations. As a coding agent (Claude Code), it helped run the analysis code on rented GPUs under
+our instructions. We reviewed and approved every hypothesis, registration and analysis decision, and we take full
+responsibility for the content of the paper. Every number in it is generated by script from saved runs.
+
+\section*{Impact Statement}
+
+This work studies how independently trained language models can use each other's internal representations. It
+introduces no new capability and uses only public base models. Better tools for mapping representations between
+models could help interpretability and model reuse; we see no direct path to harm specific to these results.
+
+\bibliographystyle{icml2027}
+\bibliography{references}
+
+\appendix
+\onecolumn
+
+\section{Registrations, Deviations and Code}\label{app:registrations}
+
+\ifanonymous
+Registrations~1, 2 and 3, filed on OSF on 1, 3 and 6 December 2026, fix the hypotheses, outcome measures and
+thresholds of \Mone, \Mtwo and \Mthree. Anonymized copies are in the supplementary material; the timestamped OSF
+records will be linked in the final version.
+\else
+Registration~1 (OSF \url{https://osf.io/zb4pu}, 1 December 2026), Registration~2 (\url{https://osf.io/vw5d4},
+3 December 2026) and Registration~3 (\url{https://osf.io/d37us}, 6 December 2026) fix the hypotheses, outcome
+measures and thresholds of \Mone, \Mtwo and \Mthree.
+\fi
+Each was filed before any model of its study was run; Registration~3 was filed at 06:27~UTC and its template frozen
+at 06:44~UTC, before the first \Mthree model was loaded. The deviations log (\texttt{DEVIATIONS.md} in \repo) lists
+every departure with its date and reason. The main ones:
+(i) the \Mone relation filter changed from 20 distinct to 20 effective answers, and CounterFact facts were added,
+because too few facts per pair survived the original filter (1 December, before any key or transfer existed);
+(ii) Registration~2's Procrustes map is not unique off the span of the training keys, and \Mtwo completed it with a
+seeded random block (3 December, before any \Mtwo computation);
+(iii) DeepSeek-LLM-7B adds no start token as loaded by the pinned library, contrary to Registration~3's expectation,
+and its decoder cannot render a few accented letters, which removes the facts whose answers contain them from its
+recall (6 December, before any \Mthree model was loaded).
+The code, the configuration and metadata of every run, and the scripts that generate every number
+(\texttt{scripts/paper\_numbers.py}), table and figure (\texttt{paper/figures/make\_figures.py}) of this paper are in
+\ifanonymous the supplementary material.\else the repository, \url{https://github.com/JuanDiegoDC/platos_key}.\fi
+
+\section{Per-Pair Results}\label{app:tables}
+
+\begin{table}[h]
+\centering
+\small
+\caption{\Mthree, confirmatory (Registration~3). Cell: relative depths of the validation-selected (donor, recipient)
+layers under map A. Test transfer, self-swap reference and best control in \%. $\rho_T$, $\rho_{\mathrm{kNN}}$:
+Spearman correlation of the frozen template and of raw mutual kNN with the validation transfer surface. A$-$F: test
+transfer of map A minus map F, each at its own selected cell (points).}
+\input{tables/table_m3}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\caption{\Mtwo under map A (exploratory: map A was introduced after \Mtwo). Columns as in the table above; $\rho_T$
+is in sample, since the template was fitted on these surfaces.}
+\input{tables/table_m2}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Facts the donor recalls and the recipient misses, at each \Mthree pair's selected cell, validation and test
+facts together (exploratory, after \Mthree). Not stored: the recipient fails all three checks; stored: it passes at
+least one. Transfer, own key (the recipient's own key for the same subject, at the same layer and in the same
+prompt) and best control in \%, with a 95\% bootstrap interval over facts for transfer. $^{*}$: the pairs with at
+least 50 not-stored facts, on which the committed reading was judged.}
+\label{tab:answer}
+\input{tables/table_answer}
+\end{table}
+
+\section{Exploratory Analyses}\label{app:exploratory}
+
+The analyses below were decided after the data of their study existed and are reported as exploratory. Their full
+reports are \texttt{notes/m2x\_report.md}, \texttt{notes/m2x\_scale\_report.md} and \texttt{notes/m3x\_report.md} in
+\repo.
+
+\paragraph{Within-model swaps.} Swapping a model's own keys between two of its layers gives
+$\Delta=\WithinDeltaMin$--\WithinDeltaMax in the four \Mtwo models: the same sign as across models, about a fifth of
+the size.
+
+\paragraph{Mechanism check.} For each \Mtwo model we found the layer at which an answer probe reaches 90\% of its
+maximum (the answer is built) and the layer above which blocking later positions' attention to the last subject token
+keeps 90\% of recall (the subject has been read). In all included pairs the recipient's write peak lies at or before
+its reading-finished layer and the donor's read peak at or after its completion layer. Both conditions are loose.
+
+\paragraph{Toy model.} Two small transformers trained on synthetic facts did not build the subject at the
+corresponding position, and the swap barely beat its controls, so the toy gives no evidence either way.
+
+\paragraph{Threshold and start-token checks.} Section~\ref{sec:firsttoken} summarizes the start-token run for DeepSeek
+and the sensitivity of map A to its cutoff; the per-pair numbers are in \texttt{notes/m3x\_report.md}.
+
+\paragraph{Directional predictivity and the answer test.} Both analyses of Sections~\ref{sec:lp} and~\ref{sec:answer}
+were run after \Mthree, with their definitions, thresholds and readings committed to the repository before any of
+their computation (\texttt{notes/m3x\_blockk\_expectation.md}). Linear predictivity is ridge regression in dual form
+with the penalty set relative to the trace of the donor's centred training kernel ($\alpha=0.1$ primary; 0.01, 1 and
+no outlier exclusion as checks), scored as $R^2$ of the recipient's keys on validation facts, on every cell of the 24
+map A grids. For the answer test, the three checks follow Plato's Key: three in-context examples from the same
+relation's training facts with other answers; a paraphrased prompt (the relation's first zero-shot template that
+differs from its prompt, or the CounterFact record's first paraphrase); and a ranking of the correct answer by total
+log-probability among up to 50 answers of the relation. The ranking check is the one most facts pass. Self-swap and
+controls use the same recipient prompts as the swap. Per-pair numbers are in Table~\ref{tab:answer}; per-fact
+outcomes, continuations and check results are in \texttt{results/m3x\_answer/}. The split of the answer test by
+whether the answer is among the pair's training facts, and the centred mutual kNN peaks of
+Section~\ref{sec:similarity}, were added after \Mthree in response to questions from Plato's Key's authors; their
+definitions and readings were written down before the computation (\texttt{notes/m3x\_blockl\_spec.md}), and their
+outputs are in \texttt{results/m3x\_blockl/}.
+
+\end{document}

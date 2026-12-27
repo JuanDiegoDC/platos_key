@@ -1,0 +1,16 @@
+relation,n_seen,k_seen,n_unseen,k_unseen
+person_mother,0,0,66,0
+cf_place_of_birth,37,2,27,0
+company_hq,63,14,20,3
+cf_country_of_citizenship,68,25,14,3
+landmark_in_country,80,26,12,1
+person_father,0,0,12,0
+cf_location,8,0,10,0
+cf_located_in_admin_entity,4,0,7,0
+pokemon_evolutions,0,0,6,0
+cf_location_of_formation,8,1,4,0
+superhero_archnemesis,1,0,4,0
+person_university,0,0,4,0
+cf_place_of_death,18,5,3,0
+cf_capital,2,0,1,0
+superhero_person,0,0,1,0

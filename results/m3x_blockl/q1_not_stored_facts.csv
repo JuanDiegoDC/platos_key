@@ -1,0 +1,481 @@
+pair,donor,recipient,donor_fact_id,relation,split,object,unseen,unseen_strict,success_transfer,success_self_swap
+deepseek-7b__to__llama-3.1-8b,deepseek-7b,llama-3.1-8b,company_hq::Ministry of Foreign Affairs,company_hq,test,Moscow,False,False,0.0,0.0
+deepseek-7b__to__llama-3.1-8b,deepseek-7b,llama-3.1-8b,landmark_in_country::agglomeration community,landmark_in_country,test,France,False,False,0.0,0.0
+deepseek-7b__to__llama-3.1-8b,deepseek-7b,llama-3.1-8b,landmark_in_country::Isla Grande de Tierra del Fuego,landmark_in_country,test,Argentina,False,False,1.0,0.0
+deepseek-7b__to__olmo-2-7b,deepseek-7b,olmo-2-7b,company_hq::Ministry of Foreign Affairs,company_hq,test,Moscow,False,False,0.0,0.0
+deepseek-7b__to__olmo-2-7b,deepseek-7b,olmo-2-7b,company_hq::Healthways,company_hq,test,Franklin,True,True,0.0,0.0
+deepseek-7b__to__olmo-2-7b,deepseek-7b,olmo-2-7b,company_hq::Lakeshore Technical College,company_hq,val,Cleveland,False,False,0.0,0.0
+deepseek-7b__to__olmo-2-7b,deepseek-7b,olmo-2-7b,landmark_in_country::agglomeration community,landmark_in_country,test,France,False,False,0.0,0.0
+deepseek-7b__to__olmo-2-7b,deepseek-7b,olmo-2-7b,landmark_in_country::Union des forces progressistes,landmark_in_country,test,Canada,False,False,0.0,0.0
+deepseek-7b__to__olmo-2-7b,deepseek-7b,olmo-2-7b,landmark_in_country::Fischenthal,landmark_in_country,test,Switzerland,False,False,1.0,0.0
+deepseek-7b__to__olmo-2-7b,deepseek-7b,olmo-2-7b,landmark_in_country::Cmolas,landmark_in_country,val,Poland,False,False,0.0,0.0
+deepseek-7b__to__olmo-2-7b,deepseek-7b,olmo-2-7b,landmark_in_country::Albertis Castle,landmark_in_country,test,Italy,False,False,0.0,0.0
+deepseek-7b__to__olmo-2-7b,deepseek-7b,olmo-2-7b,landmark_in_country::Gobardanga,landmark_in_country,val,India,False,False,1.0,0.0
+deepseek-7b__to__olmo-2-7b,deepseek-7b,olmo-2-7b,landmark_in_country::Babcock & Brown,landmark_in_country,test,Australia,False,False,1.0,0.0
+deepseek-7b__to__olmo-2-7b,deepseek-7b,olmo-2-7b,landmark_in_country::Alpokalja,landmark_in_country,test,Hungary,False,False,0.0,0.0
+deepseek-7b__to__olmo-2-7b,deepseek-7b,olmo-2-7b,person_father::Halle Berry,person_father,val,Jerome Jesse Berry,True,True,0.0,0.0
+deepseek-7b__to__olmo-2-7b,deepseek-7b,olmo-2-7b,person_father::Julia Roberts,person_father,test,Walter Grady Roberts,True,True,0.0,0.0
+deepseek-7b__to__olmo-2-7b,deepseek-7b,olmo-2-7b,cf_country_of_citizenship::Shardad Rohani,cf_country_of_citizenship,test,Iran,False,False,1.0,0.0
+deepseek-7b__to__olmo-2-7b,deepseek-7b,olmo-2-7b,cf_country_of_citizenship::Miguel Duhamel,cf_country_of_citizenship,val,Canada,False,False,0.0,0.0
+deepseek-7b__to__olmo-2-7b,deepseek-7b,olmo-2-7b,cf_country_of_citizenship::Suzy Batkovic,cf_country_of_citizenship,test,Australia,False,False,0.0,0.0
+deepseek-7b__to__qwen3-8b,deepseek-7b,qwen3-8b,company_hq::Heart Attack Grill,company_hq,test,Chandler,True,True,0.0,0.0
+deepseek-7b__to__qwen3-8b,deepseek-7b,qwen3-8b,company_hq::Ministry of Foreign Affairs,company_hq,test,Moscow,False,False,0.0,0.0
+deepseek-7b__to__qwen3-8b,deepseek-7b,qwen3-8b,company_hq::Argo Tea,company_hq,test,Chicago,False,False,1.0,0.0
+deepseek-7b__to__qwen3-8b,deepseek-7b,qwen3-8b,company_hq::Slightly Mad Studios,company_hq,test,London,False,False,1.0,0.0
+deepseek-7b__to__qwen3-8b,deepseek-7b,qwen3-8b,company_hq::True Value,company_hq,test,Chicago,False,False,0.0,0.0
+deepseek-7b__to__qwen3-8b,deepseek-7b,qwen3-8b,company_hq::Healthways,company_hq,test,Franklin,True,True,0.0,0.0
+deepseek-7b__to__qwen3-8b,deepseek-7b,qwen3-8b,company_hq::Rudolph Wurlitzer Company,company_hq,test,Cincinnati,False,False,0.0,0.0
+deepseek-7b__to__qwen3-8b,deepseek-7b,qwen3-8b,company_hq::Hooters,company_hq,val,Atlanta,False,False,0.0,0.0
+deepseek-7b__to__qwen3-8b,deepseek-7b,qwen3-8b,company_hq::Da Capo Press,company_hq,val,Boston,False,False,0.0,0.0
+deepseek-7b__to__qwen3-8b,deepseek-7b,qwen3-8b,landmark_in_country::Cmolas,landmark_in_country,val,Poland,False,False,0.0,0.0
+deepseek-7b__to__qwen3-8b,deepseek-7b,qwen3-8b,landmark_in_country::Mumiy Troll,landmark_in_country,val,Russia,False,False,0.0,0.0
+deepseek-7b__to__qwen3-8b,deepseek-7b,qwen3-8b,landmark_in_country::Albertis Castle,landmark_in_country,test,Italy,False,False,0.0,0.0
+deepseek-7b__to__qwen3-8b,deepseek-7b,qwen3-8b,landmark_in_country::Pully,landmark_in_country,test,Switzerland,False,False,0.0,0.0
+deepseek-7b__to__qwen3-8b,deepseek-7b,qwen3-8b,landmark_in_country::Alpokalja,landmark_in_country,test,Hungary,False,False,0.0,0.0
+deepseek-7b__to__qwen3-8b,deepseek-7b,qwen3-8b,person_father::Halle Berry,person_father,val,Jerome Jesse Berry,True,True,0.0,0.0
+deepseek-7b__to__qwen3-8b,deepseek-7b,qwen3-8b,person_mother::Halle Berry,person_mother,val,Judith Ann Hawkins,True,True,0.0,0.0
+deepseek-7b__to__qwen3-8b,deepseek-7b,qwen3-8b,person_mother::Julia Roberts,person_mother,test,Betty Lou Bredemus,True,True,0.0,0.0
+deepseek-7b__to__qwen3-8b,deepseek-7b,qwen3-8b,person_mother::Robert De Niro,person_mother,val,Virginia Admiral,True,True,0.0,0.0
+deepseek-7b__to__qwen3-8b,deepseek-7b,qwen3-8b,person_mother::Sandra Bullock,person_mother,val,Helga Meyer,True,True,0.0,0.0
+deepseek-7b__to__qwen3-8b,deepseek-7b,qwen3-8b,person_mother::Kate Beckinsale,person_mother,val,Judy Loe,True,True,0.0,0.0
+deepseek-7b__to__qwen3-8b,deepseek-7b,qwen3-8b,cf_place_of_birth::Marty Stuart,cf_place_of_birth,val,Philadelphia,False,False,0.0,0.0
+deepseek-7b__to__qwen3-8b,deepseek-7b,qwen3-8b,cf_place_of_birth::Freddie Gibbs,cf_place_of_birth,test,Gary,True,True,0.0,0.0
+deepseek-7b__to__qwen3-8b,deepseek-7b,qwen3-8b,cf_country_of_citizenship::Guy Mollet,cf_country_of_citizenship,val,France,False,False,1.0,0.0
+deepseek-7b__to__qwen3-8b,deepseek-7b,qwen3-8b,cf_country_of_citizenship::Simon Kvamm,cf_country_of_citizenship,test,Denmark,False,False,0.0,0.0
+deepseek-7b__to__qwen3-8b,deepseek-7b,qwen3-8b,cf_country_of_citizenship::Sofia Talvik,cf_country_of_citizenship,test,Sweden,False,False,1.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,company_hq::Nordic Institute for Theoretical Physics,company_hq,val,Stockholm,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,company_hq::Sora Ltd.,company_hq,val,Tokyo,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,company_hq::Skinner & Eddy,company_hq,val,Seattle,True,True,1.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,company_hq::Crossroads Christian Communications,company_hq,val,Burlington,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,company_hq::Northern Championship Wrestling,company_hq,test,Montreal,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,company_hq::Castlemaine Perkins,company_hq,val,Brisbane,True,True,1.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,company_hq::Motosacoche,company_hq,val,Geneva,False,False,1.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,company_hq::Black Mark Productions,company_hq,val,Stockholm,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,company_hq::Velocette,company_hq,val,Birmingham,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,company_hq::DQE,company_hq,test,Pittsburgh,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,company_hq::Transarc,company_hq,val,Pittsburgh,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,company_hq::Klipfolio Dashboard,company_hq,test,Ottawa,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,landmark_in_country::Sarnaki,landmark_in_country,val,Poland,False,False,1.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,landmark_in_country::Garibaldi Ranges,landmark_in_country,test,Canada,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,landmark_in_country::Gammalsvenskby,landmark_in_country,test,Ukraine,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,landmark_in_country::Idalium,landmark_in_country,test,Cyprus,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,landmark_in_country::Risod,landmark_in_country,test,India,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,landmark_in_country::Pinosava,landmark_in_country,test,Serbia,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,landmark_in_country::Presbyterian High School,landmark_in_country,val,Singapore,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,landmark_in_country::Lerik District,landmark_in_country,val,Azerbaijan,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,landmark_in_country::Les Bons Villers,landmark_in_country,test,Belgium,False,False,1.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,landmark_in_country::Foundation for a Free Information Infrastructure,landmark_in_country,test,Germany,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,landmark_in_country::Laslea,landmark_in_country,test,Romania,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,landmark_in_country::Public Broadcasting Services,landmark_in_country,test,Malta,True,True,1.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,landmark_in_country::Ponoy River,landmark_in_country,test,Russia,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,landmark_in_country::Augustinergasse,landmark_in_country,val,Switzerland,False,False,1.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,landmark_in_country::Kafriya,landmark_in_country,test,Syria,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,landmark_in_country::Fort Madalena,landmark_in_country,val,Malta,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,landmark_in_country::Party of National Unity,landmark_in_country,val,Kenya,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,landmark_in_country::Welschnofen,landmark_in_country,val,Italy,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_university::Alicia Keys,person_university,test,Columbia University,True,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_father::Confucius,person_father,val,Shu-liang He,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_father::Joseph Conrad,person_father,val,Apollo Korzeniowski,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_father::Franz Schubert,person_father,val,Franz Theodor Schubert,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_father::Marie Antoinette,person_father,val,"Francis I, Holy Roman Emperor",True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_father::Alfred Russel Wallace,person_father,val,Thomas Vere Wallace,True,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_mother::Angela Merkel,person_mother,val,Herlind Kasner,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_mother::Václav Havel,person_mother,val,Božena Vavrečková,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_mother::Jonathan Swift,person_mother,test,Abigail Erick,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_mother::George Orwell,person_mother,val,Ida Mabel Limouzin,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_mother::Leonhard Euler,person_mother,test,Marguerite Brucker,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_mother::Jean Sibelius,person_mother,test,Maria Charlotta Sibelius,True,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_mother::John Updike,person_mother,val,Linda Grace Hoyer,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_mother::Washington Irving,person_mother,test,Sarah Sanders,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_mother::Francis Mitterrand,person_mother,test,Yvonne Lorrain,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,"person_mother::Robert Baden-Powell, 1st Baron Baden-Powell",person_mother,test,Henrietta Grace Smyth,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_mother::David Hume,person_mother,val,Katherine Falconer,True,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_mother::Philipp Melanchthon,person_mother,test,Barbara Reuter,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_mother::John Dryden,person_mother,test,Mary Pickering,True,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_mother::James Cook,person_mother,val,Grace Pace,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_mother::Beatrix Potter,person_mother,val,Helen Leech,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_mother::James Clerk Maxwell,person_mother,val,Frances Cay,True,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_mother::Mikhail Bakunin,person_mother,val,Varvara Muravyova,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_mother::Alfred Russel Wallace,person_mother,val,Mary Anne Greenell,True,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_mother::Guglielmo Marconi,person_mother,val,Annie Jameson,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_mother::Paul Robeson,person_mother,test,Maria Louisa Bustill,True,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_mother::Tove Jansson,person_mother,test,Signe Hammarsten-Jansson,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_mother::Edward Gibbon,person_mother,val,Judith Porten,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_mother::Marianne Faithfull,person_mother,test,Eva von Sacher-Masoch,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_mother::Paul von Hindenburg,person_mother,test,Luise Schwickart,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,person_mother::Matthew Arnold,person_mother,val,Mary Penrose,True,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_location::Halchidhoma,cf_location,test,Arizona,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_location::Beaumont Palace,cf_location,val,Oxford,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_location::Ten-Day War,cf_location,test,Slovenia,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_location::Ernest A. Love Field,cf_location,test,Prescott,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_located_in_admin_entity::National War Museum,cf_located_in_admin_entity,test,Edinburgh,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_located_in_admin_entity::Atpadi,cf_located_in_admin_entity,val,Maharashtra,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,"cf_place_of_birth::Charles Montague Cooke, Jr.",cf_place_of_birth,test,Honolulu,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_place_of_birth::Luigi Nono,cf_place_of_birth,test,Venice,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_place_of_birth::Chus Lampreave,cf_place_of_birth,test,Madrid,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_place_of_birth::Georges Duhamel,cf_place_of_birth,test,Paris,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_place_of_birth::William Henry Fry,cf_place_of_birth,test,Philadelphia,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_place_of_birth::Henry Kirke White,cf_place_of_birth,val,Nottingham,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_place_of_birth::Nicolas Gigault,cf_place_of_birth,test,Paris,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_place_of_birth::Edward Vermilye Huntington,cf_place_of_birth,test,Clinton,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_place_of_birth::Juan Felipe Herrera,cf_place_of_birth,test,Fowler,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_place_of_birth::Kevin Seconds,cf_place_of_birth,val,Sacramento,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_place_of_birth::Marion Davies,cf_place_of_birth,test,Brooklyn,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_place_of_birth::Giuseppe Baini,cf_place_of_birth,val,Rome,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_place_of_birth::Adel Hassan Hamad,cf_place_of_birth,val,Sudan,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_place_of_birth::Tony Vidmar,cf_place_of_birth,test,Adelaide,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_place_of_birth::Gregorio Leti,cf_place_of_birth,test,Milan,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_place_of_birth::Shane Battier,cf_place_of_birth,test,Birmingham,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_place_of_birth::Walter Seymour Allward,cf_place_of_birth,val,Toronto,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_place_of_birth::Ignazio Gardella,cf_place_of_birth,val,Milan,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_place_of_birth::Amelia Opie,cf_place_of_birth,test,Norwich,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_capital::Labuan,cf_capital,val,Victoria,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_location_of_formation::Dark Funeral,cf_location_of_formation,val,Stockholm,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_location_of_formation::We Are Wolves,cf_location_of_formation,val,Montreal,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_location_of_formation::Hollerado,cf_location_of_formation,val,Ottawa,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_location_of_formation::Deaf School,cf_location_of_formation,test,Liverpool,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_country_of_citizenship::Ferdinand Meldahl,cf_country_of_citizenship,test,Denmark,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_country_of_citizenship::Robert Malval,cf_country_of_citizenship,val,Haiti,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_country_of_citizenship::Swingfly,cf_country_of_citizenship,val,Sweden,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_country_of_citizenship::Louis Appia,cf_country_of_citizenship,test,Switzerland,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_country_of_citizenship::Mike Candys,cf_country_of_citizenship,test,Switzerland,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_country_of_citizenship::Edita Abdieski,cf_country_of_citizenship,val,Switzerland,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_country_of_citizenship::Hanna Krall,cf_country_of_citizenship,test,Poland,False,False,1.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_country_of_citizenship::Lydie Polfer,cf_country_of_citizenship,test,Luxembourg,True,True,1.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_country_of_citizenship::Amandus Adamson,cf_country_of_citizenship,test,Estonia,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_country_of_citizenship::Kenia Sinclair,cf_country_of_citizenship,val,Jamaica,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_country_of_citizenship::Salim Saleh,cf_country_of_citizenship,test,Uganda,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_country_of_citizenship::Yves Larock,cf_country_of_citizenship,val,Switzerland,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_country_of_citizenship::Manuel Uribe,cf_country_of_citizenship,test,Mexico,False,False,1.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_country_of_citizenship::Arsala Rahmani Daulat,cf_country_of_citizenship,test,Afghanistan,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_country_of_citizenship::Robert Bartko,cf_country_of_citizenship,test,Germany,False,False,0.0,1.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_country_of_citizenship::Sturla Gunnarsson,cf_country_of_citizenship,test,Canada,False,False,1.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_country_of_citizenship::Jorge Rial,cf_country_of_citizenship,test,Argentina,False,False,1.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_country_of_citizenship::Herman Wilhelm Bissen,cf_country_of_citizenship,val,Denmark,False,False,1.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_country_of_citizenship::Shah Shujah Durrani Sadozai,cf_country_of_citizenship,val,Afghanistan,True,True,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_country_of_citizenship::Soenario,cf_country_of_citizenship,val,Indonesia,False,False,1.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_place_of_death::Hermann Nothnagel,cf_place_of_death,test,Vienna,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_place_of_death::Gaetano Mosca,cf_place_of_death,test,Rome,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_place_of_death::Robert Browning,cf_place_of_death,test,Venice,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_place_of_death::Betsy Blair,cf_place_of_death,val,London,False,False,0.0,0.0
+llama-3.1-8b__to__deepseek-7b,llama-3.1-8b,deepseek-7b,cf_place_of_death::Elbert Tuttle,cf_place_of_death,test,Atlanta,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,company_hq::Canada West Foundation,company_hq,test,Calgary,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,company_hq::Healthways,company_hq,test,Franklin,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,company_hq::Taft Broadcasting,company_hq,val,Cincinnati,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,company_hq::Boulton Paul Aircraft,company_hq,test,Norwich,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,company_hq::Skinner & Eddy,company_hq,val,Seattle,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,company_hq::Crossroads Christian Communications,company_hq,val,Burlington,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,company_hq::Jisc,company_hq,test,Bristol,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,company_hq::Northern Championship Wrestling,company_hq,test,Montreal,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,company_hq::Castlemaine Perkins,company_hq,val,Brisbane,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,company_hq::Bristol Aerospace,company_hq,test,Winnipeg,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,company_hq::Renault Trucks,company_hq,test,Lyon,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,company_hq::Getlink,company_hq,val,Paris,False,False,1.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,company_hq::Chello Multicanal,company_hq,test,Madrid,False,False,1.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,company_hq::Lakeshore Technical College,company_hq,val,Cleveland,False,False,1.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,company_hq::MillerCoors,company_hq,test,Chicago,False,False,1.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,company_hq::GTCR,company_hq,test,Chicago,False,False,1.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,company_hq::DQE,company_hq,test,Pittsburgh,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,company_hq::Klipfolio Dashboard,company_hq,test,Ottawa,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,landmark_in_country::Narman,landmark_in_country,test,Turkey,False,False,1.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,landmark_in_country::Sarnaki,landmark_in_country,val,Poland,False,False,1.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,landmark_in_country::Garibaldi Ranges,landmark_in_country,test,Canada,False,False,1.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,landmark_in_country::Hong San See,landmark_in_country,val,Singapore,False,False,1.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,landmark_in_country::Gammalsvenskby,landmark_in_country,test,Ukraine,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,landmark_in_country::Amos Anderson Art Museum,landmark_in_country,val,Finland,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,landmark_in_country::Idalium,landmark_in_country,test,Cyprus,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,landmark_in_country::Union des forces progressistes,landmark_in_country,test,Canada,False,False,1.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,landmark_in_country::Fischenthal,landmark_in_country,test,Switzerland,False,False,1.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,landmark_in_country::Cmolas,landmark_in_country,val,Poland,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,landmark_in_country::Presbyterian High School,landmark_in_country,val,Singapore,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,landmark_in_country::Foundation for a Free Information Infrastructure,landmark_in_country,test,Germany,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,landmark_in_country::Entracque,landmark_in_country,test,Italy,False,False,1.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,landmark_in_country::Public Broadcasting Services,landmark_in_country,test,Malta,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,landmark_in_country::Augustinergasse,landmark_in_country,val,Switzerland,False,False,1.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,landmark_in_country::Madona District,landmark_in_country,val,Latvia,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,landmark_in_country::Fort Madalena,landmark_in_country,val,Malta,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,landmark_in_country::Gobardanga,landmark_in_country,val,India,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,landmark_in_country::Babcock & Brown,landmark_in_country,test,Australia,False,False,1.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,landmark_in_country::Party of National Unity,landmark_in_country,val,Kenya,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,landmark_in_country::Alpokalja,landmark_in_country,test,Hungary,False,False,1.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,landmark_in_country::Welschnofen,landmark_in_country,val,Italy,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,person_university::Sandra Bullock,person_university,val,East Carolina University,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,person_father::Cher,person_father,val,John Sarkisian,True,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,person_father::Sophia Loren,person_father,test,Riccardo Scicolone,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,person_father::Julia Roberts,person_father,test,Walter Grady Roberts,True,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,person_mother::Meryl Streep,person_mother,test,Mary Wilkinson Streep,True,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,person_mother::John Updike,person_mother,val,Linda Grace Hoyer,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,person_mother::Francis Mitterrand,person_mother,test,Yvonne Lorrain,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,"person_mother::Robert Baden-Powell, 1st Baron Baden-Powell",person_mother,test,Henrietta Grace Smyth,True,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,person_mother::Philipp Melanchthon,person_mother,test,Barbara Reuter,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,person_mother::Naomi Watts,person_mother,val,Myfanwy Edwards,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,person_mother::James Cook,person_mother,val,Grace Pace,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,person_mother::Alfred Russel Wallace,person_mother,val,Mary Anne Greenell,True,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,person_mother::Edward Gibbon,person_mother,val,Judith Porten,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,person_mother::Marianne Faithfull,person_mother,test,Eva von Sacher-Masoch,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,person_mother::Matthew Arnold,person_mother,val,Mary Penrose,True,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,person_mother::Richard Brinsley Sheridan,person_mother,val,Frances Sheridan,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,person_mother::Gilbert Stuart,person_mother,val,Elizabeth Stuart,True,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_location::Halchidhoma,cf_location,test,Arizona,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_location::CB Estudiantes,cf_location,val,Madrid,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_location::Beaumont Palace,cf_location,val,Oxford,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_location::Fantafestival,cf_location,val,Rome,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_location::Ten-Day War,cf_location,test,Slovenia,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_location::Ernest A. Love Field,cf_location,test,Prescott,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_located_in_admin_entity::National War Museum,cf_located_in_admin_entity,test,Edinburgh,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_located_in_admin_entity::Hi Corbett Field,cf_located_in_admin_entity,test,Tucson,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_located_in_admin_entity::Atpadi,cf_located_in_admin_entity,val,Maharashtra,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_located_in_admin_entity::National Waterfront Museum,cf_located_in_admin_entity,test,Swansea,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,"cf_place_of_birth::Charles Montague Cooke, Jr.",cf_place_of_birth,test,Honolulu,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_place_of_birth::Chus Lampreave,cf_place_of_birth,test,Madrid,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_place_of_birth::John Kindness,cf_place_of_birth,val,Belfast,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_place_of_birth::Henry Kirke White,cf_place_of_birth,val,Nottingham,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_place_of_birth::Margherita Buy,cf_place_of_birth,test,Rome,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_place_of_birth::Edward Vermilye Huntington,cf_place_of_birth,test,Clinton,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_place_of_birth::Juan Felipe Herrera,cf_place_of_birth,test,Fowler,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_place_of_birth::DJ Drama,cf_place_of_birth,test,Philadelphia,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_place_of_birth::Kevin Seconds,cf_place_of_birth,val,Sacramento,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_place_of_birth::Adel Hassan Hamad,cf_place_of_birth,val,Sudan,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_place_of_birth::Gregorio Leti,cf_place_of_birth,test,Milan,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_place_of_birth::Divyadarshini,cf_place_of_birth,val,Chennai,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_place_of_birth::Abbas Ahmed Atwi,cf_place_of_birth,test,Lebanon,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_place_of_birth::Ignazio Gardella,cf_place_of_birth,val,Milan,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_place_of_birth::Amelia Opie,cf_place_of_birth,test,Norwich,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_location_of_formation::The Struts,cf_location_of_formation,val,Derby,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_location_of_formation::Hollerado,cf_location_of_formation,val,Ottawa,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_location_of_formation::Deaf School,cf_location_of_formation,test,Liverpool,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_country_of_citizenship::Ferdinand Meldahl,cf_country_of_citizenship,test,Denmark,False,False,1.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_country_of_citizenship::Christophor Araratov,cf_country_of_citizenship,test,Armenia,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_country_of_citizenship::Swingfly,cf_country_of_citizenship,val,Sweden,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_country_of_citizenship::Mike Candys,cf_country_of_citizenship,test,Switzerland,False,False,1.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_country_of_citizenship::Howe Yoon Chong,cf_country_of_citizenship,val,Singapore,False,False,1.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_country_of_citizenship::Edita Abdieski,cf_country_of_citizenship,val,Switzerland,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_country_of_citizenship::Scott Frandsen,cf_country_of_citizenship,val,Canada,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_country_of_citizenship::Shardad Rohani,cf_country_of_citizenship,test,Iran,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_country_of_citizenship::Amandus Adamson,cf_country_of_citizenship,test,Estonia,False,False,1.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_country_of_citizenship::Kenia Sinclair,cf_country_of_citizenship,val,Jamaica,True,True,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_country_of_citizenship::Gustave Doret,cf_country_of_citizenship,test,Switzerland,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_country_of_citizenship::Suzy Batkovic,cf_country_of_citizenship,test,Australia,False,False,1.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_country_of_citizenship::Yves Larock,cf_country_of_citizenship,val,Switzerland,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_country_of_citizenship::Robert Bartko,cf_country_of_citizenship,test,Germany,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_country_of_citizenship::Jorge Rial,cf_country_of_citizenship,test,Argentina,False,False,1.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_country_of_citizenship::Soenario,cf_country_of_citizenship,val,Indonesia,False,False,1.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_place_of_death::Hermann Nothnagel,cf_place_of_death,test,Vienna,False,False,1.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_place_of_death::Charles Lapworth,cf_place_of_death,test,Birmingham,False,False,0.0,0.0
+llama-3.1-8b__to__olmo-2-7b,llama-3.1-8b,olmo-2-7b,cf_place_of_death::Betsy Blair,cf_place_of_death,val,London,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,company_hq::Argo Tea,company_hq,test,Chicago,False,False,1.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,company_hq::True Value,company_hq,test,Chicago,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,company_hq::Iron Mountain Incorporated,company_hq,test,Boston,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,company_hq::Healthways,company_hq,test,Franklin,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,company_hq::Rudolph Wurlitzer Company,company_hq,test,Cincinnati,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,company_hq::Smurfit-Stone Container,company_hq,test,Chicago,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,company_hq::Boulton Paul Aircraft,company_hq,test,Norwich,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,company_hq::Tesch & Stabenow,company_hq,test,Hamburg,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,company_hq::Coffee Time,company_hq,test,Toronto,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,company_hq::Optomen,company_hq,val,London,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,company_hq::Crossroads Christian Communications,company_hq,val,Burlington,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,company_hq::Crossley Motors,company_hq,test,Manchester,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,company_hq::Obsidian Entertainment,company_hq,test,Irvine,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,company_hq::Hooters,company_hq,val,Atlanta,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,company_hq::Northern Championship Wrestling,company_hq,test,Montreal,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,company_hq::Castlemaine Perkins,company_hq,val,Brisbane,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,company_hq::Motosacoche,company_hq,val,Geneva,False,False,1.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,company_hq::Black Mark Productions,company_hq,val,Stockholm,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,company_hq::MillerCoors,company_hq,test,Chicago,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,company_hq::HHCL,company_hq,test,London,False,False,1.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,company_hq::DQE,company_hq,test,Pittsburgh,False,False,1.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,company_hq::Bisexual Resource Center,company_hq,test,Boston,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,company_hq::Merisant,company_hq,test,Chicago,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,company_hq::Klipfolio Dashboard,company_hq,test,Ottawa,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,company_hq::Centralwings,company_hq,val,Warsaw,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,landmark_in_country::Sarnaki,landmark_in_country,val,Poland,False,False,1.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,landmark_in_country::Garibaldi Ranges,landmark_in_country,test,Canada,False,False,1.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,landmark_in_country::Gammalsvenskby,landmark_in_country,test,Ukraine,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,landmark_in_country::Al-Suqaylabiyah Subdistrict,landmark_in_country,val,Syria,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,landmark_in_country::Idalium,landmark_in_country,test,Cyprus,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,landmark_in_country::Pinosava,landmark_in_country,test,Serbia,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,landmark_in_country::Cmolas,landmark_in_country,val,Poland,False,False,1.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,landmark_in_country::Presbyterian High School,landmark_in_country,val,Singapore,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,landmark_in_country::Les Bons Villers,landmark_in_country,test,Belgium,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,landmark_in_country::Foundation for a Free Information Infrastructure,landmark_in_country,test,Germany,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,landmark_in_country::Laslea,landmark_in_country,test,Romania,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,landmark_in_country::Public Broadcasting Services,landmark_in_country,test,Malta,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,landmark_in_country::Augustinergasse,landmark_in_country,val,Switzerland,False,False,1.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,landmark_in_country::Wakefield Park,landmark_in_country,test,Australia,False,False,1.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,landmark_in_country::Pully,landmark_in_country,test,Switzerland,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,landmark_in_country::Party of National Unity,landmark_in_country,val,Kenya,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,landmark_in_country::Alpokalja,landmark_in_country,test,Hungary,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,landmark_in_country::Welschnofen,landmark_in_country,val,Italy,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,person_university::Sandra Bullock,person_university,val,East Carolina University,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,person_father::Cher,person_father,val,John Sarkisian,True,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,person_mother::Cher,person_mother,val,Georgia Holt,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,person_mother::Václav Havel,person_mother,val,Božena Vavrečková,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,person_mother::Elizabeth Taylor,person_mother,val,Sara Sothern,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,person_mother::Meryl Streep,person_mother,test,Mary Wilkinson Streep,True,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,person_mother::Halle Berry,person_mother,val,Judith Ann Hawkins,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,person_mother::Sophia Loren,person_mother,test,Romilda Villani,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,person_mother::George Orwell,person_mother,val,Ida Mabel Limouzin,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,person_mother::Julia Roberts,person_mother,test,Betty Lou Bredemus,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,person_mother::Jean Sibelius,person_mother,test,Maria Charlotta Sibelius,True,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,person_mother::Robert De Niro,person_mother,val,Virginia Admiral,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,person_mother::John Updike,person_mother,val,Linda Grace Hoyer,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,person_mother::Sandra Bullock,person_mother,val,Helga Meyer,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,person_mother::Francis Mitterrand,person_mother,test,Yvonne Lorrain,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,"person_mother::Robert Baden-Powell, 1st Baron Baden-Powell",person_mother,test,Henrietta Grace Smyth,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,person_mother::Asia Argento,person_mother,val,Daria Nicolodi,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,person_mother::Naomi Watts,person_mother,val,Myfanwy Edwards,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,person_mother::Joan Baez,person_mother,val,Joan Bridge,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,person_mother::Kate Beckinsale,person_mother,val,Judy Loe,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,person_mother::Mikhail Bakunin,person_mother,val,Varvara Muravyova,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,person_mother::Edward Gibbon,person_mother,val,Judith Porten,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,person_mother::Marianne Faithfull,person_mother,test,Eva von Sacher-Masoch,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,person_mother::Paul von Hindenburg,person_mother,test,Luise Schwickart,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_location::Ernest A. Love Field,cf_location,test,Prescott,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_located_in_admin_entity::National War Museum,cf_located_in_admin_entity,test,Edinburgh,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_located_in_admin_entity::Westridge School,cf_located_in_admin_entity,val,Pasadena,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_located_in_admin_entity::Welford Road Stadium,cf_located_in_admin_entity,val,Leicester,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,"cf_place_of_birth::Charles Montague Cooke, Jr.",cf_place_of_birth,test,Honolulu,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_place_of_birth::Sid Luckman,cf_place_of_birth,val,Brooklyn,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_place_of_birth::Marty Stuart,cf_place_of_birth,val,Philadelphia,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_place_of_birth::Illa J,cf_place_of_birth,test,Detroit,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_place_of_birth::John Kindness,cf_place_of_birth,val,Belfast,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_place_of_birth::Chiara Margarita Cozzolani,cf_place_of_birth,val,Milan,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_place_of_birth::Henry Kirke White,cf_place_of_birth,val,Nottingham,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_place_of_birth::Edward Vermilye Huntington,cf_place_of_birth,test,Clinton,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_place_of_birth::Andreya Triana,cf_place_of_birth,test,London,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_place_of_birth::Juan Felipe Herrera,cf_place_of_birth,test,Fowler,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_place_of_birth::Sugar Sammy,cf_place_of_birth,test,Montreal,False,False,1.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_place_of_birth::Kurupt,cf_place_of_birth,test,Philadelphia,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_place_of_birth::DJ Drama,cf_place_of_birth,test,Philadelphia,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_place_of_birth::Kevin Seconds,cf_place_of_birth,val,Sacramento,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_place_of_birth::Marion Davies,cf_place_of_birth,test,Brooklyn,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_place_of_birth::Giuseppe Baini,cf_place_of_birth,val,Rome,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_place_of_birth::Adel Hassan Hamad,cf_place_of_birth,val,Sudan,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_place_of_birth::Tony Vidmar,cf_place_of_birth,test,Adelaide,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_place_of_birth::Gregorio Leti,cf_place_of_birth,test,Milan,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_place_of_birth::Freddie Gibbs,cf_place_of_birth,test,Gary,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_place_of_birth::Randy Ferbey,cf_place_of_birth,test,Edmonton,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_place_of_birth::Shane Battier,cf_place_of_birth,test,Birmingham,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_place_of_birth::Abbas Ahmed Atwi,cf_place_of_birth,test,Lebanon,False,False,1.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_place_of_birth::Ignazio Gardella,cf_place_of_birth,val,Milan,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_capital::Union between Sweden and Norway,cf_capital,test,Stockholm,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_location_of_formation::We Are Wolves,cf_location_of_formation,val,Montreal,False,False,1.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_location_of_formation::The Struts,cf_location_of_formation,val,Derby,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_location_of_formation::Hollerado,cf_location_of_formation,val,Ottawa,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_location_of_formation::Deaf School,cf_location_of_formation,test,Liverpool,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_country_of_citizenship::Andrea Sartoretti,cf_country_of_citizenship,val,Italy,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_country_of_citizenship::Robert Malval,cf_country_of_citizenship,val,Haiti,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_country_of_citizenship::Mike Candys,cf_country_of_citizenship,test,Switzerland,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_country_of_citizenship::Mohammad Bahr al-Ulloum,cf_country_of_citizenship,val,Iraq,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_country_of_citizenship::Howe Yoon Chong,cf_country_of_citizenship,val,Singapore,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_country_of_citizenship::Edita Abdieski,cf_country_of_citizenship,val,Switzerland,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_country_of_citizenship::Scott Frandsen,cf_country_of_citizenship,val,Canada,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_country_of_citizenship::Guy Mollet,cf_country_of_citizenship,val,France,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_country_of_citizenship::Kenia Sinclair,cf_country_of_citizenship,val,Jamaica,True,True,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_country_of_citizenship::Salim Saleh,cf_country_of_citizenship,test,Uganda,False,False,1.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_country_of_citizenship::Gustave Doret,cf_country_of_citizenship,test,Switzerland,False,False,1.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_country_of_citizenship::Yves Larock,cf_country_of_citizenship,val,Switzerland,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_country_of_citizenship::Arsala Rahmani Daulat,cf_country_of_citizenship,test,Afghanistan,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_country_of_citizenship::Robert Bartko,cf_country_of_citizenship,test,Germany,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_country_of_citizenship::Joe Peschisolido,cf_country_of_citizenship,val,Canada,False,False,1.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_country_of_citizenship::Sturla Gunnarsson,cf_country_of_citizenship,test,Canada,False,False,1.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_country_of_citizenship::Pugh Rogefeldt,cf_country_of_citizenship,val,Sweden,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_country_of_citizenship::Rodolfo Mederos,cf_country_of_citizenship,test,Argentina,False,False,1.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_place_of_death::Hermann Nothnagel,cf_place_of_death,test,Vienna,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_place_of_death::Robert Browning,cf_place_of_death,test,Venice,False,False,0.0,0.0
+llama-3.1-8b__to__qwen3-8b,llama-3.1-8b,qwen3-8b,cf_place_of_death::Betsy Blair,cf_place_of_death,val,London,False,False,0.0,0.0
+olmo-2-7b__to__deepseek-7b,olmo-2-7b,deepseek-7b,landmark_in_country::Lerik District,landmark_in_country,val,Azerbaijan,True,True,0.0,0.0
+olmo-2-7b__to__deepseek-7b,olmo-2-7b,deepseek-7b,landmark_in_country::Laslea,landmark_in_country,test,Romania,False,False,0.0,0.0
+olmo-2-7b__to__deepseek-7b,olmo-2-7b,deepseek-7b,landmark_in_country::Ponoy River,landmark_in_country,test,Russia,False,False,1.0,0.0
+olmo-2-7b__to__deepseek-7b,olmo-2-7b,deepseek-7b,person_university::Alicia Keys,person_university,test,Columbia University,True,True,0.0,0.0
+olmo-2-7b__to__deepseek-7b,olmo-2-7b,deepseek-7b,superhero_archnemesis::Punisher,superhero_archnemesis,val,Jigsaw,True,True,0.0,0.0
+olmo-2-7b__to__deepseek-7b,olmo-2-7b,deepseek-7b,superhero_archnemesis::Luke Cage,superhero_archnemesis,val,Diamondback,True,True,0.0,0.0
+olmo-2-7b__to__deepseek-7b,olmo-2-7b,deepseek-7b,pokemon_evolutions::Spearow,pokemon_evolutions,test,Fearow,True,True,0.0,0.0
+olmo-2-7b__to__deepseek-7b,olmo-2-7b,deepseek-7b,pokemon_evolutions::Shellder,pokemon_evolutions,test,Cloyster,True,True,0.0,0.0
+olmo-2-7b__to__deepseek-7b,olmo-2-7b,deepseek-7b,person_mother::Cicero,person_mother,val,Helvia,True,True,0.0,0.0
+olmo-2-7b__to__deepseek-7b,olmo-2-7b,deepseek-7b,cf_location::Bava-Beccaris massacre,cf_location,test,Milan,False,False,0.0,0.0
+olmo-2-7b__to__deepseek-7b,olmo-2-7b,deepseek-7b,cf_place_of_birth::Giuseppe Baini,cf_place_of_birth,val,Rome,False,False,0.0,0.0
+olmo-2-7b__to__deepseek-7b,olmo-2-7b,deepseek-7b,cf_location_of_formation::Dark Funeral,cf_location_of_formation,val,Stockholm,False,False,0.0,0.0
+olmo-2-7b__to__deepseek-7b,olmo-2-7b,deepseek-7b,cf_country_of_citizenship::Louis Appia,cf_country_of_citizenship,test,Switzerland,False,False,0.0,0.0
+olmo-2-7b__to__deepseek-7b,olmo-2-7b,deepseek-7b,cf_country_of_citizenship::Arsala Rahmani Daulat,cf_country_of_citizenship,test,Afghanistan,True,True,0.0,0.0
+olmo-2-7b__to__deepseek-7b,olmo-2-7b,deepseek-7b,cf_country_of_citizenship::Sturla Gunnarsson,cf_country_of_citizenship,test,Canada,False,False,1.0,0.0
+olmo-2-7b__to__deepseek-7b,olmo-2-7b,deepseek-7b,cf_country_of_citizenship::Herman Wilhelm Bissen,cf_country_of_citizenship,val,Denmark,False,False,0.0,0.0
+olmo-2-7b__to__deepseek-7b,olmo-2-7b,deepseek-7b,cf_country_of_citizenship::Shah Shujah Durrani Sadozai,cf_country_of_citizenship,val,Afghanistan,True,True,1.0,1.0
+olmo-2-7b__to__deepseek-7b,olmo-2-7b,deepseek-7b,cf_place_of_death::Gaetano Mosca,cf_place_of_death,test,Rome,False,False,1.0,0.0
+olmo-2-7b__to__deepseek-7b,olmo-2-7b,deepseek-7b,cf_place_of_death::Oliver Ellsworth,cf_place_of_death,test,Windsor,True,True,0.0,0.0
+olmo-2-7b__to__deepseek-7b,olmo-2-7b,deepseek-7b,cf_place_of_death::Robert Browning,cf_place_of_death,test,Venice,False,False,0.0,0.0
+olmo-2-7b__to__llama-3.1-8b,olmo-2-7b,llama-3.1-8b,company_hq::International Tea Co. Stores,company_hq,val,London,False,False,0.0,0.0
+olmo-2-7b__to__llama-3.1-8b,olmo-2-7b,llama-3.1-8b,landmark_in_country::Isla Grande de Tierra del Fuego,landmark_in_country,test,Argentina,False,False,0.0,0.0
+olmo-2-7b__to__llama-3.1-8b,olmo-2-7b,llama-3.1-8b,cf_location::Bava-Beccaris massacre,cf_location,test,Milan,False,False,0.0,0.0
+olmo-2-7b__to__llama-3.1-8b,olmo-2-7b,llama-3.1-8b,cf_place_of_death::Oliver Ellsworth,cf_place_of_death,test,Windsor,True,True,0.0,0.0
+olmo-2-7b__to__qwen3-8b,olmo-2-7b,qwen3-8b,company_hq::Slightly Mad Studios,company_hq,test,London,False,False,0.0,0.0
+olmo-2-7b__to__qwen3-8b,olmo-2-7b,qwen3-8b,company_hq::Rudolph Wurlitzer Company,company_hq,test,Cincinnati,False,False,0.0,0.0
+olmo-2-7b__to__qwen3-8b,olmo-2-7b,qwen3-8b,company_hq::Tesch & Stabenow,company_hq,test,Hamburg,False,False,0.0,0.0
+olmo-2-7b__to__qwen3-8b,olmo-2-7b,qwen3-8b,company_hq::Optomen,company_hq,val,London,False,False,0.0,0.0
+olmo-2-7b__to__qwen3-8b,olmo-2-7b,qwen3-8b,company_hq::Bisexual Resource Center,company_hq,test,Boston,False,False,0.0,0.0
+olmo-2-7b__to__qwen3-8b,olmo-2-7b,qwen3-8b,landmark_in_country::Mumiy Troll,landmark_in_country,val,Russia,False,False,1.0,0.0
+olmo-2-7b__to__qwen3-8b,olmo-2-7b,qwen3-8b,landmark_in_country::Laslea,landmark_in_country,test,Romania,False,False,0.0,0.0
+olmo-2-7b__to__qwen3-8b,olmo-2-7b,qwen3-8b,landmark_in_country::Wakefield Park,landmark_in_country,test,Australia,False,False,0.0,0.0
+olmo-2-7b__to__qwen3-8b,olmo-2-7b,qwen3-8b,landmark_in_country::Pully,landmark_in_country,test,Switzerland,False,False,0.0,0.0
+olmo-2-7b__to__qwen3-8b,olmo-2-7b,qwen3-8b,superhero_archnemesis::Punisher,superhero_archnemesis,val,Jigsaw,True,True,0.0,0.0
+olmo-2-7b__to__qwen3-8b,olmo-2-7b,qwen3-8b,superhero_archnemesis::Red Hood,superhero_archnemesis,val,The Joker,False,False,0.0,0.0
+olmo-2-7b__to__qwen3-8b,olmo-2-7b,qwen3-8b,superhero_archnemesis::Colossus,superhero_archnemesis,val,Juggernaut,True,True,0.0,0.0
+olmo-2-7b__to__qwen3-8b,olmo-2-7b,qwen3-8b,superhero_person::Booster Gold,superhero_person,test,Michael Jon Carter,True,True,0.0,0.0
+olmo-2-7b__to__qwen3-8b,olmo-2-7b,qwen3-8b,cf_place_of_birth::Kurupt,cf_place_of_birth,test,Philadelphia,False,False,0.0,0.0
+olmo-2-7b__to__qwen3-8b,olmo-2-7b,qwen3-8b,cf_place_of_birth::Giuseppe Baini,cf_place_of_birth,val,Rome,False,False,0.0,0.0
+olmo-2-7b__to__qwen3-8b,olmo-2-7b,qwen3-8b,cf_place_of_birth::Randy Ferbey,cf_place_of_birth,test,Edmonton,True,True,0.0,0.0
+olmo-2-7b__to__qwen3-8b,olmo-2-7b,qwen3-8b,cf_capital::Union between Sweden and Norway,cf_capital,test,Stockholm,False,False,0.0,0.0
+olmo-2-7b__to__qwen3-8b,olmo-2-7b,qwen3-8b,cf_country_of_citizenship::Andrea Sartoretti,cf_country_of_citizenship,val,Italy,False,False,0.0,0.0
+olmo-2-7b__to__qwen3-8b,olmo-2-7b,qwen3-8b,cf_country_of_citizenship::Guy Mollet,cf_country_of_citizenship,val,France,False,False,0.0,0.0
+olmo-2-7b__to__qwen3-8b,olmo-2-7b,qwen3-8b,cf_country_of_citizenship::Arsala Rahmani Daulat,cf_country_of_citizenship,test,Afghanistan,True,True,0.0,0.0
+olmo-2-7b__to__qwen3-8b,olmo-2-7b,qwen3-8b,cf_country_of_citizenship::Sturla Gunnarsson,cf_country_of_citizenship,test,Canada,False,False,0.0,0.0
+olmo-2-7b__to__qwen3-8b,olmo-2-7b,qwen3-8b,cf_country_of_citizenship::Rodolfo Mederos,cf_country_of_citizenship,test,Argentina,False,False,0.0,0.0
+olmo-2-7b__to__qwen3-8b,olmo-2-7b,qwen3-8b,cf_place_of_death::Oliver Ellsworth,cf_place_of_death,test,Windsor,True,True,0.0,0.0
+olmo-2-7b__to__qwen3-8b,olmo-2-7b,qwen3-8b,cf_place_of_death::Robert Browning,cf_place_of_death,test,Venice,False,False,0.0,0.0
+olmo-2-7b__to__qwen3-8b,olmo-2-7b,qwen3-8b,cf_place_of_death::Demofilo Fidani,cf_place_of_death,val,Rome,False,False,0.0,0.0
+qwen3-8b__to__deepseek-7b,qwen3-8b,deepseek-7b,company_hq::Nordic Institute for Theoretical Physics,company_hq,val,Stockholm,False,False,1.0,0.0
+qwen3-8b__to__deepseek-7b,qwen3-8b,deepseek-7b,company_hq::Musicland Studios,company_hq,test,Munich,False,False,0.0,0.0
+qwen3-8b__to__deepseek-7b,qwen3-8b,deepseek-7b,landmark_in_country::Risod,landmark_in_country,test,India,False,False,0.0,0.0
+qwen3-8b__to__deepseek-7b,qwen3-8b,deepseek-7b,landmark_in_country::Circuit des Ardennes,landmark_in_country,test,Belgium,False,False,1.0,0.0
+qwen3-8b__to__deepseek-7b,qwen3-8b,deepseek-7b,landmark_in_country::Lerik District,landmark_in_country,val,Azerbaijan,True,True,0.0,0.0
+qwen3-8b__to__deepseek-7b,qwen3-8b,deepseek-7b,landmark_in_country::Buchan,landmark_in_country,val,Australia,False,False,0.0,0.0
+qwen3-8b__to__deepseek-7b,qwen3-8b,deepseek-7b,landmark_in_country::Kafriya,landmark_in_country,test,Syria,False,False,0.0,0.0
+qwen3-8b__to__deepseek-7b,qwen3-8b,deepseek-7b,pokemon_evolutions::Weedle,pokemon_evolutions,test,Kakuna,True,True,0.0,0.0
+qwen3-8b__to__deepseek-7b,qwen3-8b,deepseek-7b,pokemon_evolutions::Spearow,pokemon_evolutions,test,Fearow,True,True,0.0,0.0
+qwen3-8b__to__deepseek-7b,qwen3-8b,deepseek-7b,pokemon_evolutions::Shellder,pokemon_evolutions,test,Cloyster,True,True,0.0,0.0
+qwen3-8b__to__deepseek-7b,qwen3-8b,deepseek-7b,pokemon_evolutions::Horsea,pokemon_evolutions,test,Seadra,True,True,0.0,0.0
+qwen3-8b__to__deepseek-7b,qwen3-8b,deepseek-7b,cf_location::Bava-Beccaris massacre,cf_location,test,Milan,False,False,0.0,0.0
+qwen3-8b__to__deepseek-7b,qwen3-8b,deepseek-7b,cf_location::1950 British Empire Games,cf_location,val,Auckland,True,True,0.0,0.0
+qwen3-8b__to__deepseek-7b,qwen3-8b,deepseek-7b,cf_located_in_admin_entity::Charles Lang Freer House,cf_located_in_admin_entity,val,Detroit,False,False,0.0,0.0
+qwen3-8b__to__deepseek-7b,qwen3-8b,deepseek-7b,cf_country_of_citizenship::Ferdinand Meldahl,cf_country_of_citizenship,test,Denmark,False,False,0.0,0.0
+qwen3-8b__to__deepseek-7b,qwen3-8b,deepseek-7b,cf_country_of_citizenship::Behar Shtylla,cf_country_of_citizenship,test,Albania,True,True,0.0,0.0
+qwen3-8b__to__deepseek-7b,qwen3-8b,deepseek-7b,cf_country_of_citizenship::Sima Bina,cf_country_of_citizenship,val,Iran,False,False,0.0,0.0
+qwen3-8b__to__deepseek-7b,qwen3-8b,deepseek-7b,cf_country_of_citizenship::Jorge Rial,cf_country_of_citizenship,test,Argentina,False,False,0.0,0.0
+qwen3-8b__to__deepseek-7b,qwen3-8b,deepseek-7b,cf_country_of_citizenship::Shah Shujah Durrani Sadozai,cf_country_of_citizenship,val,Afghanistan,True,True,1.0,0.0
+qwen3-8b__to__deepseek-7b,qwen3-8b,deepseek-7b,cf_country_of_citizenship::Soenario,cf_country_of_citizenship,val,Indonesia,False,False,1.0,0.0
+qwen3-8b__to__deepseek-7b,qwen3-8b,deepseek-7b,cf_place_of_death::Mstislav Rostropovich,cf_place_of_death,test,Moscow,False,False,1.0,1.0
+qwen3-8b__to__deepseek-7b,qwen3-8b,deepseek-7b,cf_place_of_death::Alexander VIII,cf_place_of_death,test,Rome,False,False,1.0,0.0
+qwen3-8b__to__llama-3.1-8b,qwen3-8b,llama-3.1-8b,company_hq::Musicland Studios,company_hq,test,Munich,False,False,0.0,0.0
+qwen3-8b__to__llama-3.1-8b,qwen3-8b,llama-3.1-8b,landmark_in_country::Circuit des Ardennes,landmark_in_country,test,Belgium,False,False,0.0,0.0
+qwen3-8b__to__llama-3.1-8b,qwen3-8b,llama-3.1-8b,landmark_in_country::Isla Grande de Tierra del Fuego,landmark_in_country,test,Argentina,False,False,0.0,0.0
+qwen3-8b__to__llama-3.1-8b,qwen3-8b,llama-3.1-8b,cf_location::Bava-Beccaris massacre,cf_location,test,Milan,False,False,0.0,0.0
+qwen3-8b__to__llama-3.1-8b,qwen3-8b,llama-3.1-8b,cf_location::1950 British Empire Games,cf_location,val,Auckland,True,True,0.0,0.0
+qwen3-8b__to__olmo-2-7b,qwen3-8b,olmo-2-7b,company_hq::Canada West Foundation,company_hq,test,Calgary,True,True,0.0,0.0
+qwen3-8b__to__olmo-2-7b,qwen3-8b,olmo-2-7b,company_hq::Musicland Studios,company_hq,test,Munich,False,False,0.0,0.0
+qwen3-8b__to__olmo-2-7b,qwen3-8b,olmo-2-7b,company_hq::Bristol Aerospace,company_hq,test,Winnipeg,True,True,1.0,1.0
+qwen3-8b__to__olmo-2-7b,qwen3-8b,olmo-2-7b,company_hq::Getlink,company_hq,val,Paris,False,False,1.0,0.0
+qwen3-8b__to__olmo-2-7b,qwen3-8b,olmo-2-7b,company_hq::Chello Multicanal,company_hq,test,Madrid,False,False,0.0,0.0
+qwen3-8b__to__olmo-2-7b,qwen3-8b,olmo-2-7b,company_hq::GTCR,company_hq,test,Chicago,False,False,0.0,0.0
+qwen3-8b__to__olmo-2-7b,qwen3-8b,olmo-2-7b,landmark_in_country::Hong San See,landmark_in_country,val,Singapore,False,False,0.0,0.0
+qwen3-8b__to__olmo-2-7b,qwen3-8b,olmo-2-7b,landmark_in_country::Amos Anderson Art Museum,landmark_in_country,val,Finland,False,False,0.0,0.0
+qwen3-8b__to__olmo-2-7b,qwen3-8b,olmo-2-7b,landmark_in_country::Buchan,landmark_in_country,val,Australia,False,False,1.0,0.0
+qwen3-8b__to__olmo-2-7b,qwen3-8b,olmo-2-7b,landmark_in_country::Gobardanga,landmark_in_country,val,India,False,False,0.0,0.0
+qwen3-8b__to__olmo-2-7b,qwen3-8b,olmo-2-7b,cf_location::Movement for the Independence of Sicily,cf_location,val,Sicily,True,True,0.0,0.0
+qwen3-8b__to__olmo-2-7b,qwen3-8b,olmo-2-7b,cf_located_in_admin_entity::National Waterfront Museum,cf_located_in_admin_entity,test,Swansea,True,True,0.0,0.0
+qwen3-8b__to__olmo-2-7b,qwen3-8b,olmo-2-7b,cf_country_of_citizenship::Ferdinand Meldahl,cf_country_of_citizenship,test,Denmark,False,False,1.0,0.0
+qwen3-8b__to__olmo-2-7b,qwen3-8b,olmo-2-7b,cf_country_of_citizenship::Behar Shtylla,cf_country_of_citizenship,test,Albania,False,False,0.0,0.0
+qwen3-8b__to__olmo-2-7b,qwen3-8b,olmo-2-7b,cf_country_of_citizenship::Shardad Rohani,cf_country_of_citizenship,test,Iran,False,False,0.0,0.0
+qwen3-8b__to__olmo-2-7b,qwen3-8b,olmo-2-7b,cf_country_of_citizenship::Friedrich Asinger,cf_country_of_citizenship,test,Austria,False,False,0.0,0.0
+qwen3-8b__to__olmo-2-7b,qwen3-8b,olmo-2-7b,cf_country_of_citizenship::Jorge Rial,cf_country_of_citizenship,test,Argentina,False,False,1.0,0.0
+qwen3-8b__to__olmo-2-7b,qwen3-8b,olmo-2-7b,cf_country_of_citizenship::Soenario,cf_country_of_citizenship,val,Indonesia,False,False,0.0,0.0
+qwen3-8b__to__olmo-2-7b,qwen3-8b,olmo-2-7b,cf_place_of_death::Mstislav Rostropovich,cf_place_of_death,test,Moscow,False,False,1.0,1.0

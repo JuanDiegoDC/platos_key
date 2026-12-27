@@ -1,0 +1,22 @@
+step: m3x_blockl
+label: exploratory (after Milestone 3)
+spec: notes/m3x_blockl_spec.md
+spec_sha256: fc0cfc21559ca3a01104369b3767771214d577441bd4a0d16b186bd7215451d8
+q1_sources:
+- results/m3x_answer/<pair>/cell_outcomes.parquet
+- results/m3_recall/<model>/recall.parquet
+- results/m1_facts_v2/facts.parquet
+q1_training_facts: primary, split train, recalled by both models (map A before its
+  outlier rule; cap 5000 not reached)
+q1_normalisation: strip, lower
+q1_bootstrap:
+  n_boot: 1000
+  seed: 0
+  cluster: recipient|donor_fact_id
+q2_sources:
+- results/m2_analysis/p1/<pair>/similarity_surfaces.parquet (mknn, centered)
+- results/m2_sweep/<pair>/summary.json, val_grid.parquet
+q2_readout: scripts/m2x_cpu.py cmd_mknnpeak logic with version centered
+renamed_from:
+  run_dir: results/m3x_vivien_checks
+  spec: notes/m3x_vivien_checks_spec.md

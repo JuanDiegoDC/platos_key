@@ -1,0 +1,12 @@
+{
+ "git": "e53664ead970ae4cfabb2fb6e15a070df452e0e1",
+ "git_dirty": true,
+ "python": "3.13.18",
+ "packages": {
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyarrow": "26.0.1"
+ },
+ "seed": 0,
+ "finished_at": "2026-12-20T00:30:35.376445+00:00"
+}
